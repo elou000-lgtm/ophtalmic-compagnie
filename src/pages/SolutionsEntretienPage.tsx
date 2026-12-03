@@ -142,7 +142,7 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
   return (
     <div className="sol-page">
       {/* ── SECTION 1: CINEMATIC VIDEO HERO ── */}
-      <header className="section-dark sol-hero" data-header-theme="dark">
+      <header className="section-dark sol-hero" data-header-theme="light">
         <div className="sol-hero-media" aria-hidden="true">
           <video
             src="/videos/solutions-hero-bottles.mp4"
