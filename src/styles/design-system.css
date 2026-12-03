@@ -13913,70 +13913,11 @@ img {
     radial-gradient(ellipse 38% 36% at 50% 52%, rgba(61, 148, 235, 0.05) 0%, transparent 70%);
 }
 
-.site-preloader-center {
+.site-preloader-logo-pure {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.2rem;
-}
-
-.site-preloader-emblem {
-  position: relative;
-  width: clamp(200px, 24vw, 250px);
-  height: clamp(200px, 24vw, 250px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.site-preloader-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.site-preloader-logo {
-  width: 68%;
+  width: clamp(190px, 24vw, 300px);
   height: auto;
   display: block;
   will-change: opacity, transform, filter;
-}
-
-.site-preloader-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.site-preloader-caption {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 0.98rem;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.62);
-}
-
-.site-preloader-bar {
-  width: 140px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.14);
-  overflow: hidden;
-}
-
-.site-preloader-bar-fill {
-  width: 100%;
-  height: 100%;
-  background: #d6bd8f;
-}
-
-.site-preloader-count {
-  font-family: var(--font-sans);
-  font-size: 0.66rem;
-  letter-spacing: 0.24em;
-  color: rgba(214, 189, 143, 0.78);
-  font-variant-numeric: tabular-nums;
 }
