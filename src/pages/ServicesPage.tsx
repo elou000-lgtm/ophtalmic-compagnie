@@ -496,17 +496,32 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
             </p>
           </div>
 
-          <div className="srv-expertise-grid">
-            {DISTRIBUTION_EXPERTISE_CARDS.map((card) => (
-              <article key={card.index} className="srv-exp-card srv-reveal">
-                <div className="srv-exp-top">
-                  <span className="srv-exp-num">{card.index}</span>
-                  <span className="srv-exp-badge">{card.badge}</span>
-                </div>
-                <h3 className="srv-exp-title">{card.title}</h3>
-                <p className="srv-exp-desc">{card.description}</p>
-              </article>
-            ))}
+          <div className="srv-expertise-layout">
+            <figure className="srv-expertise-visual srv-reveal">
+              <img
+                src="/images/master/ecosystem-opticiens.webp"
+                alt="Accompagnement personnalisé des opticiens partenaires Ophtalmic Services"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="srv-expertise-visual-cap">
+                <span>Ophtalmic Services</span>
+                <strong>12 000 opticiens accompagnés en France</strong>
+              </figcaption>
+            </figure>
+
+            <div className="srv-expertise-grid">
+              {DISTRIBUTION_EXPERTISE_CARDS.map((card) => (
+                <article key={card.index} className="srv-exp-card srv-reveal">
+                  <div className="srv-exp-top">
+                    <span className="srv-exp-num">{card.index}</span>
+                    <span className="srv-exp-badge">{card.badge}</span>
+                  </div>
+                  <h3 className="srv-exp-title">{card.title}</h3>
+                  <p className="srv-exp-desc">{card.description}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
