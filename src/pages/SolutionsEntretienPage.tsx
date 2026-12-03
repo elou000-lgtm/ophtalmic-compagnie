@@ -146,7 +146,6 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
         <div className="sol-hero-media" aria-hidden="true">
           <video
             src="/videos/solutions-hero-bottles.mp4"
-            poster="/images/mega/mega-solutions-entretien.webp"
             autoPlay
             muted
             loop
