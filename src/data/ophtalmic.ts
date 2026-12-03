@@ -218,7 +218,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         label: 'Médias & Vidéos',
         href: '/medias-et-videos',
         description: 'Reportages salons, innovations et films officiels Ophtalmic',
-        previewImage: '/images/medias/video-01.webp',
+        previewImage: '/images/mega/mega-medias.webp',
         previewCaption: 'Médiathèque officielle — Films, reportages & innovations',
       },
       {
