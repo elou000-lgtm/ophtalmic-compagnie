@@ -149,9 +149,17 @@ void main() {
   vec3 luxGrad = opticalGrad(uv, uTime, cloudN);
 
   // ── ACT 1: OPTICAL PRISM & GLASS REFRACTION (0.00 -> 0.30) ─────────────
-  float z1 = mix(1.02, 1.32, sstep(0.0, 0.32, prog));
-  vec2 uv1 = coverUv(uv, uPrismSize, uResolution, z1, parallax);
-  vec3 col1 = texture(uTexPrism, clamp(uv1, 0.001, 0.999)).rgb;
+  float z1 = mix(0.84, 1.12, sstep(0.0, 0.32, prog));
+  float viewAspect1 = uResolution.x / max(uResolution.y, 1.0);
+  float imgAspect1  = uPrismSize.x / max(uPrismSize.y, 1.0);
+  vec2 fitScale1 = viewAspect1 > imgAspect1
+    ? vec2(viewAspect1 / imgAspect1, 1.0)
+    : vec2(1.0, imgAspect1 / viewAspect1);
+  vec2 uv1 = (uv - 0.5) * fitScale1 / max(z1, 0.001) + 0.5 + parallax;
+  float edgeMask1 =
+    smoothstep(0.0, 0.14, uv1.x) * smoothstep(1.0, 0.86, uv1.x) *
+    smoothstep(0.0, 0.14, uv1.y) * smoothstep(1.0, 0.86, uv1.y);
+  vec3 col1 = mix(obsidian, texture(uTexPrism, clamp(uv1, 0.001, 0.999)).rgb, edgeMask1);
   float surround1 = smoothstep(0.18, 0.68, dist) * (1.0 - sstep(0.22, 0.34, prog));
   col1 += luxGrad * (cWave * 0.52 + cloudN * 0.14) * surround1;
 
