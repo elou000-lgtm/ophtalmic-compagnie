@@ -3,7 +3,6 @@ interface OisPageProps {
 }
 
 const OIS_URL = 'https://www.ophtalmic-ois.com/';
-const OIS_CATALOGUE_PDF = 'https://www.ophtalmic-is.com/CatalogueOphtalmos.pdf';
 
 const OIS_PILLARS = [
   {
@@ -74,15 +73,6 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
               >
                 <span>Découvrir ophtalmic-ois.com</span>
                 <span className="cta-arrow" aria-hidden="true">↗</span>
-              </a>
-              <a
-                href={OIS_CATALOGUE_PDF}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="news-action-ghost"
-              >
-                <span>Catalogue PDF</span>
-                <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
