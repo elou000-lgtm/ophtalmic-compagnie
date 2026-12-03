@@ -41,26 +41,27 @@ export function SitePreloader() {
       0.1
     );
 
-    // 2. Poised hold, then dissolve logo & lift the obsidian curtain
+    // 2. Poised hold, then silky optical fade-out into the site
     tl.to(
       logo,
       {
         opacity: 0,
-        y: -14,
-        duration: 0.38,
-        ease: 'power2.in',
+        scale: 1.03,
+        filter: 'blur(6px)',
+        duration: 0.48,
+        ease: 'power2.inOut',
       },
-      1.2
+      1.15
     );
 
     tl.to(
       root,
       {
-        yPercent: -100,
-        duration: 0.8,
-        ease: 'power4.inOut',
+        opacity: 0,
+        duration: 0.75,
+        ease: 'power2.inOut',
       },
-      1.36
+      1.35
     );
 
     return () => {
