@@ -14121,7 +14121,7 @@ img {
   min-height: 84vh;
   padding-top: clamp(9rem, 13vw, 11.5rem);
   padding-bottom: clamp(4.5rem, 7vw, 6.5rem);
-  background: linear-gradient(135deg, #10141c 0%, #1a2130 48%, #12141a 100%);
+  background: var(--obsidian);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -14138,19 +14138,19 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(44px) saturate(0.45);
+  filter: blur(44px) saturate(0.4);
   transform: scale(1.18);
-  opacity: 0.12;
+  opacity: 0.08;
 }
 
 .med-hero-scrim {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 68% 62% at 18% 28%, rgba(186, 210, 238, 0.24) 0%, transparent 68%),
-    radial-gradient(ellipse 62% 58% at 80% 42%, rgba(236, 220, 194, 0.2) 0%, transparent 66%),
-    radial-gradient(ellipse 52% 48% at 50% 82%, rgba(164, 184, 212, 0.14) 0%, transparent 70%),
-    linear-gradient(135deg, rgba(226, 234, 246, 0.12) 0%, rgba(14, 17, 24, 0.36) 52%, rgba(10, 11, 15, 0.72) 100%);
+    radial-gradient(ellipse 62% 56% at 14% 24%, rgba(61, 148, 235, 0.22) 0%, transparent 66%),
+    radial-gradient(ellipse 52% 48% at 52% 18%, rgba(240, 196, 122, 0.16) 0%, transparent 62%),
+    radial-gradient(ellipse 58% 54% at 88% 36%, rgba(168, 92, 199, 0.2) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(8, 8, 8, 0.32) 0%, rgba(8, 8, 8, 0.18) 45%, rgba(8, 8, 8, 0.88) 100%);
 }
 
 .med-hero-shell {
