@@ -13916,7 +13916,7 @@ img {
 .site-preloader-logo-pure {
   position: relative;
   z-index: 2;
-  width: clamp(190px, 24vw, 300px);
+  width: clamp(240px, 34vw, 430px);
   height: auto;
   display: block;
   will-change: opacity, transform, filter;
