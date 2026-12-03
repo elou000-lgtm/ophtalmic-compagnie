@@ -136,6 +136,7 @@ export function App() {
   const lenisRef = useRef<Lenis | null>(null);
   const [ophtalboxOpen, setOphtalboxOpen] = useState(false);
   const [route, setRoute] = useState<AppRoute>(() => readRoute());
+  const [showHomePreloader, setShowHomePreloader] = useState(() => readRoute().page === 'home');
 
   useEffect(() => {
     const onPop = () => {
@@ -418,7 +419,9 @@ export function App() {
 
   return (
     <>
-      <SitePreloader />
+      {showHomePreloader && route.page === 'home' && (
+        <SitePreloader onDone={() => setShowHomePreloader(false)} />
+      )}
       <a href="#main-content" className="sr-only">
         Aller au contenu principal
       </a>

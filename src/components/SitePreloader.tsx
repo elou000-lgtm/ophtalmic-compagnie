@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
-export function SitePreloader() {
+interface SitePreloaderProps {
+  onDone?: () => void;
+}
+
+export function SitePreloader({ onDone }: SitePreloaderProps) {
   const [done, setDone] = useState(() => {
     if (typeof window === 'undefined') return true;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,24 +15,27 @@ export function SitePreloader() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const exitingRef = useRef(false);
 
+  const finish = useCallback(() => {
+    document.body.style.overflow = '';
+    setDone(true);
+    onDone?.();
+  }, [onDone]);
+
   const fadeOut = useCallback(() => {
     if (exitingRef.current) return;
     exitingRef.current = true;
     const root = rootRef.current;
     if (!root) {
-      setDone(true);
+      finish();
       return;
     }
     gsap.to(root, {
       opacity: 0,
       duration: 0.75,
       ease: 'power2.inOut',
-      onComplete: () => {
-        document.body.style.overflow = '';
-        setDone(true);
-      },
+      onComplete: finish,
     });
-  }, []);
+  }, [finish]);
 
   useEffect(() => {
     if (done) return;
