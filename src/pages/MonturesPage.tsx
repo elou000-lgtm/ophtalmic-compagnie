@@ -259,21 +259,10 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
 
                 <div className="lens-tile-actions" style={{ marginTop: '1.25rem' }}>
                   <a
-                    href="/verres-et-montures/collection-binome"
-                    className="lens-tile-link"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigateTo('/verres-et-montures/collection-binome');
-                    }}
-                  >
-                    <span>Voir la fiche complète</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                  <a
                     href="https://www.ophtalmic-espace.fr/EspaceClient/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="lens-tile-link lens-tile-link--subtle"
+                    className="lens-tile-link"
                   >
                     <span>Commander sur E-SPACE</span>
                     <span aria-hidden="true">↗</span>
