@@ -73,9 +73,8 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
       },
       {
         label: 'Ophtalmic Intelligence System — OIS',
-        href: 'https://www.ophtalmic-ois.com/',
+        href: '/instruments',
         description: 'Instruments d’examen, imagerie et unités connectées',
-        external: true,
         previewImage: '/images/mega/mega-ois.webp?v=2',
         previewCaption: 'OIS — Instrumentation de diagnostic & unités connectées',
       },
@@ -128,9 +127,8 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
       },
       {
         label: 'Instruments et matériel',
-        href: 'https://www.ophtalmic-ois.com/',
+        href: '/instruments',
         description: 'Équipements de réfraction, topographie et mobilier Ophtalbox',
-        external: true,
         previewImage: '/images/mega/mega-ois.webp?v=2',
         previewCaption: 'Instrumentation OIS — Réfraction, imagerie & mobilier Ophtalbox',
       },
@@ -298,7 +296,7 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     subtitle: 'OIS — Instruments & unités d’examen',
     description:
       'Équipements de diagnostic ophtalmologique, topographie, réfraction automatisée et mobilier connecté Ophtalbox dédiés aux cabinets médicaux et opticiens experts.',
-    href: 'https://www.ophtalmic-ois.com/',
+    href: '/instruments',
     image: '/images/mega/mega-ois.webp?v=2',
     specimenImage: '/images/mega/mega-ois.webp?v=2',
     specimenPosition: '64% 52%',
@@ -388,7 +386,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     description:
       'Unités de consultation, instruments d’examen et de mesure oculaire de haute précision, ainsi que le meuble connecté de lentilles d’essai Ophtalbox pour les cabinets médicaux.',
     highlights: ['Unités de réfraction OIS', 'Diagnostic & imagerie', 'Meuble connecté Ophtalbox'],
-    href: 'https://www.ophtalmic-ois.com/',
+    href: '/instruments',
     image: '/images/mega/mega-ois.webp?v=2',
     imageAlt: 'Réfracteur numérique et unité d’examen ophtalmologique OIS',
   },

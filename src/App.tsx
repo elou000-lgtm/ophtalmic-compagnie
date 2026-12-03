@@ -34,6 +34,7 @@ import { SolutionsEntretienPage } from './pages/SolutionsEntretienPage';
 import { ContactPage } from './pages/ContactPage';
 import { SantePage } from './pages/SantePage';
 import { MotDuPresidentPage } from './pages/MotDuPresidentPage';
+import { OisPage } from './pages/OisPage';
 import { getArticleBySlug } from './data/actualites';
 import { getLensById } from './data/lentilles';
 import { getVerreById } from './data/verres';
@@ -60,7 +61,8 @@ type AppRoute =
   | { page: 'solutions' }
   | { page: 'contact' }
   | { page: 'sante' }
-  | { page: 'president' };
+  | { page: 'president' }
+  | { page: 'ois' };
 
 function readRoute(): AppRoute {
   const p = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -80,6 +82,7 @@ function readRoute(): AppRoute {
   if (p === '/contact') return { page: 'contact' };
   if (p === '/sante') return { page: 'sante' };
   if (p === '/le-mot-du-president') return { page: 'president' };
+  if (p === '/instruments') return { page: 'ois' };
   if (p.startsWith('/verres-et-montures/')) {
     const id = p.slice('/verres-et-montures/'.length);
     if (id && getVerreById(id)) {
@@ -123,6 +126,7 @@ function routeToPath(r: AppRoute): string {
   if (r.page === 'contact') return '/contact';
   if (r.page === 'sante') return '/sante';
   if (r.page === 'president') return '/le-mot-du-president';
+  if (r.page === 'ois') return '/instruments';
   if (r.page === 'article') return `/actualites/${r.slug}`;
   return '/';
 }
@@ -360,6 +364,11 @@ export function App() {
         return;
       }
 
+      if (selector === '/instruments') {
+        navigateRoute({ page: 'ois' });
+        return;
+      }
+
       if (selector.startsWith('/verres-et-montures/')) {
         const id = selector.slice('/verres-et-montures/'.length);
         navigateRoute({ page: 'verre', id });
@@ -496,6 +505,8 @@ export function App() {
           <SantePage onNavigateTo={handleNavigateTo} />
         ) : route.page === 'president' ? (
           <MotDuPresidentPage onNavigateTo={handleNavigateTo} />
+        ) : route.page === 'ois' ? (
+          <OisPage onNavigateTo={handleNavigateTo} />
         ) : (
           <>
             <CinematicHero onNavigateTo={handleNavigateTo} />
