@@ -222,13 +222,6 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         previewCaption: 'Médiathèque officielle — Films, reportages & innovations',
       },
       {
-        label: 'Recrutement',
-        href: '/recrutement',
-        description: 'Rejoindre nos équipes à Villepinte et en France',
-        previewImage: '/images/mega/mega-recrutement.webp',
-        previewCaption: 'Carrières — Rejoindre les équipes d’Ophtalmic Compagnie',
-      },
-      {
         label: 'Questions fréquentes',
         href: '/questions-frequentes',
         description: 'Réponses sur les verres, lentilles de contact et la santé oculaire',
