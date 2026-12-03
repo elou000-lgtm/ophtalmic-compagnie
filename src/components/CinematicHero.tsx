@@ -47,7 +47,7 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
         eye: isMobile
           ? '/images/master/hero-v3-regard-mobile.webp'
           : '/images/master/hero-v3-regard.webp',
-        iris: '/images/master/hero-v2-prism.webp',
+        iris: '/images/lentilles/rx-universel-monochrome.webp',
         lens: '/images/master/hero-v2-crystal-lens.webp',
         lab: '/images/master/visual-03-laboratory.webp',
       },
