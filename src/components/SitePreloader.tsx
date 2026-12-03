@@ -37,6 +37,7 @@ export function SitePreloader() {
 
     const video = videoRef.current;
     if (video) {
+      video.playbackRate = 2;
       void video.play().catch(() => {
         // Fallback if autoplay is blocked
         fadeOut();
@@ -64,6 +65,12 @@ export function SitePreloader() {
         muted
         playsInline
         preload="auto"
+        onLoadedMetadata={(e) => {
+          e.currentTarget.playbackRate = 2;
+        }}
+        onPlay={(e) => {
+          e.currentTarget.playbackRate = 2;
+        }}
         onEnded={fadeOut}
         onError={fadeOut}
       />
