@@ -203,8 +203,8 @@ export const LENS_FAMILIES: LensFamily[] = [
     description:
       'Solutions contactologiques sur-mesure dédiées à la freination de la myopie, disponibles en géométrie sphérique et torique pour accompagner durablement l’évolution visuelle.',
     accentTheme: 'dark',
-    image: '/images/master/visual-section-eye.webp',
-    imagePosition: '50% 48%',
+    image: '/images/lentilles/myorelax-enfant.webp',
+    imagePosition: '50% 30%',
     products: [
       {
         id: 'rx-universel-myorelax',
@@ -303,7 +303,7 @@ export const LENS_FAMILIES: LensFamily[] = [
     description:
       'La liberté du renouvellement journalier associée à la haute respirabilité Silicone Hydrogel pour les myopes, hypermétropes, astigmates et presbytes.',
     accentTheme: 'light',
-    image: '/images/master/hero-v2-crystal-lens.webp',
+    image: '/images/lentilles/ophtalmic-hr-monochrome.webp',
     imagePosition: '50% 50%',
     products: [
       {
@@ -378,7 +378,7 @@ export const LENS_FAMILIES: LensFamily[] = [
     description:
       'Trois signatures complémentaires dédiées aux corrections sphériques des myopes et hypermétropes : Ophtalmic SRT Spheric, Ophtalmic Max2+ et Ophtalmic Access 1 Day.',
     accentTheme: 'light',
-    image: '/images/master/visual-08-research.webp',
+    image: '/images/lentilles/ophtalmic-srt-monochrome.webp',
     imagePosition: '50% 50%',
     products: [
       {
