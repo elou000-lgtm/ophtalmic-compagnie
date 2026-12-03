@@ -16,6 +16,7 @@ interface VisualSolution {
   subtitle: string;
   accent: string;
   studioImage: string;
+  studioVideo?: string;
   studioAlt: string;
   formatsImage?: string;
   story: string;
@@ -28,24 +29,8 @@ interface VisualSolution {
 
 const VISUAL_SOLUTIONS: VisualSolution[] = [
   {
-    id: 'jazz-essentiel',
-    num: '01',
-    name: 'Ophtalmic Jazz Essentiel',
-    shortName: 'Jazz Essentiel',
-    subtitle: 'L’essentiel pour le confort et la planète.',
-    accent: '#2c7a67',
-    studioImage: '/images/solutions/jazz-essentiel-studio.webp',
-    studioAlt: 'Flacon Ophtalmic Jazz Essentiel face et dos avec étui intégré sans sur-emballage',
-    story:
-      'Une solution multifonctions pensée pour conjuguer confort immédiat dès la pose, hydratation tout au long de la journée et suppression du sur-emballage grâce à son étui directement intégré au flacon.',
-    tags: ['Yeux sensibles', 'Étui intégré au flacon', 'Flacon 400 ml & Voyage 100 ml'],
-    pdfLabel: 'Télécharger la fiche produit (PDF)',
-    pdfUrl: 'https://www.ophtalmic-compagnie.fr/PDF/BrochureJAZZEssentiel/5245454521',
-    ceShort: 'Dispositif médical Classe IIb · Toutes lentilles souples',
-  },
-  {
     id: 'jazz-aquasensitive',
-    num: '02',
+    num: '01',
     name: 'Ophtalmic Jazz AquaSensitive®',
     shortName: 'Jazz AquaSensitive®',
     subtitle: 'Fraîcheur, douceur et haute tolérance pour les yeux sensibles.',
@@ -63,7 +48,7 @@ const VISUAL_SOLUTIONS: VisualSolution[] = [
   },
   {
     id: 'jazz-peroxyde-2h',
-    num: '03',
+    num: '02',
     name: 'Ophtalmic Jazz PerOxyde 2H®',
     shortName: 'Jazz PerOxyde 2H®',
     subtitle: 'La purification en profondeur en 2 heures, sans conservateur.',
@@ -78,6 +63,23 @@ const VISUAL_SOLUTIONS: VisualSolution[] = [
     pdfUrl: '/pdfs/ophtalmic-jazz-peroxyde-2h.pdf',
     pdfDownload: 'Ophtalmic-Jazz-PerOxyde-2H.pdf',
     ceShort: 'Dispositif médical Classe IIb · CE 0318 · Souples & Rigides',
+  },
+  {
+    id: 'jazz-essentiel',
+    num: '03',
+    name: 'Ophtalmic Jazz Essentiel',
+    shortName: 'Jazz Essentiel',
+    subtitle: 'L’essentiel pour le confort et la planète.',
+    accent: '#2c7a67',
+    studioImage: '/images/solutions/jazz-essentiel-studio.webp',
+    studioVideo: '/videos/jazz-essentiel.mp4',
+    studioAlt: 'Flacon Ophtalmic Jazz Essentiel face et dos avec étui intégré sans sur-emballage',
+    story:
+      'Une solution multifonctions pensée pour conjuguer confort immédiat dès la pose, hydratation tout au long de la journée et suppression du sur-emballage grâce à son étui directement intégré au flacon.',
+    tags: ['Yeux sensibles', 'Étui intégré au flacon', 'Flacon 400 ml & Voyage 100 ml'],
+    pdfLabel: 'Télécharger la fiche produit (PDF)',
+    pdfUrl: 'https://www.ophtalmic-compagnie.fr/PDF/BrochureJAZZEssentiel/5245454521',
+    ceShort: 'Dispositif médical Classe IIb · Toutes lentilles souples',
   },
   {
     id: 'jazz-comfort',
@@ -237,9 +239,21 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
               data-header-theme="light"
             >
               <div className={`shell sol-chapter-grid ${isEven ? 'is-reversed' : ''}`}>
-                {/* Full-Scale Monumental Studio Photograph */}
+                {/* Full-Scale Monumental Studio Photograph or Video */}
                 <div className="sol-chapter-studio-frame">
-                  <img src={sol.studioImage} alt={sol.studioAlt} loading="lazy" />
+                  {sol.studioVideo ? (
+                    <video
+                      src={sol.studioVideo}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                  ) : (
+                    <img src={sol.studioImage} alt={sol.studioAlt} loading="lazy" />
+                  )}
                 </div>
 
                 {/* Clean Editorial Presentation + PDF Link */}
