@@ -31,8 +31,6 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
   const didDragRef = useRef(false);
   const wheelLockRef = useRef(0);
 
-  const featuredVideo = OFFICIAL_VIDEOS[0];
-
   const filteredVideos = useMemo(() => {
     if (activeCategory === 'Toutes') return OFFICIAL_VIDEOS;
     return OFFICIAL_VIDEOS.filter((v) => v.category === activeCategory);
@@ -171,108 +169,54 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
 
   return (
     <div className="med-page">
-      {/* ── ACT 1: OBSIDIAN SCREENING ROOM HERO ───────────────────────────── */}
-      <header className="section-dark med-hero" data-header-theme="dark">
+      {/* ── ACT 1: DIRECT SCREENING ROOM HERO + 3D COVERFLOW CAROUSEL ─────── */}
+      <header
+        className="section-dark med-hero med-hero--carousel"
+        data-header-theme="dark"
+        aria-labelledby="med-catalog-heading"
+      >
         <div className="med-hero-backdrop" aria-hidden="true">
-          <img src={featuredVideo.thumbnail} alt="" loading="eager" decoding="async" />
           <div className="med-hero-scrim" />
         </div>
 
-        <div className="shell med-hero-shell">
-          <div className="med-hero-intro">
-            <p className="lens-hero-kicker">La Compagnie · Médias &amp; Vidéos</p>
-            <h1 className="display-hero med-hero-h1">
-              OPHTALMIC
-              <br />
-              <span className="med-hero-nowrap">EN VIDÉOS.</span>
-            </h1>
-            <p className="med-hero-lead">
-              Reportages salons, innovations optiques, contactologie et conseils d’experts :
-              retrouvez les films officiels d’Ophtalmic Compagnie.
-            </p>
-          </div>
+        <div className="shell med-carousel-top">
+          <p className="lens-hero-kicker">La Compagnie · Médias &amp; Vidéos</p>
+          <h1 id="med-catalog-heading" className="display-hero med-hero-h1 med-hero-h1--centered">
+            OPHTALMIC EN VIDÉOS.
+          </h1>
 
-          <button
-            type="button"
-            className="med-featured-stage"
-            onClick={() => setActiveVideo(featuredVideo)}
-            aria-label={`Lire la vidéo : ${featuredVideo.title}`}
+          <div
+            className="med-filters med-filters--centered"
+            role="tablist"
+            aria-label="Filtrer par thématique"
           >
-            <div className="med-featured-media">
-              <img
-                src={featuredVideo.thumbnail}
-                alt={featuredVideo.title}
-                loading="eager"
-                decoding="async"
-              />
-              <div className="med-featured-vignette" aria-hidden="true" />
-              <span className="med-play-orb med-play-orb--lg" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                  <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.02-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z" />
-                </svg>
-              </span>
-            </div>
-
-            <div className="med-featured-caption">
-              <div className="med-featured-meta">
-                <span className="med-pill">À la une</span>
-                <span className="med-meta-sep" aria-hidden="true">·</span>
-                <span>{featuredVideo.tag}</span>
-              </div>
-              <h2 className="med-featured-title">{featuredVideo.title}</h2>
-              <span className="med-watch-cta">
-                Regarder le reportage <span aria-hidden="true">→</span>
-              </span>
-            </div>
-          </button>
-        </div>
-      </header>
-
-      {/* ── ACT 2: 3D CINEMA COVERFLOW CAROUSEL (IVORY) ───────────────────── */}
-      <section
-        className="section-ivory med-carousel-section"
-        data-header-theme="light"
-        aria-labelledby="med-catalog-heading"
-      >
-        <div className="shell">
-          <div className="med-carousel-header">
-            <p className="eyebrow eyebrow--light">
-              <span className="eyebrow-rule" />
-              Médiathèque officielle · {total} film{total > 1 ? 's' : ''}
-            </p>
-            <h2 id="med-catalog-heading" className="med-section-title">
-              Explorez nos <em>films.</em>
-            </h2>
-
-            <div className="med-filters med-filters--centered" role="tablist" aria-label="Filtrer par thématique">
-              {MEDIA_CATEGORIES.map((cat) => {
-                const isActive = activeCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    className={`med-filter-pill ${isActive ? 'is-active' : ''}`}
-                    onClick={() => handleSelectCategory(cat)}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
+            {MEDIA_CATEGORIES.map((cat) => {
+              const isActive = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`med-filter-pill med-filter-pill--dark ${isActive ? 'is-active' : ''}`}
+                  onClick={() => handleSelectCategory(cat)}
+                >
+                  {cat}
+                </button>
+              );
+            })}
           </div>
         </div>
 
         {/* 3D Stacked Coverflow Stage */}
         <div
-          className={`med-stage-wrap ${isDragging ? 'is-dragging' : ''}`}
+          className={`med-stage-wrap med-stage-wrap--dark ${isDragging ? 'is-dragging' : ''}`}
           onPointerDown={handlePointerDown}
           onWheel={handleWheel}
         >
           <button
             type="button"
-            className="med-stage-arrow med-stage-arrow--prev"
+            className="med-stage-arrow med-stage-arrow--dark med-stage-arrow--prev"
             onClick={() => stepCarousel(-1)}
             aria-label="Vidéo précédente"
           >
@@ -325,7 +269,7 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
                     <img
                       src={video.thumbnail}
                       alt={video.title}
-                      loading="lazy"
+                      loading={isCenter ? 'eager' : 'lazy'}
                       decoding="async"
                       draggable={false}
                     />
@@ -343,14 +287,19 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
                       className={`med-slide-play ${isCenter ? 'is-center' : ''}`}
                       aria-hidden="true"
                     >
-                      <svg viewBox="0 0 24 24" width={isCenter ? '22' : '15'} height={isCenter ? '22' : '15'} fill="currentColor">
+                      <svg
+                        viewBox="0 0 24 24"
+                        width={isCenter ? '22' : '15'}
+                        height={isCenter ? '22' : '15'}
+                        fill="currentColor"
+                      >
                         <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.02-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z" />
                       </svg>
                     </span>
 
                     {/* Bottom editorial caption */}
                     <div className="med-slide-bottom">
-                      <h3 className="med-slide-title">{video.title}</h3>
+                      <h2 className="med-slide-title">{video.title}</h2>
                       {isCenter && <p className="med-slide-summary">{video.summary}</p>}
                     </div>
                   </button>
@@ -361,26 +310,26 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
 
           <button
             type="button"
-            className="med-stage-arrow med-stage-arrow--next"
+            className="med-stage-arrow med-stage-arrow--dark med-stage-arrow--next"
             onClick={() => stepCarousel(1)}
             aria-label="Vidéo suivante"
           >
             →
           </button>
         </div>
-      </section>
+      </header>
 
-      {/* ── ACT 3: YOUTUBE CHANNEL CLOSING BAND ───────────────────────────── */}
-      <section className="section-dark med-youtube-band" data-header-theme="dark">
+      {/* ── ACT 2: YOUTUBE CHANNEL CLOSING BAND (IVORY) ───────────────────── */}
+      <section className="section-ivory med-youtube-band med-youtube-band--ivory" data-header-theme="light">
         <div className="shell med-youtube-inner">
-          <p className="eyebrow">
+          <p className="eyebrow eyebrow--light">
             <span className="eyebrow-rule" />
             Chaîne officielle YouTube
           </p>
-          <h2 className="med-youtube-title">
+          <h2 className="med-youtube-title med-youtube-title--dark">
             Suivez toute l’actualité <em>en images.</em>
           </h2>
-          <p className="med-youtube-copy">
+          <p className="med-youtube-copy med-youtube-copy--dark">
             Retrouvez l’intégralité de nos tutoriels, démonstrations produits et reportages sur la
             chaîne YouTube officielle d’Ophtalmic Compagnie.
           </p>
@@ -389,13 +338,13 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
               href="https://www.youtube.com/c/ophtalmiccompagnie"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-solid-light"
+              className="btn-solid-dark"
             >
               Ouvrir la chaîne YouTube <span aria-hidden="true">↗</span>
             </a>
             <button
               type="button"
-              className="btn-ghost-light"
+              className="btn-ghost-dark"
               onClick={() => onNavigateTo('/actualites')}
             >
               Lire nos actualités <span aria-hidden="true">→</span>
