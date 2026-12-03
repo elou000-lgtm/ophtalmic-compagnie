@@ -226,6 +226,7 @@ export const VERRE_FAMILIES: VerreFamily[] = [
     "description": "Une sélection complète de matériaux organiques amincis, super-amincis et haute résistance aux chocs pour associer esthétique, confort de port et qualité optique.",
     "accentTheme": "ivory",
     "image": "/images/master/hero-v2-crystal-lens.webp",
+    "video": "/videos/materiaux-trivex.mp4",
     "imagePosition": "50% 50%",
     "products": [
       {
