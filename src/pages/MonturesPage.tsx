@@ -353,15 +353,13 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
 
                 <div className="lens-tile-actions" style={{ marginTop: '1.25rem' }}>
                   <a
-                    href="/verres-et-montures/la-ptite-collection"
+                    href="https://www.laptitecollection.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="lens-tile-link"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigateTo('/verres-et-montures/la-ptite-collection');
-                    }}
                   >
-                    <span>Voir la fiche complète</span>
-                    <span aria-hidden="true">→</span>
+                    <span>Découvrir laptitecollection.com</span>
+                    <span aria-hidden="true">↗</span>
                   </a>
                   <a
                     href="https://www.ophtalmic-espace.fr/EspaceClient/"
