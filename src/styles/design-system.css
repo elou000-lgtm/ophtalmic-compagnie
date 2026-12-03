@@ -7557,7 +7557,7 @@ img {
   border-bottom: 1px solid var(--line-dark);
 }
 
-.mnt-eyewear-section > .shell {
+.mnt-eyewear-section>.shell {
   position: relative;
   z-index: 2;
 }
@@ -10660,12 +10660,12 @@ img {
   gap: 0.9rem;
 }
 
-.inno-contact-actions > * {
+.inno-contact-actions>* {
   width: 100%;
   justify-content: center;
 }
 
-.inno-contact-actions > :nth-child(3) {
+.inno-contact-actions> :nth-child(3) {
   grid-column: 1 / -1;
 }
 
@@ -10786,13 +10786,11 @@ img {
 .sol-hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(8, 8, 8, 0.16) 0%,
-    rgba(8, 8, 8, 0) 20%,
-    rgba(8, 8, 8, 0) 68%,
-    rgba(8, 8, 8, 0.28) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(8, 8, 8, 0.16) 0%,
+      rgba(8, 8, 8, 0) 20%,
+      rgba(8, 8, 8, 0) 68%,
+      rgba(8, 8, 8, 0.28) 100%);
 }
 
 .sol-hero-inner {
@@ -12307,6 +12305,7 @@ img {
 }
 
 @media (max-width: 1024px) {
+
   .contact-main-grid,
   .contact-portals-grid {
     grid-template-columns: 1fr;
@@ -12512,6 +12511,7 @@ img {
 }
 
 @media (max-width: 1080px) {
+
   .sante-philosophy-grid,
   .sante-pillars-grid {
     grid-template-columns: 1fr;
@@ -12560,6 +12560,7 @@ img {
   .sante-chapter-grid {
     grid-template-columns: 1fr;
   }
+
   .sante-chapter-grid.is-reversed .sante-packshot-frame {
     order: 0;
   }
@@ -12915,6 +12916,7 @@ img {
     opacity: 0;
     transform: scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -13021,6 +13023,7 @@ img {
 }
 
 @media (max-width: 1080px) {
+
   .sante-diag-grid,
   .sante-coll-grid,
   .sante-manifesto-grid {
@@ -13029,6 +13032,7 @@ img {
 }
 
 @media (max-width: 640px) {
+
   .sante-diag-products,
   .sante-m-grid {
     grid-template-columns: 1fr;
@@ -13066,11 +13070,9 @@ img {
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  background-image: linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0.03) 1px,
-    transparent 1px
-  );
+  background-image: linear-gradient(to right,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px);
   background-size: 25% 100%;
   opacity: 0.7;
 }
@@ -13612,6 +13614,7 @@ img {
 }
 
 @media (max-width: 1080px) {
+
   .pres-hero-inner,
   .pres-letter-grid {
     grid-template-columns: 1fr;
@@ -13637,6 +13640,7 @@ img {
 }
 
 @media (max-width: 720px) {
+
   .pres-axes-grid,
   .pres-milestones-grid {
     grid-template-columns: 1fr;
@@ -13849,6 +13853,7 @@ img {
 }
 
 @media (max-width: 1024px) {
+
   .ois-activity-grid,
   .ois-pillars-grid {
     grid-template-columns: 1fr;
