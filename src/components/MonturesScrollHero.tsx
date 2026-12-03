@@ -547,7 +547,7 @@ export function MonturesScrollHero() {
         >
           <div className="cartier-hero-stack">
             <p className="cartier-serif-statement">
-              Acétate sculpté, métal d’exception.
+              L’élégance pour chaque regard.
             </p>
           </div>
         </div>
