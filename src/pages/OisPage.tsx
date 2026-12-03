@@ -36,7 +36,6 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
         <div className="ois-hero-media" aria-hidden="true">
           <video
             src="/videos/ois-hero.mp4?v=2"
-            poster="/images/mega/mega-ois.webp?v=2"
             autoPlay
             muted
             loop
