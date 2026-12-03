@@ -10,6 +10,7 @@ import { ProductsShowcase } from './components/ProductsShowcase';
 import { FrenchExpertise } from './components/FrenchExpertise';
 import { LaboratoryFullSection } from './components/LaboratoryFullSection';
 import { ResearchSection } from './components/ResearchSection';
+import { RecentNewsSection } from './components/RecentNewsSection';
 import { ProfessionalEcosystem } from './components/ProfessionalEcosystem';
 import { FinalStatement } from './components/FinalStatement';
 import { Footer } from './components/Footer';
@@ -521,6 +522,10 @@ export function App() {
             <FrenchExpertise onNavigateTo={handleNavigateTo} />
             <LaboratoryFullSection />
             <ResearchSection onNavigateTo={handleNavigateTo} />
+            <RecentNewsSection
+              onOpenArticle={(slug) => navigateRoute({ page: 'article', slug })}
+              onNavigateTo={handleNavigateTo}
+            />
             <ProfessionalEcosystem onOpenOphtalbox={() => setOphtalboxOpen(true)} />
             <FinalStatement />
           </>
