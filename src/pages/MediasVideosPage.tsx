@@ -23,9 +23,13 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
   const [activeCategory, setActiveCategory] = useState<MediaCategory>('Toutes');
   const [activeIdx, setActiveIdx] = useState(0);
   const [activeVideo, setActiveVideo] = useState<OfficialVideo | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragOffsetPx, setDragOffsetPx] = useState(0);
 
   const dragStartXRef = useRef<number | null>(null);
+  const dragDeltaRef = useRef(0);
   const didDragRef = useRef(false);
+  const wheelLockRef = useRef(0);
 
   const featuredVideo = OFFICIAL_VIDEOS[0];
 
@@ -36,7 +40,6 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
 
   const total = filteredVideos.length;
   const safeActiveIdx = total > 0 ? ((activeIdx % total) + total) % total : 0;
-  const centeredVideo = filteredVideos[safeActiveIdx] ?? featuredVideo;
 
   const stepCarousel = useCallback(
     (delta: number) => {
@@ -97,22 +100,73 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
     setActiveVideo(OFFICIAL_VIDEOS[nextIdx]);
   };
 
+  // Real-time mouse / touch drag tracking on window so dragging never drops
+  useEffect(() => {
+    if (!isDragging) return;
+
+    const onMove = (e: PointerEvent) => {
+      if (dragStartXRef.current === null) return;
+      const dx = e.clientX - dragStartXRef.current;
+      dragDeltaRef.current = dx;
+      if (Math.abs(dx) > 8) {
+        didDragRef.current = true;
+      }
+      // Step continuously when dragging across multiple cards
+      if (Math.abs(dx) >= 160) {
+        const dir = dx < 0 ? 1 : -1;
+        stepCarousel(dir);
+        dragStartXRef.current = e.clientX;
+        dragDeltaRef.current = 0;
+        setDragOffsetPx(0);
+        return;
+      }
+      setDragOffsetPx(dx);
+    };
+
+    const onUp = () => {
+      const dx = dragDeltaRef.current;
+      dragStartXRef.current = null;
+      dragDeltaRef.current = 0;
+      setIsDragging(false);
+      setDragOffsetPx(0);
+
+      if (Math.abs(dx) > 40) {
+        stepCarousel(dx < 0 ? 1 : -1);
+      }
+
+      if (didDragRef.current) {
+        window.setTimeout(() => {
+          didDragRef.current = false;
+        }, 120);
+      }
+    };
+
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    };
+  }, [isDragging, stepCarousel]);
+
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    if ((e.target as HTMLElement).closest('.med-stage-arrow')) return;
     dragStartXRef.current = e.clientX;
+    dragDeltaRef.current = 0;
     didDragRef.current = false;
+    setIsDragging(true);
+    setDragOffsetPx(0);
   };
 
-  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (dragStartXRef.current === null) return;
-    const dx = e.clientX - dragStartXRef.current;
-    dragStartXRef.current = null;
-    if (Math.abs(dx) > 48) {
-      didDragRef.current = true;
-      stepCarousel(dx < 0 ? 1 : -1);
-      window.setTimeout(() => {
-        didDragRef.current = false;
-      }, 120);
-    }
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 18) return;
+    const now = Date.now();
+    if (now - wheelLockRef.current < 320) return;
+    wheelLockRef.current = now;
+    stepCarousel(e.deltaX > 0 ? 1 : -1);
   };
 
   return (
@@ -212,9 +266,9 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
 
         {/* 3D Stacked Coverflow Stage */}
         <div
-          className="med-stage-wrap"
+          className={`med-stage-wrap ${isDragging ? 'is-dragging' : ''}`}
           onPointerDown={handlePointerDown}
-          onPointerUp={handlePointerUp}
+          onWheel={handleWheel}
         >
           <button
             type="button"
@@ -225,7 +279,10 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
             ←
           </button>
 
-          <div className="med-stage-viewport">
+          <div
+            className="med-stage-viewport"
+            style={{ transform: dragOffsetPx ? `translate3d(${dragOffsetPx * 0.45}px, 0, 0)` : undefined }}
+          >
             {filteredVideos.map((video, idx) => {
               const offset = getCircularOffset(idx, safeActiveIdx, total);
               const absOffset = Math.abs(offset);
@@ -310,37 +367,6 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
           >
             →
           </button>
-        </div>
-
-        {/* Scrubber Controls + Filmstrip Selector */}
-        <div className="shell med-stage-footer">
-          <div className="med-stage-counter">
-            <span className="med-counter-current">
-              {String(safeActiveIdx + 1).padStart(2, '0')}
-            </span>
-            <span className="med-counter-slash">/</span>
-            <span className="med-counter-total">{String(total).padStart(2, '0')}</span>
-            <span className="med-counter-sep" aria-hidden="true">·</span>
-            <span className="med-counter-label">{centeredVideo.tag}</span>
-          </div>
-
-          <div className="med-filmstrip" role="list" aria-label="Sélection directe des vidéos">
-            {filteredVideos.map((video, idx) => {
-              const isCurrent = idx === safeActiveIdx;
-              return (
-                <button
-                  key={video.id}
-                  type="button"
-                  className={`med-thumb ${isCurrent ? 'is-active' : ''}`}
-                  onClick={() => setActiveIdx(idx)}
-                  aria-label={`Sélectionner : ${video.title}`}
-                  title={video.title}
-                >
-                  <img src={video.thumbnail} alt="" loading="lazy" decoding="async" />
-                </button>
-              );
-            })}
-          </div>
         </div>
       </section>
 

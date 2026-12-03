@@ -14388,6 +14388,12 @@ img {
   padding-inline: clamp(1rem, 3vw, 3rem);
   user-select: none;
   touch-action: pan-y;
+  cursor: grab;
+}
+
+.med-stage-wrap.is-dragging,
+.med-stage-wrap.is-dragging .med-slide-btn {
+  cursor: grabbing;
 }
 
 .med-stage-viewport {
@@ -14396,6 +14402,11 @@ img {
   height: clamp(320px, 42vw, 510px);
   perspective: 1400px;
   transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.med-stage-wrap.is-dragging .med-stage-viewport {
+  transition: none;
 }
 
 .med-slide {
