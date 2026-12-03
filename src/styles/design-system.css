@@ -13822,3 +13822,37 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* Mobile Accordion Subnav (Synced with Desktop MEGA_MENUS) */
+.mobile-nav-toggle-icon {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: rgba(8, 8, 8, 0.55);
+}
+
+.mobile-subnav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0 0.85rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  border-left: 1px solid var(--line-light);
+}
+
+.mobile-subnav-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  color: rgba(8, 8, 8, 0.78);
+  text-align: left;
+  transition: color 0.2s ease;
+}
+
+.mobile-subnav-link:hover {
+  color: var(--obsidian);
+}

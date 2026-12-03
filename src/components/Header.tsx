@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MEGA_MENUS, siteUrl } from '../data/ophtalmic';
+import { MEGA_MENUS } from '../data/ophtalmic';
 
 interface HeaderProps {
   routeKey: string;
@@ -16,6 +16,7 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
   const [hoveredIdx, setHoveredIdx] = useState<number>(0);
   const [isHoveringList, setIsHoveringList] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState<MegaKey | null>(null);
   const [lang, setLang] = useState<'fr' | 'en'>(() => {
     try {
       return window.localStorage.getItem('ophtalmic-lang') === 'en' ? 'en' : 'fr';
@@ -365,45 +366,71 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
       <div className={`mobile-drawer ${mobileOpen ? 'is-open' : ''}`} aria-hidden={!mobileOpen}>
         <nav aria-label="Navigation mobile">
           <ul className="mobile-nav-list">
-            <li>
-              <button
-                type="button"
-                className="mobile-nav-link"
-                style={{ width: '100%' }}
-                onClick={() => handleInternalClick('#metiers')}
-              >
-                <span>Nos métiers</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                className="mobile-nav-link"
-                style={{ width: '100%' }}
-                onClick={() => handleInternalClick('#produits')}
-              >
-                <span>Nos produits</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                className="mobile-nav-link"
-                style={{ width: '100%' }}
-                onClick={() => handleInternalClick('#innovation')}
-              >
-                <span>Innovation</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </li>
+            {(['metiers', 'produits', 'innovation'] as MegaKey[]).map((key) => {
+              const section = MEGA_MENUS[key];
+              const isExpanded = mobileSection === key;
+              return (
+                <li key={key} className={`mobile-nav-group ${isExpanded ? 'is-expanded' : ''}`}>
+                  <button
+                    type="button"
+                    className="mobile-nav-link"
+                    style={{ width: '100%' }}
+                    aria-expanded={isExpanded}
+                    onClick={() => setMobileSection(isExpanded ? null : key)}
+                  >
+                    <span>{section.label}</span>
+                    <span className="mobile-nav-toggle-icon" aria-hidden="true">
+                      {isExpanded ? '−' : '+'}
+                    </span>
+                  </button>
+                  {isExpanded && (
+                    <ul className="mobile-subnav-list">
+                      {section.links.map((item) => (
+                        <li key={item.label}>
+                          {item.action === 'ophtalbox' ||
+                          item.href.startsWith('/') ||
+                          item.href.startsWith('#') ? (
+                            <button
+                              type="button"
+                              className="mobile-subnav-link"
+                              onClick={() => {
+                                setMobileSection(null);
+                                handleInternalClick(item.href, item.action);
+                              }}
+                            >
+                              <span>{item.label}</span>
+                              <span aria-hidden="true">→</span>
+                            </button>
+                          ) : (
+                            <a
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mobile-subnav-link"
+                              onClick={() => {
+                                setMobileSection(null);
+                                setMobileOpen(false);
+                              }}
+                            >
+                              <span>{item.label}</span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
+
             <li>
               <a
                 href="/actualites"
                 className="mobile-nav-link"
                 onClick={(e) => {
                   e.preventDefault();
+                  setMobileSection(null);
                   handleInternalClick('/actualites');
                 }}
               >
@@ -411,16 +438,53 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
                 <span aria-hidden="true">→</span>
               </a>
             </li>
-            <li>
-              <a
-                href={siteUrl('/L-entreprise/Historique/')}
-                target="_blank"
-                rel="noopener noreferrer"
+
+            <li className={`mobile-nav-group ${mobileSection === 'groupe' ? 'is-expanded' : ''}`}>
+              <button
+                type="button"
                 className="mobile-nav-link"
-                onClick={() => setMobileOpen(false)}
+                style={{ width: '100%' }}
+                aria-expanded={mobileSection === 'groupe'}
+                onClick={() => setMobileSection(mobileSection === 'groupe' ? null : 'groupe')}
               >
                 <span>La Compagnie</span>
-                <span aria-hidden="true">↗</span>
+                <span className="mobile-nav-toggle-icon" aria-hidden="true">
+                  {mobileSection === 'groupe' ? '−' : '+'}
+                </span>
+              </button>
+              {mobileSection === 'groupe' && (
+                <ul className="mobile-subnav-list">
+                  {MEGA_MENUS.groupe.links.map((item) => (
+                    <li key={item.label}>
+                      <button
+                        type="button"
+                        className="mobile-subnav-link"
+                        onClick={() => {
+                          setMobileSection(null);
+                          handleInternalClick(item.href, item.action);
+                        }}
+                      >
+                        <span>{item.label}</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+
+            <li>
+              <a
+                href="/contact"
+                className="mobile-nav-link"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileSection(null);
+                  handleInternalClick('/contact');
+                }}
+              >
+                <span>Contact</span>
+                <span aria-hidden="true">→</span>
               </a>
             </li>
           </ul>
