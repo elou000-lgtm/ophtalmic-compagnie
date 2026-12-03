@@ -1,4 +1,4 @@
-import { COMPANY_INFO, EXPERTISE_AREAS, siteUrl } from '../data/ophtalmic';
+import { COMPANY_INFO, EXPERTISE_AREAS } from '../data/ophtalmic';
 
 interface FooterProps {
   onNavigateTo: (selector: string) => void;
@@ -173,9 +173,11 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
               </li>
               <li>
                 <a
-                  href={siteUrl('/compagnie/Opticiens-Partenaires/')}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/opticiens-partenaires"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateTo('/opticiens-partenaires');
+                  }}
                 >
                   Opticiens partenaires
                 </a>
