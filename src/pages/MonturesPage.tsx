@@ -115,6 +115,11 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
         className="section-dark mnt-eyewear-section"
         aria-labelledby="mnt-eyewear-heading"
       >
+        <div className="mnt-eyewear-bg" aria-hidden="true">
+          <img src="/images/montures/eyewear-mosaic-bg.webp" alt="" loading="lazy" />
+          <div className="mnt-eyewear-scrim" />
+        </div>
+
         <div className="shell">
           <div className="mnt-eyewear-header">
             <div className="mnt-eyewear-brand">
