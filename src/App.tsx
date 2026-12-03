@@ -14,6 +14,7 @@ import { ProfessionalEcosystem } from './components/ProfessionalEcosystem';
 import { FinalStatement } from './components/FinalStatement';
 import { Footer } from './components/Footer';
 import { OphtalboxModal } from './components/OphtalboxModal';
+import { SitePreloader } from './components/SitePreloader';
 import { ActualitesPage } from './pages/ActualitesPage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { LentillesPage } from './pages/LentillesPage';
@@ -417,6 +418,7 @@ export function App() {
 
   return (
     <>
+      <SitePreloader />
       <a href="#main-content" className="sr-only">
         Aller au contenu principal
       </a>
