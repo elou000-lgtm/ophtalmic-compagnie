@@ -1001,7 +1001,7 @@ img {
   font-size: clamp(3rem, 8.2vw, 8.5rem);
   font-weight: 300;
   line-height: 0.93;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.012em;
   text-transform: uppercase;
   color: var(--white);
 }
