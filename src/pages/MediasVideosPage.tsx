@@ -100,7 +100,7 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
             <h1 className="display-hero med-hero-h1">
               OPHTALMIC
               <br />
-              EN VIDÉOS.
+              <span className="med-hero-nowrap">EN VIDÉOS.</span>
             </h1>
             <p className="med-hero-lead">
               Reportages salons, innovations optiques, contactologie et conseils d’experts :

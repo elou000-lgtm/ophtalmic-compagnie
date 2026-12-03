@@ -14118,13 +14118,13 @@ img {
 /* ── MÉDIAS & VIDÉOS PAGE (/medias-et-videos) ─────────────────────────────── */
 .med-hero {
   position: relative;
-  min-height: 92vh;
-  padding-top: clamp(8.5rem, 13vw, 11.5rem);
-  padding-bottom: clamp(4.5rem, 7.5vw, 7rem);
+  min-height: 84vh;
+  padding-top: clamp(9rem, 13vw, 11.5rem);
+  padding-bottom: clamp(4.5rem, 7vw, 6.5rem);
   background: var(--obsidian);
   overflow: hidden;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
 }
 
 .med-hero-backdrop {
@@ -14138,38 +14138,49 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(28px) saturate(0.65);
-  transform: scale(1.12);
-  opacity: 0.28;
+  filter: blur(36px) saturate(0.55);
+  transform: scale(1.16);
+  opacity: 0.24;
 }
 
 .med-hero-scrim {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(8, 8, 8, 0.84) 0%, rgba(8, 8, 8, 0.62) 48%, rgba(8, 8, 8, 0.98) 100%),
-    radial-gradient(ellipse 65% 55% at 75% 45%, rgba(214, 189, 143, 0.08) 0%, transparent 70%);
+    linear-gradient(180deg, rgba(8, 8, 8, 0.88) 0%, rgba(8, 8, 8, 0.68) 50%, rgba(8, 8, 8, 0.98) 100%),
+    radial-gradient(ellipse 60% 52% at 74% 48%, rgba(214, 189, 143, 0.1) 0%, transparent 72%);
 }
 
 .med-hero-shell {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: clamp(2.5rem, 5vw, 5rem);
-  align-items: end;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(3rem, 5.5vw, 5.5rem);
+  align-items: center;
+}
+
+.med-hero-intro {
+  min-width: 0;
 }
 
 .med-hero-h1 {
-  margin: 1rem 0 1.4rem;
+  margin: 1.1rem 0 1.65rem;
+  font-size: clamp(2.65rem, 4.4vw, 4.65rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   color: var(--white);
+}
+
+.med-hero-nowrap {
+  white-space: nowrap;
 }
 
 .med-hero-lead {
   margin: 0;
-  max-width: 44ch;
-  font-size: 1rem;
-  line-height: 1.7;
+  max-width: 40ch;
+  font-size: 0.98rem;
+  line-height: 1.72;
   color: rgba(255, 255, 255, 0.72);
 }
 
@@ -14179,18 +14190,20 @@ img {
   width: 100%;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(16, 17, 20, 0.78);
-  backdrop-filter: blur(12px);
+  background: rgba(14, 15, 18, 0.82);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.55);
   text-align: left;
   color: var(--white);
   cursor: pointer;
   overflow: hidden;
-  transition: border-color 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
 }
 
 .med-featured-stage:hover {
-  border-color: rgba(255, 255, 255, 0.34);
+  border-color: rgba(230, 210, 168, 0.42);
   transform: translateY(-4px);
+  box-shadow: 0 40px 84px rgba(0, 0, 0, 0.68);
 }
 
 .med-featured-media {
@@ -14205,6 +14218,7 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
   display: block;
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
