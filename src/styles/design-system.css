@@ -15493,6 +15493,10 @@ img {
   max-height: none !important;
 }
 
+.opt-leaflet-canvas .leaflet-tile-pane {
+  filter: saturate(0.55) contrast(1.03) brightness(1.02);
+}
+
 .opt-map-pill {
   position: absolute;
   top: 1.15rem;
