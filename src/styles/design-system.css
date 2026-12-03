@@ -12574,7 +12574,8 @@ img {
 /* ── PAGE OPHTALMIC SANTÉ V2 — INTERACTIVE & SENSORIELLE ────────────────── */
 .sante-hero-v2 {
   position: relative;
-  min-height: 92svh;
+  min-height: 100svh;
+  height: 100svh;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
