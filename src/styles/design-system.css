@@ -13914,9 +13914,9 @@ img {
 }
 
 .site-preloader-video {
-  width: clamp(220px, 28vw, 380px);
+  width: clamp(300px, 40vw, 560px);
   height: auto;
-  max-height: 45vh;
+  max-height: 60vh;
   object-fit: contain;
   display: block;
 }
