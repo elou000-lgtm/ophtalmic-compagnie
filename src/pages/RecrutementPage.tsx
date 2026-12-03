@@ -294,9 +294,10 @@ export function RecrutementPage({ onNavigateTo }: RecrutementPageProps) {
       <header ref={heroRef} className="section-dark hist-hero" data-header-theme="dark">
         <div className="hist-hero-media" aria-hidden="true">
           <img
-            src="/images/master/historique-hq-hero.webp?v=2"
-            alt="Siège social Ophtalmic Compagnie à Villepinte"
+            src="/images/master/recrutement-hero.webp"
+            alt="Échange collaboratif au sein des équipes Ophtalmic Compagnie"
             className="hist-hero-bg-img"
+            style={{ objectPosition: 'center 22%' }}
             loading="eager"
             decoding="async"
           />
