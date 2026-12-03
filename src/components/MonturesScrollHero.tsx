@@ -532,7 +532,7 @@ export function MonturesScrollHero() {
           <div className="hero-scene1-pure">
             <p className="lens-hero-kicker">Ophtalmic Eyewear · Montures</p>
             <h1 id="montures-hero-heading" className="display-hero">
-              L’ALLURE
+              <span style={{ marginRight: '0.08em' }}>L’</span>ALLURE
               <br />
               DU REGARD.
             </h1>
