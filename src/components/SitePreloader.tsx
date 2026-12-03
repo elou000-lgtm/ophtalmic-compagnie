@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
 export function SitePreloader() {
@@ -8,78 +8,64 @@ export function SitePreloader() {
   });
 
   const rootRef = useRef<HTMLDivElement>(null);
-  const logoRef = useRef<HTMLImageElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const exitingRef = useRef(false);
 
-  useEffect(() => {
-    if (done) return;
+  const fadeOut = useCallback(() => {
+    if (exitingRef.current) return;
+    exitingRef.current = true;
     const root = rootRef.current;
-    const logo = logoRef.current;
-    if (!root || !logo) return;
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    gsap.set(logo, { opacity: 0, scale: 0.94, filter: 'blur(12px)' });
-
-    const tl = gsap.timeline({
+    if (!root) {
+      setDone(true);
+      return;
+    }
+    gsap.to(root, {
+      opacity: 0,
+      duration: 0.75,
+      ease: 'power2.inOut',
       onComplete: () => {
-        document.body.style.overflow = prevOverflow;
+        document.body.style.overflow = '';
         setDone(true);
       },
     });
+  }, []);
 
-    // 1. Pure optical focus-in of the Ophtalmic logo
-    tl.to(
-      logo,
-      {
-        opacity: 1,
-        scale: 1,
-        filter: 'blur(0px)',
-        duration: 0.95,
-        ease: 'power3.out',
-      },
-      0.1
-    );
+  useEffect(() => {
+    if (done) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
-    // 2. Poised hold, then silky optical fade-out into the site
-    tl.to(
-      logo,
-      {
-        opacity: 0,
-        scale: 1.03,
-        filter: 'blur(6px)',
-        duration: 0.48,
-        ease: 'power2.inOut',
-      },
-      1.15
-    );
+    const video = videoRef.current;
+    if (video) {
+      void video.play().catch(() => {
+        // Fallback if autoplay is blocked
+        fadeOut();
+      });
+    }
 
-    tl.to(
-      root,
-      {
-        opacity: 0,
-        duration: 0.75,
-        ease: 'power2.inOut',
-      },
-      1.35
-    );
+    // Safety fallback so the preloader can never get stuck
+    const fallbackTimer = window.setTimeout(fadeOut, 9000);
 
     return () => {
-      tl.kill();
+      window.clearTimeout(fallbackTimer);
       document.body.style.overflow = prevOverflow;
     };
-  }, [done]);
+  }, [done, fadeOut]);
 
   if (done) return null;
 
   return (
     <div ref={rootRef} className="site-preloader" aria-hidden="true">
-      <div className="site-preloader-glow" />
-      <img
-        ref={logoRef}
-        src="/images/brand/ophtalmic-logo-white.png?v=2"
-        alt="Ophtalmic Compagnie"
-        className="site-preloader-logo-pure"
+      <video
+        ref={videoRef}
+        src="/videos/preloader.mp4"
+        className="site-preloader-video"
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        onEnded={fadeOut}
+        onError={fadeOut}
       />
     </div>
   );
