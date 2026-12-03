@@ -1,0 +1,691 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { HISTORIQUE_ERAS, HISTORIQUE_FIGURES } from '../data/historique';
+
+gsap.registerPlugin(ScrollTrigger);
+
+interface HistoriquePageProps {
+  onNavigateTo: (selector: string) => void;
+}
+
+const VERT_SRC = `#version 300 es
+precision highp float;
+const vec2 POS[3] = vec2[3](
+  vec2(-1.0, -1.0),
+  vec2( 3.0, -1.0),
+  vec2(-1.0,  3.0)
+);
+out vec2 vUv;
+void main() {
+  vec2 p = POS[gl_VertexID];
+  vUv = p * 0.5 + 0.5;
+  gl_Position = vec4(p, 0.0, 1.0);
+}
+`;
+
+// Interactive fluid Sapphire / Champagne / Amethyst optical wake over the 40 ans Hero
+const FRAG_SRC = `#version 300 es
+precision highp float;
+
+in vec2 vUv;
+out vec4 fragColor;
+
+uniform vec2 uResolution;
+uniform float uTime;
+uniform float uHover;
+uniform vec2 uMouse;
+uniform vec2 uVel;
+uniform vec2 uTrail[6];
+
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.52;
+  mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+  for (int i = 0; i < 4; i++) {
+    v += a * noise(p);
+    p = rot * p * 2.02 + vec2(11.3, 5.7);
+    a *= 0.49;
+  }
+  return v;
+}
+
+vec3 opticalGradient(vec2 uv, float t, float n) {
+  vec3 sapphire  = vec3(0.24, 0.56, 0.90);
+  vec3 champagne = vec3(0.94, 0.77, 0.48);
+  vec3 amethyst  = vec3(0.66, 0.36, 0.78);
+  float k = fract(uv.x * 0.75 - uv.y * 0.4 + n * 0.65 + sin(t * 0.2) * 0.2);
+  if (k < 0.3333) return mix(sapphire, champagne, smoothstep(0.0, 0.3333, k));
+  if (k < 0.6666) return mix(champagne, amethyst, smoothstep(0.3333, 0.6666, k));
+  return mix(amethyst, sapphire, smoothstep(0.6666, 1.0, k));
+}
+
+void main() {
+  vec2 uv = vec2(vUv.x, 1.0 - vUv.y);
+  float aspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+
+  vec2 mPos = (uMouse - 0.5) * vec2(aspect, 1.0);
+  vec2 toCursor = p - mPos;
+  float distCursor = length(toCursor);
+  float speed = clamp(length(uVel) * 18.0, 0.0, 1.5);
+
+  float swirlInfluence = exp(-distCursor * distCursor * 5.2) * uHover;
+  float swirlAngle = swirlInfluence * (0.72 + speed * 0.85);
+  float cs = cos(swirlAngle);
+  float sn = sin(swirlAngle);
+  vec2 swirled = mat2(cs, -sn, sn, cs) * toCursor + mPos;
+  vec2 pWarped = mix(p, swirled, 0.50) - uVel * swirlInfluence * 2.5;
+
+  vec2 q = vec2(
+    fbm(pWarped * 1.85 + vec2(uTime * 0.05, -uTime * 0.035)),
+    fbm(pWarped * 1.85 + vec2(4.2 - uTime * 0.04, 1.9 + uTime * 0.045))
+  );
+  float cloud = fbm(pWarped * 2.1 + q * 1.5);
+  float caustic = pow(
+    clamp(1.0 - abs(fbm(pWarped * 3.6 + q * 1.9 - uTime * 0.06) * 2.0 - 1.0), 0.0, 1.0),
+    2.9
+  );
+
+  float trailEnergy = 0.0;
+  float mField = distCursor + (cloud - 0.5) * 0.28;
+  trailEnergy = max(trailEnergy, (1.0 - smoothstep(0.02, 0.42, mField)) * (0.92 + speed * 0.24));
+
+  for (int i = 0; i < 6; i++) {
+    vec2 tPos = (uTrail[i] - 0.5) * vec2(aspect, 1.0);
+    float fi = float(i + 1) / 6.0;
+    float weight = 1.0 - fi * 0.65;
+    float rad = mix(0.28, 0.13, fi);
+    float f = length(p - tPos) + (cloud - 0.5) * 0.30;
+    trailEnergy = max(trailEnergy, (1.0 - smoothstep(rad - 0.18, rad + 0.16, f)) * weight * 0.85);
+  }
+
+  float energy = trailEnergy * uHover * (0.58 + cloud * 0.55 + speed * 0.28);
+  vec3 gradCol = opticalGradient(uv + (uMouse - 0.5) * 0.3 + q * 0.12, uTime, cloud);
+  vec3 rgb = gradCol * energy * 0.72 + mix(vec3(1.0), gradCol, 0.35) * caustic * energy * 0.30;
+  float alpha = clamp(energy * 0.65, 0.0, 0.72);
+  fragColor = vec4(clamp(rgb, 0.0, 1.0), alpha);
+}
+`;
+
+function compileShader(gl: WebGL2RenderingContext, type: number, src: string): WebGLShader | null {
+  const s = gl.createShader(type);
+  if (!s) return null;
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    gl.deleteShader(s);
+    return null;
+  }
+  return s;
+}
+
+export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
+  const heroRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const voyageWrapRef = useRef<HTMLElement>(null);
+  const voyageStageRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const voyageTriggerRef = useRef<ScrollTrigger | null>(null);
+
+  // Flatten all 29 milestones with their era metadata for the continuous horizontal time voyage
+  const allMilestones = useMemo(
+    () =>
+      HISTORIQUE_ERAS.flatMap((era, eraIdx) =>
+        era.milestones.map((ms) => ({
+          ...ms,
+          eraIdx,
+          eraId: era.id,
+          eraIndex: era.index,
+          eraPeriod: era.period,
+          eraTitle: era.title,
+          eraImage: era.image,
+        }))
+      ),
+    []
+  );
+
+  // First milestone index for each era (for clickable era jump buttons)
+  const eraStartIndices = useMemo(() => {
+    const map: Record<string, number> = {};
+    allMilestones.forEach((m, i) => {
+      if (map[m.eraId] === undefined) map[m.eraId] = i;
+    });
+    return map;
+  }, [allMilestones]);
+
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [voyageProgress, setVoyageProgress] = useState(0);
+  const [expandedYear, setExpandedYear] = useState<string | null>(null);
+
+  const activeItem = allMilestones[activeIdx] ?? allMilestones[0];
+
+  // WebGL2 interactive mouse cloud in Hero
+  useEffect(() => {
+    const hero = heroRef.current;
+    const canvas = canvasRef.current;
+    if (!hero || !canvas) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const gl = canvas.getContext('webgl2', {
+      alpha: true,
+      premultipliedAlpha: false,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      powerPreference: 'high-performance',
+    });
+    if (!gl) return;
+
+    const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
+    const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
+    if (!vs || !fs) return;
+    const prog = gl.createProgram();
+    if (!prog) return;
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      gl.deleteProgram(prog);
+      return;
+    }
+
+    const vao = gl.createVertexArray();
+    gl.useProgram(prog);
+    const uRes = gl.getUniformLocation(prog, 'uResolution');
+    const uTime = gl.getUniformLocation(prog, 'uTime');
+    const uHover = gl.getUniformLocation(prog, 'uHover');
+    const uMouse = gl.getUniformLocation(prog, 'uMouse');
+    const uVel = gl.getUniformLocation(prog, 'uVel');
+    const uTrail = gl.getUniformLocation(prog, 'uTrail');
+
+    let disposed = false;
+    let inView = true;
+    let rafId: number | null = null;
+    const t0 = performance.now();
+    let targetHover = 0;
+    let currentHover = 0;
+    let targetX = 0.5;
+    let targetY = 0.5;
+    let curX = 0.5;
+    let curY = 0.5;
+    let velX = 0;
+    let velY = 0;
+    const trail = new Float32Array(12).fill(0.5);
+
+    const resize = () => {
+      const rect = hero.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = Math.max(1, Math.round(rect.width * dpr));
+      const h = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      gl.viewport(0, 0, w, h);
+    };
+
+    const render = () => {
+      if (disposed || !inView) {
+        rafId = null;
+        return;
+      }
+      const prevX = curX;
+      const prevY = curY;
+      curX += (targetX - curX) * 0.22;
+      curY += (targetY - curY) * 0.22;
+      velX = velX * 0.84 + (curX - prevX) * 0.65;
+      velY = velY * 0.84 + (curY - prevY) * 0.65;
+      currentHover += (targetHover - currentHover) * (targetHover > currentHover ? 0.16 : 0.045);
+
+      let lx = curX;
+      let ly = curY;
+      for (let i = 0; i < 6; i++) {
+        const follow = 0.22 - i * 0.02;
+        trail[i * 2] += (lx - trail[i * 2]) * follow;
+        trail[i * 2 + 1] += (ly - trail[i * 2 + 1]) * follow;
+        lx = trail[i * 2];
+        ly = trail[i * 2 + 1];
+      }
+
+      gl.useProgram(prog);
+      gl.bindVertexArray(vao);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1f(uTime, (performance.now() - t0) * 0.001);
+      gl.uniform1f(uHover, currentHover);
+      gl.uniform2f(uMouse, curX, curY);
+      gl.uniform2f(uVel, velX, velY);
+      gl.uniform2fv(uTrail, trail);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      rafId = window.requestAnimationFrame(render);
+    };
+
+    const wake = () => {
+      if (!disposed && inView && rafId === null) {
+        rafId = window.requestAnimationFrame(render);
+      }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      const rect = hero.getBoundingClientRect();
+      const inside =
+        e.clientX >= rect.left &&
+        e.clientX <= rect.right &&
+        e.clientY >= rect.top &&
+        e.clientY <= rect.bottom;
+      if (!inside) {
+        targetHover = 0;
+        return;
+      }
+      targetX = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(rect.width, 1)));
+      targetY = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(rect.height, 1)));
+      targetHover = 1;
+      wake();
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((e) => e.isIntersecting);
+        if (inView) wake();
+      },
+      { rootMargin: '150px 0px' }
+    );
+    io.observe(hero);
+
+    resize();
+    wake();
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', onMove, { passive: true });
+
+    return () => {
+      disposed = true;
+      io.disconnect();
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onMove);
+      gl.deleteProgram(prog);
+    };
+  }, []);
+
+  // GSAP Pinned Horizontal Scroll-Driven Time Voyage (1986 -> 2026)
+  useEffect(() => {
+    const wrap = voyageWrapRef.current;
+    const stage = voyageStageRef.current;
+    const track = trackRef.current;
+    if (!wrap || !stage || !track) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const total = allMilestones.length;
+    let lastIndex = 0;
+
+    const ctx = gsap.context(() => {
+      // Hero HQ parallax
+      const heroImg = heroRef.current?.querySelector<HTMLElement>('.hist-hero-bg-img');
+      if (heroImg && heroRef.current) {
+        gsap.fromTo(
+          heroImg,
+          { scale: 1.06, yPercent: -2 },
+          {
+            scale: 1.16,
+            yPercent: 8,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.7,
+            },
+          }
+        );
+      }
+
+      const getDistance = () => Math.max(0, track.scrollWidth - stage.clientWidth);
+
+      const tween = gsap.to(track, {
+        x: () => -getDistance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: wrap,
+          start: 'top top',
+          end: () => `+=${Math.max(getDistance() * 0.92, window.innerHeight * 5)}`,
+          pin: stage,
+          scrub: 0.75,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            setVoyageProgress(p);
+            const idx = Math.min(total - 1, Math.max(0, Math.round(p * (total - 1))));
+            if (idx !== lastIndex) {
+              lastIndex = idx;
+              setActiveIdx(idx);
+            }
+          },
+        },
+      });
+
+      voyageTriggerRef.current = tween.scrollTrigger ?? null;
+    });
+
+    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 180);
+
+    return () => {
+      window.clearTimeout(refreshTimer);
+      voyageTriggerRef.current = null;
+      ctx.revert();
+    };
+  }, [allMilestones.length]);
+
+  const scrollToMilestoneIndex = (targetIdx: number) => {
+    const st = voyageTriggerRef.current;
+    if (!st) return;
+    const ratio = targetIdx / Math.max(allMilestones.length - 1, 1);
+    const y = st.start + (st.end - st.start) * ratio;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  };
+
+  return (
+    <div className="hist-page">
+      {/* ── MONUMENTAL 40-YEAR OPENING HERO ───────────────────────────────── */}
+      <header ref={heroRef} className="section-dark hist-hero" data-header-theme="dark">
+        <div className="hist-hero-media" aria-hidden="true">
+          <video
+            src="/videos/teaser-batiment-2021.mp4"
+            poster="/images/master/historique-hq-hero.webp?v=2"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="hist-hero-bg-img"
+          />
+          <div className="hist-hero-scrim" />
+          <canvas ref={canvasRef} className="hist-hero-canvas" />
+        </div>
+
+        <div className="shell hist-hero-content">
+          <div className="hist-hero-bottom">
+            <div className="hist-hero-titles">
+              <p className="lens-hero-kicker">Ophtalmic Compagnie · 1986 — 2026</p>
+              <h1 className="display-hero hist-hero-h1">
+                40 ANS
+                <br />
+                D’AUDACE OPTIQUE.
+              </h1>
+              <p className="hist-hero-lead">
+                Partenaire indépendant de la vue des Français depuis 1986 — parcourez quatre
+                décennies d’innovation au fil du scroll.
+              </p>
+            </div>
+
+            <div className="hist-hero-dial" aria-hidden="true">
+              <span className="hist-dial-year">1986</span>
+              <span className="hist-dial-line" />
+              <span className="hist-dial-year hist-dial-year--now">2026</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* ── OFFICIAL KEY FIGURES BENTO BAND ───────────────────────────────── */}
+      <section
+        className="section-ivory hist-figures-section"
+        data-header-theme="light"
+        aria-labelledby="hist-figures-heading"
+      >
+        <div className="shell">
+          <div className="hist-figures-head">
+            <p className="eyebrow eyebrow--light">
+              <span className="eyebrow-rule" />
+              Chiffres clés officiels · 2025 — 2026
+            </p>
+            <h2 id="hist-figures-heading" className="hist-figures-title">
+              L’empreinte d’un <em>acteur français indépendant.</em>
+            </h2>
+          </div>
+
+          <div className="hist-figures-grid">
+            {HISTORIQUE_FIGURES.map((fig, i) => (
+              <div
+                key={i}
+                className={`hist-figure-card ${i < 3 ? 'hist-figure-card--major' : 'hist-figure-card--minor'} ${i === 0 ? 'hist-figure-card--featured' : ''}`}
+              >
+                <span className="hist-figure-idx">{String(i + 1).padStart(2, '0')}</span>
+                <span className="hist-figure-val">{fig.value}</span>
+                <span className="hist-figure-label">{fig.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── SPECTACULAR PINNED SCROLL-DRIVEN TIME VOYAGE (1986 -> 2026) ───── */}
+      <section
+        ref={voyageWrapRef}
+        className="section-dark hist-voyage-wrap"
+        data-header-theme="dark"
+        aria-label="Voyage chronologique de 1986 à 2026"
+      >
+        <div ref={voyageStageRef} className="hist-voyage-stage">
+          {/* Dynamic Era Crossfading Backdrops */}
+          <div className="hist-voyage-backdrops" aria-hidden="true">
+            {HISTORIQUE_ERAS.map((era, idx) => (
+              <img
+                key={era.id}
+                src={era.image}
+                alt=""
+                className={`hist-voyage-bg ${activeItem.eraIdx === idx ? 'is-active' : ''}`}
+              />
+            ))}
+            <div className="hist-voyage-scrim" />
+            <div className="hist-voyage-prism" />
+          </div>
+
+          {/* Monumental Background Watermark Year */}
+          <div className="hist-voyage-watermark" aria-hidden="true">
+            <span key={activeItem.year} className="hist-watermark-num">
+              {activeItem.year}
+            </span>
+          </div>
+
+          {/* Top Bar: Active Era + Clickable Decade Navigation */}
+          <div className="shell hist-voyage-topbar">
+            <div className="hist-voyage-era-info">
+              <span className="hist-voyage-era-num">
+                {activeItem.eraIndex} · {activeItem.eraPeriod}
+              </span>
+              <h2 className="hist-voyage-era-title">{activeItem.eraTitle}</h2>
+            </div>
+
+            <div className="hist-voyage-era-pills" role="tablist" aria-label="Sauter à une époque">
+              {HISTORIQUE_ERAS.map((era) => {
+                const isCurrent = activeItem.eraId === era.id;
+                return (
+                  <button
+                    key={era.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isCurrent}
+                    className={`hist-era-pill ${isCurrent ? 'is-active' : ''}`}
+                    onClick={() => scrollToMilestoneIndex(eraStartIndices[era.id] ?? 0)}
+                  >
+                    <span>{era.period}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Horizontal Scroll-Scrubbed Exhibition Track */}
+          <div className="hist-voyage-viewport">
+            <div ref={trackRef} className="hist-voyage-track">
+              {allMilestones.map((ms, idx) => {
+                const isFocused = idx === activeIdx;
+                const isExpanded = expandedYear === ms.year;
+                const hasMore = ms.paragraphs.length > 2;
+                const visibleParagraphs = isExpanded ? ms.paragraphs : ms.paragraphs.slice(0, 2);
+
+                return (
+                  <article
+                    key={`${ms.eraId}-${ms.year}`}
+                    className={`hist-voyage-card ${isFocused ? 'is-focused' : ''} ${ms.highlight ? 'is-highlight' : ''}`}
+                    onClick={() => {
+                      if (!isFocused) scrollToMilestoneIndex(idx);
+                    }}
+                  >
+                    <div className="hist-vcard-top">
+                      <span className="hist-vcard-year">{ms.year}</span>
+                      <span className="hist-vcard-tag">
+                        {ms.highlight ? 'Date clé' : ms.eraTitle}
+                      </span>
+                    </div>
+
+                    <h3 className="hist-vcard-title">{ms.title}</h3>
+
+                    <div className="hist-vcard-body">
+                      {visibleParagraphs.map((p, pIdx) => (
+                        <p key={pIdx}>{p}</p>
+                      ))}
+                    </div>
+
+                    {hasMore && (
+                      <button
+                        type="button"
+                        className="hist-vcard-more"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setExpandedYear(isExpanded ? null : ms.year);
+                        }}
+                      >
+                        {isExpanded
+                          ? 'Réduire −'
+                          : `Lire la suite (+${ms.paragraphs.length - 2} paragraphes) +`}
+                      </button>
+                    )}
+
+                    <div className="hist-vcard-foot">
+                      <span>
+                        {String(idx + 1).padStart(2, '0')} / {String(allMilestones.length).padStart(2, '0')}
+                      </span>
+                      <span>{ms.eraPeriod}</span>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Bottom Interactive Precision Timeline Ruler */}
+          <div className="shell hist-voyage-ruler">
+            <div className="hist-ruler-track">
+              <div
+                className="hist-ruler-fill"
+                style={{ transform: `scaleX(${Math.max(0.015, voyageProgress)})` }}
+              />
+              <div className="hist-ruler-dots">
+                {allMilestones.map((ms, idx) => {
+                  const isCurrent = idx === activeIdx;
+                  const showLabel =
+                    idx === 0 ||
+                    idx === allMilestones.length - 1 ||
+                    ms.highlight;
+                  return (
+                    <button
+                      key={`dot-${ms.year}`}
+                      type="button"
+                      className={`hist-ruler-dot ${isCurrent ? 'is-active' : ''} ${ms.highlight ? 'is-key' : ''}`}
+                      onClick={() => scrollToMilestoneIndex(idx)}
+                      aria-label={`Aller à l’année ${ms.year}`}
+                      title={`${ms.year} — ${ms.title}`}
+                    >
+                      <span className="hist-ruler-pip" />
+                      {showLabel && <span className="hist-ruler-yr">{ms.year}</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 40 ANS PANORAMIC CLOSING SHOWCASE ─────────────────────────────── */}
+      <section className="section-dark hist-closing" data-header-theme="dark">
+        <div className="shell hist-closing-inner">
+          <div className="hist-closing-media">
+            <video
+              src="/videos/historique-hero.mp4"
+              poster="/images/master/historique-40ans-hq.webp"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            />
+          </div>
+
+          <div className="hist-closing-copy">
+            <p className="eyebrow">
+              <span className="eyebrow-rule" />
+              1986 — 2026 · Cap sur demain
+            </p>
+            <h2 className="hist-closing-title">
+              Quarante ans d’indépendance, <em>au service de chaque regard.</em>
+            </h2>
+            <p className="hist-closing-text">
+              De la contactologie aux verres ophtalmiques, de la santé oculaire aux instruments de
+              précision, Ophtalmic Compagnie poursuit son développement avec une ambition intacte :
+              accompagner durablement les professionnels de la vue et améliorer la qualité de vision
+              de chaque patient.
+            </p>
+
+            <div className="hist-closing-links">
+              <button
+                type="button"
+                className="cta-luxury"
+                onClick={() => onNavigateTo('/verres-et-montures')}
+              >
+                <span>Verres &amp; Montures</span>
+                <span className="cta-arrow" aria-hidden="true">→</span>
+              </button>
+              <button
+                type="button"
+                className="news-action-ghost"
+                onClick={() => onNavigateTo('/lentilles-de-contact')}
+              >
+                <span>Lentilles de contact</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button
+                type="button"
+                className="news-action-ghost"
+                onClick={() => onNavigateTo('/actualites')}
+              >
+                <span>Actualités 2026</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

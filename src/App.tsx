@@ -1,0 +1,524 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+import { Header } from './components/Header';
+import { CinematicHero } from './components/CinematicHero';
+import { BrandStatement } from './components/BrandStatement';
+import { ExpertiseSection } from './components/ExpertiseSection';
+import { ProductsShowcase } from './components/ProductsShowcase';
+import { FrenchExpertise } from './components/FrenchExpertise';
+import { LaboratoryFullSection } from './components/LaboratoryFullSection';
+import { ResearchSection } from './components/ResearchSection';
+import { ProfessionalEcosystem } from './components/ProfessionalEcosystem';
+import { FinalStatement } from './components/FinalStatement';
+import { Footer } from './components/Footer';
+import { OphtalboxModal } from './components/OphtalboxModal';
+import { ActualitesPage } from './pages/ActualitesPage';
+import { ArticleDetailPage } from './pages/ArticleDetailPage';
+import { LentillesPage } from './pages/LentillesPage';
+import { LensDetailPage } from './pages/LensDetailPage';
+import { VerresPage } from './pages/VerresPage';
+import { VerreDetailPage } from './pages/VerreDetailPage';
+import { DynamiOsmPage } from './pages/DynamiOsmPage';
+import { HistoriquePage } from './pages/HistoriquePage';
+import { ServicesPage } from './pages/ServicesPage';
+import { MonturesPage } from './pages/MonturesPage';
+import { RecrutementPage } from './pages/RecrutementPage';
+import { FaqPage } from './pages/FaqPage';
+import { MentionsLegalesPage } from './pages/MentionsLegalesPage';
+import { SunshineActPage } from './pages/SunshineActPage';
+import { EgaliteProfessionnellePage } from './pages/EgaliteProfessionnellePage';
+import { InnovationPage } from './pages/InnovationPage';
+import { SolutionsEntretienPage } from './pages/SolutionsEntretienPage';
+import { ContactPage } from './pages/ContactPage';
+import { SantePage } from './pages/SantePage';
+import { MotDuPresidentPage } from './pages/MotDuPresidentPage';
+import { getArticleBySlug } from './data/actualites';
+import { getLensById } from './data/lentilles';
+import { getVerreById } from './data/verres';
+
+gsap.registerPlugin(ScrollTrigger);
+
+type AppRoute =
+  | { page: 'home' }
+  | { page: 'actualites' }
+  | { page: 'article'; slug: string }
+  | { page: 'lentilles' }
+  | { page: 'lens'; id: string }
+  | { page: 'verres' }
+  | { page: 'verre'; id: string }
+  | { page: 'historique' }
+  | { page: 'services' }
+  | { page: 'montures' }
+  | { page: 'recrutement' }
+  | { page: 'faq' }
+  | { page: 'mentions' }
+  | { page: 'sunshine' }
+  | { page: 'egalite' }
+  | { page: 'innovation' }
+  | { page: 'solutions' }
+  | { page: 'contact' }
+  | { page: 'sante' }
+  | { page: 'president' };
+
+function readRoute(): AppRoute {
+  const p = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (p === '/actualites') return { page: 'actualites' };
+  if (p === '/lentilles-de-contact') return { page: 'lentilles' };
+  if (p === '/verres-et-montures') return { page: 'verres' };
+  if (p === '/historique') return { page: 'historique' };
+  if (p === '/services') return { page: 'services' };
+  if (p === '/montures') return { page: 'montures' };
+  if (p === '/recrutement') return { page: 'recrutement' };
+  if (p === '/questions-frequentes') return { page: 'faq' };
+  if (p === '/mentions-legales') return { page: 'mentions' };
+  if (p === '/sunshine-act') return { page: 'sunshine' };
+  if (p === '/egalite-professionnelle') return { page: 'egalite' };
+  if (p === '/innovation') return { page: 'innovation' };
+  if (p === '/solutions-dentretien') return { page: 'solutions' };
+  if (p === '/contact') return { page: 'contact' };
+  if (p === '/sante') return { page: 'sante' };
+  if (p === '/le-mot-du-president') return { page: 'president' };
+  if (p.startsWith('/verres-et-montures/')) {
+    const id = p.slice('/verres-et-montures/'.length);
+    if (id && getVerreById(id)) {
+      return { page: 'verre', id };
+    }
+    return { page: 'verres' };
+  }
+  if (p.startsWith('/lentilles-de-contact/')) {
+    const id = p.slice('/lentilles-de-contact/'.length);
+    if (id && getLensById(id)) {
+      return { page: 'lens', id };
+    }
+    return { page: 'lentilles' };
+  }
+  if (p.startsWith('/actualites/')) {
+    const slug = p.slice('/actualites/'.length);
+    if (slug && getArticleBySlug(slug)) {
+      return { page: 'article', slug };
+    }
+    return { page: 'actualites' };
+  }
+  return { page: 'home' };
+}
+
+function routeToPath(r: AppRoute): string {
+  if (r.page === 'actualites') return '/actualites';
+  if (r.page === 'lentilles') return '/lentilles-de-contact';
+  if (r.page === 'lens') return `/lentilles-de-contact/${r.id}`;
+  if (r.page === 'verres') return '/verres-et-montures';
+  if (r.page === 'verre') return `/verres-et-montures/${r.id}`;
+  if (r.page === 'historique') return '/historique';
+  if (r.page === 'services') return '/services';
+  if (r.page === 'montures') return '/montures';
+  if (r.page === 'recrutement') return '/recrutement';
+  if (r.page === 'faq') return '/questions-frequentes';
+  if (r.page === 'mentions') return '/mentions-legales';
+  if (r.page === 'sunshine') return '/sunshine-act';
+  if (r.page === 'egalite') return '/egalite-professionnelle';
+  if (r.page === 'innovation') return '/innovation';
+  if (r.page === 'solutions') return '/solutions-dentretien';
+  if (r.page === 'contact') return '/contact';
+  if (r.page === 'sante') return '/sante';
+  if (r.page === 'president') return '/le-mot-du-president';
+  if (r.page === 'article') return `/actualites/${r.slug}`;
+  return '/';
+}
+
+export function App() {
+  const lenisRef = useRef<Lenis | null>(null);
+  const [ophtalboxOpen, setOphtalboxOpen] = useState(false);
+  const [route, setRoute] = useState<AppRoute>(() => readRoute());
+
+  useEffect(() => {
+    const onPop = () => {
+      ScrollTrigger.getAll().forEach((st) => st.kill(true));
+      setRoute(readRoute());
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  // Initialize buttery-smooth Lenis scrolling synchronized with GSAP ScrollTrigger
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const lenis = new Lenis({
+      duration: 1.25,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.4,
+    });
+    lenisRef.current = lenis;
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const onTick = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(onTick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(onTick);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  // Restrained, intentional editorial scroll reveals for sections after Hero
+  useEffect(() => {
+    if (route.page !== 'home') return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      // Subtle editorial text rises
+      gsap.utils.toArray<HTMLElement>('.reveal-fade').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.95,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 95%',
+              once: true,
+              fastScrollEnd: true,
+            },
+          }
+        );
+      });
+
+      // Architectural image mask reveals & gentle depth zoom
+      gsap.utils.toArray<HTMLElement>('.reveal-media').forEach((frame) => {
+        const img = frame.querySelector('img');
+        gsap.fromTo(
+          frame,
+          { clipPath: 'inset(8% 0% 0% 0%)', opacity: 0.25 },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            opacity: 1,
+            duration: 1.25,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: frame,
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+
+        if (img) {
+          gsap.fromTo(
+            img,
+            { scale: 1.09 },
+            {
+              scale: 1.0,
+              duration: 1.5,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: frame,
+                start: 'top 90%',
+                end: 'bottom 20%',
+                scrub: 0.9,
+              },
+            }
+          );
+        }
+      });
+    });
+
+    // Ensure ScrollTrigger recalculates cleanly once fonts and layout settle
+    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 300);
+
+    return () => {
+      window.clearTimeout(refreshTimer);
+      ctx.revert();
+    };
+  }, [route]);
+
+  const navigateRoute = useCallback((nextRoute: AppRoute, hashAfter?: string) => {
+    // Revert GSAP pin-spacers cleanly before React unmounts pinned sections
+    ScrollTrigger.getAll().forEach((st) => st.kill(true));
+    const nextPath = routeToPath(nextRoute);
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+    setRoute(nextRoute);
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0 });
+    }
+    window.setTimeout(() => ScrollTrigger.refresh(), 160);
+    if (hashAfter && nextRoute.page === 'home') {
+      window.setTimeout(() => {
+        const el = document.querySelector<HTMLElement>(hashAfter);
+        if (!el) return;
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(el, { offset: -64, duration: 1.2 });
+        } else {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 220);
+    }
+  }, []);
+
+  const handleNavigateTo = useCallback(
+    (selector: string) => {
+      if (selector === '/actualites') {
+        navigateRoute({ page: 'actualites' });
+        return;
+      }
+
+      if (selector === '/lentilles-de-contact') {
+        navigateRoute({ page: 'lentilles' });
+        return;
+      }
+
+      if (selector.startsWith('/lentilles-de-contact/')) {
+        const id = selector.slice('/lentilles-de-contact/'.length);
+        navigateRoute({ page: 'lens', id });
+        return;
+      }
+
+      if (selector === '/verres-et-montures') {
+        navigateRoute({ page: 'verres' });
+        return;
+      }
+
+      if (selector === '/historique') {
+        navigateRoute({ page: 'historique' });
+        return;
+      }
+
+      if (selector === '/services') {
+        navigateRoute({ page: 'services' });
+        return;
+      }
+
+      if (selector === '/montures') {
+        navigateRoute({ page: 'montures' });
+        return;
+      }
+
+      if (selector === '/recrutement') {
+        navigateRoute({ page: 'recrutement' });
+        return;
+      }
+
+      if (selector === '/questions-frequentes') {
+        navigateRoute({ page: 'faq' });
+        return;
+      }
+
+      if (selector === '/mentions-legales') {
+        navigateRoute({ page: 'mentions' });
+        return;
+      }
+
+      if (selector === '/sunshine-act') {
+        navigateRoute({ page: 'sunshine' });
+        return;
+      }
+
+      if (selector === '/egalite-professionnelle') {
+        navigateRoute({ page: 'egalite' });
+        return;
+      }
+
+      if (selector === '/innovation') {
+        navigateRoute({ page: 'innovation' });
+        return;
+      }
+
+      if (selector === '/solutions-dentretien') {
+        navigateRoute({ page: 'solutions' });
+        return;
+      }
+
+      if (selector === '/contact') {
+        navigateRoute({ page: 'contact' });
+        return;
+      }
+
+      if (selector === '/sante') {
+        navigateRoute({ page: 'sante' });
+        return;
+      }
+
+      if (selector === '/le-mot-du-president') {
+        navigateRoute({ page: 'president' });
+        return;
+      }
+
+      if (selector.startsWith('/verres-et-montures/')) {
+        const id = selector.slice('/verres-et-montures/'.length);
+        navigateRoute({ page: 'verre', id });
+        return;
+      }
+
+      if (selector.startsWith('/actualites/')) {
+        const slug = selector.slice('/actualites/'.length);
+        navigateRoute({ page: 'article', slug });
+        return;
+      }
+
+      if (selector === '/' || selector === '#hero') {
+        if (route.page !== 'home') {
+          navigateRoute({ page: 'home' });
+          return;
+        }
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(0, { duration: 1.4 });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      if (route.page !== 'home') {
+        navigateRoute({ page: 'home' }, selector);
+        return;
+      }
+
+      const target = document.querySelector<HTMLElement>(selector);
+      if (!target) return;
+
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, { offset: -64, duration: 1.45 });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    },
+    [route, navigateRoute]
+  );
+
+  const activeArticle = route.page === 'article' ? getArticleBySlug(route.slug) : undefined;
+  const activeLens = route.page === 'lens' ? getLensById(route.id) : undefined;
+  const activeVerre = route.page === 'verre' ? getVerreById(route.id) : undefined;
+
+  return (
+    <>
+      <a href="#main-content" className="sr-only">
+        Aller au contenu principal
+      </a>
+
+      <Header
+        routeKey={routeToPath(route)}
+        onNavigateTo={handleNavigateTo}
+        onOpenOphtalbox={() => setOphtalboxOpen(true)}
+      />
+
+      <main id="main-content">
+        {route.page === 'article' && activeArticle ? (
+          <ArticleDetailPage
+            article={activeArticle}
+            onNavigateBack={() => navigateRoute({ page: 'actualites' })}
+            onOpenArticle={(slug) => navigateRoute({ page: 'article', slug })}
+          />
+        ) : route.page === 'actualites' ? (
+          <ActualitesPage
+            onOpenArticle={(slug) => navigateRoute({ page: 'article', slug })}
+          />
+        ) : route.page === 'lens' && activeLens ? (
+          <LensDetailPage
+            product={activeLens.product}
+            family={activeLens.family}
+            onNavigateBack={() => navigateRoute({ page: 'lentilles' })}
+            onOpenLens={(id) => navigateRoute({ page: 'lens', id })}
+            onOpenOphtalbox={() => setOphtalboxOpen(true)}
+          />
+        ) : route.page === 'lentilles' ? (
+          <LentillesPage
+            onOpenOphtalbox={() => setOphtalboxOpen(true)}
+            onOpenLens={(id) => navigateRoute({ page: 'lens', id })}
+          />
+        ) : route.page === 'verre' && route.id === 'dynami-osm' ? (
+          <DynamiOsmPage
+            onNavigateBack={() => navigateRoute({ page: 'verres' })}
+            onOpenOphtalbox={() => setOphtalboxOpen(true)}
+          />
+        ) : route.page === 'verre' && activeVerre ? (
+          <VerreDetailPage
+            product={activeVerre.product}
+            family={activeVerre.family}
+            onNavigateBack={() => navigateRoute({ page: 'verres' })}
+            onOpenVerre={(id) => navigateRoute({ page: 'verre', id })}
+            onOpenOphtalbox={() => setOphtalboxOpen(true)}
+          />
+        ) : route.page === 'verres' ? (
+          <VerresPage
+            onOpenOphtalbox={() => setOphtalboxOpen(true)}
+            onOpenVerre={(id) => navigateRoute({ page: 'verre', id })}
+            onNavigateTo={handleNavigateTo}
+          />
+        ) : route.page === 'historique' ? (
+          <HistoriquePage onNavigateTo={handleNavigateTo} />
+        ) : route.page === 'services' ? (
+          <ServicesPage
+            onOpenOphtalbox={() => setOphtalboxOpen(true)}
+            onNavigateTo={handleNavigateTo}
+          />
+        ) : route.page === 'montures' ? (
+          <MonturesPage
+            onOpenOphtalbox={() => setOphtalboxOpen(true)}
+            onNavigateTo={handleNavigateTo}
+          />
+        ) : route.page === 'recrutement' ? (
+          <RecrutementPage onNavigateTo={handleNavigateTo} />
+        ) : route.page === 'faq' ? (
+          <FaqPage onNavigateTo={handleNavigateTo} />
+        ) : route.page === 'mentions' ? (
+          <MentionsLegalesPage onNavigateTo={handleNavigateTo} />
+        ) : route.page === 'sunshine' ? (
+          <SunshineActPage onNavigateTo={handleNavigateTo} />
+        ) : route.page === 'egalite' ? (
+          <EgaliteProfessionnellePage onNavigateTo={handleNavigateTo} />
+        ) : route.page === 'innovation' ? (
+          <InnovationPage
+            onNavigateTo={handleNavigateTo}
+            onOpenOphtalbox={() => setOphtalboxOpen(true)}
+          />
+        ) : route.page === 'solutions' ? (
+          <SolutionsEntretienPage onNavigateTo={handleNavigateTo} />
+        ) : route.page === 'contact' ? (
+          <ContactPage onNavigateTo={handleNavigateTo} />
+        ) : route.page === 'sante' ? (
+          <SantePage onNavigateTo={handleNavigateTo} />
+        ) : route.page === 'president' ? (
+          <MotDuPresidentPage onNavigateTo={handleNavigateTo} />
+        ) : (
+          <>
+            <CinematicHero onNavigateTo={handleNavigateTo} />
+            <BrandStatement />
+            <ExpertiseSection onNavigateTo={handleNavigateTo} />
+            <ProductsShowcase onNavigateTo={handleNavigateTo} />
+            <FrenchExpertise onNavigateTo={handleNavigateTo} />
+            <LaboratoryFullSection />
+            <ResearchSection onNavigateTo={handleNavigateTo} />
+            <ProfessionalEcosystem onOpenOphtalbox={() => setOphtalboxOpen(true)} />
+            <FinalStatement />
+          </>
+        )}
+      </main>
+
+      <Footer
+        onNavigateTo={handleNavigateTo}
+        onOpenOphtalbox={() => setOphtalboxOpen(true)}
+      />
+
+      <OphtalboxModal open={ophtalboxOpen} onClose={() => setOphtalboxOpen(false)} />
+    </>
+  );
+}
+
+export default App;
