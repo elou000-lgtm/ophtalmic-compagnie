@@ -126,4 +126,114 @@ export const OFFICIAL_VIDEOS: OfficialVideo[] = [
     summary:
       'Découverte des matériaux biomimétiques et haute transmissibilité à l’oxygène au cœur de la gamme Sweet.',
   },
+  {
+    id: 'ophtalmic-myorelax',
+    youtubeId: 'bfBqaimFRAM',
+    index: '10',
+    title: 'Ophtalmic MyoRelax',
+    category: 'Contactologie',
+    tag: 'Contactologie · MyoRelax',
+    thumbnail: '/images/medias/video-10.webp',
+    summary:
+      'Présentation de la gamme MyoRelax conçue pour accompagner la freination de la myopie au quotidien.',
+  },
+  {
+    id: 'vision-davenir',
+    youtubeId: '4_zOGJR0Z80',
+    index: '11',
+    title: 'Ophtalmic Compagnie — Une vision d’avenir',
+    category: 'Congrès & Salons',
+    tag: 'Film institutionnel',
+    thumbnail: '/images/medias/video-11.webp',
+    summary:
+      'Plongée au cœur de l’ADN, des métiers et des ambitions d’Ophtalmic Compagnie en France.',
+  },
+  {
+    id: 'ophtalmic-sweet-clip',
+    youtubeId: 'kZHI37qvIJo',
+    index: '12',
+    title: 'Ophtalmic Sweet — Clip officiel',
+    category: 'Contactologie',
+    tag: 'Contactologie · Sweet',
+    thumbnail: '/images/medias/video-12.webp',
+    summary:
+      'Le film officiel de la gamme Ophtalmic Sweet, alliance de douceur, liberté et haute hydratation.',
+  },
+  {
+    id: 'ofg-labo-agrandit',
+    youtubeId: 'rllQjZt4EAM',
+    index: '13',
+    title: 'Origine France Garantie : Notre laboratoire s’agrandit',
+    category: 'Innovation & Vision',
+    tag: 'Laboratoire Villepinte · OFG',
+    thumbnail: '/images/medias/video-13.webp',
+    summary:
+      'Extension de notre unité de production et de surfaçage numérique à Villepinte, certifiée Origine France Garantie.',
+  },
+  {
+    id: 'screenrelax-technology',
+    youtubeId: '66gyx8Ame8Y',
+    index: '14',
+    title: 'Ophtalmic ScreenRelax Technology',
+    category: 'Innovation & Vision',
+    tag: 'Ophtalmic Vision · Confort écrans',
+    thumbnail: '/images/medias/video-14.webp',
+    summary:
+      'Une technologie optique conçue pour soulager la fatigue visuelle liée à l’usage intensif des écrans.',
+  },
+  {
+    id: 'xtractive-flash',
+    youtubeId: 'oaF4cu3eKRA',
+    index: '15',
+    title: 'Xtractive Flash Ophtalmic : 100% Tendance',
+    category: 'Innovation & Vision',
+    tag: 'Verres photochromiques',
+    thumbnail: '/images/medias/video-15.webp',
+    summary:
+      'Des verres à teinte variable associés à des reflets miroirs flash pour allier style et protection.',
+  },
+  {
+    id: 'ophtalmic-academy-temple',
+    youtubeId: 'Ektu9stM3-c',
+    index: '16',
+    title: 'Ophtalmic Academy : Reportage au Temple de l’Optique',
+    category: 'Santé & Services',
+    tag: 'Ophtalmic Academy',
+    thumbnail: '/images/medias/video-16.webp',
+    summary:
+      'Retour en images sur les formations et échanges dédiés aux professionnels de la vue avec Ophtalmic Academy.',
+  },
+  {
+    id: 'nouveau-labo-ofg',
+    youtubeId: '5TpChJk73N0',
+    index: '17',
+    title: 'Nouveau laboratoire Verres Ophtalmic Origine France Garantie',
+    category: 'Innovation & Vision',
+    tag: 'Laboratoire Villepinte · OFG',
+    thumbnail: '/images/medias/video-17.webp',
+    summary:
+      'Visite guidée des lignes de fabrication haute précision de nos verres Origine France Garantie.',
+  },
+  {
+    id: 'ophtalmic-cozylens',
+    youtubeId: '2awTJyRkMb0',
+    index: '18',
+    title: 'Ophtalmic Cozylens : Le verre filtrant la lumière bleue et les UV',
+    category: 'Innovation & Vision',
+    tag: 'Ophtalmic Vision · Cozylens',
+    thumbnail: '/images/medias/video-18.webp',
+    summary:
+      'Protection ciblée contre la lumière bleue nocive et les UV tout en préservant la clarté des couleurs.',
+  },
+  {
+    id: 'hr-1-day-revolution',
+    youtubeId: '5mXz71fGmC0',
+    index: '19',
+    title: 'Les lentilles journalières Ophtalmic HR 1 Day révolutionnent la vue !',
+    category: 'Contactologie',
+    tag: 'Contactologie · HR 1 Day',
+    thumbnail: '/images/medias/video-19.webp',
+    summary:
+      'Haute respirabilité en silicone-hydrogel et confort longue durée en port journalier.',
+  },
 ];
