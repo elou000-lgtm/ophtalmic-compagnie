@@ -43,6 +43,7 @@ export const VERRE_FAMILIES: VerreFamily[] = [
     "description": "De la mesure 3D dynamique d’Ophtalmic Dynami OSM aux verres progressifs de précision, mi-distance et freination de la myopie MyoRelax : des géométries calculées au micron.",
     "accentTheme": "dark",
     "image": "/images/master/visual-04-manufacturing.webp",
+    "video": "/videos/designs-verres.mp4",
     "imagePosition": "50% 48%",
     "products": [
       {
