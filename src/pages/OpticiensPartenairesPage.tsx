@@ -332,7 +332,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
         <div className="shell opt-hero-top">
           <div className="opt-hero-heading">
             <p className="lens-hero-kicker">
-              La Compagnie · Réseau France · {opticians.length || 934} partenaires
+              Réseau France · {opticians.length || 934} partenaires
             </p>
             <h1 className="display-hero opt-hero-title opt-hero-title--compact">
               OPTICIENS PARTENAIRES.
