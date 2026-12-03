@@ -165,22 +165,6 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         previewImage: '/images/master/visual-04-manufacturing.webp',
         previewCaption: 'Laboratoire de Villepinte — Surfaçage numérique AFNOR Cert. 83956',
       },
-      {
-        label: 'Ophtalbox',
-        href: '#ecosysteme',
-        description: 'Meuble intelligent et connecté de lentilles d’essai',
-        action: 'ophtalbox',
-        previewImage: '/images/mega/mega-ois.webp?v=2',
-        previewCaption: 'Ophtalbox — Recherche & réassort connectés en cabinet',
-      },
-      {
-        label: 'Ophtalmic Academy',
-        href: 'https://ophtalmic.elmg.net/',
-        description: 'Formation continue en contactologie et optique de précision',
-        external: true,
-        previewImage: '/images/master/visual-08-research.webp',
-        previewCaption: 'Ophtalmic Academy — Modules experts pour professionnels de la vue',
-      },
     ],
   },
   groupe: {
