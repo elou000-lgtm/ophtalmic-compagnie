@@ -292,13 +292,13 @@ export function MonturesScrollHero() {
       sizes[unit] = [img.naturalWidth || 1920, img.naturalHeight || 1080];
     };
 
-    void loadTexImage('/images/master/montures-hero-poster.jpg').then((img) => uploadTex(0, img));
+    void loadTexImage('/images/master/montures-hero-poster.jpg?v=2').then((img) => uploadTex(0, img));
     void loadTexImage('/images/master/montures-act2.webp').then((img) => uploadTex(1, img));
     void loadTexImage('/images/master/montures-act3.webp').then((img) => uploadTex(2, img));
 
     // Live looping HD video texture for Act 1 (montures-hero.mp4)
     const video = document.createElement('video');
-    video.src = '/videos/montures-hero.mp4';
+    video.src = '/videos/montures-hero.mp4?v=2';
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
