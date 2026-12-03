@@ -13049,7 +13049,12 @@ img {
 .pres-hero {
   position: relative;
   min-height: 92vh;
-  background: #080808;
+  background:
+    radial-gradient(ellipse 62% 56% at 14% 24%, rgba(61, 148, 235, 0.2) 0%, transparent 66%),
+    radial-gradient(ellipse 52% 48% at 52% 18%, rgba(240, 196, 122, 0.16) 0%, transparent 62%),
+    radial-gradient(ellipse 58% 54% at 88% 36%, rgba(168, 92, 199, 0.18) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(8, 8, 8, 0.25) 0%, rgba(8, 8, 8, 0.12) 45%, rgba(8, 8, 8, 0.88) 100%),
+    #080808;
   display: flex;
   align-items: center;
   padding: clamp(7.5rem, 12vh, 10rem) 0 clamp(4.5rem, 8vh, 6.5rem);
