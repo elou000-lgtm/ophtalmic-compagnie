@@ -8158,13 +8158,16 @@ img {
 }
 
 .site-header.is-light .lang-switch-btn,
+.site-header.is-over-light .lang-switch-btn,
 .site-header.is-mega-open .lang-switch-btn,
 .mobile-lang-row .lang-switch-btn {
-  color: rgba(8, 8, 8, 0.42);
+  color: rgba(8, 8, 8, 0.45);
 }
 
 .site-header.is-light .lang-switch-btn:hover,
 .site-header.is-light .lang-switch-btn.is-active,
+.site-header.is-over-light .lang-switch-btn:hover,
+.site-header.is-over-light .lang-switch-btn.is-active,
 .site-header.is-mega-open .lang-switch-btn:hover,
 .site-header.is-mega-open .lang-switch-btn.is-active,
 .mobile-lang-row .lang-switch-btn:hover,
@@ -8173,9 +8176,10 @@ img {
 }
 
 .site-header.is-light .lang-switch-sep,
+.site-header.is-over-light .lang-switch-sep,
 .site-header.is-mega-open .lang-switch-sep,
 .mobile-lang-row .lang-switch-sep {
-  color: rgba(8, 8, 8, 0.25);
+  color: rgba(8, 8, 8, 0.28);
 }
 
 .mobile-lang-row {
