@@ -1,6 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   MEDIA_CATEGORIES,
   OFFICIAL_VIDEOS,
@@ -8,16 +6,26 @@ import {
   type OfficialVideo,
 } from '../data/medias';
 
-gsap.registerPlugin(ScrollTrigger);
-
 interface MediasVideosPageProps {
   onNavigateTo: (selector: string) => void;
 }
 
+function getCircularOffset(index: number, active: number, total: number): number {
+  if (total <= 1) return 0;
+  let diff = index - active;
+  const half = total / 2;
+  if (diff > half) diff -= total;
+  if (diff < -half) diff += total;
+  return diff;
+}
+
 export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
   const [activeCategory, setActiveCategory] = useState<MediaCategory>('Toutes');
+  const [activeIdx, setActiveIdx] = useState(0);
   const [activeVideo, setActiveVideo] = useState<OfficialVideo | null>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
+
+  const dragStartXRef = useRef<number | null>(null);
+  const didDragRef = useRef(false);
 
   const featuredVideo = OFFICIAL_VIDEOS[0];
 
@@ -26,63 +34,85 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
     return OFFICIAL_VIDEOS.filter((v) => v.category === activeCategory);
   }, [activeCategory]);
 
-  // Lock body scroll and listen for Escape / arrows when cinema modal is open
-  useEffect(() => {
-    if (!activeVideo) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+  const total = filteredVideos.length;
+  const safeActiveIdx = total > 0 ? ((activeIdx % total) + total) % total : 0;
+  const centeredVideo = filteredVideos[safeActiveIdx] ?? featuredVideo;
 
+  const stepCarousel = useCallback(
+    (delta: number) => {
+      if (total <= 1) return;
+      setActiveIdx((prev) => (((prev + delta) % total) + total) % total);
+    },
+    [total]
+  );
+
+  const handleSelectCategory = (cat: MediaCategory) => {
+    setActiveCategory(cat);
+    setActiveIdx(0);
+  };
+
+  // Keyboard navigation for both Lightbox and Carousel
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setActiveVideo(null);
-      } else if (e.key === 'ArrowRight') {
-        const idx = OFFICIAL_VIDEOS.findIndex((v) => v.id === activeVideo.id);
-        setActiveVideo(OFFICIAL_VIDEOS[(idx + 1) % OFFICIAL_VIDEOS.length]);
+      if (activeVideo) {
+        if (e.key === 'Escape') {
+          setActiveVideo(null);
+        } else if (e.key === 'ArrowRight') {
+          const idx = OFFICIAL_VIDEOS.findIndex((v) => v.id === activeVideo.id);
+          setActiveVideo(OFFICIAL_VIDEOS[(idx + 1) % OFFICIAL_VIDEOS.length]);
+        } else if (e.key === 'ArrowLeft') {
+          const idx = OFFICIAL_VIDEOS.findIndex((v) => v.id === activeVideo.id);
+          setActiveVideo(
+            OFFICIAL_VIDEOS[(idx - 1 + OFFICIAL_VIDEOS.length) % OFFICIAL_VIDEOS.length]
+          );
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowRight') {
+        stepCarousel(1);
       } else if (e.key === 'ArrowLeft') {
-        const idx = OFFICIAL_VIDEOS.findIndex((v) => v.id === activeVideo.id);
-        setActiveVideo(OFFICIAL_VIDEOS[(idx - 1 + OFFICIAL_VIDEOS.length) % OFFICIAL_VIDEOS.length]);
+        stepCarousel(-1);
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeVideo, stepCarousel]);
+
+  // Lock body scroll when cinema modal is open
+  useEffect(() => {
+    if (!activeVideo) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
     };
   }, [activeVideo]);
 
-  // Subtle staggered reveal on category change
-  useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const cards = grid.querySelectorAll<HTMLElement>('.med-card');
-    if (!cards.length) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        cards,
-        { y: 26, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          stagger: 0.06,
-          ease: 'power3.out',
-          clearProps: 'transform',
-        }
-      );
-    }, grid);
-
-    return () => ctx.revert();
-  }, [activeCategory]);
-
-  const openAdjacent = (delta: number) => {
+  const openAdjacentModal = (delta: number) => {
     if (!activeVideo) return;
     const idx = OFFICIAL_VIDEOS.findIndex((v) => v.id === activeVideo.id);
     const nextIdx = (idx + delta + OFFICIAL_VIDEOS.length) % OFFICIAL_VIDEOS.length;
     setActiveVideo(OFFICIAL_VIDEOS[nextIdx]);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragStartXRef.current = e.clientX;
+    didDragRef.current = false;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (dragStartXRef.current === null) return;
+    const dx = e.clientX - dragStartXRef.current;
+    dragStartXRef.current = null;
+    if (Math.abs(dx) > 48) {
+      didDragRef.current = true;
+      stepCarousel(dx < 0 ? 1 : -1);
+      window.setTimeout(() => {
+        didDragRef.current = false;
+      }, 120);
+    }
   };
 
   return (
@@ -144,26 +174,23 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
         </div>
       </header>
 
-      {/* ── ACT 2: CURATED VIDEO CATALOG (IVORY) ──────────────────────────── */}
+      {/* ── ACT 2: 3D CINEMA COVERFLOW CAROUSEL (IVORY) ───────────────────── */}
       <section
-        className="section-ivory med-gallery-section"
+        className="section-ivory med-carousel-section"
         data-header-theme="light"
         aria-labelledby="med-catalog-heading"
       >
         <div className="shell">
-          <div className="med-toolbar">
-            <div>
-              <p className="eyebrow eyebrow--light">
-                <span className="eyebrow-rule" />
-                Médiathèque officielle · {filteredVideos.length} film
-                {filteredVideos.length > 1 ? 's' : ''}
-              </p>
-              <h2 id="med-catalog-heading" className="med-section-title">
-                Toutes nos <em>vidéos.</em>
-              </h2>
-            </div>
+          <div className="med-carousel-header">
+            <p className="eyebrow eyebrow--light">
+              <span className="eyebrow-rule" />
+              Médiathèque officielle · {total} film{total > 1 ? 's' : ''}
+            </p>
+            <h2 id="med-catalog-heading" className="med-section-title">
+              Explorez nos <em>films.</em>
+            </h2>
 
-            <div className="med-filters" role="tablist" aria-label="Filtrer par thématique">
+            <div className="med-filters med-filters--centered" role="tablist" aria-label="Filtrer par thématique">
               {MEDIA_CATEGORIES.map((cat) => {
                 const isActive = activeCategory === cat;
                 return (
@@ -172,8 +199,8 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    className={`med-filter-btn ${isActive ? 'is-active' : ''}`}
-                    onClick={() => setActiveCategory(cat)}
+                    className={`med-filter-pill ${isActive ? 'is-active' : ''}`}
+                    onClick={() => handleSelectCategory(cat)}
                   >
                     {cat}
                   </button>
@@ -181,46 +208,138 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
               })}
             </div>
           </div>
+        </div>
 
-          <div ref={gridRef} className="med-grid">
-            {filteredVideos.map((video) => (
-              <article key={video.id} className="med-card">
-                <button
-                  type="button"
-                  className="med-card-trigger"
-                  onClick={() => setActiveVideo(video)}
-                  aria-label={`Lire la vidéo : ${video.title}`}
+        {/* 3D Stacked Coverflow Stage */}
+        <div
+          className="med-stage-wrap"
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+        >
+          <button
+            type="button"
+            className="med-stage-arrow med-stage-arrow--prev"
+            onClick={() => stepCarousel(-1)}
+            aria-label="Vidéo précédente"
+          >
+            ←
+          </button>
+
+          <div className="med-stage-viewport">
+            {filteredVideos.map((video, idx) => {
+              const offset = getCircularOffset(idx, safeActiveIdx, total);
+              const absOffset = Math.abs(offset);
+              const isVisible = absOffset <= 2;
+              const isCenter = offset === 0;
+
+              let slotClass = 'med-slide--hidden';
+              if (offset === 0) slotClass = 'med-slide--center';
+              else if (offset === -1) slotClass = 'med-slide--left-1';
+              else if (offset === 1) slotClass = 'med-slide--right-1';
+              else if (offset === -2) slotClass = 'med-slide--left-2';
+              else if (offset === 2) slotClass = 'med-slide--right-2';
+              else if (offset < -2) slotClass = 'med-slide--far-left';
+              else if (offset > 2) slotClass = 'med-slide--far-right';
+
+              return (
+                <article
+                  key={video.id}
+                  className={`med-slide ${slotClass}`}
+                  aria-hidden={!isVisible}
                 >
-                  <div className="med-card-media">
+                  <button
+                    type="button"
+                    tabIndex={isVisible ? 0 : -1}
+                    className="med-slide-btn"
+                    onClick={() => {
+                      if (didDragRef.current) return;
+                      if (isCenter) {
+                        setActiveVideo(video);
+                      } else {
+                        setActiveIdx(idx);
+                      }
+                    }}
+                    aria-label={
+                      isCenter
+                        ? `Lire la vidéo : ${video.title}`
+                        : `Afficher la vidéo : ${video.title}`
+                    }
+                  >
                     <img
                       src={video.thumbnail}
                       alt={video.title}
                       loading="lazy"
                       decoding="async"
+                      draggable={false}
                     />
-                    <div className="med-card-overlay" aria-hidden="true" />
-                    <span className="med-play-orb" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                    <div className="med-slide-scrim" aria-hidden="true" />
+
+                    {/* Top index & tag */}
+                    <div className="med-slide-top">
+                      <span className="med-slide-badge">
+                        {video.index} · {video.tag}
+                      </span>
+                    </div>
+
+                    {/* Center Play Orb */}
+                    <span
+                      className={`med-slide-play ${isCenter ? 'is-center' : ''}`}
+                      aria-hidden="true"
+                    >
+                      <svg viewBox="0 0 24 24" width={isCenter ? '22' : '15'} height={isCenter ? '22' : '15'} fill="currentColor">
                         <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.02-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z" />
                       </svg>
                     </span>
-                  </div>
 
-                  <div className="med-card-body">
-                    <div className="med-card-meta">
-                      <span className="med-card-index">{video.index}</span>
-                      <span className="med-meta-sep" aria-hidden="true">·</span>
-                      <span>{video.tag}</span>
+                    {/* Bottom editorial caption */}
+                    <div className="med-slide-bottom">
+                      <h3 className="med-slide-title">{video.title}</h3>
+                      {isCenter && <p className="med-slide-summary">{video.summary}</p>}
                     </div>
-                    <h3 className="med-card-title">{video.title}</h3>
-                    <p className="med-card-summary">{video.summary}</p>
-                    <span className="med-card-cta">
-                      Regarder <span className="med-card-arrow" aria-hidden="true">→</span>
-                    </span>
-                  </div>
+                  </button>
+                </article>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            className="med-stage-arrow med-stage-arrow--next"
+            onClick={() => stepCarousel(1)}
+            aria-label="Vidéo suivante"
+          >
+            →
+          </button>
+        </div>
+
+        {/* Scrubber Controls + Filmstrip Selector */}
+        <div className="shell med-stage-footer">
+          <div className="med-stage-counter">
+            <span className="med-counter-current">
+              {String(safeActiveIdx + 1).padStart(2, '0')}
+            </span>
+            <span className="med-counter-slash">/</span>
+            <span className="med-counter-total">{String(total).padStart(2, '0')}</span>
+            <span className="med-counter-sep" aria-hidden="true">·</span>
+            <span className="med-counter-label">{centeredVideo.tag}</span>
+          </div>
+
+          <div className="med-filmstrip" role="list" aria-label="Sélection directe des vidéos">
+            {filteredVideos.map((video, idx) => {
+              const isCurrent = idx === safeActiveIdx;
+              return (
+                <button
+                  key={video.id}
+                  type="button"
+                  className={`med-thumb ${isCurrent ? 'is-active' : ''}`}
+                  onClick={() => setActiveIdx(idx)}
+                  aria-label={`Sélectionner : ${video.title}`}
+                  title={video.title}
+                >
+                  <img src={video.thumbnail} alt="" loading="lazy" decoding="async" />
                 </button>
-              </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -281,7 +400,7 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
                 <button
                   type="button"
                   className="med-lightbox-nav"
-                  onClick={() => openAdjacent(-1)}
+                  onClick={() => openAdjacentModal(-1)}
                   aria-label="Vidéo précédente"
                 >
                   ←
@@ -289,7 +408,7 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
                 <button
                   type="button"
                   className="med-lightbox-nav"
-                  onClick={() => openAdjacent(1)}
+                  onClick={() => openAdjacentModal(1)}
                   aria-label="Vidéo suivante"
                 >
                   →
