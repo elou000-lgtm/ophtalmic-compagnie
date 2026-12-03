@@ -59,7 +59,7 @@ export function SitePreloader() {
     <div ref={rootRef} className="site-preloader" aria-hidden="true">
       <video
         ref={videoRef}
-        src="/videos/preloader.mp4"
+        src="/videos/preloader.mp4?v=2"
         className="site-preloader-video"
         autoPlay
         muted
