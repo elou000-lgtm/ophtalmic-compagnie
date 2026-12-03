@@ -194,7 +194,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
     previewCaption: '1986 — 2026 · Quarante ans d’exigence optique française',
     links: [
       {
-        label: 'Historique',
+        label: 'Notre héritage',
         href: '/historique',
         description: 'De 1986 à aujourd’hui : 40 ans d’indépendance et d’innovation',
         previewImage: '/images/mega/mega-historique-bw.webp',
