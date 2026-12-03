@@ -175,7 +175,7 @@ export function ResearchSection({ onNavigateTo }: ResearchSectionProps) {
             <video
               ref={videoRef}
               src="/videos/dynami-casque.mp4"
-              poster="/videos/dynami-casque-poster.webp"
+              poster="/videos/dynami-casque-poster.webp?v=2"
               muted
               loop
               playsInline

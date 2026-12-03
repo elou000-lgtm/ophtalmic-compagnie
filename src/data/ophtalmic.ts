@@ -155,7 +155,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         label: 'Ophtalmic Dynami OSM',
         href: '/verres-et-montures/dynami-osm',
         description: 'Verre progressif nominé aux SILMO d’Or 2026 — Catégorie Vision',
-        previewImage: '/videos/dynami-casque-poster.webp',
+        previewImage: '/videos/dynami-casque-poster.webp?v=2',
         previewCaption: 'Ophtalmic Dynami OSM — Nominé SILMO d’Or 2026, catégorie Vision',
       },
       {

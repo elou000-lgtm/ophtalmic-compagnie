@@ -66,9 +66,9 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       "Ophtalmic Compagnie invite les professionnels de la vue à découvrir et tester cette innovation lors du SILMO Paris qui aura lieu du 25 au 28 septembre 2026: Nous aurons le plaisir de vous accueillir sur le Stand Ophtalmic G143 - Hall 6.",
       "Les verres Ophtalmic Dynami OSM sont des dispositifs médicaux de classe I qui portent le marquage CE et qui sont destinés à corriger certaines amétropies et la presbytie. Dispositifs remboursables partiellement par les organismes d’assurance maladie lorsqu’ils sont délivrés suite à une prescription médicale valide. Consultez les instructions disponibles dans notre catalogue électronique. Fabricant Ophtalmic Compagnie. Ophtalmic Compagnie, Bâtiment Eddington Za - Paris Nord 2 - 33 Rue des Vanesses - CS 55306 Villepinte - 95940 Roissy CDG Cedex. France - RCS Bobigny B 352.490.544.0004"
     ],
-    "image": "/videos/dynami-casque-poster.webp",
+    "image": "/videos/dynami-casque-poster.webp?v=2",
     "video": "/videos/dynami-casque.mp4",
-    "poster": "/videos/dynami-casque-poster.webp",
+    "poster": "/videos/dynami-casque-poster.webp?v=2",
     "imageAlt": "Casque de mesure oculaire dynamique Ophtalmic Vision Dynami OSM",
     "featured": "spotlight"
   },
