@@ -26,14 +26,12 @@ const FRANCE_ZOOM = 6;
 
 const QUICK_CITIES = [
   'Paris',
-  'Lyon',
   'Marseille',
-  'Bordeaux',
-  'Lille',
-  'Toulouse',
-  'Nantes',
+  'Lyon',
   'Nice',
-  'Strasbourg',
+  'Grenoble',
+  'Toulouse',
+  'Bordeaux',
 ];
 
 function normalizeText(str: string): string {
@@ -64,6 +62,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
   const [opticians, setOpticians] = useState<PartnerOptician[]>([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
+  const [selectedCity, setSelectedCity] = useState<string | null>(null);
   const [userCoords, setUserCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [geoStatus, setGeoStatus] = useState<'idle' | 'locating' | 'error'>('idle');
   const [selectedOptician, setSelectedOptician] = useState<ScoredOptician | null>(null);
@@ -150,7 +149,12 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
         : o
     );
 
-    if (q) {
+    if (selectedCity) {
+      const cityNorm = normalizeText(selectedCity).replace(/-/g, ' ');
+      list = list.filter((o) =>
+        normalizeText(o.city).replace(/-/g, ' ').startsWith(cityNorm)
+      );
+    } else if (q) {
       const tokens = q.split(/\s+/).filter(Boolean);
       list = list.filter((o) => {
         const hay = normalizeText(`${o.name} ${o.zip} ${o.city} ${o.address}`);
@@ -172,7 +176,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
     }
 
     return list;
-  }, [opticians, query, userCoords]);
+  }, [opticians, query, selectedCity, userCoords]);
 
   // Render all filtered partner markers on the France map (60 FPS via Canvas)
   useEffect(() => {
@@ -288,6 +292,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
       (pos) => {
         setUserCoords({ lat: pos.coords.latitude, lng: pos.coords.longitude });
         setQuery('');
+        setSelectedCity(null);
         setSelectedOptician(null);
         setVisibleCount(40);
         setGeoStatus('idle');
@@ -301,6 +306,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
 
   const handleResetFrance = () => {
     setQuery('');
+    setSelectedCity(null);
     setUserCoords(null);
     setSelectedOptician(null);
     setVisibleCount(40);
@@ -308,6 +314,14 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
       mapRef.current.flyTo(FRANCE_CENTER, FRANCE_ZOOM, { duration: 0.7 });
     }
   };
+
+  const activeScopeLabel = selectedCity
+    ? selectedCity
+    : query.trim()
+      ? query.trim()
+      : userCoords
+        ? 'Autour de vous'
+        : 'France entière';
 
   return (
     <div className="opt-page">
@@ -327,18 +341,32 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
 
           <div className="opt-hero-controls">
             <form
-              className="opt-search-bar"
+              className="opt-search-pill"
               onSubmit={(e) => {
                 e.preventDefault();
                 setSelectedOptician(null);
               }}
             >
+              <svg
+                className="opt-search-icon"
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
+              </svg>
               <input
                 type="search"
                 className="opt-search-input"
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
+                  setSelectedCity(null);
                   setSelectedOptician(null);
                   setVisibleCount(40);
                 }}
@@ -351,7 +379,19 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
                 onClick={handleGeolocate}
                 disabled={geoStatus === 'locating'}
               >
-                {geoStatus === 'locating' ? 'Localisation…' : 'Autour de moi'}
+                <svg
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 2v3M12 19v3M2 12h3M19 12h3" strokeLinecap="round" />
+                </svg>
+                <span>{geoStatus === 'locating' ? 'Localisation…' : 'Autour de moi'}</span>
               </button>
             </form>
 
@@ -370,7 +410,8 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
                 France entière
               </button>
               {QUICK_CITIES.map((city) => {
-                const isActive = normalizeText(query) === normalizeText(city);
+                const isActive =
+                  selectedCity === city || normalizeText(query) === normalizeText(city);
                 return (
                   <button
                     key={city}
@@ -378,6 +419,8 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
                     className={`opt-city-chip ${isActive ? 'is-active' : ''}`}
                     onClick={() => {
                       setQuery(city);
+                      setSelectedCity(city);
+                      setUserCoords(null);
                       setSelectedOptician(null);
                       setVisibleCount(40);
                     }}
@@ -406,7 +449,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
               <span className="opt-map-dot" aria-hidden="true" />
               {loading
                 ? 'Chargement des partenaires…'
-                : `${filtered.length} opticien${filtered.length > 1 ? 's' : ''} affiché${filtered.length > 1 ? 's' : ''}`}
+                : `${activeScopeLabel} · ${filtered.length} opticien${filtered.length > 1 ? 's' : ''}`}
             </div>
 
             {selectedOptician && (
@@ -457,12 +500,15 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
           {/* Right Companion Panel: Scrollable Directory */}
           <aside className="opt-side-panel" aria-label="Liste des opticiens partenaires">
             <div className="opt-side-header">
-              <span className="opt-side-count">
-                {loading
-                  ? 'Chargement…'
-                  : `${filtered.length} point${filtered.length > 1 ? 's' : ''} de vente`}
-              </span>
-              {(query || userCoords) && (
+              <div className="opt-side-heading">
+                <span className="opt-side-city">{activeScopeLabel}</span>
+                <span className="opt-side-count">
+                  {loading
+                    ? 'Chargement…'
+                    : `${filtered.length} point${filtered.length > 1 ? 's' : ''} de vente`}
+                </span>
+              </div>
+              {(query || selectedCity || userCoords) && (
                 <button type="button" className="opt-side-reset" onClick={handleResetFrance}>
                   Vue France
                 </button>
