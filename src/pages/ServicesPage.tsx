@@ -499,7 +499,7 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
           <div className="srv-expertise-layout">
             <figure className="srv-expertise-visual srv-reveal">
               <img
-                src="/images/master/ecosystem-opticiens.webp"
+                src="/images/master/services-expertise-optician.webp"
                 alt="Accompagnement personnalisé des opticiens partenaires Ophtalmic Services"
                 loading="lazy"
                 decoding="async"
