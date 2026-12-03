@@ -18,6 +18,7 @@ export interface VerreFamily {
   description: string;
   accentTheme: 'dark' | 'light' | 'ivory';
   image: string;
+  video?: string;
   imagePosition?: string;
   products: VerreProduct[];
 }
@@ -154,6 +155,7 @@ export const VERRE_FAMILIES: VerreFamily[] = [
     "description": "Des traitements de surface de dernière génération — Achrome, Seaclear, Phasium CC2, Blufence UV — conjuguant pureté esthétique, résistance aux rayures et protection oculaire.",
     "accentTheme": "light",
     "image": "/images/master/hero-v2-prism.webp",
+    "video": "/videos/traitements-optiques.mp4",
     "imagePosition": "50% 50%",
     "products": [
       {

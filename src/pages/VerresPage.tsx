@@ -113,15 +113,27 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
                 <p className="lens-family-desc">{fam.description}</p>
 
                 <div className="lens-family-visual">
-                  <img
-                    src={fam.image}
-                    alt={fam.name}
-                    style={
-                      fam.imagePosition ? { objectPosition: fam.imagePosition } : undefined
-                    }
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  {fam.video ? (
+                    <video
+                      src={fam.video}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                  ) : (
+                    <img
+                      src={fam.image}
+                      alt={fam.name}
+                      style={
+                        fam.imagePosition ? { objectPosition: fam.imagePosition } : undefined
+                      }
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
                 </div>
               </div>
 
