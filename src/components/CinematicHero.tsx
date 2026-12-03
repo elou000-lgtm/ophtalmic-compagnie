@@ -196,7 +196,7 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
           <div className="hero-layer hero-layer--s1-classic is-interactive">
             <div className="hero-scene1-pure">
               <h1 className="display-hero">
-                L’ART DE
+                <span style={{ marginRight: '0.08em' }}>L’</span>ART DE
                 <br />
                 VOIR JUSTE.
               </h1>
@@ -227,7 +227,7 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
         >
           <div className="hero-scene1-pure">
             <h1 className="display-hero hero-intro-reveal">
-              L’ART DE
+              <span style={{ marginRight: '0.08em' }}>L’</span>ART DE
               <br />
               VOIR JUSTE.
             </h1>
