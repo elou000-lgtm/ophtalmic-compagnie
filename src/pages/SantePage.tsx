@@ -211,8 +211,11 @@ function compileShader(gl: WebGL2RenderingContext, type: number, src: string) {
   return s;
 }
 
+const SANTE_SEQ_COUNT = 67;
+
 export function SantePage({ onNavigateTo }: SantePageProps) {
   const heroRef = useRef<HTMLElement>(null);
+  const seqCanvasRef = useRef<HTMLCanvasElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pillarsRef = useRef<HTMLDivElement>(null);
 
@@ -226,6 +229,124 @@ export function SantePage({ onNavigateTo }: SantePageProps) {
   );
   const activeProd =
     SANTE_PRODUCTS.find((p) => p.id === activeProdId) ?? SANTE_PRODUCTS[0];
+
+  // Scroll-driven 67-frame crystal drop sequence for Santé Hero
+  useEffect(() => {
+    const hero = heroRef.current;
+    const seqCanvas = seqCanvasRef.current;
+    if (!hero || !seqCanvas) return;
+    const ctx = seqCanvas.getContext('2d');
+    if (!ctx) return;
+
+    let disposed = false;
+    const frames: Array<HTMLImageElement | null> = new Array(SANTE_SEQ_COUNT).fill(null);
+    let currentFrameIdx = 0;
+
+    const drawFrame = (idx: number) => {
+      let img = frames[idx];
+      if (!img) {
+        for (let d = 1; d < SANTE_SEQ_COUNT; d++) {
+          if (idx - d >= 0 && frames[idx - d]) {
+            img = frames[idx - d];
+            break;
+          }
+          if (idx + d < SANTE_SEQ_COUNT && frames[idx + d]) {
+            img = frames[idx + d];
+            break;
+          }
+        }
+      }
+      if (!img || !img.naturalWidth) return;
+
+      const cw = seqCanvas.width;
+      const ch = seqCanvas.height;
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+      const scale = Math.max(cw / iw, ch / ih);
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const dx = (cw - dw) * 0.5;
+      const dy = (ch - dh) * 0.5;
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.drawImage(img, dx, dy, dw, dh);
+    };
+
+    const resize = () => {
+      const rect = hero.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      seqCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+      seqCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+      drawFrame(currentFrameIdx);
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    const loadOne = (i: number) =>
+      new Promise<void>((resolve) => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.onload = () => {
+          if (!disposed) {
+            frames[i] = im;
+            if (i === currentFrameIdx) drawFrame(currentFrameIdx);
+          }
+          resolve();
+        };
+        im.onerror = () => resolve();
+        im.src = `/images/sante-seq/frame-${String(i + 1).padStart(3, '0')}.webp`;
+      });
+
+    // Load frame 1 immediately, then progressive keyframes -> remaining frames
+    void loadOne(0).then(async () => {
+      if (disposed) return;
+      const order: number[] = [];
+      for (let i = 1; i < SANTE_SEQ_COUNT; i += 4) order.push(i);
+      for (let i = 1; i < SANTE_SEQ_COUNT; i++) {
+        if (i % 4 !== 1) order.push(i);
+      }
+      let cursor = 0;
+      const worker = async () => {
+        while (cursor < order.length && !disposed) {
+          await loadOne(order[cursor++]);
+        }
+      };
+      await Promise.all(Array.from({ length: 6 }, () => worker()));
+    });
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let st: ScrollTrigger | null = null;
+
+    if (!reduced) {
+      const scrollState = { frame: 0 };
+      const tween = gsap.to(scrollState, {
+        frame: SANTE_SEQ_COUNT - 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: '+=125%',
+          pin: true,
+          scrub: 0.45,
+          anticipatePin: 1,
+          onUpdate: () => {
+            const idx = Math.max(0, Math.min(SANTE_SEQ_COUNT - 1, Math.round(scrollState.frame)));
+            if (idx !== currentFrameIdx) {
+              currentFrameIdx = idx;
+              drawFrame(idx);
+            }
+          },
+        },
+      });
+      st = tween.scrollTrigger ?? null;
+    }
+
+    return () => {
+      disposed = true;
+      window.removeEventListener('resize', resize);
+      st?.kill();
+    };
+  }, []);
 
   // Interactive WebGL2 luminous mist over Santé Hero
   useEffect(() => {
@@ -350,10 +471,10 @@ export function SantePage({ onNavigateTo }: SantePageProps) {
 
   return (
     <div className="sante-page">
-      {/* ── SECTION 1: INTERACTIVE WEBGL2 APOTHECARY HERO ── */}
+      {/* ── SECTION 1: SCROLL-DRIVEN CRYSTAL DROP HERO ── */}
       <header ref={heroRef} className="section-dark sante-hero-v2" data-header-theme="dark">
         <div className="sante-hero-media" aria-hidden="true">
-          <img src="/images/mega/mega-sante.webp" alt="" />
+          <canvas ref={seqCanvasRef} className="sante-hero-seq-canvas" />
           <div className="sante-hero-scrim" />
           <canvas ref={canvasRef} className="sante-hero-canvas" />
         </div>
