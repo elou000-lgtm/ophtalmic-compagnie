@@ -215,6 +215,13 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         previewCaption: 'Actualités, lancements produits & salons internationaux',
       },
       {
+        label: 'Médias & Vidéos',
+        href: '/medias-et-videos',
+        description: 'Reportages salons, innovations et films officiels Ophtalmic',
+        previewImage: '/images/medias/video-01.webp',
+        previewCaption: 'Médiathèque officielle — Films, reportages & innovations',
+      },
+      {
         label: 'Recrutement',
         href: '/recrutement',
         description: 'Rejoindre nos équipes à Villepinte et en France',

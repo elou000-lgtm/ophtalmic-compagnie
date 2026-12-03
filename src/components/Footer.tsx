@@ -222,9 +222,11 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
               </li>
               <li>
                 <a
-                  href={siteUrl('/Médias/Videos/')}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/medias-et-videos"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateTo('/medias-et-videos');
+                  }}
                 >
                   Médias & Vidéos
                 </a>

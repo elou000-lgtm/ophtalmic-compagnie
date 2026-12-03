@@ -37,6 +37,7 @@ import { ContactPage } from './pages/ContactPage';
 import { SantePage } from './pages/SantePage';
 import { MotDuPresidentPage } from './pages/MotDuPresidentPage';
 import { OisPage } from './pages/OisPage';
+import { MediasVideosPage } from './pages/MediasVideosPage';
 import { getArticleBySlug } from './data/actualites';
 import { getLensById } from './data/lentilles';
 import { getVerreById } from './data/verres';
@@ -64,7 +65,8 @@ type AppRoute =
   | { page: 'contact' }
   | { page: 'sante' }
   | { page: 'president' }
-  | { page: 'ois' };
+  | { page: 'ois' }
+  | { page: 'medias' };
 
 function readRoute(): AppRoute {
   const p = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -85,6 +87,7 @@ function readRoute(): AppRoute {
   if (p === '/sante') return { page: 'sante' };
   if (p === '/le-mot-du-president') return { page: 'president' };
   if (p === '/instruments') return { page: 'ois' };
+  if (p === '/medias-et-videos') return { page: 'medias' };
   if (p.startsWith('/verres-et-montures/')) {
     const id = p.slice('/verres-et-montures/'.length);
     if (id && getVerreById(id)) {
@@ -129,6 +132,7 @@ function routeToPath(r: AppRoute): string {
   if (r.page === 'sante') return '/sante';
   if (r.page === 'president') return '/le-mot-du-president';
   if (r.page === 'ois') return '/instruments';
+  if (r.page === 'medias') return '/medias-et-videos';
   if (r.page === 'article') return `/actualites/${r.slug}`;
   return '/';
 }
@@ -372,6 +376,11 @@ export function App() {
         return;
       }
 
+      if (selector === '/medias-et-videos') {
+        navigateRoute({ page: 'medias' });
+        return;
+      }
+
       if (selector.startsWith('/verres-et-montures/')) {
         const id = selector.slice('/verres-et-montures/'.length);
         navigateRoute({ page: 'verre', id });
@@ -513,6 +522,8 @@ export function App() {
           <MotDuPresidentPage onNavigateTo={handleNavigateTo} />
         ) : route.page === 'ois' ? (
           <OisPage onNavigateTo={handleNavigateTo} />
+        ) : route.page === 'medias' ? (
+          <MediasVideosPage onNavigateTo={handleNavigateTo} />
         ) : (
           <>
             <CinematicHero onNavigateTo={handleNavigateTo} />

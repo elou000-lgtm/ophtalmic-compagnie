@@ -14113,3 +14113,521 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ── MÉDIAS & VIDÉOS PAGE (/medias-et-videos) ─────────────────────────────── */
+.med-hero {
+  position: relative;
+  min-height: 92vh;
+  padding-top: clamp(8.5rem, 13vw, 11.5rem);
+  padding-bottom: clamp(4.5rem, 7.5vw, 7rem);
+  background: var(--obsidian);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.med-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.med-hero-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(28px) saturate(0.65);
+  transform: scale(1.12);
+  opacity: 0.28;
+}
+
+.med-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8, 8, 8, 0.84) 0%, rgba(8, 8, 8, 0.62) 48%, rgba(8, 8, 8, 0.98) 100%),
+    radial-gradient(ellipse 65% 55% at 75% 45%, rgba(214, 189, 143, 0.08) 0%, transparent 70%);
+}
+
+.med-hero-shell {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: end;
+}
+
+.med-hero-h1 {
+  margin: 1rem 0 1.4rem;
+  color: var(--white);
+}
+
+.med-hero-lead {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.med-featured-stage {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(16, 17, 20, 0.78);
+  backdrop-filter: blur(12px);
+  text-align: left;
+  color: var(--white);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.med-featured-stage:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  transform: translateY(-4px);
+}
+
+.med-featured-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0d0e11;
+}
+
+.med-featured-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.med-featured-stage:hover .med-featured-media img {
+  transform: scale(1.04);
+}
+
+.med-featured-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0.08) 0%, rgba(8, 8, 8, 0.45) 100%);
+}
+
+.med-play-orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  background: rgba(12, 13, 16, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease;
+}
+
+.med-play-orb svg {
+  margin-left: 2px;
+}
+
+.med-play-orb--lg {
+  width: 68px;
+  height: 68px;
+}
+
+.med-featured-stage:hover .med-play-orb,
+.med-card:hover .med-play-orb {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--white);
+  color: var(--obsidian);
+}
+
+.med-featured-caption {
+  padding: clamp(1.35rem, 2.2vw, 1.85rem);
+}
+
+.med-featured-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+  margin-bottom: 0.7rem;
+}
+
+.med-pill {
+  color: #e6d2a8;
+  font-weight: 500;
+}
+
+.med-meta-sep {
+  opacity: 0.45;
+}
+
+.med-featured-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+  font-weight: 300;
+  line-height: 1.24;
+  color: var(--white);
+}
+
+.med-watch-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* ── CATALOG SECTION ── */
+.med-gallery-section {
+  padding-block: clamp(5rem, 8.5vw, 8.5rem);
+}
+
+.med-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2.75rem, 4.5vw, 4rem);
+}
+
+.med-section-title {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1.06;
+  color: var(--obsidian);
+}
+
+.med-section-title em {
+  font-style: italic;
+}
+
+.med-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.med-filter-btn {
+  padding: 0.62rem 1.15rem;
+  border: 1px solid rgba(15, 17, 21, 0.14);
+  background: transparent;
+  color: rgba(15, 17, 21, 0.72);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.med-filter-btn:hover {
+  border-color: var(--obsidian);
+  color: var(--obsidian);
+}
+
+.med-filter-btn.is-active {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  color: var(--white);
+}
+
+.med-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+.med-card {
+  display: flex;
+  background: var(--white);
+  border: 1px solid rgba(15, 17, 21, 0.08);
+  transition: border-color 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.med-card:hover {
+  border-color: rgba(15, 17, 21, 0.22);
+  transform: translateY(-4px);
+  box-shadow: 0 22px 46px rgba(15, 17, 21, 0.07);
+}
+
+.med-card-trigger {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.med-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #101216;
+}
+
+.med-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.med-card:hover .med-card-media img {
+  transform: scale(1.05);
+}
+
+.med-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0.06) 0%, rgba(8, 8, 8, 0.38) 100%);
+}
+
+.med-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.med-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(15, 17, 21, 0.52);
+  margin-bottom: 0.75rem;
+}
+
+.med-card-index {
+  color: var(--obsidian);
+}
+
+.med-card-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.5vw, 1.42rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--obsidian);
+}
+
+.med-card-summary {
+  margin: 0 0 1.35rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: rgba(15, 17, 21, 0.65);
+}
+
+.med-card-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--obsidian);
+}
+
+.med-card-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.med-card:hover .med-card-arrow {
+  transform: translateX(4px);
+}
+
+/* ── YOUTUBE CLOSING BAND ── */
+.med-youtube-band {
+  padding-block: clamp(5rem, 8.5vw, 8rem);
+  background: var(--obsidian);
+  border-top: 1px solid var(--line-dark);
+}
+
+.med-youtube-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 720px;
+}
+
+.med-youtube-title {
+  margin: 1.1rem 0 1.2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+  font-weight: 300;
+  line-height: 1.08;
+  color: var(--white);
+}
+
+.med-youtube-title em {
+  font-style: italic;
+}
+
+.med-youtube-copy {
+  margin: 0 0 2.2rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.med-youtube-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* ── CINEMA LIGHTBOX MODAL ── */
+.med-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(5, 6, 8, 0.92);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.med-lightbox-panel {
+  width: min(1100px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.med-lightbox-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.med-lightbox-tag {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e6d2a8;
+  margin-bottom: 0.35rem;
+}
+
+.med-lightbox-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.med-lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.med-lightbox-nav,
+.med-lightbox-close {
+  height: 40px;
+  padding: 0 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.med-lightbox-nav:hover,
+.med-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.med-lightbox-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.med-lightbox-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 1024px) {
+  .med-hero-shell {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .med-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .med-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .med-lightbox-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
