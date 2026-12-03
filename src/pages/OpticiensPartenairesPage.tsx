@@ -111,11 +111,26 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
 
     L.control.zoom({ position: 'topright' }).addTo(map);
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      subdomains: 'abcd',
-      maxZoom: 19,
-    }).addTo(map);
+    const primaryTiles = L.tileLayer(
+      'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+      {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 19,
+        crossOrigin: true,
+      }
+    ).addTo(map);
+
+    let switchedToFallback = false;
+    primaryTiles.on('tileerror', () => {
+      if (switchedToFallback) return;
+      switchedToFallback = true;
+      map.removeLayer(primaryTiles);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap',
+        maxZoom: 19,
+      }).addTo(map);
+    });
 
     const renderer = L.canvas({ padding: 0.5 });
     const layer = L.layerGroup().addTo(map);
@@ -124,7 +139,16 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
     canvasRendererRef.current = renderer;
     markersLayerRef.current = layer;
 
+    // Ensure Leaflet recalculates dimensions cleanly after SPA route mount
+    const raf = window.requestAnimationFrame(() => map.invalidateSize());
+    const t1 = window.setTimeout(() => map.invalidateSize(), 250);
+    const ro = new ResizeObserver(() => map.invalidateSize());
+    ro.observe(container);
+
     return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(t1);
+      ro.disconnect();
       map.remove();
       mapRef.current = null;
       markersLayerRef.current = null;
