@@ -44,9 +44,11 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
     const engine = new HeroOpticalEngine(
       canvas,
       {
-        eye: isMobile
-          ? '/images/master/hero-v3-regard-mobile.webp'
-          : '/images/master/hero-v3-regard.webp',
+        eye: '/images/hero-act1-seq/frame-001.webp',
+        eyeSequence: {
+          basePath: '/images/hero-act1-seq/frame-',
+          frameCount: 72,
+        },
         iris: '/images/master/visual-07-contactology.webp',
         lens: '/images/master/hero-v2-crystal-lens.webp',
         lab: '/images/master/visual-03-laboratory.webp',

@@ -17,6 +17,10 @@
 
 export interface HeroEngineAssets {
   eye: string;
+  eyeSequence?: {
+    basePath: string;
+    frameCount: number;
+  };
   iris: string;
   lens: string;
   lab: string;
@@ -168,8 +172,8 @@ void main() {
   float fineGrain = (hash(gl_FragCoord.xy + fract(uTime) * 10.0) - 0.5) * 0.018;
   vec3 luxGrad = sumptuousGradient(uv, uTime, cloudNoise);
 
-  // ── SCENE 1: THE EYE WITH SUMPTUOUS 3-COLOR LIQUID CAUSTIC GLOWS (0.00 -> 0.24)
-  float eyeZoom = mix(1.02, 2.35, pow(sstep(0.0, 0.28, prog), 1.35)) * (1.0 + sin(uTime * 0.5) * 0.006);
+  // ── SCENE 1: SCROLL-SCRUBBED PORTRAIT PUSH-IN WITH 3-COLOR LIQUID CAUSTIC GLOWS (0.00 -> 0.24)
+  float eyeZoom = mix(1.0, 1.14, pow(sstep(0.0, 0.28, prog), 1.35)) * (1.0 + sin(uTime * 0.5) * 0.004);
   vec2 eyeUv = coverUv(uv, uEyeSize, uResolution, eyeZoom, parallax * 0.65);
   vec3 colEye = texture(uTexEye, clamp(eyeUv, 0.001, 0.999)).rgb;
 
@@ -358,6 +362,9 @@ export class HeroOpticalEngine {
     lab: null,
   };
   private images: Partial<Record<'eye' | 'iris' | 'lens' | 'lab', HTMLImageElement>> = {};
+  private eyeFrames: Array<HTMLImageElement | null> = [];
+  private eyeFrameCount = 0;
+  private lastUploadedEyeFrame = -1;
   private sizes: Record<'eye' | 'iris' | 'lens' | 'lab', [number, number]> = {
     eye: [1920, 1080],
     iris: [1600, 900],
@@ -494,6 +501,12 @@ export class HeroOpticalEngine {
         if (this.disposed) return;
         this.images[key] = img;
         this.sizes[key] = [img.naturalWidth || 1920, img.naturalHeight || 1080];
+        if (key === 'eye' && assets.eyeSequence) {
+          this.eyeFrameCount = assets.eyeSequence.frameCount;
+          this.eyeFrames = new Array<HTMLImageElement | null>(this.eyeFrameCount).fill(null);
+          this.eyeFrames[0] = img;
+          this.lastUploadedEyeFrame = 0;
+        }
         if (this.gl && this.textures[key]) {
           const gl = this.gl;
           gl.activeTexture(gl.TEXTURE0 + unit);
@@ -504,6 +517,71 @@ export class HeroOpticalEngine {
       } catch (err) {
         console.warn(`Hero texture failed (${key}):`, err);
       }
+    }
+
+    if (assets.eyeSequence && !this.disposed) {
+      void this.preloadEyeSequence(assets.eyeSequence.basePath, assets.eyeSequence.frameCount);
+    }
+  }
+
+  private async preloadEyeSequence(basePath: string, frameCount: number) {
+    // Load evenly spaced keyframes first so early scrubbing is immediately smooth, then fill remaining frames
+    const indices: number[] = [];
+    for (let i = 1; i < frameCount; i += 4) indices.push(i);
+    for (let i = 1; i < frameCount; i++) {
+      if (i % 4 !== 1) indices.push(i);
+    }
+
+    const concurrency = 6;
+    let cursor = 0;
+
+    const worker = async () => {
+      while (cursor < indices.length && !this.disposed) {
+        const idx = indices[cursor++];
+        const num = String(idx + 1).padStart(3, '0');
+        try {
+          const img = await loadImage(`${basePath}${num}.webp`);
+          if (this.disposed) return;
+          this.eyeFrames[idx] = img;
+        } catch {
+          // Ignore individual frame failure; nearest loaded frame will be used
+        }
+      }
+    };
+
+    await Promise.all(Array.from({ length: concurrency }, () => worker()));
+  }
+
+  private syncEyeSequenceTexture() {
+    if (!this.gl || !this.textures.eye || this.eyeFrameCount <= 1) return;
+    // Map Scene 1 scroll window (0.00 -> 0.25) across all frames of the push-in sequence
+    const seqT = Math.max(0, Math.min(1, this.progress / 0.25));
+    const targetIdx = Math.round(seqT * (this.eyeFrameCount - 1));
+
+    let chosenIdx = -1;
+    if (this.eyeFrames[targetIdx]) {
+      chosenIdx = targetIdx;
+    } else {
+      for (let d = 1; d < this.eyeFrameCount; d++) {
+        if (targetIdx - d >= 0 && this.eyeFrames[targetIdx - d]) {
+          chosenIdx = targetIdx - d;
+          break;
+        }
+        if (targetIdx + d < this.eyeFrameCount && this.eyeFrames[targetIdx + d]) {
+          chosenIdx = targetIdx + d;
+          break;
+        }
+      }
+    }
+
+    if (chosenIdx !== -1 && chosenIdx !== this.lastUploadedEyeFrame) {
+      const frame = this.eyeFrames[chosenIdx];
+      if (!frame) return;
+      const gl = this.gl;
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, this.textures.eye);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, frame);
+      this.lastUploadedEyeFrame = chosenIdx;
     }
   }
 
@@ -585,6 +663,7 @@ export class HeroOpticalEngine {
     const elapsed = (performance.now() - this.startTime) * 0.001;
 
     if (this.gl && this.program && this.vao) {
+      this.syncEyeSequenceTexture();
       const gl = this.gl;
       gl.useProgram(this.program);
       gl.bindVertexArray(this.vao);
