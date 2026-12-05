@@ -427,7 +427,7 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
               <h1 className="display-hero hist-hero-h1">
                 40 ANS
                 <br />
-                D’AUDACE OPTIQUE.
+                D’EXIGENCE OPTIQUE.
               </h1>
               <p className="hist-hero-lead">
                 Partenaire indépendant de la vue des Français depuis 1986 — parcourez quatre
