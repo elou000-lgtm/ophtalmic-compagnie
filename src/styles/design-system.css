@@ -16072,3 +16072,371 @@ img {
     margin-bottom: 1.5rem;
   }
 }
+
+
+/* ── NOS PRODUITS SIGNATURES — OBSIDIAN INTERACTIVE 3D EXHIBITION STAGE ───── */
+.sig-section {
+  position: relative;
+  padding-block: clamp(5.5rem, 9.5vw, 9.5rem);
+  background: var(--obsidian);
+  overflow: hidden;
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.sig-ambient-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 56% 54% at 24% 52%, rgba(var(--sig-rgb, 61, 148, 235), 0.24) 0%, rgba(var(--sig-rgb, 61, 148, 235), 0.06) 46%, transparent 74%),
+    radial-gradient(ellipse 46% 42% at 84% 22%, rgba(var(--sig-rgb, 61, 148, 235), 0.12) 0%, transparent 70%);
+  transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sig-shell {
+  position: relative;
+  z-index: 2;
+}
+
+.sig-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.sig-title {
+  margin: 1rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 4.2vw, 3.85rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.sig-title em {
+  font-style: italic;
+}
+
+.sig-nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sig-counter {
+  margin-right: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.sig-counter strong {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.sig-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--white);
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.sig-nav-btn:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--obsidian);
+  transform: scale(1.06);
+}
+
+.sig-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(2.25rem, 4.5vw, 4.5rem);
+  align-items: center;
+}
+
+/* Left Interactive 3D Stage */
+.sig-stage-col {
+  perspective: 1200px;
+}
+
+.sig-stage-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d0f14;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(var(--sig-rgb, 61, 148, 235), 0.22);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+  will-change: transform;
+}
+
+.sig-stage-frame.is-tilting {
+  transition: transform 0.12s ease-out, box-shadow 0.4s ease;
+}
+
+.sig-stage-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sig-stage-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.sig-stage-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sig-stage-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 260px at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(var(--sig-rgb, 61, 148, 235), 0.08) 38%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.sig-stage-frame.is-tilting .sig-stage-glare {
+  opacity: 1;
+}
+
+.sig-stage-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 9, 12, 0.54) 0%, rgba(8, 9, 12, 0.05) 36%, rgba(8, 9, 12, 0.84) 100%);
+}
+
+.sig-stage-top {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.35rem;
+  right: 1.35rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sig-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(10, 12, 16, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.sig-stage-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(var(--sig-rgb, 61, 148, 235));
+  box-shadow: 0 0 10px rgba(var(--sig-rgb, 61, 148, 235), 0.9);
+}
+
+.sig-stage-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.sig-stage-bottom {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 1.45rem;
+  z-index: 3;
+}
+
+.sig-stage-tagline {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.24;
+  color: var(--white);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+.sig-stage-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sig-stage-chip {
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Right Interactive Architectural Rail */
+.sig-rail {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sig-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transition: border-color 0.35s ease;
+}
+
+.sig-item.is-active {
+  border-bottom-color: rgba(var(--sig-rgb, 61, 148, 235), 0.75);
+}
+
+.sig-item-trigger {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 1.15rem;
+  padding: 1.4rem 0;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.42);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.sig-item:hover .sig-item-trigger,
+.sig-item.is-active .sig-item-trigger {
+  color: var(--white);
+}
+
+.sig-item-num {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 0.3s ease;
+}
+
+.sig-item.is-active .sig-item-num {
+  color: rgb(var(--sig-rgb, 61, 148, 235));
+}
+
+.sig-item-name {
+  flex: 1;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.3vw, 2.15rem);
+  font-weight: 300;
+  line-height: 1.12;
+}
+
+.sig-item-indicator {
+  font-size: 0.95rem;
+  opacity: 0.55;
+}
+
+.sig-item-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sig-item.is-active .sig-item-body {
+  grid-template-rows: 1fr;
+}
+
+.sig-item-inner {
+  overflow: hidden;
+  padding-left: 2.15rem;
+}
+
+.sig-item-desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.sig-item-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.6rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.25s ease, gap 0.25s ease;
+}
+
+.sig-item-cta:hover {
+  border-color: rgb(var(--sig-rgb, 61, 148, 235));
+  gap: 0.9rem;
+}
+
+@media (max-width: 980px) {
+  .sig-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sig-item-inner {
+    padding-left: 0;
+  }
+}
