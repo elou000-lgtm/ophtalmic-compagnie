@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -67,6 +68,53 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
   const [geoStatus, setGeoStatus] = useState<'idle' | 'locating' | 'error'>('idle');
   const [selectedOptician, setSelectedOptician] = useState<ScoredOptician | null>(null);
   const [visibleCount, setVisibleCount] = useState(40);
+  const [showMapIntro, setShowMapIntro] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  const introOverlayRef = useRef<HTMLDivElement>(null);
+  const introVideoRef = useRef<HTMLVideoElement>(null);
+  const introExitingRef = useRef(false);
+
+  const dismissMapIntro = useCallback(() => {
+    if (introExitingRef.current) return;
+    introExitingRef.current = true;
+    const el = introOverlayRef.current;
+    if (!el) {
+      document.body.style.overflow = '';
+      setShowMapIntro(false);
+      return;
+    }
+    gsap.to(el, {
+      opacity: 0,
+      duration: 0.75,
+      ease: 'power2.inOut',
+      onComplete: () => {
+        document.body.style.overflow = '';
+        setShowMapIntro(false);
+      },
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!showMapIntro) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const video = introVideoRef.current;
+    if (video) {
+      void video.play().catch(() => {
+        dismissMapIntro();
+      });
+    }
+
+    const fallbackTimer = window.setTimeout(dismissMapIntro, 5500);
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [showMapIntro, dismissMapIntro]);
 
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -325,6 +373,26 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
 
   return (
     <div className="opt-page">
+      {showMapIntro && (
+        <div
+          ref={introOverlayRef}
+          className="opt-map-preloader"
+          aria-hidden="true"
+        >
+          <video
+            ref={introVideoRef}
+            src="/videos/loadermap.mp4"
+            className="opt-map-preloader-video"
+            autoPlay
+            muted
+            playsInline
+            preload="auto"
+            onEnded={dismissMapIntro}
+            onError={dismissMapIntro}
+          />
+        </div>
+      )}
+
       {/* ── ACT 1: COMPACT OBSIDIAN HEADER + SEARCH BAR ───────────────────── */}
       <header className="section-dark opt-hero opt-hero--compact" data-header-theme="dark">
         <div className="opt-hero-scrim" aria-hidden="true" />
