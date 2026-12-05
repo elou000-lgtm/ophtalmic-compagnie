@@ -311,8 +311,8 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       'Des géométries progressives et unifocales calculées point par point, incluant le verre progressif Ophtalmic Dynami OSM nominé aux SILMO d’Or 2026, les solutions de freination de la myopie et les traitements antireflets haute transparence.',
     highlights: ['Ophtalmic Dynami OSM', 'Origine France Garantie', 'Traitements Phasium & Seaclear'],
     href: '/verres-et-montures',
-    image: '/images/master/verres-precision-studio.webp',
-    imageAlt: 'Trois verres ophtalmiques cristallins aux traitements antireflets saphir et émeraude sur pierre obsidienne',
+    image: '/images/showcase/prod-01.webp',
+    imageAlt: 'Verres ophtalmiques cristallins en clair-obscur argentique sur pierre obsidienne',
   },
   {
     index: '02',
@@ -323,8 +323,8 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       'Collections optiques et solaires exclusives réunies au sein du portail professionnel Ophtalmic Eyewear, alliant lignes contemporaines, équilibre ergonomique et maîtrise des finitions.',
     highlights: ['Portail Ophtalmic Eyewear', 'Collections exclusives', 'Équilibre & architecture'],
     href: '/montures',
-    image: '/images/master/montures-act2.webp',
-    imageAlt: 'Deux montures optiques sculptées en acétate cristallin et titane brossé sur pierre volcanique noire',
+    image: '/images/showcase/prod-02.webp',
+    imageAlt: 'Portrait éditorial en noir et blanc portant une monture couture Ophtalmic Eyewear',
   },
   {
     index: '03',
@@ -335,8 +335,8 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       'Une gamme complète de lentilles souples journalières, mensuelles, toriques, multifocales et spécialisées — dont Ophtalmic Sweet 1 Day, HR PerfeXion et RX Universel Myorelax.',
     highlights: ['Ophtalmic Sweet 1 Day', 'RX Universel Myorelax', 'Silicone-hydrogel HR'],
     href: '/lentilles-de-contact',
-    image: '/images/mega/mega-contactologie.webp',
-    imageAlt: 'Lentille de contact transparente en dôme cristallin sur ardoise sombre',
+    image: '/images/showcase/prod-03.webp',
+    imageAlt: 'Lentille de contact transparente en dôme cristallin sur ardoise sombre en monochrome',
   },
   {
     index: '04',
@@ -347,8 +347,8 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       'Solutions multifonctions et systèmes de décontamination développés pour préserver l’intégrité des matériaux, le confort de port prolongé et l’équilibre du film lacrymal.',
     highlights: ['Gamme Ophtalmic Jazz', 'Haute biocompatibilité', 'Tous types de lentilles'],
     href: '/solutions-dentretien',
-    image: '/images/solutions/jazz-aquasensitive-studio.webp',
-    imageAlt: 'Gamme Ophtalmic Jazz AquaSensitive sur marbre lumineux avec gouttes d’eau',
+    image: '/images/showcase/prod-04.webp',
+    imageAlt: 'Flacon en verre dépoli, étui à lentilles et goutte cristalline sur ardoise en monochrome',
   },
   {
     index: '05',
@@ -359,8 +359,8 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       'Formulations sans conservateur dédiées au soulagement de la sécheresse oculaire et compléments nutritionnels ciblés pour accompagner durablement la santé de la rétine.',
     highlights: ['Ophtalmic Hydrofeel', 'Ophtalmic Kelior DHA', 'Sans conservateur'],
     href: '/sante',
-    image: '/images/master/visual-section-eye.webp',
-    imageAlt: 'Macrophotographie monochrome d’un œil humain mettant en valeur la clarté du regard',
+    image: '/images/showcase/prod-05.webp',
+    imageAlt: 'Pipette en verre, goutte cristalline et flacon apothicaire sur ardoise en monochrome',
   },
   {
     index: '06',
@@ -371,8 +371,8 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       'Unités de consultation, instruments d’examen et de mesure oculaire de haute précision, ainsi que le meuble connecté de lentilles d’essai Ophtalbox pour les cabinets médicaux.',
     highlights: ['Unités de réfraction OIS', 'Diagnostic & imagerie', 'Meuble connecté Ophtalbox'],
     href: '/instruments',
-    image: '/images/ois/ois-support-bw.webp',
-    imageAlt: 'Scanner OCT et accompagnement technique Ophtalmic Intelligence System en monochrome',
+    image: '/images/showcase/prod-06.webp',
+    imageAlt: 'Réfracteur numérique et unité d’examen ophtalmologique OIS en clair-obscur argentique',
   },
 ];
 
