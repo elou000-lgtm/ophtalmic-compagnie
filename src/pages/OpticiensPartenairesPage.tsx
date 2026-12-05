@@ -122,7 +122,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
       });
     }
 
-    const fallbackTimer = window.setTimeout(dismissMapIntro, 3500);
+    const fallbackTimer = window.setTimeout(dismissMapIntro, 6000);
     return () => {
       window.clearTimeout(fallbackTimer);
       document.body.style.overflow = prevOverflow;
@@ -394,7 +394,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
         >
           <video
             ref={introVideoRef}
-            src="/videos/loadermap.mp4"
+            src="/videos/loadermap.mp4?v=2"
             className="opt-map-preloader-video"
             autoPlay
             muted
