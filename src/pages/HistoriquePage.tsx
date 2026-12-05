@@ -695,7 +695,6 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
                 key={i}
                 className={`hist-figure-card ${i < 3 ? 'hist-figure-card--major' : 'hist-figure-card--minor'} ${i === 0 ? 'hist-figure-card--featured' : ''}`}
               >
-                <span className="hist-figure-idx">{String(i + 1).padStart(2, '0')}</span>
                 <span className="hist-figure-val">{fig.value}</span>
                 <span className="hist-figure-label">{fig.label}</span>
               </div>
