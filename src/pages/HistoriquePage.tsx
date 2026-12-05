@@ -140,6 +140,7 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const voyageWrapRef = useRef<HTMLElement>(null);
   const voyageStageRef = useRef<HTMLDivElement>(null);
+  const celebrationCanvasRef = useRef<HTMLCanvasElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const voyageTriggerRef = useRef<ScrollTrigger | null>(null);
 
@@ -174,6 +175,233 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
   const [expandedYear, setExpandedYear] = useState<string | null>(null);
 
   const activeItem = allMilestones[activeIdx] ?? allMilestones[0];
+  const isFortyYears = activeIdx === allMilestones.length - 1;
+
+  // 40th Anniversary (2026) luxury celebration canvas: champagne-gold ribbons, optical starbursts & embers
+  useEffect(() => {
+    if (!isFortyYears) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const canvas = celebrationCanvasRef.current;
+    const stage = voyageStageRef.current;
+    if (!canvas || !stage) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let width = stage.clientWidth;
+    let height = stage.clientHeight;
+
+    const resize = () => {
+      width = stage.clientWidth;
+      height = stage.clientHeight;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+
+    type ParticleKind = 'ribbon' | 'spark' | 'ember';
+    interface CelebrationParticle {
+      kind: ParticleKind;
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      size: number;
+      aspect: number;
+      rot: number;
+      vRot: number;
+      tilt: number;
+      vTilt: number;
+      color: string;
+      alpha: number;
+      life: number;
+      maxLife: number;
+      drag: number;
+      gravity: number;
+    }
+
+    const palette = [
+      '#F4D08A', // Champagne gold
+      '#E2B35B', // Warm 18k gold
+      '#F9F5EC', // Pearl ivory
+      '#58A8F8', // Ophtalmic sapphire
+      '#C58BF0', // Optical amethyst
+      '#FFE7B5', // Light gold glint
+    ];
+
+    const particles: CelebrationParticle[] = [];
+
+    const spawnRibbonFountain = (originX: number, originY: number, dirX: number, count: number) => {
+      for (let i = 0; i < count; i++) {
+        const angle = -Math.PI * 0.5 + dirX * (0.18 + Math.random() * 0.58) + (Math.random() - 0.5) * 0.24;
+        const speed = 7.5 + Math.random() * 9.5;
+        particles.push({
+          kind: 'ribbon',
+          x: originX + (Math.random() - 0.5) * 24,
+          y: originY + (Math.random() - 0.5) * 18,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 5 + Math.random() * 6.5,
+          aspect: 0.36 + Math.random() * 0.34,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.14,
+          tilt: Math.random() * Math.PI * 2,
+          vTilt: 0.08 + Math.random() * 0.14,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          alpha: 1,
+          life: 0,
+          maxLife: 135 + Math.random() * 90,
+          drag: 0.982,
+          gravity: 0.135,
+        });
+      }
+    };
+
+    const spawnStarburst = (cx: number, cy: number, count: number, ringColor?: string) => {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+        const speed = 2.4 + Math.random() * 5.2;
+        particles.push({
+          kind: 'spark',
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 1.8 + Math.random() * 2.4,
+          aspect: 1,
+          rot: angle,
+          vRot: 0,
+          tilt: Math.random() * Math.PI * 2,
+          vTilt: 0.18,
+          color: ringColor ?? palette[Math.floor(Math.random() * palette.length)],
+          alpha: 1,
+          life: 0,
+          maxLife: 65 + Math.random() * 45,
+          drag: 0.962,
+          gravity: 0.045,
+        });
+      }
+      // Floating champagne embers left in the wake
+      for (let i = 0; i < 16; i++) {
+        particles.push({
+          kind: 'ember',
+          x: cx + (Math.random() - 0.5) * 90,
+          y: cy + (Math.random() - 0.5) * 60,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: -0.35 - Math.random() * 0.7,
+          size: 1.2 + Math.random() * 2.2,
+          aspect: 1,
+          rot: 0,
+          vRot: 0,
+          tilt: Math.random() * Math.PI * 2,
+          vTilt: 0.08 + Math.random() * 0.08,
+          color: '#F6D799',
+          alpha: 0.9,
+          life: 0,
+          maxLife: 110 + Math.random() * 80,
+          drag: 0.992,
+          gravity: -0.004,
+        });
+      }
+    };
+
+    // Wave 1 (immediate): Dual luxury fountain bursts framing the 2026 card
+    spawnRibbonFountain(width * 0.22, height * 0.74, 0.55, 36);
+    spawnRibbonFountain(width * 0.78, height * 0.74, -0.55, 36);
+
+    const timers: number[] = [];
+    // Wave 2: Elevated champagne & sapphire starbursts
+    timers.push(
+      window.setTimeout(() => {
+        spawnStarburst(width * 0.28, height * 0.28, 34, '#F4D08A');
+        spawnStarburst(width * 0.72, height * 0.26, 34, '#58A8F8');
+      }, 280)
+    );
+    // Wave 3: Crown burst above the 2026 card
+    timers.push(
+      window.setTimeout(() => {
+        spawnStarburst(width * 0.5, height * 0.2, 42);
+        spawnRibbonFountain(width * 0.5, height * 0.62, 0, 28);
+      }, 680)
+    );
+
+    let rafId = 0;
+    const render = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life += 1;
+        if (p.life >= p.maxLife) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        p.tilt += p.vTilt;
+
+        const progress = p.life / p.maxLife;
+        const fade = progress > 0.62 ? 1 - (progress - 0.62) / 0.38 : 1;
+
+        ctx.save();
+        if (p.kind === 'ribbon') {
+          const flutter = Math.cos(p.tilt);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.scale(1, Math.max(0.18, Math.abs(flutter)));
+          ctx.globalAlpha = fade * 0.92;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size * 0.5, -p.size * p.aspect * 0.5, p.size, p.size * p.aspect);
+        } else if (p.kind === 'spark') {
+          ctx.globalAlpha = fade * 0.95;
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = p.size * 0.75;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - p.vx * 2.6, p.y - p.vy * 2.6);
+          ctx.stroke();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const twinkle = 0.45 + 0.55 * Math.sin(p.tilt * 2.2);
+          ctx.globalAlpha = fade * twinkle * 0.85;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      if (particles.length > 0) {
+        rafId = window.requestAnimationFrame(render);
+      } else {
+        ctx.clearRect(0, 0, width, height);
+        rafId = 0;
+      }
+    };
+
+    rafId = window.requestAnimationFrame(render);
+    window.addEventListener('resize', resize);
+
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      ctx.clearRect(0, 0, width, height);
+    };
+  }, [isFortyYears]);
 
   // WebGL2 interactive mouse cloud in Hero
   useEffect(() => {
@@ -483,7 +711,17 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
         data-header-theme="dark"
         aria-label="Voyage chronologique de 1986 à 2026"
       >
-        <div ref={voyageStageRef} className="hist-voyage-stage">
+        <div
+          ref={voyageStageRef}
+          className={`hist-voyage-stage ${isFortyYears ? 'is-anniversary-40' : ''}`}
+        >
+          {/* 40th Anniversary Celebration Layer (fires on 2026 milestone) */}
+          <canvas
+            ref={celebrationCanvasRef}
+            className="hist-celebration-canvas"
+            aria-hidden="true"
+          />
+
           {/* Dynamic Era Crossfading Backdrops */}
           <div className="hist-voyage-backdrops" aria-hidden="true">
             {HISTORIQUE_ERAS.map((era, idx) => (
@@ -538,6 +776,7 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
             <div ref={trackRef} className="hist-voyage-track">
               {allMilestones.map((ms, idx) => {
                 const isFocused = idx === activeIdx;
+                const isCard40 = idx === allMilestones.length - 1;
                 const isExpanded = expandedYear === ms.year;
                 const hasMore = ms.paragraphs.length > 2;
                 const visibleParagraphs = isExpanded ? ms.paragraphs : ms.paragraphs.slice(0, 2);
@@ -545,7 +784,7 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
                 return (
                   <article
                     key={`${ms.eraId}-${ms.year}`}
-                    className={`hist-voyage-card ${isFocused ? 'is-focused' : ''} ${ms.highlight ? 'is-highlight' : ''}`}
+                    className={`hist-voyage-card ${isFocused ? 'is-focused' : ''} ${ms.highlight ? 'is-highlight' : ''} ${isCard40 && isFocused ? 'is-anniversary-40-card' : ''}`}
                     onClick={() => {
                       if (!isFocused) scrollToMilestoneIndex(idx);
                     }}
@@ -553,7 +792,7 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
                     <div className="hist-vcard-top">
                       <span className="hist-vcard-year">{ms.year}</span>
                       <span className="hist-vcard-tag">
-                        {ms.highlight ? 'Date clé' : ms.eraTitle}
+                        {isCard40 ? '40 ans · 1986 — 2026' : ms.highlight ? 'Date clé' : ms.eraTitle}
                       </span>
                     </div>
 

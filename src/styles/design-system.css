@@ -16308,3 +16308,52 @@ img {
     width: min(82vw, 340px);
   }
 }
+
+
+/* ── HISTORIQUE 2026 — 40 ANS CELEBRATION LAYER ────────────────────────────── */
+.hist-celebration-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.hist-voyage-stage.is-anniversary-40::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(
+    ellipse 58% 48% at 50% 48%,
+    rgba(244, 208, 138, 0.16) 0%,
+    rgba(244, 208, 138, 0.04) 48%,
+    transparent 76%
+  );
+  animation: hist40GlowPulse 4.2s ease-in-out infinite alternate;
+}
+
+.hist-voyage-card.is-anniversary-40-card {
+  border-color: rgba(244, 208, 138, 0.72) !important;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.65),
+    0 0 48px rgba(244, 208, 138, 0.18),
+    inset 0 0 0 1px rgba(244, 208, 138, 0.22);
+}
+
+.hist-voyage-card.is-anniversary-40-card .hist-vcard-tag {
+  border-color: rgba(244, 208, 138, 0.75);
+  color: #f6d799;
+  background: rgba(244, 208, 138, 0.09);
+}
+
+@keyframes hist40GlowPulse {
+  0% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 1;
+  }
+}
