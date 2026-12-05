@@ -195,7 +195,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         label: 'Actualités & Presse',
         href: '/actualites',
         description: 'Lancements produits, SILMO Paris, Congrès SFO',
-        previewImage: '/images/mega/mega-actualites.webp',
+        previewImage: '/images/mega/mega-actualites.webp?v=2',
         previewCaption: 'Actualités, lancements produits & salons internationaux',
       },
       {
