@@ -253,10 +253,10 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     description:
       'Conception de géométries correctrices haute précision — journalières, mensuelles, toriques, multifocales et freination de la myopie — respectueuses de la physiologie oculaire.',
     href: '/lentilles-de-contact',
-    image: '/images/master/visual-07-contactology.webp',
-    specimenImage: '/images/master/visual-07-contactology.webp',
-    specimenPosition: '50% 52%',
-    imageAlt: 'Lentille de contact cristalline posée sur surface miroir noire',
+    image: '/images/solutions/water-hydration-editorial.webp',
+    specimenImage: '/images/solutions/water-hydration-editorial.webp',
+    specimenPosition: '50% 48%',
+    imageAlt: 'Lentille de contact cristalline entourée de gouttes d’eau pure',
     layout: 'wide-left',
   },
   {
@@ -335,8 +335,8 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       'Une gamme complète de lentilles souples journalières, mensuelles, toriques, multifocales et spécialisées — dont Ophtalmic Sweet 1 Day, HR PerfeXion et RX Universel Myorelax.',
     highlights: ['Ophtalmic Sweet 1 Day', 'RX Universel Myorelax', 'Silicone-hydrogel HR'],
     href: '/lentilles-de-contact',
-    image: '/images/master/visual-07-contactology.webp',
-    imageAlt: 'Lentille de contact transparente en macrophotographie sur surface noire réfléchissante',
+    image: '/images/mega/mega-contactologie.webp',
+    imageAlt: 'Lentille de contact transparente en dôme cristallin sur ardoise sombre',
   },
   {
     index: '04',
@@ -347,8 +347,8 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       'Solutions multifonctions et systèmes de décontamination développés pour préserver l’intégrité des matériaux, le confort de port prolongé et l’équilibre du film lacrymal.',
     highlights: ['Gamme Ophtalmic Jazz', 'Haute biocompatibilité', 'Tous types de lentilles'],
     href: '/solutions-dentretien',
-    image: '/images/mega/mega-solutions-entretien.webp',
-    imageAlt: 'Flacon en verre dépoli, étui à lentilles et goutte de solution cristalline sur ardoise noire',
+    image: '/images/solutions/jazz-aquasensitive-studio.webp',
+    imageAlt: 'Gamme Ophtalmic Jazz AquaSensitive sur marbre lumineux avec gouttes d’eau',
   },
   {
     index: '05',
@@ -371,8 +371,8 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       'Unités de consultation, instruments d’examen et de mesure oculaire de haute précision, ainsi que le meuble connecté de lentilles d’essai Ophtalbox pour les cabinets médicaux.',
     highlights: ['Unités de réfraction OIS', 'Diagnostic & imagerie', 'Meuble connecté Ophtalbox'],
     href: '/instruments',
-    image: '/images/mega/mega-ois.webp?v=2',
-    imageAlt: 'Réfracteur numérique et unité d’examen ophtalmologique OIS',
+    image: '/images/ois/ois-support.jpg',
+    imageAlt: 'Scanner OCT et accompagnement technique Ophtalmic Intelligence System',
   },
 ];
 
