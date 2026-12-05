@@ -45,16 +45,6 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
             <h3 className="footer-col-title">Navigation</h3>
             <ul className="footer-links">
               <li>
-                <button type="button" onClick={() => onNavigateTo('#metiers')}>
-                  Nos métiers
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={() => onNavigateTo('#produits')}>
-                  Nos produits
-                </button>
-              </li>
-              <li>
                 <a
                   href="/innovation"
                   onClick={(e) => {

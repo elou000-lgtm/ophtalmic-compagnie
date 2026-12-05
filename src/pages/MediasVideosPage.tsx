@@ -327,7 +327,9 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
             Chaîne officielle YouTube
           </p>
           <h2 className="med-youtube-title med-youtube-title--dark">
-            Suivez toute l’actualité <em>en images.</em>
+            Suivez toute l’actualité
+            <br />
+            <em>en images.</em>
           </h2>
           <p className="med-youtube-copy med-youtube-copy--dark">
             Retrouvez l’intégralité de nos tutoriels, démonstrations produits et reportages sur la
