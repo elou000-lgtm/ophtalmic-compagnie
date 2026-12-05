@@ -390,22 +390,6 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
               <span>Découvrir {activeItem.title}</span>
               <span className="arrow-icon" aria-hidden="true">→</span>
             </a>
-
-            <button
-              type="button"
-              className="sunlit-next-chapter-btn"
-              onClick={() => switchChapter(chapterIdx === 0 ? 1 : 0)}
-            >
-              {chapterIdx === 0 ? (
-                <>
-                  Chapitre II · Nos signatures <span aria-hidden="true">→</span>
-                </>
-              ) : (
-                <>
-                  <span aria-hidden="true">←</span> Chapitre I · Nos métiers
-                </>
-              )}
-            </button>
           </div>
         </div>
       </div>
