@@ -333,16 +333,6 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
 
         <div className="shell pres-hero-inner">
           <div className="pres-hero-copy">
-            <div className="pres-anniv-pill">
-              <span className="pres-anniv-dot" />
-              <span>1986 — 2026 · 40 ans d’indépendance française</span>
-            </div>
-
-            <div className="eyebrow pres-hero-eyebrow">
-              <span className="eyebrow-rule" />
-              Le mot du Président · Édition 2026
-            </div>
-
             <h1 className="cartier-serif-display pres-hero-title">
               Quarante ans
               <br />
