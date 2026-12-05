@@ -116,8 +116,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       "Les lentilles de contact de la gamme OPHTALMIC SWEET 1 DAY sont des dispositifs médicaux de Classe IIa – Fabricant : Interojo. Ces dispositifs médicaux sont des produits de santé réglementés, qui portent le marquage CE 1639. Ces lentilles compensent certaines amétropies et la presbytie. Lire attentivement les mentions figurant sur l’étiquetage pour recommander à vos porteurs une utilisation correcte et leur confirmer la durée de port et de renouvellement. Ces dispositifs médicaux ne sont pas pris en charge par l’Assurance Maladie, excepté dans les indications suivantes : kératocône, astigmatisme irrégulier, myopie égale ou supérieure à 8 dioptries, strabisme accommodatif, aphakie, anisométropie égale ou supérieure à 3 dioptries non corrigeable par des lunettes.",
       "Ophtalmic Compagnie, Bâtiment Eddington Za de Paris Nord 2 - 33 Rue des Vanesses - CS 55306 Villepinte - 95940 Roissy CDG Cedex - France. RCS Bobigny B 352.490.544.00041."
     ],
-    "image": "/images/master/visual-06-eyewear.webp",
-    "imagePosition": "50% 24%",
+    "image": "/images/actualites/article-758.webp",
+    "imagePosition": "50% 50%",
     "imageAlt": "Ophtalmic Compagnie au SILMO Paris 2026"
   },
   {
@@ -136,9 +136,9 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       "À travers cette signature, Ophtalmic Compagnie s’engage à faire évoluer les représentations liées au cancer et aux maladies chroniques, à mieux sensibiliser et informer ses équipes, mais également à créer un environnement professionnel favorable, notamment en adaptant les conditions de travail lorsque cela est nécessaire. Aux côtés de Cancer@Work, Ophtalmic Compagnie va désormais mettre en place un plan d’action concret pour mieux prendre en compte l’impact des cancers et des maladies chroniques dans le parcours professionnel et contribuer à lutter contre l’isolement et les ruptures professionnelles qui peuvent en découler.",
       "Une nouvelle étape dans l’engagement d’Ophtalmic Compagnie pour un environnement de travail plus inclusif, solidaire et bienveillant."
     ],
-    "image": "/images/master/visual-section-eye.webp",
-    "imagePosition": "50% 48%",
-    "imageAlt": "Engagement humain Ophtalmic Compagnie"
+    "image": "/images/actualites/article-757.webp",
+    "imagePosition": "50% 50%",
+    "imageAlt": "Engagement humain Ophtalmic Compagnie — Charte Cancer@Work"
   },
   {
     "id": "754",
@@ -160,8 +160,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       "Merci à tous nos partenaires",
       "Ophtalmic Compagnie remercie chaleureusement l’ensemble des visiteurs venus à sa rencontre durant ces trois journées au Congrès SFO 2026, ainsi que les organisateurs - Europa Groupe et la SFO - pour la qualité de cet événement. L’entreprise adresse également ses remerciements à l’ensemble de ses collaborateurs mobilisés sur place, dont l’implication a largement contribué au succès de cette édition 2026 !"
     ],
-    "image": "/images/master/visual-08-research.webp",
-    "imagePosition": "54% 50%",
+    "image": "/images/actualites/article-754.webp",
+    "imagePosition": "50% 50%",
     "imageAlt": "Congrès SFO 2026 Ophtalmic Compagnie"
   },
   {
@@ -180,8 +180,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       "Consultez en ligne le nouveau catalogue OIS 2026 enrichi de nouveaux instruments de haute qualité, présentés notamment lors du Congrès international de la Société Française d’Ophtalmologie à Paris du 9 au 11 mai 2026.",
       "Ophtalmic Intelligence System propose également une gamme complète d’instruments et outils pour les professionnels de l’optique, disponible via l’ Espace Pro réservé aux opticiens. Pour toute information, l’équipe OIS se tient à votre disposition au 01 49 90 74 83 ou par email: OIS@ophtalmic.fr ."
     ],
-    "image": "/images/master/visual-03-laboratory.webp",
-    "imagePosition": "50% 45%",
+    "image": "/images/actualites/article-753.webp",
+    "imagePosition": "50% 50%",
     "imageAlt": "Ophtalmic Intelligence System OIS 2026"
   },
   {
@@ -206,8 +206,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       "Les compléments alimentaires Ophtalmic Hydrofeel Larmes doivent être utilisés dans le cadre d’un mode de vie sain et ne pas être utilisés comme substituts d’un régime alimentaire varié et équilibré. Ne pas dépasser la dose journalière recommandée.",
       "Les compléments alimentaires Ophtalmic KELIOR DHA doivent être utilisés dans le cadre d’un mode de vie sain et ne pas être utilisés comme substituts d’un régime alimentaire varié et équilibré. Ne pas dépasser la dose journalière recommandée."
     ],
-    "image": "/images/master/visual-04-manufacturing.webp",
-    "imagePosition": "50% 48%",
+    "image": "/images/actualites/article-751.webp",
+    "imagePosition": "50% 50%",
     "imageAlt": "Nouvelle gamme Ophtalmic Santé"
   },
   {
@@ -233,8 +233,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       "Notre équipe a pu présenter la société et exposer l’instrument phare de notre division Instruments Optiques : notre auto-réfractomètre RK DataLens.",
       "Ophtalmic Compagnie sera également présente au Congrès international de la Société Française d’Ophtalmologie (SFO 2026) du 9 au 11 mai 2026. Nous y présenterons plusieurs innovations en avant-première. Au plaisir de vous revoir prochainement !"
     ],
-    "image": "/images/master/hero-v2-portrait.webp",
-    "imagePosition": "50% 24%",
+    "image": "/images/actualites/article-750.webp",
+    "imagePosition": "50% 50%",
     "imageAlt": "Rencontres professionnels de la vue Ophtalmic"
   }
 ];
