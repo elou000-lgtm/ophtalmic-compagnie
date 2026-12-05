@@ -340,13 +340,13 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
               href="https://www.youtube.com/c/ophtalmiccompagnie"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-solid-dark"
+              className="btn-lux btn-lux-dark"
             >
               Ouvrir la chaîne YouTube <span aria-hidden="true">↗</span>
             </a>
             <button
               type="button"
-              className="btn-ghost-dark"
+              className="btn-lux btn-lux-ghost-dark"
               onClick={() => onNavigateTo('/actualites')}
             >
               Lire nos actualités <span aria-hidden="true">→</span>
