@@ -481,10 +481,6 @@ export function SantePage({ onNavigateTo }: SantePageProps) {
 
         <div className="shell sante-hero-v2-inner">
           <div className="sante-hero-copy">
-            <div className="eyebrow">
-              <span className="eyebrow-rule" />
-              Ophtalmic Santé · Laboratoire français depuis 1986
-            </div>
             <h1 className="cartier-serif-display sante-hero-title">
               Prenez soin
               <br />
