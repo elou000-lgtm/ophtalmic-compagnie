@@ -16074,369 +16074,237 @@ img {
 }
 
 
-/* ── NOS PRODUITS SIGNATURES — OBSIDIAN INTERACTIVE 3D EXHIBITION STAGE ───── */
-.sig-section {
+/* ── NOS SIGNATURES — ULTRA-PURE EDITORIAL HORIZONTAL GALLERY ──────────────── */
+.sig-gallery-section {
   position: relative;
-  padding-block: clamp(5.5rem, 9.5vw, 9.5rem);
-  background: var(--obsidian);
-  overflow: hidden;
-  border-top: 1px solid var(--line-dark);
-  border-bottom: 1px solid var(--line-dark);
+  padding-top: clamp(4.5rem, 8vw, 7.5rem);
+  padding-bottom: clamp(5rem, 9vw, 8.5rem);
+  background: var(--ivory);
+  border-top: 1px solid var(--line-light);
 }
 
-.sig-ambient-aura {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse 56% 54% at 24% 52%, rgba(var(--sig-rgb, 61, 148, 235), 0.24) 0%, rgba(var(--sig-rgb, 61, 148, 235), 0.06) 46%, transparent 74%),
-    radial-gradient(ellipse 46% 42% at 84% 22%, rgba(var(--sig-rgb, 61, 148, 235), 0.12) 0%, transparent 70%);
-  transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.sig-shell {
-  position: relative;
-  z-index: 2;
-}
-
-.sig-header {
+.sig-gallery-header {
   display: flex;
-  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
-  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+  margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
 }
 
-.sig-title {
-  margin: 1rem 0 0;
-  font-family: var(--font-serif);
-  font-size: clamp(2.3rem, 4.2vw, 3.85rem);
-  font-weight: 300;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--white);
+.sig-gallery-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.sig-title em {
-  font-style: italic;
+.sig-gallery-title {
+  margin: 0;
+  color: var(--ink-primary);
 }
 
-.sig-nav-controls {
+.sig-gallery-controls {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 1.5rem;
+  flex-shrink: 0;
+  padding-bottom: 0.35rem;
 }
 
-.sig-counter {
-  margin-right: 0.75rem;
-  font-family: var(--font-sans);
-  font-size: 0.74rem;
-  letter-spacing: 0.18em;
-  color: rgba(255, 255, 255, 0.45);
+.sig-gallery-progress {
+  width: clamp(72px, 10vw, 136px);
+  height: 1px;
+  background: rgba(12, 12, 12, 0.14);
+  position: relative;
+  overflow: hidden;
 }
 
-.sig-counter strong {
-  color: var(--white);
-  font-weight: 500;
+.sig-gallery-progress-bar {
+  display: block;
+  height: 100%;
+  background: var(--ink-primary);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.sig-nav-btn {
-  width: 44px;
-  height: 44px;
+.sig-gallery-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sig-gallery-arrow {
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--white);
-  font-size: 1rem;
+  border: 1px solid rgba(12, 12, 12, 0.22);
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: 0.95rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition:
+    background 0.28s ease,
+    color 0.28s ease,
+    border-color 0.28s ease,
+    opacity 0.28s ease;
 }
 
-.sig-nav-btn:hover {
-  background: var(--white);
-  border-color: var(--white);
-  color: var(--obsidian);
-  transform: scale(1.06);
+.sig-gallery-arrow:hover:not(:disabled) {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--ivory);
 }
 
-.sig-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(2.25rem, 4.5vw, 4.5rem);
-  align-items: center;
+.sig-gallery-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
 }
 
-/* Left Interactive 3D Stage */
-.sig-stage-col {
-  perspective: 1200px;
+/* Full-bleed horizontal editorial rail */
+.sig-gallery-rail {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-overflow-scrolling: touch;
 }
 
-.sig-stage-frame {
+.sig-gallery-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.sig-gallery-rail.is-dragging {
+  cursor: grabbing;
+}
+
+.sig-gallery-track {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.25rem, 2.4vw, 2.25rem);
+  padding-left: max(var(--gutter), calc((100vw - var(--container-max)) / 2 + var(--gutter)));
+  padding-right: max(var(--gutter), calc((100vw - var(--container-max)) / 2 + var(--gutter)));
+  width: max-content;
+}
+
+/* Individual Editorial Gallery Plate */
+.sig-card {
+  display: flex;
+  flex-direction: column;
+  width: clamp(290px, 31vw, 450px);
+  flex-shrink: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.sig-card-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: 14px;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: #0d0f14;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    0 34px 80px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(var(--sig-rgb, 61, 148, 235), 0.22);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
-  will-change: transform;
+  background: #eaeae6;
+  border-radius: 2px;
 }
 
-.sig-stage-frame.is-tilting {
-  transition: transform 0.12s ease-out, box-shadow 0.4s ease;
-}
-
-.sig-stage-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transform: scale(1.06);
-  pointer-events: none;
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.sig-stage-slide.is-active {
-  opacity: 1;
-  transform: scale(1);
-  pointer-events: auto;
-}
-
-.sig-stage-media {
+.sig-card-media {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.sig-stage-glare {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
+  transform: scale(1);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
-  background: radial-gradient(
-    circle 260px at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(var(--sig-rgb, 61, 148, 235), 0.08) 38%,
-    transparent 72%
-  );
-  opacity: 0;
-  transition: opacity 0.35s ease;
 }
 
-.sig-stage-frame.is-tilting .sig-stage-glare {
-  opacity: 1;
+.sig-card:hover .sig-card-media,
+.sig-card:focus-visible .sig-card-media {
+  transform: scale(1.045);
 }
 
-.sig-stage-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(8, 9, 12, 0.54) 0%, rgba(8, 9, 12, 0.05) 36%, rgba(8, 9, 12, 0.84) 100%);
+/* Minimalist gallery caption below the print */
+.sig-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(12, 12, 12, 0.12);
+  margin-top: 1.25rem;
 }
 
-.sig-stage-top {
-  position: absolute;
-  top: 1.25rem;
-  left: 1.35rem;
-  right: 1.35rem;
-  z-index: 3;
+.sig-card-eyebrow {
   display: flex;
   align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.sig-card-index {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.sig-card-title-row {
+  display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
 }
 
-.sig-stage-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.42rem 0.9rem;
-  border-radius: 999px;
-  background: rgba(10, 12, 16, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(12px);
-  font-family: var(--font-sans);
-  font-size: 0.64rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.sig-stage-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: rgb(var(--sig-rgb, 61, 148, 235));
-  box-shadow: 0 0 10px rgba(var(--sig-rgb, 61, 148, 235), 0.9);
-}
-
-.sig-stage-num {
+.sig-card-title {
+  margin: 0;
   font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.35rem;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.sig-stage-bottom {
-  position: absolute;
-  left: 1.5rem;
-  right: 1.5rem;
-  bottom: 1.45rem;
-  z-index: 3;
-}
-
-.sig-stage-tagline {
-  margin: 0 0 0.85rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 1.9vw, 1.65rem);
-  font-style: italic;
-  font-weight: 300;
-  line-height: 1.24;
-  color: var(--white);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
-}
-
-.sig-stage-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.sig-stage-chip {
-  padding: 0.34rem 0.75rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px);
-  font-family: var(--font-sans);
-  font-size: 0.64rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* Right Interactive Architectural Rail */
-.sig-rail {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.sig-item {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  transition: border-color 0.35s ease;
-}
-
-.sig-item.is-active {
-  border-bottom-color: rgba(var(--sig-rgb, 61, 148, 235), 0.75);
-}
-
-.sig-item-trigger {
-  width: 100%;
-  display: flex;
-  align-items: baseline;
-  gap: 1.15rem;
-  padding: 1.4rem 0;
-  border: none;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.42);
-  text-align: left;
-  cursor: pointer;
-  transition: color 0.3s ease;
-}
-
-.sig-item:hover .sig-item-trigger,
-.sig-item.is-active .sig-item-trigger {
-  color: var(--white);
-}
-
-.sig-item-num {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  color: rgba(255, 255, 255, 0.4);
-  transition: color 0.3s ease;
-}
-
-.sig-item.is-active .sig-item-num {
-  color: rgb(var(--sig-rgb, 61, 148, 235));
-}
-
-.sig-item-name {
-  flex: 1;
-  font-family: var(--font-serif);
-  font-size: clamp(1.55rem, 2.3vw, 2.15rem);
-  font-weight: 300;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.05vw, 1.9rem);
   line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
 }
 
-.sig-item-indicator {
-  font-size: 0.95rem;
-  opacity: 0.55;
+.sig-card-arrow {
+  font-size: 1rem;
+  color: var(--ink-primary);
+  opacity: 0.45;
+  transform: translateX(0);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
 }
 
-.sig-item-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+.sig-card:hover .sig-card-arrow,
+.sig-card:focus-visible .sig-card-arrow {
+  opacity: 1;
+  transform: translateX(5px);
 }
 
-.sig-item.is-active .sig-item-body {
-  grid-template-rows: 1fr;
-}
-
-.sig-item-inner {
-  overflow: hidden;
-  padding-left: 2.15rem;
-}
-
-.sig-item-desc {
-  margin: 0 0 1.25rem;
-  font-size: 0.92rem;
-  line-height: 1.68;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.sig-item-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.6rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-  color: var(--white);
+.sig-card-caption {
+  margin: 0;
   font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: border-color 0.25s ease, gap 0.25s ease;
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--ink-secondary);
 }
 
-.sig-item-cta:hover {
-  border-color: rgb(var(--sig-rgb, 61, 148, 235));
-  gap: 0.9rem;
-}
-
-@media (max-width: 980px) {
-  .sig-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 760px) {
+  .sig-gallery-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.4rem;
   }
 
-  .sig-item-inner {
-    padding-left: 0;
+  .sig-gallery-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sig-card {
+    width: min(82vw, 340px);
   }
 }

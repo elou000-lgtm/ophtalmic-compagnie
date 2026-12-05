@@ -1,307 +1,283 @@
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface ProductsShowcaseProps {
   onNavigateTo?: (selector: string) => void;
 }
 
-interface SignatureProduct {
+interface SignaturePiece {
   id: string;
   index: string;
-  division: string;
+  category: string;
   name: string;
-  tagline: string;
-  description: string;
-  highlights: string[];
+  caption: string;
   href: string;
   image: string;
   video?: string;
   imagePosition?: string;
   imageAlt: string;
-  rgb: string;
 }
 
-const SIGNATURE_PRODUCTS: SignatureProduct[] = [
+const SIGNATURE_PIECES: SignaturePiece[] = [
   {
     id: 'dynami-osm',
     index: '01',
-    division: 'Ophtalmic Vision · Nominé SILMO d’Or 2026',
+    category: 'Verres progressifs · SILMO d’Or',
     name: 'Ophtalmic Dynami OSM',
-    tagline: 'Le verre progressif sculpté par la dynamique du regard.',
-    description:
-      'En 3 minutes d’expérience immersive en réalité virtuelle, Dynami OSM mesure simultanément les mouvements des yeux et de la tête pour calculer un verre progressif Freeform véritablement sur-mesure.',
-    highlights: ['Réalité virtuelle 3D', 'Mesure 3 min', 'Origine France Garantie'],
+    caption: 'Le verre sculpté par la dynamique du regard.',
     href: '/verres-et-montures/dynami-osm',
     image: '/videos/dynami-casque-poster.webp?v=2',
     video: '/videos/dynami-casque.mp4',
     imageAlt: 'Casque de mesure oculaire dynamique Ophtalmic Dynami OSM',
-    rgb: '61, 148, 235',
   },
   {
     id: 'sweet-1-day',
     index: '02',
-    division: 'Contactologie · Journalière',
+    category: 'Contactologie · Journalière',
     name: 'Ophtalmic Sweet 1 Day',
-    tagline: 'Liberté absolue et hydratation haute performance.',
-    description:
-      'Une lentille journalière biomimétique pensée pour accompagner chaque mouvement sans compromis, plébiscitée par les porteurs exigeants et les athlètes de haut niveau.',
-    highlights: ['Port journalier', 'Matériau biomimétique', 'Plébiscitée en sport'],
+    caption: 'Liberté absolue et hydratation haute performance.',
     href: '/lentilles-de-contact',
     image: '/images/lentilles/ophtalmic-sweet-editorial.webp',
     imagePosition: '50% 25%',
     imageAlt: 'Univers éditorial des lentilles Ophtalmic Sweet 1 Day',
-    rgb: '56, 178, 218',
   },
   {
     id: 'myorelax',
     index: '03',
-    division: 'Freination de la myopie · Verres & Lentilles',
+    category: 'Freination de la myopie',
     name: 'Ophtalmic MyoRelax',
-    tagline: 'Préserver aujourd’hui le regard de demain.',
-    description:
-      'Une gamme dédiée aux enfants et adolescents combinant verres et lentilles de freination myopique pour accompagner durablement la croissance visuelle des plus jeunes.',
-    highlights: ['Enfants & adolescents', 'Freination myopique', 'Verres & lentilles'],
+    caption: 'Préserver aujourd’hui le regard de demain.',
     href: '/lentilles-de-contact',
     image: '/images/lentilles/myorelax-enfant.webp',
     imagePosition: '50% 22%',
     imageAlt: 'Portrait éditorial enfant Ophtalmic MyoRelax',
-    rgb: '168, 92, 199',
   },
   {
     id: 'jazz-essentiel',
     index: '04',
-    division: 'Solutions d’entretien · Éco-conception',
+    category: 'Solutions d’entretien',
     name: 'Ophtalmic Jazz Essentiel',
-    tagline: 'L’essentiel pour le confort et la planète.',
-    description:
-      'Solution multifonctions haute tolérance conjuguant hydratation prolongée dès la pose et suppression du sur-emballage grâce à son étui à lentilles directement intégré au flacon.',
-    highlights: ['Étui intégré au flacon', 'Yeux sensibles', 'Sans sur-emballage'],
+    caption: 'L’essentiel pour le confort et la planète.',
     href: '/solutions-dentretien',
     image: '/images/solutions/jazz-essentiel-studio.webp',
     video: '/videos/jazz-essentiel.mp4',
     imageAlt: 'Flacon Ophtalmic Jazz Essentiel avec étui intégré',
-    rgb: '45, 168, 132',
   },
   {
     id: 'hydrofeel',
     index: '05',
-    division: 'Ophtalmic Santé · Sans conservateur',
+    category: 'Santé oculaire',
     name: 'Ophtalmic Hydrofeel®',
-    tagline: 'Nourrir de l’intérieur, apaiser en surface.',
-    description:
-      'Une gamme complète dédiée au confort des yeux secs et exposés aux écrans : gouttes lubrifiantes sans conservateur, lingettes apaisantes et micronutrition 100 % végétale.',
-    highlights: ['Sans conservateur', 'Formule végétale', 'Yeux secs & écrans'],
+    caption: 'Nourrir de l’intérieur, apaiser en surface.',
     href: '/sante',
     image: '/images/sante/hydrofeel-gouttes-studio.webp',
     imagePosition: '50% 50%',
     imageAlt: 'Flacon Ophtalmic Hydrofeel Gouttes sans conservateur',
-    rgb: '240, 196, 122',
   },
 ];
 
 export function ProductsShowcase({ onNavigateTo }: ProductsShowcaseProps) {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, mx: 50, my: 50, active: false });
+  const railRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef({
+    isDown: false,
+    startX: 0,
+    startScrollLeft: 0,
+    hasDragged: false,
+  });
 
-  const active = SIGNATURE_PRODUCTS[activeIdx];
+  const [isDragging, setIsDragging] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
 
-  const stepProduct = (delta: number) => {
-    setActiveIdx((prev) => (prev + delta + SIGNATURE_PRODUCTS.length) % SIGNATURE_PRODUCTS.length);
+  const syncRailState = useCallback(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    const current = rail.scrollLeft;
+    setProgress(maxScroll > 0 ? Math.min(1, Math.max(0, current / maxScroll)) : 0);
+    setCanPrev(current > 12);
+    setCanNext(current < maxScroll - 12);
+  }, []);
+
+  useEffect(() => {
+    syncRailState();
+    const rail = railRef.current;
+    if (!rail) return;
+    rail.addEventListener('scroll', syncRailState, { passive: true });
+    window.addEventListener('resize', syncRailState);
+    return () => {
+      rail.removeEventListener('scroll', syncRailState);
+      window.removeEventListener('resize', syncRailState);
+    };
+  }, [syncRailState]);
+
+  const stepBy = (direction: -1 | 1) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const firstCard = rail.querySelector<HTMLElement>('.sig-card');
+    const stepWidth = firstCard ? firstCard.offsetWidth + 32 : 420;
+    rail.scrollBy({ left: direction * stepWidth, behavior: 'smooth' });
   };
 
-  const handleStageMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const el = stageRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / Math.max(rect.width, 1);
-    const ny = (e.clientY - rect.top) / Math.max(rect.height, 1);
-    setTilt({
-      rx: (0.5 - ny) * 8,
-      ry: (nx - 0.5) * 10,
-      mx: nx * 100,
-      my: ny * 100,
-      active: true,
-    });
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    const rail = railRef.current;
+    if (!rail) return;
+    dragStateRef.current = {
+      isDown: true,
+      startX: e.clientX,
+      startScrollLeft: rail.scrollLeft,
+      hasDragged: false,
+    };
+    setIsDragging(true);
   };
 
-  const handleStageLeave = () => {
-    setTilt({ rx: 0, ry: 0, mx: 50, my: 50, active: false });
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const state = dragStateRef.current;
+    if (!state.isDown) return;
+    const rail = railRef.current;
+    if (!rail) return;
+    const delta = e.clientX - state.startX;
+    if (Math.abs(delta) > 6) {
+      state.hasDragged = true;
+    }
+    rail.scrollLeft = state.startScrollLeft - delta * 1.15;
+  };
+
+  const endDrag = () => {
+    if (!dragStateRef.current.isDown) return;
+    dragStateRef.current.isDown = false;
+    setIsDragging(false);
+    window.setTimeout(() => {
+      dragStateRef.current.hasDragged = false;
+    }, 60);
+  };
+
+  const handleCardClick = (e: React.MouseEvent, href: string) => {
+    if (dragStateRef.current.hasDragged) {
+      e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+    onNavigateTo?.(href);
   };
 
   return (
     <section
       id="produits"
-      data-header-theme="dark"
-      className="section-dark sig-section"
-      style={{ '--sig-rgb': active.rgb } as React.CSSProperties}
-      aria-labelledby="products-heading"
+      className="section-ivory sig-gallery-section"
+      data-header-theme="light"
+      aria-labelledby="produits-heading"
     >
-      {/* Dynamic Ambient Optical Aura shifting with active signature product */}
-      <div className="sig-ambient-aura" aria-hidden="true" />
-
-      <div className="shell sig-shell">
-        <div className="sig-header">
-          <div>
-            <p className="eyebrow">
-              <span className="eyebrow-rule" />
-              Nos produits signatures · 05 créations phares
-            </p>
-            <h2 id="products-heading" className="sig-title">
-              L’excellence incarnée en <em>cinq signatures.</em>
+      <div className="shell">
+        <div className="sig-gallery-header">
+          <div className="sig-gallery-heading">
+            <span className="eyebrow">Nos signatures</span>
+            <h2 id="produits-heading" className="display-section sig-gallery-title">
+              Cinq créations phares.
             </h2>
           </div>
 
-          <div className="sig-nav-controls" aria-label="Navigation des produits signatures">
-            <span className="sig-counter">
-              <strong>{active.index}</strong> / 0{SIGNATURE_PRODUCTS.length}
-            </span>
-            <button
-              type="button"
-              className="sig-nav-btn"
-              onClick={() => stepProduct(-1)}
-              aria-label="Produit signature précédent"
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              className="sig-nav-btn"
-              onClick={() => stepProduct(1)}
-              aria-label="Produit signature suivant"
-            >
-              →
-            </button>
-          </div>
-        </div>
+          <div className="sig-gallery-controls">
+            <div className="sig-gallery-progress" aria-hidden="true">
+              <span
+                className="sig-gallery-progress-bar"
+                style={{ width: `${Math.max(18, 18 + progress * 82)}%` }}
+              />
+            </div>
 
-        <div className="sig-grid">
-          {/* Left: Interactive 3D-Tilt Exhibition Stage */}
-          <div className="sig-stage-col">
-            <div
-              ref={stageRef}
-              className={`sig-stage-frame ${tilt.active ? 'is-tilting' : ''}`}
-              onPointerMove={handleStageMove}
-              onPointerLeave={handleStageLeave}
-              style={
-                {
-                  transform: `perspective(1100px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                  '--mx': `${tilt.mx}%`,
-                  '--my': `${tilt.my}%`,
-                } as React.CSSProperties
-              }
-            >
-              {SIGNATURE_PRODUCTS.map((prod, idx) => {
-                const isCurrent = idx === activeIdx;
-                return (
-                  <div
-                    key={prod.id}
-                    className={`sig-stage-slide ${isCurrent ? 'is-active' : ''}`}
-                    aria-hidden={!isCurrent}
-                  >
-                    {prod.video ? (
-                      <video
-                        src={prod.video}
-                        poster={prod.image}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        className="sig-stage-media"
-                      />
-                    ) : (
-                      <img
-                        src={prod.image}
-                        alt={prod.imageAlt}
-                        className="sig-stage-media"
-                        style={
-                          prod.imagePosition ? { objectPosition: prod.imagePosition } : undefined
-                        }
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    )}
-                  </div>
-                );
-              })}
-
-              {/* Specular Glass Glare following cursor */}
-              <div className="sig-stage-glare" aria-hidden="true" />
-              <div className="sig-stage-vignette" aria-hidden="true" />
-
-              {/* Floating Top Metadata Pill */}
-              <div className="sig-stage-top">
-                <span className="sig-stage-pill">
-                  <span className="sig-stage-dot" aria-hidden="true" />
-                  {active.division}
-                </span>
-                <span className="sig-stage-num" aria-hidden="true">
-                  {active.index}
-                </span>
-              </div>
-
-              {/* Floating Bottom Tagline + Quick Action */}
-              <div className="sig-stage-bottom">
-                <p className="sig-stage-tagline">{active.tagline}</p>
-                <div className="sig-stage-chips">
-                  {active.highlights.map((chip) => (
-                    <span key={chip} className="sig-stage-chip">
-                      {chip}
-                    </span>
-                  ))}
-                </div>
-              </div>
+            <div className="sig-gallery-arrows">
+              <button
+                type="button"
+                className="sig-gallery-arrow"
+                onClick={() => stepBy(-1)}
+                disabled={!canPrev}
+                aria-label="Création précédente"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                className="sig-gallery-arrow"
+                onClick={() => stepBy(1)}
+                disabled={!canNext}
+                aria-label="Création suivante"
+              >
+                →
+              </button>
             </div>
           </div>
+        </div>
+      </div>
 
-          {/* Right: Interactive Architectural Product Rail */}
-          <div className="sig-rail" role="tablist" aria-label="Nos cinq produits signatures">
-            {SIGNATURE_PRODUCTS.map((prod, idx) => {
-              const isActive = idx === activeIdx;
-              return (
-                <div
-                  key={prod.id}
-                  className={`sig-item ${isActive ? 'is-active' : ''}`}
-                  onMouseEnter={() => setActiveIdx(idx)}
-                >
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    className="sig-item-trigger"
-                    onClick={() => setActiveIdx(idx)}
-                  >
-                    <span className="sig-item-num">{prod.index}</span>
-                    <span className="sig-item-name">{prod.name}</span>
-                    <span className="sig-item-indicator" aria-hidden="true">
-                      {isActive ? '—' : '+'}
-                    </span>
-                  </button>
+      {/* Full-bleed horizontal editorial lookbook rail */}
+      <div
+        ref={railRef}
+        className={`sig-gallery-rail${isDragging ? ' is-dragging' : ''}`}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endDrag}
+        onPointerLeave={endDrag}
+        onPointerCancel={endDrag}
+        role="region"
+        aria-label="Galerie des créations phares Ophtalmic"
+      >
+        <div className="sig-gallery-track">
+          {SIGNATURE_PIECES.map((piece) => (
+            <a
+              key={piece.id}
+              href={piece.href}
+              className="sig-card"
+              onClick={(e) => handleCardClick(e, piece.href)}
+              draggable={false}
+            >
+              <div className="sig-card-frame">
+                {piece.video ? (
+                  <video
+                    className="sig-card-media"
+                    src={piece.video}
+                    poster={piece.image}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={piece.imageAlt}
+                  />
+                ) : (
+                  <img
+                    className="sig-card-media"
+                    src={piece.image}
+                    alt={piece.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    style={
+                      piece.imagePosition
+                        ? { objectPosition: piece.imagePosition }
+                        : undefined
+                    }
+                  />
+                )}
+              </div>
 
-                  <div className="sig-item-body">
-                    <div className="sig-item-inner">
-                      <p className="sig-item-desc">{prod.description}</p>
-                      <a
-                        href={prod.href}
-                        className="sig-item-cta"
-                        onClick={(e) => {
-                          if (prod.href.startsWith('/') && onNavigateTo) {
-                            e.preventDefault();
-                            onNavigateTo(prod.href);
-                          }
-                        }}
-                      >
-                        <span>Découvrir {prod.name}</span>
-                        <span className="sig-item-arrow" aria-hidden="true">
-                          →
-                        </span>
-                      </a>
-                    </div>
-                  </div>
+              <div className="sig-card-meta">
+                <div className="sig-card-eyebrow">
+                  <span className="sig-card-index">{piece.index}</span>
+                  <span className="sig-card-category">{piece.category}</span>
                 </div>
-              );
-            })}
-          </div>
+
+                <div className="sig-card-title-row">
+                  <h3 className="sig-card-title">{piece.name}</h3>
+                  <span className="sig-card-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </div>
+
+                <p className="sig-card-caption">{piece.caption}</p>
+              </div>
+            </a>
+          ))}
         </div>
       </div>
     </section>
