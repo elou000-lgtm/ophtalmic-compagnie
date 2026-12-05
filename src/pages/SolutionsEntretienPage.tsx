@@ -147,7 +147,7 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
       <header className="section-dark sol-hero" data-header-theme="dark">
         <div className="sol-hero-media" aria-hidden="true">
           <video
-            src="/videos/solutions-hero-bottles.mp4?v=3"
+            src="/videos/solutions-hero-bottles.mp4?v=4"
             autoPlay
             muted
             loop
