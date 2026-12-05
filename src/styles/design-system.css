@@ -15920,3 +15920,17 @@ img {
     aspect-ratio: 16 / 10;
   }
 }
+
+
+/* ── ENLARGED EXPERTISE SECTION EYEBROW ───────────────────────────────────── */
+.sunlit-header .eyebrow {
+  font-size: clamp(0.84rem, 1.1vw, 1.02rem);
+  letter-spacing: 0.24em;
+  font-weight: 500;
+  color: rgba(8, 8, 8, 0.72);
+  gap: 1.15rem;
+}
+
+.sunlit-header .eyebrow-rule {
+  width: clamp(36px, 4vw, 56px);
+}
