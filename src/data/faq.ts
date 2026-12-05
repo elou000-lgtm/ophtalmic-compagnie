@@ -26,26 +26,14 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-01",
     "index": "01",
     "category": "Verres & Solaire",
-    "question": "",
-    "answers": [
-      "Tous",
-      "Verres et montures",
-      "Lentilles de contact",
-      "Compléments alimentaires"
-    ]
-  },
-  {
-    "id": "faq-02",
-    "index": "02",
-    "category": "Verres & Solaire",
     "question": "Peut-on conduire avec des verres Drivewear la nuit?",
     "answers": [
       "Les verres DriveWear ont une couleur jaune-vert teintée de catégorie 2. Il s'agit clairement d'un équipement solaire. La teinte des verres DriveWear est adaptée à un faible niveau d'ensoleillement mais il est strictement interdit de la nuit conduire avec. Seuls les verres légèrement teintés de catégorie 0 et laissant passer au moins 75% de la lumière sont autorisés."
     ]
   },
   {
-    "id": "faq-03",
-    "index": "03",
+    "id": "faq-02",
+    "index": "02",
     "category": "Verres & Solaire",
     "question": "Quels verres choisir pour être bien protégé du soleil?",
     "answers": [
@@ -55,8 +43,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-04",
-    "index": "04",
+    "id": "faq-03",
+    "index": "03",
     "category": "Verres & Solaire",
     "question": "Qu'est-ce qu'un verre de catégorie 3?",
     "answers": [
@@ -68,8 +56,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-05",
-    "index": "05",
+    "id": "faq-04",
+    "index": "04",
     "category": "Verres & Solaire",
     "question": "Les verres à teinte variable foncent-il à l'intérieur de la voiture?",
     "answers": [
@@ -77,8 +65,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-06",
-    "index": "06",
+    "id": "faq-05",
+    "index": "05",
     "category": "Verres & Solaire",
     "question": "Qu'est-ce qu'un verre organique?",
     "answers": [
@@ -87,8 +75,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-07",
-    "index": "07",
+    "id": "faq-06",
+    "index": "06",
     "category": "Verres & Solaire",
     "question": "Les verres Drivewear protègent-ils des UV?",
     "answers": [
@@ -96,8 +84,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-08",
-    "index": "08",
+    "id": "faq-07",
+    "index": "07",
     "category": "Verres & Solaire",
     "question": "Les verres Drivewear sont-ils des verres polarisés ou des verres transitions ?",
     "answers": [
@@ -105,8 +93,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-09",
-    "index": "09",
+    "id": "faq-08",
+    "index": "08",
     "category": "Verres & Solaire",
     "question": "Quelle est la catégorie de teinte des verres Drivewear?",
     "answers": [
@@ -114,8 +102,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-10",
-    "index": "10",
+    "id": "faq-09",
+    "index": "09",
     "category": "Verres & Solaire",
     "question": "Quelle est la catégorie de teinte des verres polarisants?",
     "answers": [
@@ -123,8 +111,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-11",
-    "index": "11",
+    "id": "faq-10",
+    "index": "10",
     "category": "Verres & Solaire",
     "question": "Qu'est-ce que le surfaçage point par point ?",
     "answers": [
@@ -133,8 +121,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-12",
-    "index": "12",
+    "id": "faq-11",
+    "index": "11",
     "category": "Verres & Solaire",
     "question": "Qu'est-ce qu'un verre progressif?",
     "answers": [
@@ -144,8 +132,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-13",
-    "index": "13",
+    "id": "faq-12",
+    "index": "12",
     "category": "Verres & Solaire",
     "question": "Qu'est-ce qu'un verre unifocal ou simple foyer?",
     "answers": [
@@ -153,8 +141,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-14",
-    "index": "14",
+    "id": "faq-13",
+    "index": "13",
     "category": "Verres & Solaire",
     "question": "Qu'est-ce qu'un verre mi-distance?",
     "answers": [
@@ -162,8 +150,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-15",
-    "index": "15",
+    "id": "faq-14",
+    "index": "14",
     "category": "Lentilles & Vision",
     "question": "Qu'est-ce qu'un verre photochromique ou à teinte variable?",
     "answers": [
@@ -171,8 +159,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-16",
-    "index": "16",
+    "id": "faq-15",
+    "index": "15",
     "category": "Lentilles & Vision",
     "question": "Qu'est-ce qu'une lentille de contact ?",
     "answers": [
@@ -180,8 +168,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-17",
-    "index": "17",
+    "id": "faq-16",
+    "index": "16",
     "category": "Lentilles & Vision",
     "question": "Qu’est-ce qu’une lentille de contact souple?",
     "answers": [
@@ -189,8 +177,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-18",
-    "index": "18",
+    "id": "faq-17",
+    "index": "17",
     "category": "Lentilles & Vision",
     "question": "Qu’est-ce qu’une lentille de contact rigide ?",
     "answers": [
@@ -198,8 +186,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-19",
-    "index": "19",
+    "id": "faq-18",
+    "index": "18",
     "category": "Lentilles & Vision",
     "question": "Qu'est ce qu'une lentille de contact en Silicone-Hydrogel?",
     "answers": [
@@ -207,8 +195,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-20",
-    "index": "20",
+    "id": "faq-19",
+    "index": "19",
     "category": "Lentilles & Vision",
     "question": "Qu’est-ce qu’une lentille sphérique ?",
     "answers": [
@@ -216,8 +204,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-21",
-    "index": "21",
+    "id": "faq-20",
+    "index": "20",
     "category": "Lentilles & Vision",
     "question": "Qu’est-ce qu’une lentille torique ?",
     "answers": [
@@ -225,8 +213,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-22",
-    "index": "22",
+    "id": "faq-21",
+    "index": "21",
     "category": "Lentilles & Vision",
     "question": "Qu’est-ce qu’une lentille progressive?",
     "answers": [
@@ -234,8 +222,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-23",
-    "index": "23",
+    "id": "faq-22",
+    "index": "22",
     "category": "Lentilles & Vision",
     "question": "Qu'est-ce que la myopie?",
     "answers": [
@@ -244,8 +232,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-24",
-    "index": "24",
+    "id": "faq-23",
+    "index": "23",
     "category": "Lentilles & Vision",
     "question": "Qu'est-ce que l'hypermétropie?",
     "answers": [
@@ -254,8 +242,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-25",
-    "index": "25",
+    "id": "faq-24",
+    "index": "24",
     "category": "Lentilles & Vision",
     "question": "Qu'est-ce que la presbytie?",
     "answers": [
@@ -263,8 +251,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-26",
-    "index": "26",
+    "id": "faq-25",
+    "index": "25",
     "category": "Port & Entretien",
     "question": "Qu'est-ce que l'astigmatisme?",
     "answers": [
@@ -272,8 +260,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-27",
-    "index": "27",
+    "id": "faq-26",
+    "index": "26",
     "category": "Port & Entretien",
     "question": "Quel est le renouvellement adapté à mon cas?",
     "answers": [
@@ -281,8 +269,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-28",
-    "index": "28",
+    "id": "faq-27",
+    "index": "27",
     "category": "Port & Entretien",
     "question": "Puis-je porter des lentilles au-dela de la date limite de péremption?",
     "answers": [
@@ -290,8 +278,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-29",
-    "index": "29",
+    "id": "faq-28",
+    "index": "28",
     "category": "Port & Entretien",
     "question": "Le port de lentilles dispense t'il totalement du port de lunettes ?",
     "answers": [
@@ -299,8 +287,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-30",
-    "index": "30",
+    "id": "faq-29",
+    "index": "29",
     "category": "Port & Entretien",
     "question": "Les lentilles de contact protègent-elles des filtres UV?",
     "answers": [
@@ -308,8 +296,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-31",
-    "index": "31",
+    "id": "faq-30",
+    "index": "30",
     "category": "Port & Entretien",
     "question": "Est-il possible de me baigner avec mes lentilles ?",
     "answers": [
@@ -319,8 +307,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-32",
-    "index": "32",
+    "id": "faq-31",
+    "index": "31",
     "category": "Port & Entretien",
     "question": "La pratique d’un sport est-elle compatible aux lentilles ?",
     "answers": [
@@ -328,8 +316,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-33",
-    "index": "33",
+    "id": "faq-32",
+    "index": "32",
     "category": "Port & Entretien",
     "question": "Dois-je enlever mes lentilles de contact pour prendre une douche ?",
     "answers": [
@@ -337,8 +325,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-34",
-    "index": "34",
+    "id": "faq-33",
+    "index": "33",
     "category": "Port & Entretien",
     "question": "Puis-je me maquiller avec mes lentilles de contact?",
     "answers": [
@@ -346,8 +334,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-35",
-    "index": "35",
+    "id": "faq-34",
+    "index": "34",
     "category": "Port & Entretien",
     "question": "Quels sont les précautions à prendre ?",
     "answers": [
@@ -355,8 +343,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-36",
-    "index": "36",
+    "id": "faq-35",
+    "index": "35",
     "category": "Port & Entretien",
     "question": "Pourquoi entretenir ses lentilles ?",
     "answers": [
@@ -364,8 +352,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-37",
-    "index": "37",
+    "id": "faq-36",
+    "index": "36",
     "category": "Port & Entretien",
     "question": "Comment entretenir ses lentilles ?",
     "answers": [
@@ -373,8 +361,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-38",
-    "index": "38",
+    "id": "faq-37",
+    "index": "37",
     "category": "Port & Entretien",
     "question": "Quelle solution d’entretien choisir ?",
     "answers": [
@@ -382,8 +370,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-39",
-    "index": "39",
+    "id": "faq-38",
+    "index": "38",
     "category": "Santé Oculaire",
     "question": "Quelles sont les précautions à prendre ?",
     "answers": [
@@ -391,8 +379,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-40",
-    "index": "40",
+    "id": "faq-39",
+    "index": "39",
     "category": "Santé Oculaire",
     "question": "Qu'est-ce que le vieillissement oculaire ?",
     "answers": [
@@ -400,8 +388,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-41",
-    "index": "41",
+    "id": "faq-40",
+    "index": "40",
     "category": "Santé Oculaire",
     "question": "Comment savoir si je suis atteint d'une pathologie oculaire ?",
     "answers": [
@@ -410,8 +398,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-42",
-    "index": "42",
+    "id": "faq-41",
+    "index": "41",
     "category": "Santé Oculaire",
     "question": "Existe-t-il des contre indications ou des interactions particulières à prendre ?",
     "answers": [
@@ -421,8 +409,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   },
   {
-    "id": "faq-43",
-    "index": "43",
+    "id": "faq-42",
+    "index": "42",
     "category": "Santé Oculaire",
     "question": "Qu'est-ce qu'un complément alimentaire ?",
     "answers": [
