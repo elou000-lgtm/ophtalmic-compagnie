@@ -195,7 +195,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         label: 'Actualités & Presse',
         href: '/actualites',
         description: 'Lancements produits, SILMO Paris, Congrès SFO',
-        previewImage: '/images/master/montures-act2.webp',
+        previewImage: '/images/mega/mega-actualites.webp',
         previewCaption: 'Actualités, lancements produits & salons internationaux',
       },
       {
@@ -239,10 +239,10 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     description:
       'Conception et surfaçage Freeform de verres ophtalmiques et solaires au sein de notre laboratoire français de Villepinte, complétés par l’univers montures Ophtalmic Eyewear.',
     href: '/verres-et-montures',
-    image: '/images/master/visual-06-eyewear.webp',
-    specimenImage: '/images/master/visual-06-eyewear.webp',
+    image: '/images/verres/filtres-solaires-editorial.webp',
+    specimenImage: '/images/verres/filtres-solaires-editorial.webp',
     specimenPosition: '50% 24%',
-    imageAlt: 'Portrait éditorial monochrome portant une fine monture optique',
+    imageAlt: 'Portrait éditorial ensoleillé portant une monture Ophtalmic Vision',
     layout: 'portrait-right',
   },
   {
@@ -267,10 +267,10 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     description:
       'Une approche globale de la santé visuelle associant solutions d’entretien haute tolérance, gouttes lubrifiantes sans conservateur et micronutrition oculaire.',
     href: '/sante',
-    image: '/images/master/visual-section-eye.webp',
-    specimenImage: '/images/master/visual-section-eye.webp',
-    specimenPosition: '50% 48%',
-    imageAlt: 'Macrophotographie monochrome d’un regard aux reflets cristallins',
+    image: '/images/sante/sante-botanical-editorial.webp',
+    specimenImage: '/images/sante/sante-botanical-editorial.webp',
+    specimenPosition: '54% 56%',
+    imageAlt: 'Soin oculaire botanique, pipette en verre et gouttes dorées sur travertin',
     layout: 'split-balanced',
   },
   {
@@ -281,10 +281,10 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     description:
       'Équipements de diagnostic ophtalmologique, topographie, réfraction automatisée et mobilier connecté Ophtalbox dédiés aux cabinets médicaux et opticiens experts.',
     href: '/instruments',
-    image: '/images/mega/mega-ois.webp?v=2',
-    specimenImage: '/images/mega/mega-ois.webp?v=2',
-    specimenPosition: '64% 52%',
-    imageAlt: 'Réfracteur numérique et instrumentation ophtalmologique professionnelle OIS',
+    image: '/images/specimens/specimen-05-ois.webp',
+    specimenImage: '/images/specimens/specimen-05-ois.webp',
+    specimenPosition: '50% 42%',
+    imageAlt: 'Instrument de mesure et diagnostic ophtalmologique haute précision OIS',
     layout: 'cinematic-full',
   },
 ];
@@ -371,8 +371,8 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       'Unités de consultation, instruments d’examen et de mesure oculaire de haute précision, ainsi que le meuble connecté de lentilles d’essai Ophtalbox pour les cabinets médicaux.',
     highlights: ['Unités de réfraction OIS', 'Diagnostic & imagerie', 'Meuble connecté Ophtalbox'],
     href: '/instruments',
-    image: '/images/ois/ois-support.jpg',
-    imageAlt: 'Scanner OCT et accompagnement technique Ophtalmic Intelligence System',
+    image: '/images/ois/ois-support-bw.webp',
+    imageAlt: 'Scanner OCT et accompagnement technique Ophtalmic Intelligence System en monochrome',
   },
 ];
 
