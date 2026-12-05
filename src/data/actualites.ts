@@ -89,7 +89,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       "Pour en savoir plus, consultez la brochure complète et demandez les boites d'essai Ophtalmic Sweet 1 Day sphériques ou progressives via nos portails de commande réservés aux professionnels de la vue.",
       "Les lentilles de la gamme Ophtalmic Sweet 1 day sont des dispositifs médicaux de Classe IIa – Fabricant : Interojo. Ces dispositifs médicaux sont des produits de santé réglementés, qui portent le marquage CE 1639. Ces lentilles compensent certaines amétropies. Lire attentivement les mentions figurant sur l’étiquetage pour recommander à vos porteurs une utilisation correcte et leur confirmer la durée de port et de renouvellement. Ces dispositifs médicaux ne sont pas pris en charge par l’Assurance Maladie, excepté dans les indications suivantes : kératocône, astigmatisme irrégulier, myopie égale ou supérieure à 8 dioptries, strabisme accommodatif, aphakie, anisométropie égale ou supérieure à 3 dioptries non corrigeable par des lunettes"
     ],
-    "image": "/images/actualites/sweet-athletes.webp",
+    "image": "/images/actualites/sweet-athletes.webp?v=2",
     "imagePosition": "50% 50%",
     "imageAlt": "Marius Domon et Valentin Belaud — Lentilles Ophtalmic Sweet 1 Day & Sport"
   },
