@@ -592,9 +592,9 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
         scrollTrigger: {
           trigger: wrap,
           start: 'top top',
-          end: () => `+=${Math.max(getDistance() * 0.92, window.innerHeight * 5)}`,
+          end: () => `+=${Math.max(getDistance() * 0.36, window.innerHeight * 3.2)}`,
           pin: stage,
-          scrub: 0.75,
+          scrub: 0.4,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
