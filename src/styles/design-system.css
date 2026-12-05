@@ -6990,10 +6990,32 @@ img {
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
-  padding-right: 0.25rem;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 0.55rem;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  scrollbar-color: rgba(232, 193, 122, 0.42) rgba(255, 255, 255, 0.05);
+}
+
+.hist-vcard-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.hist-vcard-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+}
+
+.hist-vcard-body::-webkit-scrollbar-thumb {
+  background: rgba(232, 193, 122, 0.45);
+  border-radius: 999px;
+}
+
+.hist-vcard-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 193, 122, 0.75);
 }
 
 .hist-vcard-body p {

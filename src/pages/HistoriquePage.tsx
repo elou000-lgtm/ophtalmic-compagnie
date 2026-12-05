@@ -798,7 +798,21 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
 
                     <h3 className="hist-vcard-title">{ms.title}</h3>
 
-                    <div className="hist-vcard-body">
+                    <div
+                      className={`hist-vcard-body ${isExpanded ? 'is-expanded' : ''}`}
+                      data-lenis-prevent={isFocused ? '' : undefined}
+                      onWheel={(e) => {
+                        const el = e.currentTarget;
+                        const canScroll = el.scrollHeight > el.clientHeight + 2;
+                        if (!canScroll) return;
+                        const atTop = el.scrollTop <= 0 && e.deltaY < 0;
+                        const atBottom =
+                          el.scrollTop + el.clientHeight >= el.scrollHeight - 1 && e.deltaY > 0;
+                        if (!atTop && !atBottom) {
+                          e.stopPropagation();
+                        }
+                      }}
+                    >
                       {visibleParagraphs.map((p, pIdx) => (
                         <p key={pIdx}>{p}</p>
                       ))}
