@@ -88,7 +88,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
     }
     gsap.to(el, {
       opacity: 0,
-      duration: 0.75,
+      duration: 0.55,
       ease: 'power2.inOut',
       onComplete: () => {
         document.body.style.overflow = '';
@@ -104,12 +104,13 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
 
     const video = introVideoRef.current;
     if (video) {
+      video.playbackRate = 2.0;
       void video.play().catch(() => {
         dismissMapIntro();
       });
     }
 
-    const fallbackTimer = window.setTimeout(dismissMapIntro, 5500);
+    const fallbackTimer = window.setTimeout(dismissMapIntro, 3500);
     return () => {
       window.clearTimeout(fallbackTimer);
       document.body.style.overflow = prevOverflow;
@@ -387,6 +388,12 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
             muted
             playsInline
             preload="auto"
+            onLoadedMetadata={(e) => {
+              e.currentTarget.playbackRate = 2.0;
+            }}
+            onPlay={(e) => {
+              e.currentTarget.playbackRate = 2.0;
+            }}
             onEnded={dismissMapIntro}
             onError={dismissMapIntro}
           />
