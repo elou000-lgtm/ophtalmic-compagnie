@@ -327,13 +327,6 @@ export const VERRE_FAMILIES: VerreFamily[] = [
         "subtitle": "Un éventail de colorations pour toutes vos envies",
         "category": "Filtres",
         "image": "/images/verres/colorations.webp"
-      },
-      {
-        "id": "filtre-uv",
-        "name": "Filtre UV",
-        "subtitle": "La protection des UV à 100%",
-        "category": "Filtres",
-        "image": "/images/verres/filtre-uv.webp"
       }
     ]
   },
