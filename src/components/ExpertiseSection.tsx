@@ -21,6 +21,7 @@ interface GallerySpecimen {
   position?: string;
   imageAlt: string;
   auraRgb: string;
+  auraRgb2: string;
 }
 
 interface GalleryChapter {
@@ -31,11 +32,11 @@ interface GalleryChapter {
   items: GallerySpecimen[];
 }
 
-const CHAPTER_1_AURAS: Record<string, string> = {
-  vision: '214, 168, 92',
-  contactologie: '53, 152, 219',
-  sante: '45, 157, 111',
-  ois: '91, 111, 230',
+const CHAPTER_1_AURAS: Record<string, [string, string]> = {
+  vision: ['240, 196, 122', '61, 148, 235'],
+  contactologie: ['61, 148, 235', '126, 202, 255'],
+  sante: ['168, 92, 199', '240, 196, 122'],
+  ois: ['76, 112, 228', '168, 92, 199'],
 };
 
 const GALLERY_CHAPTERS: GalleryChapter[] = [
@@ -44,22 +45,26 @@ const GALLERY_CHAPTERS: GalleryChapter[] = [
     eyebrow: 'Nos métiers · Quatre pôles d’expertise',
     chapterLabel: 'Chapitre I · Nos métiers',
     prefix: 'Ophtalmic',
-    items: EXPERTISE_AREAS.map((area) => ({
-      id: area.id,
-      index: area.index,
-      title: area.title,
-      shortLabel:
-        area.id === 'ois'
-          ? 'Instruments & unités d’examen'
-          : area.title.replace(/^Ophtalmic\s+/i, ''),
-      subtitle: area.subtitle,
-      description: area.description,
-      href: area.href,
-      image: area.specimenImage ?? area.image,
-      position: area.specimenPosition,
-      imageAlt: area.imageAlt,
-      auraRgb: CHAPTER_1_AURAS[area.id] ?? '61, 148, 235',
-    })),
+    items: EXPERTISE_AREAS.map((area) => {
+      const [auraRgb, auraRgb2] = CHAPTER_1_AURAS[area.id] ?? ['61, 148, 235', '168, 92, 199'];
+      return {
+        id: area.id,
+        index: area.index,
+        title: area.title,
+        shortLabel:
+          area.id === 'ois'
+            ? 'Instruments & unités d’examen'
+            : area.title.replace(/^Ophtalmic\s+/i, ''),
+        subtitle: area.subtitle,
+        description: area.description,
+        href: area.href,
+        image: area.specimenImage ?? area.image,
+        position: area.specimenPosition,
+        imageAlt: area.imageAlt,
+        auraRgb,
+        auraRgb2,
+      };
+    }),
   },
   {
     roman: 'II',
@@ -80,6 +85,7 @@ const GALLERY_CHAPTERS: GalleryChapter[] = [
         position: '50% 45%',
         imageAlt: 'Casque de mesure oculaire dynamique Ophtalmic Vision Dynami OSM',
         auraRgb: '61, 148, 235',
+        auraRgb2: '168, 92, 199',
       },
       {
         id: 'sig-sweet',
@@ -93,7 +99,8 @@ const GALLERY_CHAPTERS: GalleryChapter[] = [
         image: '/images/lentilles/ophtalmic-sweet-editorial.webp',
         position: '50% 30%',
         imageAlt: 'Univers éditorial Ophtalmic Sweet 1 Day',
-        auraRgb: '44, 168, 200',
+        auraRgb: '82, 170, 240',
+        auraRgb2: '240, 196, 122',
       },
       {
         id: 'sig-myorelax',
@@ -107,7 +114,8 @@ const GALLERY_CHAPTERS: GalleryChapter[] = [
         image: '/images/lentilles/myorelax-enfant.webp',
         position: '50% 24%',
         imageAlt: 'Portrait éditorial enfant Ophtalmic MyoRelax',
-        auraRgb: '155, 89, 182',
+        auraRgb: '168, 92, 199',
+        auraRgb2: '84, 138, 234',
       },
       {
         id: 'sig-eyewear',
@@ -121,7 +129,8 @@ const GALLERY_CHAPTERS: GalleryChapter[] = [
         image: '/images/verres/filtres-solaires-editorial.webp',
         position: '50% 24%',
         imageAlt: 'Univers montures couture Ophtalmic Eyewear',
-        auraRgb: '201, 138, 60',
+        auraRgb: '240, 196, 122',
+        auraRgb2: '168, 92, 199',
       },
     ],
   },
@@ -335,7 +344,12 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
                 role="tab"
                 aria-selected={isSelected}
                 className={`specimen-orb-btn ${sizeClass} ${isSelected ? 'is-active' : ''}`}
-                style={{ '--specimen-aura': item.auraRgb } as React.CSSProperties}
+                style={
+                  {
+                    '--specimen-aura': item.auraRgb,
+                    '--specimen-aura-2': item.auraRgb2,
+                  } as React.CSSProperties
+                }
                 onMouseEnter={() => setActiveIdx(idx)}
                 onClick={() => {
                   if (isSelected) {
