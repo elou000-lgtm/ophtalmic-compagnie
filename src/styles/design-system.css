@@ -16402,6 +16402,7 @@ img {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  pointer-events: auto;
 }
 
 .opt-map-preloader-video {
@@ -16409,4 +16410,52 @@ img {
   height: 100%;
   object-fit: cover;
   display: block;
+  will-change: transform, opacity, filter;
+}
+
+.opt-cloud-veil {
+  position: absolute;
+  inset: -15%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.opt-cloud-bank {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.opt-cloud-bank--mist {
+  background: radial-gradient(
+    ellipse 75% 70% at 50% 50%,
+    rgba(247, 247, 245, 0.96) 0%,
+    rgba(232, 238, 245, 0.88) 42%,
+    rgba(210, 222, 236, 0.55) 72%,
+    transparent 100%
+  );
+  filter: blur(28px);
+}
+
+.opt-cloud-bank--left {
+  background:
+    radial-gradient(ellipse 46% 52% at 28% 46%, rgba(255, 255, 255, 0.95) 0%, rgba(235, 240, 247, 0.72) 48%, transparent 78%),
+    radial-gradient(ellipse 38% 44% at 18% 66%, rgba(242, 245, 250, 0.9) 0%, transparent 74%);
+  filter: blur(34px);
+}
+
+.opt-cloud-bank--right {
+  background:
+    radial-gradient(ellipse 46% 52% at 72% 52%, rgba(255, 255, 255, 0.95) 0%, rgba(235, 240, 247, 0.72) 48%, transparent 78%),
+    radial-gradient(ellipse 38% 44% at 82% 34%, rgba(242, 245, 250, 0.9) 0%, transparent 74%);
+  filter: blur(34px);
+}
+
+.opt-cloud-bank--center {
+  background:
+    radial-gradient(ellipse 42% 38% at 50% 50%, rgba(255, 255, 255, 0.98) 0%, rgba(244, 246, 250, 0.85) 45%, transparent 78%),
+    radial-gradient(ellipse 28% 26% at 44% 42%, rgba(255, 255, 255, 0.9) 0%, transparent 72%),
+    radial-gradient(ellipse 30% 26% at 58% 58%, rgba(247, 247, 245, 0.88) 0%, transparent 74%);
+  filter: blur(22px);
 }

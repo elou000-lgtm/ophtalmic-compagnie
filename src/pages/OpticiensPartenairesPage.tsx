@@ -75,26 +75,155 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
 
   const introOverlayRef = useRef<HTMLDivElement>(null);
   const introVideoRef = useRef<HTMLVideoElement>(null);
+  const introCloudRef = useRef<HTMLDivElement>(null);
   const introExitingRef = useRef(false);
 
   const dismissMapIntro = useCallback(() => {
     if (introExitingRef.current) return;
     introExitingRef.current = true;
-    const el = introOverlayRef.current;
-    if (!el) {
+
+    const overlay = introOverlayRef.current;
+    const video = introVideoRef.current;
+    const cloud = introCloudRef.current;
+
+    if (!overlay || !cloud) {
       document.body.style.overflow = '';
       setShowMapIntro(false);
       return;
     }
-    gsap.to(el, {
-      opacity: 0,
-      duration: 0.55,
-      ease: 'power2.inOut',
+
+    const leftCloud = cloud.querySelector<HTMLElement>('.opt-cloud-bank--left');
+    const rightCloud = cloud.querySelector<HTMLElement>('.opt-cloud-bank--right');
+    const centerCloud = cloud.querySelector<HTMLElement>('.opt-cloud-bank--center');
+    const mistLayer = cloud.querySelector<HTMLElement>('.opt-cloud-bank--mist');
+
+    const tl = gsap.timeline({
       onComplete: () => {
         document.body.style.overflow = '';
         setShowMapIntro(false);
       },
     });
+
+    // Phase 1: Dive into atmospheric clouds as the Earth zoom peaks
+    if (video) {
+      tl.to(
+        video,
+        {
+          scale: 1.18,
+          filter: 'blur(8px)',
+          duration: 0.45,
+          ease: 'power2.in',
+        },
+        0
+      );
+    }
+
+    tl.to(
+      cloud,
+      {
+        opacity: 1,
+        duration: 0.32,
+        ease: 'power2.out',
+      },
+      0
+    );
+
+    if (centerCloud) {
+      tl.fromTo(
+        centerCloud,
+        { scale: 0.65, opacity: 0.25 },
+        { scale: 1.25, opacity: 0.96, duration: 0.34, ease: 'power2.out' },
+        0
+      );
+    }
+
+    if (mistLayer) {
+      tl.fromTo(
+        mistLayer,
+        { opacity: 0, scale: 0.85 },
+        { opacity: 0.9, scale: 1.15, duration: 0.34, ease: 'power2.out' },
+        0.04
+      );
+    }
+
+    // Phase 2: Fade out video behind clouds & part the cloud banks outward to reveal France
+    if (video) {
+      tl.to(
+        video,
+        {
+          opacity: 0,
+          duration: 0.24,
+          ease: 'power1.out',
+        },
+        0.3
+      );
+    }
+
+    tl.to(
+      overlay,
+      {
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        duration: 0.28,
+        ease: 'power1.out',
+      },
+      0.3
+    );
+
+    if (leftCloud) {
+      tl.to(
+        leftCloud,
+        {
+          xPercent: -52,
+          yPercent: -10,
+          scale: 1.95,
+          opacity: 0,
+          duration: 0.72,
+          ease: 'power3.out',
+        },
+        0.34
+      );
+    }
+
+    if (rightCloud) {
+      tl.to(
+        rightCloud,
+        {
+          xPercent: 52,
+          yPercent: 8,
+          scale: 1.95,
+          opacity: 0,
+          duration: 0.72,
+          ease: 'power3.out',
+        },
+        0.34
+      );
+    }
+
+    if (centerCloud) {
+      tl.to(
+        centerCloud,
+        {
+          scale: 2.45,
+          opacity: 0,
+          duration: 0.68,
+          ease: 'power2.out',
+        },
+        0.34
+      );
+    }
+
+    if (mistLayer) {
+      tl.to(
+        mistLayer,
+        {
+          scale: 2.1,
+          opacity: 0,
+          duration: 0.64,
+          ease: 'power2.out',
+        },
+        0.36
+      );
+    }
   }, []);
 
   useEffect(() => {
@@ -394,9 +523,21 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
             onPlay={(e) => {
               e.currentTarget.playbackRate = 2.0;
             }}
+            onTimeUpdate={(e) => {
+              const v = e.currentTarget;
+              if (v.duration && v.duration - v.currentTime <= 0.45) {
+                dismissMapIntro();
+              }
+            }}
             onEnded={dismissMapIntro}
             onError={dismissMapIntro}
           />
+          <div ref={introCloudRef} className="opt-cloud-veil" aria-hidden="true">
+            <div className="opt-cloud-bank opt-cloud-bank--mist" />
+            <div className="opt-cloud-bank opt-cloud-bank--left" />
+            <div className="opt-cloud-bank opt-cloud-bank--right" />
+            <div className="opt-cloud-bank opt-cloud-bank--center" />
+          </div>
         </div>
       )}
 
