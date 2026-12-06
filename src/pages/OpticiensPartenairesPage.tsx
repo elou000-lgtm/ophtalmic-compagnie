@@ -405,7 +405,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
         >
           <video
             ref={introVideoRef}
-            src="/videos/loadermap.mp4?v=2"
+            src="/videos/loadermap.mp4?v=3"
             className="opt-map-preloader-video"
             autoPlay
             muted

@@ -7357,7 +7357,8 @@ img {
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.srv-chapter-visual img {
+.srv-chapter-visual img,
+.srv-chapter-visual video {
   width: 100%;
   height: 100%;
   object-fit: cover;

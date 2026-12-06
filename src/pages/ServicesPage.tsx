@@ -447,11 +447,15 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
               </p>
 
               <div className="srv-chapter-visual">
-                <img
-                  src="/images/master/services-logistics.webp"
-                  alt="Chaîne automatisée de préparation et distribution Ophtalmic Services"
-                  loading="lazy"
-                  decoding="async"
+                <video
+                  src="/videos/distri.mp4"
+                  poster="/images/master/services-logistics.webp"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label="Chaîne automatisée de préparation et distribution Ophtalmic Services"
                 />
               </div>
             </div>
