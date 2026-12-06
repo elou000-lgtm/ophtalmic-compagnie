@@ -190,57 +190,59 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
           </nav>
 
           <div className="header-right-actions" onMouseEnter={() => openMenuTab(null)}>
-            <a
-              href="/opticiens-partenaires"
-              className={`header-locator-btn ${routeKey === '/opticiens-partenaires' ? 'is-active' : ''}`}
-              aria-label={t('Opticiens partenaires', 'Partner Opticians')}
-              data-tooltip={t('Opticiens partenaires', 'Partner Opticians')}
-              onClick={(e) => {
-                e.preventDefault();
-                handleInternalClick('/opticiens-partenaires');
-              }}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="17"
-                height="17"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.55"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
+            <div className="header-icon-group">
+              <a
+                href="/opticiens-partenaires"
+                className={`header-locator-btn ${routeKey === '/opticiens-partenaires' ? 'is-active' : ''}`}
+                aria-label={t('Opticiens partenaires', 'Partner Opticians')}
+                data-tooltip={t('Opticiens partenaires', 'Partner Opticians')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleInternalClick('/opticiens-partenaires');
+                }}
               >
-                <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z" />
-                <circle cx="12" cy="10" r="2.2" />
-              </svg>
-            </a>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.55"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+                  <circle cx="12" cy="10" r="2.2" />
+                </svg>
+              </a>
 
-            <a
-              href="/contact"
-              className={`header-locator-btn ${routeKey === '/contact' ? 'is-active' : ''}`}
-              aria-label={t('Contactez-nous', 'Contact us')}
-              data-tooltip={t('Contact', 'Contact')}
-              onClick={(e) => {
-                e.preventDefault();
-                handleInternalClick('/contact');
-              }}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="17"
-                height="17"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.55"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
+              <a
+                href="/contact"
+                className={`header-locator-btn ${routeKey === '/contact' ? 'is-active' : ''}`}
+                aria-label={t('Contactez-nous', 'Contact us')}
+                data-tooltip={t('Contact', 'Contact')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleInternalClick('/contact');
+                }}
               >
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="m3.5 7 8.5 6 8.5-6" />
-              </svg>
-            </a>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.55"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3.5 7 8.5 6 8.5-6" />
+                </svg>
+              </a>
+            </div>
 
             <div className="lang-switch" role="group" aria-label={t('Changer de langue', 'Change language')}>
               <button

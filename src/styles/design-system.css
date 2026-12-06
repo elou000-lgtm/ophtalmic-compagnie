@@ -8149,8 +8149,14 @@ img {
 .header-right-actions {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.95rem;
   flex-shrink: 0;
+}
+
+.header-icon-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
 }
 
 .lang-switch {
