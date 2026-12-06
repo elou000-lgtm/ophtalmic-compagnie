@@ -749,7 +749,6 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
               <div className="pres-signature-meta">
                 <strong>Charli Tamsot</strong>
                 <span>{t('Président Fondateur · Ophtalmic Compagnie', 'Founding Chairman · Ophtalmic Compagnie')}</span>
-                <span className="pres-signature-place">Villepinte · Paris Nord 2 · 2027</span>
               </div>
             </footer>
           </article>
