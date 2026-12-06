@@ -28,6 +28,7 @@ export interface LensFamily {
   description: string;
   accentTheme: 'dark' | 'light' | 'ivory';
   image: string;
+  video?: string;
   imagePosition?: string;
   products: LensProduct[];
 }
@@ -52,6 +53,7 @@ export const LENS_FAMILIES: LensFamily[] = [
       'La gamme phare alliant haute perméabilité à l’oxygène et déclinaisons sur-mesure RX pour couvrir des adaptations standard aux combinaisons astigmates-presbytes exigeantes.',
     accentTheme: 'dark',
     image: '/images/master/visual-07-contactology.webp',
+    video: '/videos/perfexion.mp4',
     imagePosition: '50% 52%',
     products: [
       {

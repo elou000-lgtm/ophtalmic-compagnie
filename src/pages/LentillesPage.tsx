@@ -112,15 +112,28 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
                 <p className="lens-family-desc">{fam.description}</p>
 
                 <div className="lens-family-visual">
-                  <img
-                    src={fam.image}
-                    alt={fam.name}
-                    style={
-                      fam.imagePosition ? { objectPosition: fam.imagePosition } : undefined
-                    }
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  {fam.video ? (
+                    <video
+                      src={fam.video}
+                      poster={fam.image}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      aria-label={fam.name}
+                    />
+                  ) : (
+                    <img
+                      src={fam.image}
+                      alt={fam.name}
+                      style={
+                        fam.imagePosition ? { objectPosition: fam.imagePosition } : undefined
+                      }
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
                 </div>
               </div>
 

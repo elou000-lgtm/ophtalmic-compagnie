@@ -5218,14 +5218,17 @@ img {
   border: 1px solid rgba(128, 128, 128, 0.16);
 }
 
-.lens-family-visual img {
+.lens-family-visual img,
+.lens-family-visual video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform 1.1s var(--ease-expo);
 }
 
-.lens-family-visual:hover img {
+.lens-family-visual:hover img,
+.lens-family-visual:hover video {
   transform: scale(1.05);
 }
 
