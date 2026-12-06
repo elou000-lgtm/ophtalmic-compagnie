@@ -16837,7 +16837,9 @@ img {
     gap: 0.85rem;
   }
 
-  .srv-metric-card {
+  .srv-metrics-grid .srv-metric-card,
+  .srv-metrics-grid .hist-figure-card--featured {
+    grid-column: auto !important;
     min-height: 160px;
   }
 
@@ -16909,13 +16911,15 @@ img {
     line-height: 1.66;
   }
 
-  /* Crisp 2-column Bento Metrics on mobile */
+  /* Crisp 2-column Bento Metrics on mobile (3 clean symmetrical rows of 2) */
   .srv-metrics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.7rem;
   }
 
-  .srv-metric-card {
+  .srv-metrics-grid .srv-metric-card,
+  .srv-metrics-grid .hist-figure-card--featured {
+    grid-column: auto !important;
     min-height: 132px;
     padding: 1.15rem 1rem !important;
   }
