@@ -174,7 +174,7 @@ export const LENS_FAMILIES_EN: LensFamily[] = [
       'Custom-made contactology solutions dedicated to myopia management, available in spherical and toric geometries to support long-term visual development.',
     accentTheme: 'dark',
     image: '/images/lentilles/myorelax-enfant.webp',
-    video: '/videos/myorelax.mp4',
+    video: '/videos/myorelax.mp4?v=2',
     imagePosition: '50% 30%',
     products: [
       {

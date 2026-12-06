@@ -238,7 +238,7 @@ export const LENS_FAMILIES: LensFamily[] = [
       'Solutions contactologiques sur-mesure dédiées à la freination de la myopie, disponibles en géométrie sphérique et torique pour accompagner durablement l’évolution visuelle.',
     accentTheme: 'dark',
     image: '/images/lentilles/myorelax-enfant.webp',
-    video: '/videos/myorelax.mp4',
+    video: '/videos/myorelax.mp4?v=2',
     imagePosition: '50% 30%',
     products: [
       {
