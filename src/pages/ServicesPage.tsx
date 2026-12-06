@@ -510,10 +510,9 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
             {orderToDeliverySteps.map((step) => (
               <article key={step.index} className="srv-step-card srv-reveal">
                 <div className="srv-step-top">
-                  <span className="srv-step-num">{step.index}</span>
+                  <h3 className="srv-step-title">{step.title}</h3>
                   <span className="srv-step-badge">{step.badge}</span>
                 </div>
-                <h3 className="srv-step-title">{step.title}</h3>
                 <p className="srv-step-desc">{step.description}</p>
               </article>
             ))}

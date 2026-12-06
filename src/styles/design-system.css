@@ -7394,9 +7394,9 @@ img {
 
 .srv-step-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .srv-step-num {
@@ -7407,6 +7407,7 @@ img {
 }
 
 .srv-step-badge {
+  flex-shrink: 0;
   font-size: 0.64rem;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -7414,14 +7415,15 @@ img {
   padding: 0.28rem 0.68rem;
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: rgba(255, 255, 255, 0.74);
+  margin-top: 0.2rem;
 }
 
 .srv-step-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+  font-size: clamp(1.65rem, 2.35vw, 2.15rem);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.16;
   color: var(--white);
 }
 
@@ -16977,7 +16979,11 @@ img {
     padding: 0.24rem 0.55rem;
   }
 
-  .srv-step-title,
+  .srv-step-title {
+    font-size: 1.5rem;
+    line-height: 1.18;
+  }
+
   .srv-exp-title {
     font-size: 1.32rem;
     line-height: 1.2;
