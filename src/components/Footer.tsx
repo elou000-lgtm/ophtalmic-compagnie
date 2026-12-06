@@ -225,9 +225,11 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="https://sfo-alc.fr/annuaire-des-ophtalmologistes-adaptateurs-de-lentilles-de-contact/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/annuaire-ophtalmologistes"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateTo('/annuaire-ophtalmologistes');
+                  }}
                 >
                   Annuaire Ophtalmologistes
                 </a>

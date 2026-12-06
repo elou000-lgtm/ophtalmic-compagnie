@@ -39,6 +39,7 @@ import { MotDuPresidentPage } from './pages/MotDuPresidentPage';
 import { OisPage } from './pages/OisPage';
 import { MediasVideosPage } from './pages/MediasVideosPage';
 import { OpticiensPartenairesPage } from './pages/OpticiensPartenairesPage';
+import { AnnuaireOphtalmologistesPage } from './pages/AnnuaireOphtalmologistesPage';
 import { getArticleBySlug } from './data/actualites';
 import { getLensById } from './data/lentilles';
 import { getVerreById } from './data/verres';
@@ -68,7 +69,8 @@ type AppRoute =
   | { page: 'president' }
   | { page: 'ois' }
   | { page: 'medias' }
-  | { page: 'partenaires' };
+  | { page: 'partenaires' }
+  | { page: 'annuaire' };
 
 function readRoute(): AppRoute {
   const p = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -91,6 +93,7 @@ function readRoute(): AppRoute {
   if (p === '/instruments') return { page: 'ois' };
   if (p === '/medias-et-videos') return { page: 'medias' };
   if (p === '/opticiens-partenaires') return { page: 'partenaires' };
+  if (p === '/annuaire-ophtalmologistes') return { page: 'annuaire' };
   if (p.startsWith('/verres-et-montures/')) {
     const id = p.slice('/verres-et-montures/'.length);
     if (id && getVerreById(id)) {
@@ -137,6 +140,7 @@ function routeToPath(r: AppRoute): string {
   if (r.page === 'ois') return '/instruments';
   if (r.page === 'medias') return '/medias-et-videos';
   if (r.page === 'partenaires') return '/opticiens-partenaires';
+  if (r.page === 'annuaire') return '/annuaire-ophtalmologistes';
   if (r.page === 'article') return `/actualites/${r.slug}`;
   return '/';
 }
@@ -390,6 +394,11 @@ export function App() {
         return;
       }
 
+      if (selector === '/annuaire-ophtalmologistes') {
+        navigateRoute({ page: 'annuaire' });
+        return;
+      }
+
       if (selector.startsWith('/verres-et-montures/')) {
         const id = selector.slice('/verres-et-montures/'.length);
         navigateRoute({ page: 'verre', id });
@@ -535,6 +544,8 @@ export function App() {
           <MediasVideosPage onNavigateTo={handleNavigateTo} />
         ) : route.page === 'partenaires' ? (
           <OpticiensPartenairesPage onNavigateTo={handleNavigateTo} />
+        ) : route.page === 'annuaire' ? (
+          <AnnuaireOphtalmologistesPage onNavigateTo={handleNavigateTo} />
         ) : (
           <>
             <CinematicHero onNavigateTo={handleNavigateTo} />
