@@ -350,9 +350,9 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
                 d="M 90, 90 m -66, 0 a 66,66 0 1,1 132,0 a 66,66 0 1,1 -132,0"
               />
             </defs>
-            <circle cx="90" cy="90" r="82" stroke="rgba(8,8,8,0.12)" strokeWidth="1" />
-            <circle cx="90" cy="90" r="54" stroke="rgba(8,8,8,0.1)" strokeWidth="0.8" />
-            <text fill="rgba(8,8,8,0.22)" fontSize="9.2" letterSpacing="3.4">
+            <circle cx="90" cy="90" r="82" stroke="rgba(8,8,8,0.28)" strokeWidth="1.15" />
+            <circle cx="90" cy="90" r="54" stroke="rgba(8,8,8,0.22)" strokeWidth="0.95" />
+            <text fill="rgba(8,8,8,0.48)" fontSize="9.2" letterSpacing="3.4">
               <textPath href="#sealOuterPath" startOffset="0%">
                 OPHTALMIC COMPAGNIE · ORIGINE FRANCE GARANTIE ·
               </textPath>
@@ -361,7 +361,7 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
               x="90"
               y="84"
               textAnchor="middle"
-              fill="rgba(8,8,8,0.24)"
+              fill="rgba(8,8,8,0.56)"
               fontSize="11"
               letterSpacing="3"
             >
@@ -371,7 +371,7 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
               x="90"
               y="102"
               textAnchor="middle"
-              fill="rgba(8,8,8,0.24)"
+              fill="rgba(8,8,8,0.56)"
               fontSize="12"
               letterSpacing="2.5"
             >
