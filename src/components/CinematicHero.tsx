@@ -286,7 +286,7 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
               className="cartier-hero-title cartier-hero-title--sm"
               style={{ textTransform: 'none', letterSpacing: '0.02em' }}
             >
-              {t('Taillé pour la clarté', 'Sculpted for clarity')}
+              {t('Taillé pour la clarté.', 'Sculpted for clarity.')}
             </p>
           </div>
         </div>
