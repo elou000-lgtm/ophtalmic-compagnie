@@ -40,14 +40,14 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
     eyebrow: 'Cinq pôles d’expertise',
     summary:
       'De la fabrication de verres de prescription à la contactologie et aux instruments de diagnostic, une maîtrise globale de la chaîne visuelle.',
-    previewImage: '/images/mega/mega-contactologie.webp',
+    previewImage: '/images/mega/mega-contactologie.webp?v=2',
     previewCaption: 'Ophtalmic Contactologie — Géométries de haute précision',
     links: [
       {
         label: 'Ophtalmic Contactologie',
         href: '/lentilles-de-contact',
         description: 'Conception et développement de lentilles innovantes',
-        previewImage: '/images/mega/mega-contactologie.webp',
+        previewImage: '/images/mega/mega-contactologie.webp?v=2',
         previewCaption: 'Ophtalmic Contactologie — Géométries de haute précision',
       },
       {
@@ -75,7 +75,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         label: 'Ophtalmic Intelligence System — OIS',
         href: '/instruments',
         description: 'Instruments d’examen, imagerie et unités connectées',
-        previewImage: '/images/mega/mega-ois.webp?v=2',
+        previewImage: '/images/mega/mega-ois.webp?v=3',
         previewCaption: 'OIS — Instrumentation de diagnostic & unités connectées',
       },
     ],
@@ -87,14 +87,14 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
     eyebrow: 'Solutions optiques & santé visuelle',
     summary:
       'Des gammes conçues pour répondre aux exigences cliniques et esthétiques des opticiens, ophtalmologistes et pharmaciens.',
-    previewImage: '/images/mega/mega-contactologie.webp',
+    previewImage: '/images/mega/mega-contactologie.webp?v=2',
     previewCaption: 'Lentilles — Silicone-hydrogel HR, journalières & sur-mesure RX',
     links: [
       {
         label: 'Lentilles de contact',
         href: '/lentilles-de-contact',
         description: 'Gammes HR PerfeXion, RX Universel, Myorelax, Sweet 1 Day',
-        previewImage: '/images/mega/mega-contactologie.webp',
+        previewImage: '/images/mega/mega-contactologie.webp?v=2',
         previewCaption: 'Lentilles — Silicone-hydrogel HR, journalières & sur-mesure RX',
       },
       {
@@ -129,7 +129,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         label: 'Instruments et matériel',
         href: '/instruments',
         description: 'Équipements de réfraction, topographie et mobilier Ophtalbox',
-        previewImage: '/images/mega/mega-ois.webp?v=2',
+        previewImage: '/images/mega/mega-ois.webp?v=3',
         previewCaption: 'Instrumentation OIS — Réfraction, imagerie & mobilier Ophtalbox',
       },
     ],

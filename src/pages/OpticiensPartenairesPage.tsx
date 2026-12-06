@@ -68,6 +68,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
   const [geoStatus, setGeoStatus] = useState<'idle' | 'locating' | 'error'>('idle');
   const [selectedOptician, setSelectedOptician] = useState<ScoredOptician | null>(null);
   const [visibleCount, setVisibleCount] = useState(40);
+  const [mobileView, setMobileView] = useState<'map' | 'list'>('map');
   const [showMapIntro, setShowMapIntro] = useState(() => {
     if (typeof window === 'undefined') return false;
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -338,6 +339,14 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
 
   const handleSelectFromList = (opt: ScoredOptician) => {
     setSelectedOptician(opt);
+    if (window.innerWidth <= 900) {
+      setMobileView('map');
+      window.setTimeout(() => {
+        mapRef.current?.invalidateSize();
+        mapRef.current?.flyTo([opt.lat, opt.lng], 14, { duration: 0.65 });
+      }, 100);
+      return;
+    }
     if (mapRef.current) {
       mapRef.current.flyTo([opt.lat, opt.lng], 14, { duration: 0.65 });
     }
@@ -533,7 +542,32 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
         data-header-theme="light"
         aria-label="Carte interactive de France des opticiens partenaires"
       >
-        <div className="opt-workspace">
+        {/* Mobile-only Carte / Liste segmented switcher */}
+        <div className="opt-mobile-switch" role="tablist" aria-label="Affichage mobile">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileView === 'map'}
+            className={`opt-mobile-tab ${mobileView === 'map' ? 'is-active' : ''}`}
+            onClick={() => {
+              setMobileView('map');
+              window.setTimeout(() => mapRef.current?.invalidateSize(), 80);
+            }}
+          >
+            Carte
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileView === 'list'}
+            className={`opt-mobile-tab ${mobileView === 'list' ? 'is-active' : ''}`}
+            onClick={() => setMobileView('list')}
+          >
+            Liste ({loading ? '…' : filtered.length})
+          </button>
+        </div>
+
+        <div className={`opt-workspace opt-workspace--mobile-${mobileView}`}>
           {/* Primary Centerpiece: Interactive Map of France */}
           <div className="opt-france-stage">
             <div ref={mapContainerRef} className="opt-leaflet-canvas" />
@@ -608,7 +642,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
               )}
             </div>
 
-            <div className="opt-side-scroll">
+            <div className="opt-side-scroll" data-lenis-prevent>
               {!loading && filtered.length === 0 ? (
                 <div className="opt-empty">
                   <p className="opt-empty-title">Aucun résultat pour « {query} ».</p>

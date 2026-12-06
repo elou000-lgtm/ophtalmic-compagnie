@@ -799,8 +799,9 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
 
                     <div
                       className={`hist-vcard-body ${isExpanded ? 'is-expanded' : ''}`}
-                      data-lenis-prevent={isFocused ? '' : undefined}
+                      data-lenis-prevent={isExpanded ? '' : undefined}
                       onWheel={(e) => {
+                        if (!isExpanded) return;
                         const el = e.currentTarget;
                         const canScroll = el.scrollHeight > el.clientHeight + 2;
                         if (!canScroll) return;

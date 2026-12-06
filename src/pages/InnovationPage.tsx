@@ -86,11 +86,6 @@ export function InnovationPage({ onNavigateTo, onOpenOphtalbox }: InnovationPage
         <div className="shell inno-hero-inner">
           <div className="inno-hero-grid">
             <div className="inno-hero-copy">
-              <div className="eyebrow">
-                <span className="eyebrow-rule" />
-                La science au service de la santé visuelle
-              </div>
-
               <h1 className="cartier-serif-display inno-hero-title">
                 Ophtalmic R&amp;D
                 <br />

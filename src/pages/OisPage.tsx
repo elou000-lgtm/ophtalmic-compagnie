@@ -47,11 +47,6 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
 
         <div className="shell ois-hero-inner">
           <div className="ois-hero-copy">
-            <div className="eyebrow">
-              <span className="eyebrow-rule" />
-              Ophtalmic Intelligence System · OIS
-            </div>
-
             <h1 className="cartier-serif-display ois-hero-title">
               Équiper les
               <br />
