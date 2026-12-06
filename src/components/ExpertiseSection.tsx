@@ -34,9 +34,13 @@ out vec4 fragColor;
 uniform vec2 uResolution;
 uniform float uTime;
 uniform float uHover;
+uniform float uOrbHover;
 uniform vec2 uMouse;
 uniform vec2 uVel;
 uniform vec2 uTrail[6];
+uniform vec3 uColA;
+uniform vec3 uColB;
+uniform vec3 uColC;
 
 float hash(vec2 p) {
   return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -66,13 +70,10 @@ float fbm(vec2 p) {
 }
 
 vec3 opticalGradient(vec2 uv, float t, float n) {
-  vec3 sapphire  = vec3(0.24, 0.56, 0.90);
-  vec3 champagne = vec3(0.90, 0.71, 0.40);
-  vec3 amethyst  = vec3(0.66, 0.36, 0.78);
-  float k = fract(uv.x * 0.75 - uv.y * 0.4 + n * 0.65 + sin(t * 0.2) * 0.2);
-  if (k < 0.3333) return mix(sapphire, champagne, smoothstep(0.0, 0.3333, k));
-  if (k < 0.6666) return mix(champagne, amethyst, smoothstep(0.3333, 0.6666, k));
-  return mix(amethyst, sapphire, smoothstep(0.6666, 1.0, k));
+  float k = fract(uv.x * 0.72 - uv.y * 0.38 + n * 0.68 + sin(t * 0.22) * 0.18);
+  if (k < 0.3333) return mix(uColA, uColB, smoothstep(0.0, 0.3333, k));
+  if (k < 0.6666) return mix(uColB, uColC, smoothstep(0.3333, 0.6666, k));
+  return mix(uColC, uColA, smoothstep(0.6666, 1.0, k));
 }
 
 void main() {
@@ -115,13 +116,43 @@ void main() {
     trailEnergy = max(trailEnergy, (1.0 - smoothstep(rad - 0.18, rad + 0.16, f)) * weight * 0.85);
   }
 
-  float energy = trailEnergy * uHover * (0.56 + cloud * 0.52 + speed * 0.26);
-  vec3 gradCol = opticalGradient(uv + (uMouse - 0.5) * 0.3 + q * 0.12, uTime, cloud);
-  vec3 rgb = gradCol * (0.78 + caustic * 0.25);
-  float alpha = clamp(energy * 0.52, 0.0, 0.58);
+  float cursorEnergy = trailEnergy * uHover * (0.56 + cloud * 0.52 + speed * 0.26);
+  // Full-section lush cloud wash when hovering any medallion
+  float fullCloud = (0.48 + cloud * 0.52 + caustic * 0.22) * uOrbHover;
+  float energy = max(cursorEnergy * 0.52, fullCloud * 0.54);
+  vec3 gradCol = opticalGradient(uv + (uMouse - 0.5) * 0.26 + q * 0.14, uTime, cloud);
+  vec3 rgb = gradCol * (0.84 + caustic * 0.22);
+  float alpha = clamp(energy, 0.0, 0.56);
   fragColor = vec4(rgb, alpha);
 }
 `;
+
+const ORB_PALETTES: Array<[[number, number, number], [number, number, number], [number, number, number]]> = [
+  // 01 Vision — Champagne doré · Ambre doux · Améthyste
+  [
+    [0.94, 0.73, 0.40],
+    [0.88, 0.55, 0.52],
+    [0.68, 0.42, 0.82],
+  ],
+  // 02 Contactologie — Saphir lumineux · Aqua cristallin · Perle azur
+  [
+    [0.20, 0.58, 0.94],
+    [0.26, 0.80, 0.84],
+    [0.54, 0.70, 0.96],
+  ],
+  // 03 Santé — Émeraude botanique · Sauge lumineuse · Champagne clair
+  [
+    [0.28, 0.76, 0.58],
+    [0.58, 0.84, 0.68],
+    [0.92, 0.77, 0.46],
+  ],
+  // 04 Instruments OIS — Indigo optique · Améthyste · Cobalt
+  [
+    [0.38, 0.42, 0.92],
+    [0.68, 0.36, 0.86],
+    [0.22, 0.58, 0.94],
+  ],
+];
 
 function compileShader(gl: WebGL2RenderingContext, type: number, src: string) {
   const s = gl.createShader(type);
@@ -140,6 +171,7 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
   const expertiseAreas = getExpertiseAreas(locale);
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const orbHoverStateRef = useRef<{ active: boolean; idx: number }>({ active: false, idx: 0 });
   const [activeIdx, setActiveIdx] = useState(0);
   const activeArea = expertiseAreas[activeIdx] ?? expertiseAreas[0];
 
@@ -178,9 +210,13 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
     const uRes = gl.getUniformLocation(prog, 'uResolution');
     const uTime = gl.getUniformLocation(prog, 'uTime');
     const uHover = gl.getUniformLocation(prog, 'uHover');
+    const uOrbHover = gl.getUniformLocation(prog, 'uOrbHover');
     const uMouse = gl.getUniformLocation(prog, 'uMouse');
     const uVel = gl.getUniformLocation(prog, 'uVel');
     const uTrail = gl.getUniformLocation(prog, 'uTrail');
+    const uColA = gl.getUniformLocation(prog, 'uColA');
+    const uColB = gl.getUniformLocation(prog, 'uColB');
+    const uColC = gl.getUniformLocation(prog, 'uColC');
 
     let disposed = false;
     let inView = false;
@@ -188,6 +224,10 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
     const t0 = performance.now();
     let targetHover = 0;
     let currentHover = 0;
+    let currentOrbHover = 0;
+    const colA = [...ORB_PALETTES[0][0]];
+    const colB = [...ORB_PALETTES[0][1]];
+    const colC = [...ORB_PALETTES[0][2]];
     let targetX = 0.5;
     let targetY = 0.5;
     let curX = 0.5;
@@ -220,6 +260,14 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
       velX = velX * 0.84 + (curX - prevX) * 0.65;
       velY = velY * 0.84 + (curY - prevY) * 0.65;
       currentHover += (targetHover - currentHover) * (targetHover > currentHover ? 0.16 : 0.045);
+      const orbTarget = orbHoverStateRef.current.active ? 1 : 0;
+      currentOrbHover += (orbTarget - currentOrbHover) * (orbTarget > currentOrbHover ? 0.075 : 0.045);
+      const pal = ORB_PALETTES[orbHoverStateRef.current.idx % ORB_PALETTES.length];
+      for (let c = 0; c < 3; c++) {
+        colA[c] += (pal[0][c] - colA[c]) * 0.065;
+        colB[c] += (pal[1][c] - colB[c]) * 0.065;
+        colC[c] += (pal[2][c] - colC[c]) * 0.065;
+      }
 
       let lx = curX;
       let ly = curY;
@@ -238,9 +286,13 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, (performance.now() - t0) * 0.001);
       gl.uniform1f(uHover, currentHover);
+      gl.uniform1f(uOrbHover, currentOrbHover);
       gl.uniform2f(uMouse, curX, curY);
       gl.uniform2f(uVel, velX, velY);
       gl.uniform2fv(uTrail, trail);
+      gl.uniform3f(uColA, colA[0], colA[1], colA[2]);
+      gl.uniform3f(uColB, colB[0], colB[1], colB[2]);
+      gl.uniform3f(uColC, colC[0], colC[1], colC[2]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       rafId = window.requestAnimationFrame(render);
     };
@@ -388,8 +440,24 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
                 role="tab"
                 aria-selected={isSelected}
                 className={`specimen-orb-btn ${sizeClass} ${isSelected ? 'is-active' : ''}`}
-                onMouseEnter={() => setActiveIdx(idx)}
-                onClick={() => setActiveIdx(idx)}
+                onMouseEnter={() => {
+                  setActiveIdx(idx);
+                  orbHoverStateRef.current = { active: true, idx };
+                }}
+                onMouseLeave={() => {
+                  orbHoverStateRef.current.active = false;
+                }}
+                onFocus={() => {
+                  setActiveIdx(idx);
+                  orbHoverStateRef.current = { active: true, idx };
+                }}
+                onBlur={() => {
+                  orbHoverStateRef.current.active = false;
+                }}
+                onClick={() => {
+                  setActiveIdx(idx);
+                  orbHoverStateRef.current = { active: true, idx };
+                }}
               >
                 <span className="specimen-shadow" aria-hidden="true" />
                 <span className="specimen-ring">
