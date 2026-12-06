@@ -383,6 +383,7 @@ export const LENS_FAMILIES: LensFamily[] = [
       'Trois signatures complémentaires dédiées aux corrections sphériques des myopes et hypermétropes : Ophtalmic SRT Spheric, Ophtalmic Max2+ et Ophtalmic Access 1 Day.',
     accentTheme: 'light',
     image: '/images/lentilles/ophtalmic-srt-monochrome.webp',
+    video: '/videos/3gammes.mp4',
     imagePosition: '50% 50%',
     products: [
       {
