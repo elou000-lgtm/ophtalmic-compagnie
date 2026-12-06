@@ -435,12 +435,6 @@ export const PROFESSIONAL_ECOSYSTEM: ProfessionalGroup[] = [
         href: 'https://www.ophtalmic-espace.fr',
         external: true,
       },
-      {
-        name: 'Opticiens partenaires',
-        description: 'Réseau national de référencement et localisation des opticiens partenaires.',
-        href: siteUrl('/compagnie/Opticiens-Partenaires/'),
-        external: true,
-      },
     ],
   },
   {
