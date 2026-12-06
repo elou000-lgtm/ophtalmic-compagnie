@@ -46,7 +46,7 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
       {
         eye: '/images/hero-act1-rest.webp?v=3',
         eyeHover: '/images/hero-act1-hover.webp?v=3',
-        iris: '/images/master/visual-07-contactology.webp',
+        iris: '/images/master/hero-scene2-lens.webp',
         lens: '/images/master/hero-v2-crystal-lens.webp',
         lab: '/images/master/visual-03-laboratory.webp',
       },
@@ -257,7 +257,7 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
               className="cartier-hero-title cartier-hero-title--sm"
               style={{ textTransform: 'none', letterSpacing: '0.02em' }}
             >
-              Façonné au micron
+              Taillé pour la clarté
             </p>
           </div>
         </div>

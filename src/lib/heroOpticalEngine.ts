@@ -205,10 +205,10 @@ void main() {
   // ── SCENE 2: ENTER THE IRIS VIA ORGANIC CLOUD BLOOM (0.18 -> 0.44) ────
   float s2In = sstep(0.17, 0.34, prog);
   float irisT = sstep(0.18, 0.46, prog);
-  float rotIris = mix(-0.10, 0.14, irisT);
+  float rotIris = mix(-0.04, 0.05, irisT);
   mat2 rMat = mat2(cos(rotIris), -sin(rotIris), sin(rotIris), cos(rotIris));
   vec2 uvIris = (rMat * p) / vec2(aspect, 1.0) + center;
-  vec2 irisUv = coverUv(uvIris, uIrisSize, uResolution, mix(0.92, 1.85, irisT), parallax * 0.85);
+  vec2 irisUv = coverUv(uvIris, uIrisSize, uResolution, mix(0.94, 1.18, irisT), parallax * 0.85);
   vec3 colIris = texture(uTexIris, clamp(irisUv, 0.001, 0.999)).rgb;
   // Subtle sumptuous chromatic rim glow in the iris periphery
   colIris += luxGrad * cWave1 * smoothstep(0.14, 0.60, dist) * 0.28;
