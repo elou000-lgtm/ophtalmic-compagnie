@@ -347,7 +347,7 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
       <header ref={heroRef} className="section-dark hist-hero" data-header-theme="dark">
         <div className="hist-hero-media" aria-hidden="true">
           <img
-            src="/images/master/visual-08-research.webp"
+            src="/images/master/services-hero.webp"
             alt="Ophtalmic Services — Plate-forme de distribution multimarques"
             className="hist-hero-bg-img srv-hero-bg-img"
             loading="eager"
