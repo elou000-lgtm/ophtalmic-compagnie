@@ -354,6 +354,22 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
                     {activeMenu.links.map((item, idx) => {
                       const imgSrc = item.previewImage ?? activeMenu.previewImage;
                       const imgAlt = item.previewCaption ?? item.label;
+                      if (item.previewVideo) {
+                        return (
+                          <video
+                            key={`${activeMenu.id}-${item.label}`}
+                            src={item.previewVideo}
+                            poster={imgSrc}
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            preload="metadata"
+                            aria-label={imgAlt}
+                            className={`mega-preview-img ${activePreviewIdx === idx ? 'is-active' : ''}`}
+                          />
+                        );
+                      }
                       return (
                         <img
                           key={`${activeMenu.id}-${item.label}`}

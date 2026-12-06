@@ -18,6 +18,7 @@ export interface NavLinkItem {
   external?: boolean;
   action?: 'ophtalbox';
   previewImage?: string;
+  previewVideo?: string;
   previewCaption?: string;
 }
 
@@ -115,7 +116,8 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         label: 'Solutions d’entretien',
         href: '/solutions-dentretien',
         description: 'Formulations haute tolérance et gammes Ophtalmic Jazz',
-        previewImage: '/images/mega/mega-solutions-entretien.webp',
+        previewImage: '/images/solutions/jazz-essentiel-studio.webp',
+        previewVideo: '/videos/jazz-essentiel.mp4',
         previewCaption: 'Solutions d’entretien — Biocompatibilité & gammes Ophtalmic Jazz',
       },
       {
