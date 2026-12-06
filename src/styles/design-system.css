@@ -1178,6 +1178,11 @@ img {
   color: var(--mineral-dark);
 }
 
+.cartier-scroll-label--brand {
+  font-size: clamp(0.78rem, 1.05vw, 0.92rem);
+  letter-spacing: 0.28em;
+}
+
 .cartier-scroll-circle {
   width: 34px;
   height: 34px;

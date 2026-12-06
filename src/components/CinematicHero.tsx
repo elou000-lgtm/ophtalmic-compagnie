@@ -241,7 +241,7 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
         >
           <div className="cartier-hero-stack">
             <p className="cartier-serif-statement">
-              Dompter chaque rayon pour révéler la clarté absolue.
+              Dompter chaque rayon pour révéler l’essentiel.
             </p>
           </div>
         </div>
@@ -354,7 +354,7 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
           aria-hidden={activeScene !== 3}
         >
           <div className="cartier-hero-stack">
-            <p className="cartier-scroll-label cartier-scroll-label--ink">
+            <p className="cartier-scroll-label cartier-scroll-label--ink cartier-scroll-label--brand">
               OPHTALMIC COMPAGNIE
             </p>
             <p className="cartier-hero-title cartier-hero-title--ink">
