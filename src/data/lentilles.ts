@@ -349,8 +349,8 @@ export const LENS_FAMILIES: LensFamily[] = [
     description:
       'Conçue pour préserver le confort hydrique tout au long du port, en géométrie asphérique pour la netteté des contrastes ou torique pour la stabilité de l’axe.',
     accentTheme: 'ivory',
-    image: '/images/lentilles/hydrofeel-55-editorial.webp',
-    imagePosition: '62% 50%',
+    image: '/images/lentilles/hydrofeel-55-editorial.webp?v=2',
+    imagePosition: '50% 50%',
     products: [
       {
         id: 'hydrofeel-55-aspheric',
