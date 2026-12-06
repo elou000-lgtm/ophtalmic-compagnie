@@ -16491,7 +16491,7 @@ img {
 .sig-card {
   display: flex;
   flex-direction: column;
-  width: clamp(290px, 31vw, 450px);
+  width: clamp(250px, 23vw, 340px);
   flex-shrink: 0;
   text-decoration: none;
   color: inherit;
@@ -16500,7 +16500,7 @@ img {
 .sig-card-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   background: #eaeae6;
   border-radius: 2px;
@@ -16602,7 +16602,7 @@ img {
   }
 
   .sig-card {
-    width: min(82vw, 340px);
+    width: min(74vw, 290px);
   }
 }
 
