@@ -48,6 +48,7 @@ const SIGNATURE_PIECES: SignaturePiece[] = [
     caption: 'Préserver aujourd’hui le regard de demain.',
     href: '/lentilles-de-contact',
     image: '/images/lentilles/myorelax-enfant.webp',
+    video: '/videos/myorelax.mp4',
     imagePosition: '50% 22%',
     imageAlt: 'Portrait éditorial enfant Ophtalmic MyoRelax',
   },
