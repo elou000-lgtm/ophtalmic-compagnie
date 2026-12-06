@@ -434,12 +434,11 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
               idx === 1 || idx === 2 ? 'specimen-orb--mid' : 'specimen-orb--edge';
 
             return (
-              <button
+              <a
                 key={area.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
+                href={area.href}
                 className={`specimen-orb-btn ${sizeClass} ${isSelected ? 'is-active' : ''}`}
+                aria-label={t(`Découvrir ${area.title}`, `Discover ${area.title}`)}
                 onMouseEnter={() => {
                   setActiveIdx(idx);
                   orbHoverStateRef.current = { active: true, idx };
@@ -454,9 +453,12 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
                 onBlur={() => {
                   orbHoverStateRef.current.active = false;
                 }}
-                onClick={() => {
+                onClick={(e) => {
                   setActiveIdx(idx);
-                  orbHoverStateRef.current = { active: true, idx };
+                  if (area.href.startsWith('/') && onNavigateTo) {
+                    e.preventDefault();
+                    onNavigateTo(area.href);
+                  }
                 }}
               >
                 <span className="specimen-shadow" aria-hidden="true" />
@@ -481,7 +483,7 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
                     ? t('Instruments & unités d’examen', 'Instruments & examination units')
                     : area.title.replace('Ophtalmic ', '')}
                 </span>
-              </button>
+              </a>
             );
           })}
         </div>
