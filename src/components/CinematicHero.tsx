@@ -253,7 +253,12 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
           aria-hidden={activeScene !== 2}
         >
           <div className="cartier-hero-stack">
-            <p className="cartier-hero-title cartier-hero-title--sm">FAÇONNÉ AU MICRON</p>
+            <p
+              className="cartier-hero-title cartier-hero-title--sm"
+              style={{ textTransform: 'none', letterSpacing: '0.02em' }}
+            >
+              Façonné au micron
+            </p>
           </div>
         </div>
 
