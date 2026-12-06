@@ -1,10 +1,14 @@
-import { PROFESSIONAL_ECOSYSTEM } from '../data/ophtalmic';
+import { getProfessionalEcosystem } from '../data/ophtalmic';
+import { useLocale } from '../i18n/LocaleContext';
 
 interface ProfessionalEcosystemProps {
   onOpenOphtalbox: () => void;
 }
 
 export function ProfessionalEcosystem({ onOpenOphtalbox }: ProfessionalEcosystemProps) {
+  const { locale, t } = useLocale();
+  const professionalEcosystem = getProfessionalEcosystem(locale);
+
   return (
     <section
       id="ecosysteme"
@@ -17,21 +21,26 @@ export function ProfessionalEcosystem({ onOpenOphtalbox }: ProfessionalEcosystem
           <div className="reveal-fade">
             <p className="eyebrow eyebrow--light" style={{ marginBottom: '1.35rem' }}>
               <span className="eyebrow-rule" />
-              Écosystème professionnel
+              {t('Écosystème professionnel', 'Professional ecosystem')}
             </p>
             <h2 id="ecosystem-heading" className="display-lg">
-              Des portails conçus pour chaque métier de la santé visuelle.
+              {t(
+                'Des portails conçus pour chaque métier de la santé visuelle.',
+                'Portals tailored to every eye care discipline.'
+              )}
             </h2>
           </div>
 
           <p className="body-copy reveal-fade" style={{ maxWidth: '440px' }}>
-            Accédez directement à vos plateformes sécurisées de commande, de suivi, d’adaptation
-            contactologique et de formation continue.
+            {t(
+              'Accédez directement à vos plateformes sécurisées de commande, de suivi, d’adaptation contactologique et de formation continue.',
+              'Direct access to your secure platforms for ordering, tracking, contact lens fitting and continuing education.'
+            )}
           </p>
         </div>
 
         <div className="ecosystem-bento">
-          {PROFESSIONAL_ECOSYSTEM.map((group, idx) => {
+          {professionalEcosystem.map((group, idx) => {
             const variantClass =
               idx === 0
                 ? 'bento-card--hero'
@@ -41,7 +50,7 @@ export function ProfessionalEcosystem({ onOpenOphtalbox }: ProfessionalEcosystem
 
             return (
               <article
-                key={group.role}
+                key={group.index}
                 className={`bento-card ${variantClass} reveal-fade`}
               >
                 <div className="bento-card-top">

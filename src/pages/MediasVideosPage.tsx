@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  MEDIA_CATEGORIES,
-  OFFICIAL_VIDEOS,
+  getMediasData,
   type MediaCategory,
-  type OfficialVideo,
 } from '../data/medias';
+import { useLocale } from '../i18n/LocaleContext';
 
 interface MediasVideosPageProps {
   onNavigateTo: (selector: string) => void;
@@ -20,9 +19,11 @@ function getCircularOffset(index: number, active: number, total: number): number
 }
 
 export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
-  const [activeCategory, setActiveCategory] = useState<MediaCategory>('Toutes');
+  const { locale, isEn, t } = useLocale();
+  const { categories, videos } = useMemo(() => getMediasData(locale), [locale]);
+  const [activeCategory, setActiveCategory] = useState<MediaCategory>(categories[0]);
   const [activeIdx, setActiveIdx] = useState(0);
-  const [activeVideo, setActiveVideo] = useState<OfficialVideo | null>(null);
+  const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffsetPx, setDragOffsetPx] = useState(0);
 
@@ -31,10 +32,20 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
   const didDragRef = useRef(false);
   const wheelLockRef = useRef(0);
 
+  useEffect(() => {
+    setActiveCategory(categories[0]);
+    setActiveIdx(0);
+  }, [locale, categories]);
+
+  const activeVideo = useMemo(
+    () => (activeVideoId ? videos.find((v) => v.id === activeVideoId) ?? null : null),
+    [activeVideoId, videos]
+  );
+
   const filteredVideos = useMemo(() => {
-    if (activeCategory === 'Toutes') return OFFICIAL_VIDEOS;
-    return OFFICIAL_VIDEOS.filter((v) => v.category === activeCategory);
-  }, [activeCategory]);
+    if (activeCategory === categories[0]) return videos;
+    return videos.filter((v) => v.category === activeCategory);
+  }, [activeCategory, categories, videos]);
 
   const total = filteredVideos.length;
   const safeActiveIdx = total > 0 ? ((activeIdx % total) + total) % total : 0;
@@ -57,15 +68,13 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
     const onKeyDown = (e: KeyboardEvent) => {
       if (activeVideo) {
         if (e.key === 'Escape') {
-          setActiveVideo(null);
+          setActiveVideoId(null);
         } else if (e.key === 'ArrowRight') {
-          const idx = OFFICIAL_VIDEOS.findIndex((v) => v.id === activeVideo.id);
-          setActiveVideo(OFFICIAL_VIDEOS[(idx + 1) % OFFICIAL_VIDEOS.length]);
+          const idx = videos.findIndex((v) => v.id === activeVideo.id);
+          setActiveVideoId(videos[(idx + 1) % videos.length].id);
         } else if (e.key === 'ArrowLeft') {
-          const idx = OFFICIAL_VIDEOS.findIndex((v) => v.id === activeVideo.id);
-          setActiveVideo(
-            OFFICIAL_VIDEOS[(idx - 1 + OFFICIAL_VIDEOS.length) % OFFICIAL_VIDEOS.length]
-          );
+          const idx = videos.findIndex((v) => v.id === activeVideo.id);
+          setActiveVideoId(videos[(idx - 1 + videos.length) % videos.length].id);
         }
         return;
       }
@@ -79,7 +88,7 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeVideo, stepCarousel]);
+  }, [activeVideo, stepCarousel, videos]);
 
   // Lock body scroll when cinema modal is open
   useEffect(() => {
@@ -93,9 +102,9 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
 
   const openAdjacentModal = (delta: number) => {
     if (!activeVideo) return;
-    const idx = OFFICIAL_VIDEOS.findIndex((v) => v.id === activeVideo.id);
-    const nextIdx = (idx + delta + OFFICIAL_VIDEOS.length) % OFFICIAL_VIDEOS.length;
-    setActiveVideo(OFFICIAL_VIDEOS[nextIdx]);
+    const idx = videos.findIndex((v) => v.id === activeVideo.id);
+    const nextIdx = (idx + delta + videos.length) % videos.length;
+    setActiveVideoId(videos[nextIdx].id);
   };
 
   // Real-time mouse / touch drag tracking on window so dragging never drops
@@ -180,17 +189,19 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
         </div>
 
         <div className="shell med-carousel-top">
-          <p className="lens-hero-kicker">La Compagnie · Médias &amp; Vidéos</p>
+          <p className="lens-hero-kicker">
+            {t('La Compagnie · Médias & Vidéos', 'The Company · Media & Videos')}
+          </p>
           <h1 id="med-catalog-heading" className="display-hero med-hero-h1 med-hero-h1--centered">
-            OPHTALMIC EN VIDÉOS.
+            {t('OPHTALMIC EN VIDÉOS.', 'OPHTALMIC IN MOTION.')}
           </h1>
 
           <div
             className="med-filters med-filters--centered"
             role="tablist"
-            aria-label="Filtrer par thématique"
+            aria-label={t('Filtrer par thématique', 'Filter by topic')}
           >
-            {MEDIA_CATEGORIES.map((cat) => {
+            {categories.map((cat) => {
               const isActive = activeCategory === cat;
               return (
                 <button
@@ -218,7 +229,7 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
             type="button"
             className="med-stage-arrow med-stage-arrow--dark med-stage-arrow--prev"
             onClick={() => stepCarousel(-1)}
-            aria-label="Vidéo précédente"
+            aria-label={t('Vidéo précédente', 'Previous video')}
           >
             ←
           </button>
@@ -255,15 +266,15 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
                     onClick={() => {
                       if (didDragRef.current) return;
                       if (isCenter) {
-                        setActiveVideo(video);
+                        setActiveVideoId(video.id);
                       } else {
                         setActiveIdx(idx);
                       }
                     }}
                     aria-label={
                       isCenter
-                        ? `Lire la vidéo : ${video.title}`
-                        : `Afficher la vidéo : ${video.title}`
+                        ? t(`Lire la vidéo : ${video.title}`, `Play video: ${video.title}`)
+                        : t(`Afficher la vidéo : ${video.title}`, `Show video: ${video.title}`)
                     }
                   >
                     <img
@@ -312,7 +323,7 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
             type="button"
             className="med-stage-arrow med-stage-arrow--dark med-stage-arrow--next"
             onClick={() => stepCarousel(1)}
-            aria-label="Vidéo suivante"
+            aria-label={t('Vidéo suivante', 'Next video')}
           >
             →
           </button>
@@ -324,16 +335,28 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
         <div className="shell med-youtube-inner">
           <p className="eyebrow eyebrow--light">
             <span className="eyebrow-rule" />
-            Chaîne officielle YouTube
+            {t('Chaîne officielle YouTube', 'Official YouTube Channel')}
           </p>
           <h2 className="med-youtube-title med-youtube-title--dark">
-            Suivez toute l’actualité
-            <br />
-            <em>en images.</em>
+            {isEn ? (
+              <>
+                Follow all our news
+                <br />
+                <em>in motion.</em>
+              </>
+            ) : (
+              <>
+                Suivez toute l’actualité
+                <br />
+                <em>en images.</em>
+              </>
+            )}
           </h2>
           <p className="med-youtube-copy med-youtube-copy--dark">
-            Retrouvez l’intégralité de nos tutoriels, démonstrations produits et reportages sur la
-            chaîne YouTube officielle d’Ophtalmic Compagnie.
+            {t(
+              'Retrouvez l’intégralité de nos tutoriels, démonstrations produits et reportages sur la chaîne YouTube officielle d’Ophtalmic Compagnie.',
+              'Explore all of our tutorials, product demonstrations, and feature films on the official Ophtalmic Compagnie YouTube channel.'
+            )}
           </p>
           <div className="med-youtube-actions">
             <a
@@ -342,14 +365,14 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
               rel="noopener noreferrer"
               className="btn-lux btn-lux-dark"
             >
-              Ouvrir la chaîne YouTube <span aria-hidden="true">↗</span>
+              {t('Ouvrir la chaîne YouTube', 'Open YouTube Channel')} <span aria-hidden="true">↗</span>
             </a>
             <button
               type="button"
               className="btn-lux btn-lux-ghost-dark"
               onClick={() => onNavigateTo('/actualites')}
             >
-              Lire nos actualités <span aria-hidden="true">→</span>
+              {t('Lire nos actualités', 'Read our news')} <span aria-hidden="true">→</span>
             </button>
           </div>
         </div>
@@ -362,7 +385,7 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
           role="dialog"
           aria-modal="true"
           aria-label={activeVideo.title}
-          onClick={() => setActiveVideo(null)}
+          onClick={() => setActiveVideoId(null)}
         >
           <div className="med-lightbox-panel" onClick={(e) => e.stopPropagation()}>
             <div className="med-lightbox-bar">
@@ -378,7 +401,7 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
                   type="button"
                   className="med-lightbox-nav"
                   onClick={() => openAdjacentModal(-1)}
-                  aria-label="Vidéo précédente"
+                  aria-label={t('Vidéo précédente', 'Previous video')}
                 >
                   ←
                 </button>
@@ -386,17 +409,17 @@ export function MediasVideosPage({ onNavigateTo }: MediasVideosPageProps) {
                   type="button"
                   className="med-lightbox-nav"
                   onClick={() => openAdjacentModal(1)}
-                  aria-label="Vidéo suivante"
+                  aria-label={t('Vidéo suivante', 'Next video')}
                 >
                   →
                 </button>
                 <button
                   type="button"
                   className="med-lightbox-close"
-                  onClick={() => setActiveVideo(null)}
-                  aria-label="Fermer la vidéo"
+                  onClick={() => setActiveVideoId(null)}
+                  aria-label={t('Fermer la vidéo', 'Close video')}
                 >
-                  Fermer ✕
+                  {t('Fermer ✕', 'Close ✕')}
                 </button>
               </div>
             </div>

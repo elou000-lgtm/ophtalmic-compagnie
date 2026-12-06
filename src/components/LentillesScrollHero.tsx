@@ -1,12 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ALL_LENS_PRODUCTS } from '../data/lentilles';
+import { getLentillesData } from '../data/lentilles';
+import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const MARQUEE_ROW_TOP = ALL_LENS_PRODUCTS.filter((_, i) => i % 2 === 0);
-const MARQUEE_ROW_BOTTOM = ALL_LENS_PRODUCTS.filter((_, i) => i % 2 === 1);
 
 const LDC_SEQ_COUNT = 86;
 const ldcSeqUrl = (idx: number) =>
@@ -223,6 +221,15 @@ function loadTexImage(src: string): Promise<HTMLImageElement> {
 }
 
 export function LentillesScrollHero() {
+  const { locale, t } = useLocale();
+  const { marqueeRowTop, marqueeRowBottom } = useMemo(() => {
+    const { allProducts } = getLentillesData(locale);
+    return {
+      marqueeRowTop: allProducts.filter((_, i) => i % 2 === 0),
+      marqueeRowBottom: allProducts.filter((_, i) => i % 2 === 1),
+    };
+  }, [locale]);
+
   const wrapRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -574,11 +581,11 @@ export function LentillesScrollHero() {
           className={`hero-layer hero-layer--s1-classic ${activeAct === 0 ? 'is-interactive' : ''}`}
         >
           <div className="hero-scene1-pure">
-            <p className="lens-hero-kicker">Lentilles de contact</p>
+            <p className="lens-hero-kicker">{t('Lentilles de contact', 'Contact lenses')}</p>
             <h1 id="lens-hero-heading" className="display-hero">
-              L’INVISIBLE
+              {t('L’INVISIBLE', 'THE INVISIBLE,')}
               <br />
-              SUR MESURE.
+              {t('SUR MESURE.', 'MADE TO MEASURE.')}
             </h1>
           </div>
         </div>
@@ -591,7 +598,10 @@ export function LentillesScrollHero() {
         >
           <div className="cartier-hero-stack">
             <p className="cartier-serif-statement">
-              Conçues pour respecter la physiologie et la liberté de chaque regard.
+              {t(
+                'Conçues pour respecter la physiologie et la liberté de chaque regard.',
+                'Engineered to respect the physiology and freedom of every gaze.'
+              )}
             </p>
           </div>
         </div>
@@ -623,7 +633,10 @@ export function LentillesScrollHero() {
           <div className="cartier-hero-stack">
             <p className="cartier-hero-title cartier-hero-title--sm">SILICONE HYDROGEL &amp; RX</p>
             <p className="cartier-scroll-label">
-              28 RÉFÉRENCES · JOURNALIÈRES, MENSUELLES &amp; SUR-MESURE
+              {t(
+                '28 RÉFÉRENCES · JOURNALIÈRES, MENSUELLES & SUR-MESURE',
+                '28 REFERENCES · DAILY, MONTHLY & CUSTOM-MADE'
+              )}
             </p>
           </div>
         </div>
@@ -639,7 +652,7 @@ export function LentillesScrollHero() {
             <div className="lens-marquee-viewport" aria-hidden="true">
               <div ref={marqueeTopRef} className="lens-marquee-drift">
                 <div className="lens-marquee-track lens-marquee-track--left">
-                  {[...MARQUEE_ROW_TOP, ...MARQUEE_ROW_TOP].map((product, idx) => (
+                  {[...marqueeRowTop, ...marqueeRowTop].map((product, idx) => (
                     <div key={`top-${product.id}-${idx}`} className="lens-marquee-item">
                       <img
                         src={`/images/lentilles/${product.id}.webp`}
@@ -659,7 +672,7 @@ export function LentillesScrollHero() {
                 OPHTALMIC CONTACTOLOGIE
               </p>
               <p className="cartier-hero-title cartier-hero-title--ink">
-                NEUF GAMMES DE HAUTE PRÉCISION
+                {t('NEUF GAMMES DE HAUTE PRÉCISION', 'NINE HIGH-PRECISION RANGES')}
               </p>
             </div>
 
@@ -667,7 +680,7 @@ export function LentillesScrollHero() {
             <div className="lens-marquee-viewport" aria-hidden="true">
               <div ref={marqueeBottomRef} className="lens-marquee-drift">
                 <div className="lens-marquee-track lens-marquee-track--right">
-                  {[...MARQUEE_ROW_BOTTOM, ...MARQUEE_ROW_BOTTOM].map((product, idx) => (
+                  {[...marqueeRowBottom, ...marqueeRowBottom].map((product, idx) => (
                     <div key={`bot-${product.id}-${idx}`} className="lens-marquee-item">
                       <img
                         src={`/images/lentilles/${product.id}.webp`}

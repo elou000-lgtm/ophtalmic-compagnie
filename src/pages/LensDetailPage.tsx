@@ -1,5 +1,11 @@
-import { LENS_FAMILIES, type LensFamily, type LensProduct } from '../data/lentilles';
-import { LENS_DETAILS } from '../data/lentillesDetails';
+import {
+  getLensById,
+  getLentillesData,
+  type LensFamily,
+  type LensProduct,
+} from '../data/lentilles';
+import { getLensDetail } from '../data/lentillesDetails';
+import { useLocale } from '../i18n/LocaleContext';
 
 interface LensDetailPageProps {
   product: LensProduct;
@@ -16,14 +22,23 @@ export function LensDetailPage({
   onOpenLens,
   onOpenOphtalbox,
 }: LensDetailPageProps) {
-  const detail = LENS_DETAILS[product.id];
-  const siblings = family.products.filter((p) => p.id !== product.id);
+  const { locale, t } = useLocale();
+  const localizedEntry = getLensById(product.id, locale);
+  const currentProduct = localizedEntry?.product ?? product;
+  const currentFamily = localizedEntry?.family ?? family;
+  const detail = getLensDetail(currentProduct.id, locale);
+  const { families } = getLentillesData(locale);
+
+  const siblings = currentFamily.products.filter((p) => p.id !== currentProduct.id);
   const related =
     siblings.length > 0
       ? siblings
-      : LENS_FAMILIES.flatMap((f) => f.products)
-          .filter((p) => p.id !== product.id)
+      : families
+          .flatMap((f) => f.products)
+          .filter((p) => p.id !== currentProduct.id)
           .slice(0, 3);
+
+  const specsCount = detail?.specs.length ?? 0;
 
   return (
     <article className="lens-detail-page" aria-labelledby="lens-detail-title">
@@ -37,27 +52,27 @@ export function LensDetailPage({
               onClick={onNavigateBack}
             >
               <span aria-hidden="true">←</span>
-              <span>Toutes les lentilles de contact</span>
+              <span>{t('Toutes les lentilles de contact', 'All contact lenses')}</span>
             </button>
 
-            <span className="lens-detail-fam-label">{family.name}</span>
+            <span className="lens-detail-fam-label">{currentFamily.name}</span>
           </div>
 
           <div className="lens-detail-grid">
             <div className="lens-detail-copy">
               <div className="lens-detail-badges">
-                <span className="lens-tile-renewal">{product.renewal}</span>
-                <span className="lens-tile-material">{product.material}</span>
-                <span className="lens-detail-corr-tag">{product.correction}</span>
+                <span className="lens-tile-renewal">{currentProduct.renewal}</span>
+                <span className="lens-tile-material">{currentProduct.material}</span>
+                <span className="lens-detail-corr-tag">{currentProduct.correction}</span>
               </div>
 
               <h1 id="lens-detail-title" className="lens-detail-title">
-                {product.name}
+                {currentProduct.name}
               </h1>
 
-              {(detail?.subtitle || product.tagline) && (
+              {(detail?.subtitle || currentProduct.tagline) && (
                 <p className="lens-detail-subtitle">
-                  {detail?.subtitle || product.tagline}
+                  {detail?.subtitle || currentProduct.tagline}
                 </p>
               )}
 
@@ -72,7 +87,9 @@ export function LensDetailPage({
                   rel="noopener noreferrer"
                   className="cta-luxury"
                 >
-                  <span>Commander sur E-SPACE Client</span>
+                  <span>
+                    {t('Commander sur E-SPACE Client', 'Order on E-SPACE Client Portal')}
+                  </span>
                   <span className="cta-arrow" aria-hidden="true">↗</span>
                 </a>
 
@@ -82,7 +99,7 @@ export function LensDetailPage({
                   rel="noopener noreferrer"
                   className="news-action-ghost"
                 >
-                  <span>Lentille d’essai OPHTALWEB</span>
+                  <span>{t('Lentille d’essai OPHTALWEB', 'OPHTALWEB trial lens')}</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
@@ -92,8 +109,8 @@ export function LensDetailPage({
             <div className="lens-detail-vitrine">
               <div className="lens-detail-packshot-card">
                 <img
-                  src={`/images/lentilles/${product.id}.webp`}
-                  alt={product.name}
+                  src={`/images/lentilles/${currentProduct.id}.webp`}
+                  alt={currentProduct.name}
                   loading="eager"
                   decoding="async"
                 />
@@ -110,10 +127,18 @@ export function LensDetailPage({
           <div className="lens-specs-narrative">
             <p className="eyebrow eyebrow--light" style={{ marginBottom: '1.25rem' }}>
               <span className="eyebrow-rule" />
-              Présentation clinique
+              {t('Présentation clinique', 'Clinical overview')}
             </p>
             <h2 className="lens-specs-heading">
-              Conçue pour la <em>précision</em> d’adaptation.
+              {locale === 'en' ? (
+                <>
+                  Engineered for fitting <em>precision</em>.
+                </>
+              ) : (
+                <>
+                  Conçue pour la <em>précision</em> d’adaptation.
+                </>
+              )}
             </h2>
 
             <div className="lens-specs-paragraphs">
@@ -126,18 +151,27 @@ export function LensDetailPage({
 
             <div className="lens-specs-probox">
               <p className="eyebrow eyebrow--light" style={{ marginBottom: '0.6rem' }}>
-                Cabinet &amp; Magasin connecté
+                {t('Cabinet & Magasin connecté', 'Connected Practice & Store')}
               </p>
               <p className="lens-specs-probox-copy">
-                Retrouvez instantanément vos lentilles d’essai en cabinet grâce au meuble connecté{' '}
-                <strong>Ophtalbox</strong>.
+                {locale === 'en' ? (
+                  <>
+                    Locate your trial lenses instantly in-practice with the connected{' '}
+                    <strong>Ophtalbox</strong> cabinet.
+                  </>
+                ) : (
+                  <>
+                    Retrouvez instantanément vos lentilles d’essai en cabinet grâce au meuble connecté{' '}
+                    <strong>Ophtalbox</strong>.
+                  </>
+                )}
               </p>
               <button
                 type="button"
                 className="link-editorial"
                 onClick={onOpenOphtalbox}
               >
-                <span>Découvrir Ophtalbox</span>
+                <span>{t('Découvrir Ophtalbox', 'Discover Ophtalbox')}</span>
                 <span className="arrow-icon" aria-hidden="true">→</span>
               </button>
             </div>
@@ -148,10 +182,14 @@ export function LensDetailPage({
             <div className="lens-specs-sheet-head">
               <p className="eyebrow eyebrow--light">
                 <span className="eyebrow-rule" />
-                Caractéristiques techniques officielles
+                {t('Caractéristiques techniques officielles', 'Official technical specifications')}
               </p>
               <span className="lens-specs-count">
-                {String(detail?.specs.length ?? 0).padStart(2, '0')} paramètres
+                {String(specsCount).padStart(2, '0')}{' '}
+                {t(
+                  `paramètre${specsCount > 1 ? 's' : ''}`,
+                  `parameter${specsCount > 1 ? 's' : ''}`
+                )}
               </span>
             </div>
 
@@ -171,20 +209,22 @@ export function LensDetailPage({
       <section
         className="section-ivory lens-related-section"
         data-header-theme="light"
-        aria-label="Dans la même gamme"
+        aria-label={t('Dans la même gamme', 'In the same range')}
       >
         <div className="shell">
           <div className="article-next-head">
             <p className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              {siblings.length > 0 ? `Dans la gamme ${family.name}` : 'Autres lentilles de contact'}
+              {siblings.length > 0
+                ? t(`Dans la gamme ${currentFamily.name}`, `In the ${currentFamily.name} range`)
+                : t('Autres lentilles de contact', 'Other contact lenses')}
             </p>
             <button
               type="button"
               className="link-editorial"
               onClick={onNavigateBack}
             >
-              <span>Voir tout le catalogue</span>
+              <span>{t('Voir tout le catalogue', 'View full catalogue')}</span>
               <span className="arrow-icon" aria-hidden="true">→</span>
             </button>
           </div>
@@ -207,7 +247,9 @@ export function LensDetailPage({
                 </div>
                 <span className="lens-related-corr">{item.correction}</span>
                 <span className="lens-related-name">{item.shortName}</span>
-                <span className="lens-related-cta">Voir la fiche technique →</span>
+                <span className="lens-related-cta">
+                  {t('Voir la fiche technique →', 'View technical sheet →')}
+                </span>
               </button>
             ))}
           </div>

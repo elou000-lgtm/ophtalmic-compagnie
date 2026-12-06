@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { CULTURE_PILLARS, JOB_OFFERS } from '../data/recrutement';
+import { getRecrutementData } from '../data/recrutement';
+import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -135,6 +136,9 @@ function compileShader(gl: WebGL2RenderingContext, type: number, src: string): W
 }
 
 export function RecrutementPage({ onNavigateTo }: RecrutementPageProps) {
+  const { locale, t } = useLocale();
+  const { culturePillars, jobOffers } = getRecrutementData(locale);
+
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [openJobId, setOpenJobId] = useState<string>('');
@@ -295,7 +299,10 @@ export function RecrutementPage({ onNavigateTo }: RecrutementPageProps) {
         <div className="hist-hero-media" aria-hidden="true">
           <img
             src="/images/master/recrutement-hero.webp"
-            alt="Échange collaboratif au sein des équipes Ophtalmic Compagnie"
+            alt={t(
+              'Échange collaboratif au sein des équipes Ophtalmic Compagnie',
+              'Collaborative exchange among Ophtalmic Compagnie teams'
+            )}
             className="hist-hero-bg-img"
             style={{ objectPosition: 'center 22%' }}
             loading="eager"
@@ -308,15 +315,19 @@ export function RecrutementPage({ onNavigateTo }: RecrutementPageProps) {
         <div className="shell hist-hero-content">
           <div className="hist-hero-bottom">
             <div className="hist-hero-titles">
-              <p className="lens-hero-kicker">La Compagnie · Recrutement</p>
+              <p className="lens-hero-kicker">
+                {t('La Compagnie · Recrutement', 'The Company · Careers')}
+              </p>
               <h1 className="display-hero hist-hero-h1">
-                REJOINDRE
+                {t('REJOINDRE', 'JOIN')}
                 <br />
-                L’EXCELLENCE.
+                {t('L’EXCELLENCE.', 'EXCELLENCE.')}
               </h1>
               <p className="hist-hero-lead">
-                Vous souhaitez intégrer notre équipe ? Acteur central du secteur de l’optique depuis
-                40 ans, Ophtalmic Compagnie s’est construite autour de valeurs humaines fortes.
+                {t(
+                  'Vous souhaitez intégrer notre équipe ? Acteur central du secteur de l’optique depuis 40 ans, Ophtalmic Compagnie s’est construite autour de valeurs humaines fortes.',
+                  'Looking to join our team? A central force in the optical industry for 40 years, Ophtalmic Compagnie has been built around strong human values.'
+                )}
               </p>
             </div>
           </div>
@@ -334,29 +345,32 @@ export function RecrutementPage({ onNavigateTo }: RecrutementPageProps) {
             <div>
               <p className="eyebrow eyebrow--light" style={{ marginBottom: '1.25rem' }}>
                 <span className="eyebrow-rule" />
-                Notre état d’esprit
+                {t('Notre état d’esprit', 'Our mindset')}
               </p>
               <h2 id="rec-culture-heading" className="srv-section-title">
-                Venir au bureau <em>avec le sourire.</em>
+                {t('Venir au bureau ', 'Coming to work ')}
+                <em>{t('avec le sourire.', 'with a smile.')}</em>
               </h2>
             </div>
 
             <div className="srv-intro-copy">
               <p>
-                Notre leitmotiv est simple : que vous veniez au bureau avec le sourire. Nous
-                attachons autant d’importance aux compétences professionnelles qu’aux qualités
-                humaines et à l’envie de contribuer à un environnement de travail convivial et
-                collaboratif.
+                {t(
+                  'Notre leitmotiv est simple : que vous veniez au bureau avec le sourire. Nous attachons autant d’importance aux compétences professionnelles qu’aux qualités humaines et à l’envie de contribuer à un environnement de travail convivial et collaboratif.',
+                  'Our guiding principle is simple: that you come to work with a smile. We place as much importance on human qualities and the desire to foster a warm, collaborative workplace as we do on professional expertise.'
+                )}
               </p>
               <p>
-                Vous êtes intéressé(e) par le dynamisme de notre entreprise et de son secteur ?
-                Découvrez nos postes ouverts ou adressez-nous votre candidature spontanée.
+                {t(
+                  'Vous êtes intéressé(e) par le dynamisme de notre entreprise et de son secteur ? Découvrez nos postes ouverts ou adressez-nous votre candidature spontanée.',
+                  'Inspired by the energy of our company and the optical industry? Explore our current openings or send us a speculative application.'
+                )}
               </p>
             </div>
           </div>
 
           <div className="rec-culture-grid">
-            {CULTURE_PILLARS.map((pillar, i) => (
+            {culturePillars.map((pillar, i) => (
               <div
                 key={pillar.index}
                 className={`hist-figure-card ${i === 0 ? 'hist-figure-card--featured' : ''}`}
@@ -385,20 +399,25 @@ export function RecrutementPage({ onNavigateTo }: RecrutementPageProps) {
             <div>
               <p className="eyebrow eyebrow--light" style={{ marginBottom: '1rem' }}>
                 <span className="eyebrow-rule" />
-                Opportunités actuelles
+                {t('Opportunités actuelles', 'Current opportunities')}
               </p>
               <h2 id="rec-offers-heading" className="srv-section-title">
-                Nos offres <em>d’emploi.</em>
+                {t('Nos offres ', 'Open ')}
+                <em>{t('d’emploi.', 'positions.')}</em>
               </h2>
             </div>
 
             <span className="rec-offers-count">
-              {String(JOB_OFFERS.length).padStart(2, '0')} postes à pourvoir
+              {String(jobOffers.length).padStart(2, '0')}{' '}
+              {t(
+                jobOffers.length > 1 ? 'postes à pourvoir' : 'poste à pourvoir',
+                jobOffers.length === 1 ? 'open position' : 'open positions'
+              )}
             </span>
           </div>
 
           <div className="rec-jobs-list">
-            {JOB_OFFERS.map((job) => {
+            {jobOffers.map((job) => {
               const isOpen = openJobId === job.id;
               return (
                 <article key={job.id} className={`rec-job-card ${isOpen ? 'is-open' : ''}`}>
@@ -448,7 +467,9 @@ export function RecrutementPage({ onNavigateTo }: RecrutementPageProps) {
                           href={`mailto:${job.email}?subject=${encodeURIComponent(job.emailSubject)}`}
                           className="dynami-primary-cta"
                         >
-                          <span>Postuler ({job.email})</span>
+                          <span>
+                            {t('Postuler', 'Apply')} ({job.email})
+                          </span>
                           <span aria-hidden="true">↗</span>
                         </a>
                       </div>
@@ -471,23 +492,34 @@ export function RecrutementPage({ onNavigateTo }: RecrutementPageProps) {
           <div className="rec-spontaneous-copy">
             <p className="eyebrow">
               <span className="eyebrow-rule" />
-              Candidature spontanée
+              {t('Candidature spontanée', 'Speculative application')}
             </p>
             <h2 id="rec-spontaneous-heading" className="srv-chapter-title">
-              Vous ne trouvez pas encore <em>votre poste idéal ?</em>
+              {t('Vous ne trouvez pas encore ', 'Haven’t found ')}
+              <em>{t('votre poste idéal ?', 'your ideal role yet?')}</em>
             </h2>
             <p className="srv-chapter-lead">
-              N’hésitez pas à nous faire parvenir votre CV ainsi qu’une lettre de motivation avec en
-              objet : <strong>« Poste recherché / Nom Prénom »</strong> à notre Direction des
-              Ressources Humaines.
+              {t(
+                'N’hésitez pas à nous faire parvenir votre CV ainsi qu’une lettre de motivation avec en objet : ',
+                'Feel free to send your CV and cover letter with the subject line: '
+              )}
+              <strong>
+                {t('« Poste recherché / Nom Prénom »', '“Desired Position / Full Name”')}
+              </strong>
+              {t(
+                ' à notre Direction des Ressources Humaines.',
+                ' to our Human Resources Department.'
+              )}
             </p>
 
             <div className="rec-spontaneous-actions">
               <a
-                href="mailto:drh@ophtalmic.fr?subject=Poste%20recherch%C3%A9%20%2F%20Nom%20Pr%C3%A9nom"
+                href={`mailto:drh@ophtalmic.fr?subject=${encodeURIComponent(
+                  t('Poste recherché / Nom Prénom', 'Desired Position / Full Name')
+                )}`}
                 className="cta-luxury"
               >
-                <span>Écrire à drh@ophtalmic.fr</span>
+                <span>{t('Écrire à drh@ophtalmic.fr', 'Email drh@ophtalmic.fr')}</span>
                 <span className="cta-arrow" aria-hidden="true">↗</span>
               </a>
 
@@ -496,7 +528,9 @@ export function RecrutementPage({ onNavigateTo }: RecrutementPageProps) {
                 className="news-action-ghost"
                 onClick={() => onNavigateTo('/historique')}
               >
-                <span>Découvrir nos 40 ans d’histoire</span>
+                <span>
+                  {t('Découvrir nos 40 ans d’histoire', 'Discover our 40-year heritage')}
+                </span>
                 <span aria-hidden="true">→</span>
               </button>
             </div>
@@ -504,22 +538,40 @@ export function RecrutementPage({ onNavigateTo }: RecrutementPageProps) {
 
           <div className="rec-contact-cards">
             <a
-              href="mailto:drh@ophtalmic.fr?subject=Poste%20recherch%C3%A9%20%2F%20Nom%20Pr%C3%A9nom"
+              href={`mailto:drh@ophtalmic.fr?subject=${encodeURIComponent(
+                t('Poste recherché / Nom Prénom', 'Desired Position / Full Name')
+              )}`}
               className="rec-contact-card"
             >
-              <span className="rec-contact-kicker">Candidature spontanée</span>
+              <span className="rec-contact-kicker">
+                {t('Candidature spontanée', 'Speculative application')}
+              </span>
               <span className="rec-contact-email">drh@ophtalmic.fr</span>
-              <span className="rec-contact-hint">Objet : « Poste recherché / Nom Prénom »</span>
+              <span className="rec-contact-hint">
+                {t(
+                  'Objet : « Poste recherché / Nom Prénom »',
+                  'Subject: “Desired Position / Full Name”'
+                )}
+              </span>
             </a>
 
             <a href="mailto:cv@ophtalmic.fr" className="rec-contact-card">
-              <span className="rec-contact-kicker">Réponse à une offre publiée</span>
+              <span className="rec-contact-kicker">
+                {t('Réponse à une offre publiée', 'Applying to an open role')}
+              </span>
               <span className="rec-contact-email">cv@ophtalmic.fr</span>
-              <span className="rec-contact-hint">CV + lettre de motivation avec référence du poste</span>
+              <span className="rec-contact-hint">
+                {t(
+                  'CV + lettre de motivation avec référence du poste',
+                  'CV + cover letter quoting the position title'
+                )}
+              </span>
             </a>
 
             <div className="rec-contact-card rec-contact-card--static">
-              <span className="rec-contact-kicker">Siège &amp; Laboratoire</span>
+              <span className="rec-contact-kicker">
+                {t('Siège & Laboratoire', 'Headquarters & Laboratory')}
+              </span>
               <span className="rec-contact-email">Villepinte · Paris Nord 2</span>
               <span className="rec-contact-hint">33 Rue des Vanesses · 95940 Roissy CDG Cedex</span>
             </div>

@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ALL_VERRE_PRODUCTS } from '../data/verres';
+import { getVerresData } from '../data/verres';
+import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,12 +27,6 @@ const CLEAN_LOGO_IDS = new Set([
   'seaclear',
   'transitions-gen-s',
 ]);
-
-const VERRES_LOGOS_ONLY = ALL_VERRE_PRODUCTS.filter(
-  (p) => p.category !== 'Montures' && CLEAN_LOGO_IDS.has(p.id)
-);
-const MARQUEE_ROW_TOP = VERRES_LOGOS_ONLY.filter((_, i) => i % 2 === 0);
-const MARQUEE_ROW_BOTTOM = VERRES_LOGOS_ONLY.filter((_, i) => i % 2 === 1);
 
 const VERT_SRC = `#version 300 es
 precision highp float;
@@ -247,6 +242,7 @@ function loadTexImage(src: string): Promise<HTMLImageElement> {
 }
 
 export function VerresScrollHero() {
+  const { locale, t } = useLocale();
   const wrapRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -261,6 +257,17 @@ export function VerresScrollHero() {
   const marqueeBottomRef = useRef<HTMLDivElement>(null);
 
   const [activeAct, setActiveAct] = useState(0);
+
+  const { marqueeRowTop, marqueeRowBottom } = useMemo(() => {
+    const { allProducts } = getVerresData(locale);
+    const logosOnly = allProducts.filter(
+      (p) => p.category !== 'Montures' && CLEAN_LOGO_IDS.has(p.id)
+    );
+    return {
+      marqueeRowTop: logosOnly.filter((_, i) => i % 2 === 0),
+      marqueeRowBottom: logosOnly.filter((_, i) => i % 2 === 1),
+    };
+  }, [locale]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -549,11 +556,11 @@ export function VerresScrollHero() {
           className={`hero-layer hero-layer--s1-classic ${activeAct === 0 ? 'is-interactive' : ''}`}
         >
           <div className="hero-scene1-pure">
-            <p className="lens-hero-kicker">Verres ophtalmiques</p>
+            <p className="lens-hero-kicker">{t('Verres ophtalmiques', 'Ophthalmic Lenses')}</p>
             <h1 id="verres-hero-heading" className="display-hero">
-              LA LUMIÈRE
+              {t('LA LUMIÈRE', 'SCULPTED')}
               <br />
-              SCULPTÉE.
+              {t('SCULPTÉE.', 'LIGHT.')}
             </h1>
           </div>
         </div>
@@ -566,7 +573,10 @@ export function VerresScrollHero() {
         >
           <div className="cartier-hero-stack">
             <p className="cartier-serif-statement">
-              Façonnés au micron pour révéler la justesse absolue de chaque vision.
+              {t(
+                'Façonnés au micron pour révéler la justesse absolue de chaque vision.',
+                'Crafted to the micron to reveal the absolute clarity of every gaze.'
+              )}
             </p>
           </div>
         </div>
@@ -598,7 +608,10 @@ export function VerresScrollHero() {
           <div className="cartier-hero-stack">
             <p className="cartier-hero-title cartier-hero-title--sm">ORIGINE FRANCE GARANTIE</p>
             <p className="cartier-scroll-label">
-              35 SOLUTIONS · DESIGNS, TRAITEMENTS, MATÉRIAUX &amp; FILTRES
+              {t(
+                '35 SOLUTIONS · DESIGNS, TRAITEMENTS, MATÉRIAUX & FILTRES',
+                '35 SOLUTIONS · DESIGNS, COATINGS, MATERIALS & FILTERS'
+              )}
             </p>
           </div>
         </div>
@@ -613,7 +626,7 @@ export function VerresScrollHero() {
             <div className="lens-marquee-viewport" aria-hidden="true">
               <div ref={marqueeTopRef} className="lens-marquee-drift">
                 <div className="lens-marquee-track lens-marquee-track--left">
-                  {[...MARQUEE_ROW_TOP, ...MARQUEE_ROW_TOP].map((product, idx) => (
+                  {[...marqueeRowTop, ...marqueeRowTop].map((product, idx) => (
                     <div key={`top-${product.id}-${idx}`} className="lens-marquee-item">
                       <img src={product.image} alt="" loading="eager" decoding="async" />
                     </div>
@@ -627,16 +640,16 @@ export function VerresScrollHero() {
                 OPHTALMIC VISION
               </p>
               <p className="cartier-hero-title cartier-hero-title--ink">
-                CHAQUE INSTANT
+                {t('CHAQUE INSTANT', 'EVERY MOMENT')}
                 <br />
-                DE LA VISION
+                {t('DE LA VISION', 'OF VISION')}
               </p>
             </div>
 
             <div className="lens-marquee-viewport" aria-hidden="true">
               <div ref={marqueeBottomRef} className="lens-marquee-drift">
                 <div className="lens-marquee-track lens-marquee-track--right">
-                  {[...MARQUEE_ROW_BOTTOM, ...MARQUEE_ROW_BOTTOM].map((product, idx) => (
+                  {[...marqueeRowBottom, ...marqueeRowBottom].map((product, idx) => (
                     <div key={`bot-${product.id}-${idx}`} className="lens-marquee-item">
                       <img src={product.image} alt="" loading="eager" decoding="async" />
                     </div>

@@ -1,7 +1,13 @@
+import type { Locale } from '../i18n/LocaleContext';
+import { NEWS_ARTICLES_EN } from './en/actualites';
+
 export type NewsCategory =
   | 'Innovation & Produits'
   | 'Congrès & Salons'
-  | 'Engagements';
+  | 'Engagements'
+  | 'Innovation & Products'
+  | 'Congresses & Trade Shows'
+  | 'Commitments';
 
 export interface NewsArticle {
   id: string;
@@ -239,6 +245,10 @@ export const NEWS_ARTICLES: NewsArticle[] = [
   }
 ];
 
-export function getArticleBySlug(slug: string): NewsArticle | undefined {
-  return NEWS_ARTICLES.find((a) => a.slug === slug);
+export function getArticles(locale: Locale): NewsArticle[] {
+  return locale === 'en' ? NEWS_ARTICLES_EN : NEWS_ARTICLES;
+}
+
+export function getArticleBySlug(slug: string, locale: Locale = 'fr'): NewsArticle | undefined {
+  return getArticles(locale).find((a) => a.slug === slug);
 }

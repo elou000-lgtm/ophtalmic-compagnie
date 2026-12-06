@@ -1,3 +1,6 @@
+import type { Locale } from '../i18n/LocaleContext';
+import { JAZZ_SOLUTIONS_EN } from './en/solutions';
+
 export interface ActiveIngredient {
   name: string;
   action: string;
@@ -222,3 +225,13 @@ export const JAZZ_SOLUTIONS: SolutionProduct[] = [
       'Fabricant : Lapis Lazuli. Dispositif médical de Classe IIb portant le marquage CE 0413. Non pris en charge par l’Assurance Maladie.',
   },
 ];
+
+export function getJazzSolutions(locale: Locale): SolutionProduct[] {
+  return locale === 'en' ? JAZZ_SOLUTIONS_EN : JAZZ_SOLUTIONS;
+}
+
+export function getSolutionsData(locale: Locale) {
+  return {
+    solutions: getJazzSolutions(locale),
+  };
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -144,6 +145,7 @@ interface ObsidianCloudTransitionProps {
 }
 
 export function ObsidianCloudTransition({ onNavigateTo }: ObsidianCloudTransitionProps) {
+  const { t } = useLocale();
   const wrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const seqCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -517,9 +519,21 @@ export function ObsidianCloudTransition({ onNavigateTo }: ObsidianCloudTransitio
         {/* Discreet Full-Width Cinema Signature Bar */}
         <div ref={captionBarRef} className="ink-cinema-bar">
           <div className="ink-cinema-left">
-            <p className="ink-cinema-kicker">NOUVEAU CHEZ OPHTALMIC · OPHTALMIC EYEWEAR</p>
+            <p className="ink-cinema-kicker">
+              {t(
+                'NOUVEAU CHEZ OPHTALMIC · OPHTALMIC EYEWEAR',
+                'NEW AT OPHTALMIC · OPHTALMIC EYEWEAR'
+              )}
+            </p>
             <h2 id="savoir-heading" className="ink-cinema-title">
-              Un <em>nouveau</em> chapitre pour la monture.
+              {t(
+                <>
+                  Un <em>nouveau</em> chapitre pour la monture.
+                </>,
+                <>
+                  A <em>new</em> chapter for eyewear.
+                </>
+              )}
             </h2>
           </div>
 
@@ -533,7 +547,7 @@ export function ObsidianCloudTransition({ onNavigateTo }: ObsidianCloudTransitio
               onNavigateTo('/montures');
             }}
           >
-            <span>Découvrir Ophtalmic Eyewear</span>
+            <span>{t('Découvrir Ophtalmic Eyewear', 'Discover Ophtalmic Eyewear')}</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>

@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -101,8 +102,84 @@ const VISUAL_SOLUTIONS: VisualSolution[] = [
   },
 ];
 
+const VISUAL_SOLUTIONS_EN: VisualSolution[] = [
+  {
+    id: 'jazz-aquasensitive',
+    num: '01',
+    name: 'Ophtalmic Jazz AquaSensitive®',
+    shortName: 'Jazz AquaSensitive®',
+    subtitle: 'Freshness, gentleness, and high tolerance for sensitive eyes.',
+    accent: '#1888a6',
+    studioImage: '/images/solutions/jazz-aquasensitive-studio.webp',
+    studioAlt: 'Ophtalmic Jazz AquaSensitive range on light marble with water droplets',
+    formatsImage: '/images/solutions/pdf/aqua-formats.webp',
+    story:
+      'Enriched with hyaluronic acid naturally present in tears, Jazz AquaSensitive® envelops the lens in a soothing veil of moisture while ensuring impeccable daily hygiene.',
+    tags: ['Hyaluronic acid', 'Recommended for sensitive eyes', 'Travel, 350 ml & 6-month pack'],
+    pdfLabel: 'Download brochure (PDF)',
+    pdfUrl: '/pdfs/ophtalmic-jazz-aquasensitive.pdf',
+    pdfDownload: 'Ophtalmic-Jazz-AquaSensitive.pdf',
+    ceShort: 'Class IIb Medical Device · CE 0068 · Soft contact lenses',
+  },
+  {
+    id: 'jazz-peroxyde-2h',
+    num: '02',
+    name: 'Ophtalmic Jazz PerOxyde 2H®',
+    shortName: 'Jazz PerOxyde 2H®',
+    subtitle: 'Deep purification in 2 hours, preservative-free.',
+    accent: '#c4453d',
+    studioImage: '/images/solutions/jazz-peroxyde-studio.webp',
+    studioAlt: 'Ophtalmic Jazz PerOxyde 2H range in a luminous studio setting',
+    formatsImage: '/images/solutions/pdf/peroxyde-formats.webp',
+    story:
+      'A one-step hydrogen peroxide ritual, three times faster than a conventional system. No rubbing and preservative-free upon insertion, with a natural yellow-green color indicator ensuring complete safety in 2 hours.',
+    tags: ['2-hour neutralization', 'Preservative-free on insertion', 'Soft, RGP & Ortho-K'],
+    pdfLabel: 'Download brochure (PDF)',
+    pdfUrl: '/pdfs/ophtalmic-jazz-peroxyde-2h.pdf',
+    pdfDownload: 'Ophtalmic-Jazz-PerOxyde-2H.pdf',
+    ceShort: 'Class IIb Medical Device · CE 0318 · Soft & RGP lenses',
+  },
+  {
+    id: 'jazz-essentiel',
+    num: '03',
+    name: 'Ophtalmic Jazz Essentiel',
+    shortName: 'Jazz Essentiel',
+    subtitle: 'Essential care for comfort and the planet.',
+    accent: '#2c7a67',
+    studioImage: '/images/solutions/jazz-essentiel-studio.webp',
+    studioVideo: '/videos/jazz-essentiel.mp4',
+    studioAlt: 'Ophtalmic Jazz Essentiel bottle front and back with integrated lens case and zero outer box',
+    story:
+      'A multipurpose solution designed to unite immediate comfort from insertion, all-day hydration, and zero excess packaging thanks to its lens case built directly into the bottle.',
+    tags: ['Sensitive eyes', 'Integrated lens case', '400 ml bottle & 100 ml travel'],
+    pdfLabel: 'Download product sheet (PDF)',
+    pdfUrl: 'https://www.ophtalmic-compagnie.fr/PDF/BrochureJAZZEssentiel/5245454521',
+    ceShort: 'Class IIb Medical Device · All soft contact lenses',
+  },
+  {
+    id: 'jazz-comfort',
+    num: '04',
+    name: 'Ophtalmic Jazz Comfort®',
+    shortName: 'Jazz Comfort®',
+    subtitle: 'The soothing ritual crafted for eyes prone to dryness.',
+    accent: '#7c65a6',
+    studioImage: '/images/solutions/jazz-comfort-studio.webp',
+    studioAlt: 'Ophtalmic Jazz Comfort range and lens case in a luminous bathroom setting',
+    formatsImage: '/images/solutions/pdf/comfort-formats.webp',
+    story:
+      'The natural synergy of hyaluronic acid and allantoin to prolong a sensation of freshness against screens and dry air, right through to the end of the day.',
+    tags: ['Hyaluronic acid & Allantoin', 'Dry eye relief', '100 ml, 360 ml & 6-month pack'],
+    pdfLabel: 'Download brochure (PDF)',
+    pdfUrl: '/pdfs/ophtalmic-jazz-comfort.pdf',
+    pdfDownload: 'Ophtalmic-Jazz-Comfort.pdf',
+    ceShort: 'Class IIb Medical Device · CE 0413 · Soft contact lenses',
+  },
+];
+
 export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageProps) {
+  const { isEn, t } = useLocale();
   const cardsGridRef = useRef<HTMLDivElement>(null);
+  const visualSolutions = isEn ? VISUAL_SOLUTIONS_EN : VISUAL_SOLUTIONS;
 
   useEffect(() => {
     const grid = cardsGridRef.current;
@@ -157,7 +234,9 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
           <div className="sol-hero-scrim" />
         </div>
 
-        <h1 className="sr-only">Solutions d’entretien Ophtalmic Jazz</h1>
+        <h1 className="sr-only">
+          {t('Solutions d’entretien Ophtalmic Jazz', 'Ophtalmic Jazz Lens Care Solutions')}
+        </h1>
       </header>
 
       {/* ── SECTION 2: BRIDGE 4-BOTTLE BAR + VISUAL WATER & PURITY DIPTYCH ── */}
@@ -166,9 +245,9 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
           <div
             ref={cardsGridRef}
             className="sol-hero-bottles sol-hero-bottles--bridge"
-            aria-label="Découvrir les 4 solutions Ophtalmic Jazz"
+            aria-label={t('Découvrir les 4 solutions Ophtalmic Jazz', 'Discover the 4 Ophtalmic Jazz solutions')}
           >
-            {VISUAL_SOLUTIONS.map((sol) => (
+            {visualSolutions.map((sol) => (
               <button
                 key={sol.id}
                 type="button"
@@ -189,10 +268,18 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
           <div className="sol-diptych-head">
             <div className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              L’esprit Ophtalmic JAZZ
+              {t('L’esprit Ophtalmic JAZZ', 'The Ophtalmic JAZZ spirit')}
             </div>
             <h2 className="cartier-serif-editorial sol-heading">
-              Une solution conçue pour se faire <em>oublier.</em>
+              {isEn ? (
+                <>
+                  A solution crafted to go <em>unnoticed.</em>
+                </>
+              ) : (
+                <>
+                  Une solution conçue pour se faire <em>oublier.</em>
+                </>
+              )}
             </h2>
           </div>
 
@@ -201,13 +288,18 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
               <div className="sol-diptych-frame">
                 <img
                   src="/images/solutions/water-hydration-editorial.webp"
-                  alt="Hydratation cristalline des lentilles de contact"
+                  alt={t('Hydratation cristalline des lentilles de contact', 'Crystalline hydration for contact lenses')}
                   loading="lazy"
                 />
               </div>
               <figcaption>
-                <span>01 · Hydratation</span>
-                <strong>Un coussin d’eau continu à chaque clignement.</strong>
+                <span>{t('01 · Hydratation', '01 · Hydration')}</span>
+                <strong>
+                  {t(
+                    'Un coussin d’eau continu à chaque clignement.',
+                    'A continuous cushion of moisture with every blink.'
+                  )}
+                </strong>
               </figcaption>
             </figure>
 
@@ -215,13 +307,18 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
               <div className="sol-diptych-frame">
                 <img
                   src="/images/solutions/water-effervescent-editorial.webp"
-                  alt="Micro-bulles purifiantes en eau pure"
+                  alt={t('Micro-bulles purifiantes en eau pure', 'Purifying micro-bubbles in pure water')}
                   loading="lazy"
                 />
               </div>
               <figcaption>
-                <span>02 · Pureté</span>
-                <strong>Décontamination en douceur, respect absolu de l’œil.</strong>
+                <span>{t('02 · Pureté', '02 · Purity')}</span>
+                <strong>
+                  {t(
+                    'Décontamination en douceur, respect absolu de l’œil.',
+                    'Gentle disinfection with absolute respect for the eye.'
+                  )}
+                </strong>
               </figcaption>
             </figure>
           </div>
@@ -229,7 +326,7 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
       </section>
 
       {/* ── SECTION 3: 4 VISUAL BOTTLE CHAPTERS (WITH EXPERT QUOTE AFTER PEROXYDE 2H) ── */}
-      {VISUAL_SOLUTIONS.map((sol, idx) => {
+      {visualSolutions.map((sol, idx) => {
         const isEven = idx % 2 === 1;
         return (
           <Fragment key={sol.id}>
@@ -289,7 +386,7 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
                       rel="noopener noreferrer"
                       className="btn-lux btn-lux-ghost-dark"
                     >
-                      Commander sur E-SPACE ↗
+                      {t('Commander sur E-SPACE ↗', 'Order on E-SPACE ↗')}
                     </a>
                   </div>
 
@@ -303,15 +400,22 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
                 <div className="shell sol-quote-inner">
                   <div className="eyebrow">
                     <span className="eyebrow-rule" />
-                    Conseil d’ophtalmologiste
+                    {t('Conseil d’ophtalmologiste', 'Ophthalmologist’s advice')}
                   </div>
                   <blockquote className="cartier-serif-quote sol-blockquote">
-                    « En cas d’inconfort en fin de journée, il est recommandé, avant de changer de
-                    lentille, de commencer par changer de solution d’entretien. »
+                    {t(
+                      '« En cas d’inconfort en fin de journée, il est recommandé, avant de changer de lentille, de commencer par changer de solution d’entretien. »',
+                      '“In the event of end-of-day discomfort, it is recommended to start by changing your lens care solution before switching contact lenses.”'
+                    )}
                   </blockquote>
                   <div className="sol-quote-author">
-                    <strong>Docteur Thierry Bury</strong>
-                    <span>Ophtalmologiste à Paris 11ème · CHU des Quinze-Vingts (15-20)</span>
+                    <strong>{t('Docteur Thierry Bury', 'Dr. Thierry Bury')}</strong>
+                    <span>
+                      {t(
+                        'Ophtalmologiste à Paris 11ème · CHU des Quinze-Vingts (15-20)',
+                        'Ophthalmologist in Paris 11th · Quinze-Vingts National Eye Hospital (15-20)'
+                      )}
+                    </span>
                   </div>
                 </div>
               </section>
@@ -326,10 +430,21 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
           <div>
             <div className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Espaces professionnels · Opticiens &amp; Pharmaciens
+              {t(
+                'Espaces professionnels · Opticiens & Pharmaciens',
+                'Professional portals · Opticians & Pharmacists'
+              )}
             </div>
             <h2 className="cartier-serif-editorial dynami-p-heading">
-              Commander la gamme <em>Ophtalmic JAZZ.</em>
+              {isEn ? (
+                <>
+                  Order the <em>Ophtalmic JAZZ</em> range.
+                </>
+              ) : (
+                <>
+                  Commander la gamme <em>Ophtalmic JAZZ.</em>
+                </>
+              )}
             </h2>
           </div>
           <div className="faq-help-actions">
@@ -339,7 +454,7 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
               rel="noopener noreferrer"
               className="cta-luxury cta-luxury--dark"
             >
-              <span>E-SPACE Opticiens</span>
+              <span>{t('E-SPACE Opticiens', 'E-SPACE Opticians')}</span>
               <span className="cta-arrow" aria-hidden="true">↗</span>
             </a>
             <a
@@ -348,14 +463,14 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
               rel="noopener noreferrer"
               className="btn-lux btn-lux-ghost-dark"
             >
-              E-PHARMA Pharmaciens ↗
+              {t('E-PHARMA Pharmaciens ↗', 'E-PHARMA Pharmacists ↗')}
             </a>
             <button
               type="button"
               className="btn-lux btn-lux-ghost-dark"
               onClick={() => onNavigateTo('/lentilles-de-contact')}
             >
-              Lentilles de contact →
+              {t('Lentilles de contact →', 'Contact lenses →')}
             </button>
           </div>
         </div>

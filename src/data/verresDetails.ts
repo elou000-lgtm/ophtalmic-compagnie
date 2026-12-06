@@ -1,4 +1,6 @@
+import type { Locale } from '../i18n/LocaleContext';
 import type { VerreCategory } from './verres';
+import { VERRES_DETAILS_EN } from './en/verresDetails';
 
 export interface VerreProductDetail {
   id: string;
@@ -880,3 +882,15 @@ export const VERRES_DETAILS: Record<string, VerreProductDetail> = {
     "image": "/images/verres/collection-binome.webp?v=2"
   }
 };
+
+export function getVerresDetails(locale: Locale = 'fr'): Record<string, VerreProductDetail> {
+  return locale === 'en' ? VERRES_DETAILS_EN : VERRES_DETAILS;
+}
+
+export function getVerreDetail(
+  id: string,
+  locale: Locale = 'fr'
+): VerreProductDetail | undefined {
+  const map = locale === 'en' ? VERRES_DETAILS_EN : VERRES_DETAILS;
+  return map[id];
+}

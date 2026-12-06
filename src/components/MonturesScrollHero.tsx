@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -198,6 +199,7 @@ function loadTexImage(src: string): Promise<HTMLImageElement> {
 }
 
 export function MonturesScrollHero() {
+  const { t } = useLocale();
   const wrapRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -530,11 +532,22 @@ export function MonturesScrollHero() {
           className={`hero-layer hero-layer--s1-classic ${activeAct === 0 ? 'is-interactive' : ''}`}
         >
           <div className="hero-scene1-pure">
-            <p className="lens-hero-kicker">Ophtalmic Eyewear · Montures</p>
+            <p className="lens-hero-kicker">
+              {t('Ophtalmic Eyewear · Montures', 'Ophtalmic Eyewear · Frames')}
+            </p>
             <h1 id="montures-hero-heading" className="display-hero">
-              <span style={{ marginRight: '0.08em' }}>L’</span>ALLURE
-              <br />
-              DU REGARD.
+              {t(
+                <>
+                  <span style={{ marginRight: '0.08em' }}>L’</span>ALLURE
+                  <br />
+                  DU REGARD.
+                </>,
+                <>
+                  THE ALLURE
+                  <br />
+                  OF THE GAZE.
+                </>
+              )}
             </h1>
           </div>
         </div>
@@ -547,7 +560,7 @@ export function MonturesScrollHero() {
         >
           <div className="cartier-hero-stack">
             <p className="cartier-serif-statement">
-              L’élégance pour chaque regard.
+              {t('L’élégance pour chaque regard.', 'Elegance for every gaze.')}
             </p>
           </div>
         </div>
@@ -598,7 +611,7 @@ export function MonturesScrollHero() {
               className="mnt-hero-logo mnt-hero-logo--ink"
             />
             <p className="cartier-hero-title cartier-hero-title--ink">
-              TOUTES LES MONTURES, UN SEUL ESPACE
+              {t('TOUTES LES MONTURES, UN SEUL ESPACE', 'EVERY FRAME, ONE SINGLE SPACE')}
             </p>
           </div>
         </div>

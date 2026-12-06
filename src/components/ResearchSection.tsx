@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocale, type Locale } from '../i18n/LocaleContext';
 
 interface ResearchSectionProps {
   onNavigateTo?: (selector: string) => void;
@@ -14,7 +15,7 @@ interface DynamiCard {
   stageCaption: string;
 }
 
-const DYNAMI_CARDS: DynamiCard[] = [
+const DYNAMI_CARDS_FR: DynamiCard[] = [
   {
     id: 'mesure-3d',
     index: '01',
@@ -47,12 +48,51 @@ const DYNAMI_CARDS: DynamiCard[] = [
   },
 ];
 
+const DYNAMI_CARDS_EN: DynamiCard[] = [
+  {
+    id: 'mesure-3d',
+    index: '01',
+    kicker: 'Virtual reality · 3 min',
+    title: '3D Measurement',
+    description:
+      'An immersive experience in a controlled 3D environment simultaneously analyses eye and head movements to reveal each wearer’s unique visual signature.',
+    metric: '180 sec · Dynamic capture',
+    stageCaption: 'Simultaneous analysis of eye and head movements',
+  },
+  {
+    id: 'freeform',
+    index: '02',
+    kicker: 'Origine France Garantie',
+    title: 'Freeform Surfacing',
+    description:
+      'Point-by-point High-Resolution calculation integrates prescription, frame and wearing position to shift aberrations away from active viewing zones.',
+    metric: 'Villepinte · Micron precision',
+    stageCaption: 'Complete personalisation of lenses, frame and wearing geometry',
+  },
+  {
+    id: 'vision-naturelle',
+    index: '03',
+    kicker: 'Unrivalled comfort',
+    title: 'Natural vision',
+    description:
+      'Expanded visual fields, seamless transitions at every distance and heightened 3D depth perception throughout daily life.',
+    metric: 'Guaranteed adaptation · 6 months',
+    stageCaption: 'Natural coordination between gaze and posture',
+  },
+];
+
+function getDynamiCards(locale: Locale): DynamiCard[] {
+  return locale === 'en' ? DYNAMI_CARDS_EN : DYNAMI_CARDS_FR;
+}
+
 export function ResearchSection({ onNavigateTo }: ResearchSectionProps) {
+  const { locale, t } = useLocale();
+  const dynamiCards = getDynamiCards(locale);
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
 
-  const activeCard = DYNAMI_CARDS[activeIdx];
+  const activeCard = dynamiCards[activeIdx] ?? dynamiCards[0];
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -107,12 +147,23 @@ export function ResearchSection({ onNavigateTo }: ResearchSectionProps) {
                 Innovation · Ophtalmic R&amp;D · SILMO d’Or 2026
               </p>
               <h2 id="research-heading" className="dynami-dark-title">
-                L’innovation au service <em>de votre regard.</em>
+                {t(
+                  <>
+                    L’innovation au service <em>de votre regard.</em>
+                  </>,
+                  <>
+                    Innovation at the service <em>of your vision.</em>
+                  </>
+                )}
               </h2>
             </div>
 
-            <div className="dynami-interactive-cards" role="tablist" aria-label="Piliers Dynami OSM">
-              {DYNAMI_CARDS.map((card, idx) => {
+            <div
+              className="dynami-interactive-cards"
+              role="tablist"
+              aria-label={t('Piliers Dynami OSM', 'Dynami OSM pillars')}
+            >
+              {dynamiCards.map((card, idx) => {
                 const isActive = idx === activeIdx;
                 return (
                   <button
@@ -143,7 +194,7 @@ export function ResearchSection({ onNavigateTo }: ResearchSectionProps) {
                 className="dynami-primary-cta"
                 onClick={(e) => handleLink(e, '/verres-et-montures/dynami-osm')}
               >
-                <span>Découvrir Dynami OSM</span>
+                <span>{t('Découvrir Dynami OSM', 'Discover Dynami OSM')}</span>
                 <span aria-hidden="true">→</span>
               </a>
 
@@ -152,7 +203,7 @@ export function ResearchSection({ onNavigateTo }: ResearchSectionProps) {
                 className="dynami-ghost-link"
                 onClick={(e) => handleLink(e, '/innovation')}
               >
-                <span>Découvrir Ophtalmic R&amp;D</span>
+                <span>{t('Découvrir Ophtalmic R&D', 'Discover Ophtalmic R&D')}</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -181,7 +232,10 @@ export function ResearchSection({ onNavigateTo }: ResearchSectionProps) {
               playsInline
               preload="auto"
               className="dynami-light-video"
-              aria-label="Casque de mesure dynamique oculaire Ophtalmic Vision Dynami OSM en vue éclatée"
+              aria-label={t(
+                'Casque de mesure dynamique oculaire Ophtalmic Vision Dynami OSM en vue éclatée',
+                'Exploded view of the Ophtalmic Vision Dynami OSM dynamic ocular measurement headset'
+              )}
             />
           </div>
 

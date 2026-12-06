@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocale, type Locale } from '../i18n/LocaleContext';
 
 interface ProductsShowcaseProps {
   onNavigateTo?: (selector: string) => void;
@@ -17,7 +18,7 @@ interface SignaturePiece {
   imageAlt: string;
 }
 
-const SIGNATURE_PIECES: SignaturePiece[] = [
+const SIGNATURE_PIECES_FR: SignaturePiece[] = [
   {
     id: 'sweet-1-day',
     index: '01',
@@ -65,7 +66,61 @@ const SIGNATURE_PIECES: SignaturePiece[] = [
   },
 ];
 
+const SIGNATURE_PIECES_EN: SignaturePiece[] = [
+  {
+    id: 'sweet-1-day',
+    index: '01',
+    category: 'Contactology · Daily disposable',
+    name: 'Ophtalmic Sweet 1 Day',
+    caption: 'Absolute freedom and high-performance hydration.',
+    href: '/lentilles-de-contact',
+    image: '/images/lentilles/ophtalmic-sweet-editorial.webp',
+    imagePosition: '50% 25%',
+    imageAlt: 'Editorial world of Ophtalmic Sweet 1 Day contact lenses',
+  },
+  {
+    id: 'myorelax',
+    index: '02',
+    category: 'Myopia management',
+    name: 'Ophtalmic MyoRelax',
+    caption: 'Safeguarding tomorrow’s vision today.',
+    href: '/lentilles-de-contact',
+    image: '/images/lentilles/myorelax-enfant.webp',
+    video: '/videos/myorelax.mp4',
+    imagePosition: '50% 22%',
+    imageAlt: 'Editorial child portrait for Ophtalmic MyoRelax',
+  },
+  {
+    id: 'jazz-essentiel',
+    index: '03',
+    category: 'Lens care solutions',
+    name: 'Ophtalmic Jazz Essentiel',
+    caption: 'The essential choice for comfort and the planet.',
+    href: '/solutions-dentretien',
+    image: '/images/solutions/jazz-essentiel-studio.webp',
+    video: '/videos/jazz-essentiel.mp4',
+    imageAlt: 'Ophtalmic Jazz Essentiel bottle with integrated lens case',
+  },
+  {
+    id: 'hydrofeel',
+    index: '04',
+    category: 'Ocular health',
+    name: 'Ophtalmic Hydrofeel®',
+    caption: 'Nourish from within, soothe on the surface.',
+    href: '/sante',
+    image: '/images/sante/hydrofeel-gouttes-studio.webp',
+    imagePosition: '50% 50%',
+    imageAlt: 'Ophtalmic Hydrofeel preservative-free eye drops bottle',
+  },
+];
+
+function getSignaturePieces(locale: Locale): SignaturePiece[] {
+  return locale === 'en' ? SIGNATURE_PIECES_EN : SIGNATURE_PIECES_FR;
+}
+
 export function ProductsShowcase({ onNavigateTo }: ProductsShowcaseProps) {
+  const { locale, t } = useLocale();
+  const signaturePieces = getSignaturePieces(locale);
   const railRef = useRef<HTMLDivElement>(null);
   const dragStateRef = useRef({
     isDown: false,
@@ -162,9 +217,9 @@ export function ProductsShowcase({ onNavigateTo }: ProductsShowcaseProps) {
       <div className="shell">
         <div className="sig-gallery-header">
           <div className="sig-gallery-heading">
-            <span className="eyebrow">Nos signatures</span>
+            <span className="eyebrow">{t('Nos signatures', 'Our signatures')}</span>
             <h2 id="produits-heading" className="display-section sig-gallery-title">
-              Nos gammes emblématiques.
+              {t('Nos gammes emblématiques.', 'Our signature collections.')}
             </h2>
           </div>
 
@@ -182,7 +237,7 @@ export function ProductsShowcase({ onNavigateTo }: ProductsShowcaseProps) {
                 className="sig-gallery-arrow"
                 onClick={() => stepBy(-1)}
                 disabled={!canPrev}
-                aria-label="Création précédente"
+                aria-label={t('Création précédente', 'Previous creation')}
               >
                 ←
               </button>
@@ -191,7 +246,7 @@ export function ProductsShowcase({ onNavigateTo }: ProductsShowcaseProps) {
                 className="sig-gallery-arrow"
                 onClick={() => stepBy(1)}
                 disabled={!canNext}
-                aria-label="Création suivante"
+                aria-label={t('Création suivante', 'Next creation')}
               >
                 →
               </button>
@@ -210,10 +265,13 @@ export function ProductsShowcase({ onNavigateTo }: ProductsShowcaseProps) {
         onPointerLeave={endDrag}
         onPointerCancel={endDrag}
         role="region"
-        aria-label="Galerie des créations phares Ophtalmic"
+        aria-label={t(
+          'Galerie des créations phares Ophtalmic',
+          'Gallery of Ophtalmic signature creations'
+        )}
       >
         <div className="sig-gallery-track">
-          {SIGNATURE_PIECES.map((piece) => (
+          {signaturePieces.map((piece) => (
             <a
               key={piece.id}
               href={piece.href}

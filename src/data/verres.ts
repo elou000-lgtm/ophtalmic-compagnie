@@ -1,3 +1,10 @@
+import type { Locale } from '../i18n/LocaleContext';
+import {
+  ALL_VERRE_PRODUCTS_EN,
+  VERRE_CATEGORY_LABELS_EN,
+  VERRE_FAMILIES_EN,
+} from './en/verres';
+
 export type VerreCategory = 'Tous' | 'Designs' | 'Traitements' | 'Matériaux' | 'Filtres' | 'Montures';
 
 export interface VerreProduct {
@@ -373,8 +380,34 @@ export const ALL_VERRE_PRODUCTS: FlatVerreProduct[] = VERRE_FAMILIES.flatMap((fa
   }))
 );
 
-export function getVerreById(id: string): { product: VerreProduct; family: VerreFamily } | undefined {
-  for (const family of VERRE_FAMILIES) {
+export const VERRE_CATEGORY_LABELS_FR: Record<VerreCategory, string> = {
+  Tous: 'Tous',
+  Designs: 'Designs',
+  Traitements: 'Traitements',
+  Matériaux: 'Matériaux',
+  Filtres: 'Filtres',
+  Montures: 'Montures',
+};
+
+export function getVerreCategoryLabel(category: VerreCategory, locale: Locale = 'fr'): string {
+  return locale === 'en' ? VERRE_CATEGORY_LABELS_EN[category] : VERRE_CATEGORY_LABELS_FR[category];
+}
+
+export function getVerresData(locale: Locale = 'fr') {
+  return {
+    filters: VERRE_FILTERS,
+    categoryLabels: locale === 'en' ? VERRE_CATEGORY_LABELS_EN : VERRE_CATEGORY_LABELS_FR,
+    families: locale === 'en' ? VERRE_FAMILIES_EN : VERRE_FAMILIES,
+    allProducts: locale === 'en' ? ALL_VERRE_PRODUCTS_EN : ALL_VERRE_PRODUCTS,
+  };
+}
+
+export function getVerreById(
+  id: string,
+  locale: Locale = 'fr'
+): { product: VerreProduct; family: VerreFamily } | undefined {
+  const families = locale === 'en' ? VERRE_FAMILIES_EN : VERRE_FAMILIES;
+  for (const family of families) {
     const product = family.products.find((p) => p.id === id);
     if (product) return { product, family };
   }

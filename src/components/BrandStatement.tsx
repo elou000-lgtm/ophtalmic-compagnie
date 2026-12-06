@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function BrandStatement() {
+  const { t } = useLocale();
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -87,8 +89,16 @@ export function BrandStatement() {
       {/* Centered Soft-Focus Serif Statement */}
       <div className="shell statement-center-wrap">
         <h2 id="statement-heading" className="cartier-serif-editorial cartier-blur-reveal">
-          Depuis 1986, Ophtalmic Compagnie met son expertise au service des professionnels de la{' '}
-          <em>vision.</em>
+          {t(
+            <>
+              Depuis 1986, Ophtalmic Compagnie met son expertise au service des professionnels de la{' '}
+              <em>vision.</em>
+            </>,
+            <>
+              Since 1986, Ophtalmic Compagnie has placed its expertise at the service of vision{' '}
+              <em>professionals.</em>
+            </>
+          )}
         </h2>
       </div>
 
@@ -96,7 +106,10 @@ export function BrandStatement() {
       <div className="collage-macro-band">
         <img
           src="/images/master/visual-section-eye.webp"
-          alt="Macrophotographie monochrome d’un regard aux reflets architecturaux"
+          alt={t(
+            'Macrophotographie monochrome d’un regard aux reflets architecturaux',
+            'Monochrome macro photograph of an eye with architectural reflections'
+          )}
           className="collage-macro-img"
           loading="lazy"
           decoding="async"
@@ -111,7 +124,10 @@ export function BrandStatement() {
             <div className="diptych-media-wrap">
               <img
                 src="/images/master/visual-06-eyewear.webp"
-                alt="Portrait éditorial monochrome portant des montures optiques d’architecture fine"
+                alt={t(
+                  'Portrait éditorial monochrome portant des montures optiques d’architecture fine',
+                  'Monochrome editorial portrait wearing finely sculpted optical frames'
+                )}
                 className="diptych-media-img diptych-media-img--portrait"
                 loading="lazy"
                 decoding="async"
@@ -122,11 +138,16 @@ export function BrandStatement() {
             <figcaption className="diptych-overlay">
               <div className="diptych-overlay-meta">
                 <span className="diptych-index">01</span>
-                <span className="diptych-kicker">Architecture optique</span>
+                <span className="diptych-kicker">
+                  {t('Architecture optique', 'Optical architecture')}
+                </span>
               </div>
-              <h4 className="diptych-title">L’équilibre du regard</h4>
+              <h4 className="diptych-title">{t('L’équilibre du regard', 'The poise of the gaze')}</h4>
               <p className="diptych-note">
-                Justesse de la correction, pureté des montures et confort visuel façonné au millimètre.
+                {t(
+                  'Justesse de la correction, pureté des montures et confort visuel façonné au millimètre.',
+                  'Exact optical correction, purity of form and visual comfort tailored to the millimetre.'
+                )}
               </p>
             </figcaption>
           </figure>
@@ -134,20 +155,41 @@ export function BrandStatement() {
           {/* Right Curated Editorial Column: Philosophy Statement + Obsidian Contactology Specimen */}
           <div className="diptych-right-col">
             <div className="diptych-manifesto-card">
-              <p className="diptych-manifesto-kicker">Deux disciplines · Une même exigence</p>
+              <p className="diptych-manifesto-kicker">
+                {t('Deux disciplines · Une même exigence', 'Two disciplines · One exacting standard')}
+              </p>
               <blockquote className="diptych-manifesto-quote">
-                Du verre sur-mesure à la lentille de contact, chaque géométrie répond à la{' '}
-                <em>singularité</em> d’un regard.
+                {t(
+                  <>
+                    Du verre sur-mesure à la lentille de contact, chaque géométrie répond à la{' '}
+                    <em>singularité</em> d’un regard.
+                  </>,
+                  <>
+                    From bespoke lenses to contact lenses, every geometry honours the{' '}
+                    <em>singularity</em> of each gaze.
+                  </>
+                )}
               </blockquote>
 
               <div className="diptych-specs-row">
                 <div className="diptych-spec">
-                  <span className="diptych-spec-label">Optique &amp; Montures</span>
-                  <span className="diptych-spec-val">Verres Freeform &amp; Ophtalmic Eyewear</span>
+                  <span className="diptych-spec-label">
+                    {t('Optique & Montures', 'Lenses & Eyewear')}
+                  </span>
+                  <span className="diptych-spec-val">
+                    {t('Verres Freeform & Ophtalmic Eyewear', 'Freeform Lenses & Ophtalmic Eyewear')}
+                  </span>
                 </div>
                 <div className="diptych-spec">
-                  <span className="diptych-spec-label">Contactologie</span>
-                  <span className="diptych-spec-val">Haute perméabilité &amp; géométries techniques</span>
+                  <span className="diptych-spec-label">
+                    {t('Contactologie', 'Contactology')}
+                  </span>
+                  <span className="diptych-spec-val">
+                    {t(
+                      'Haute perméabilité & géométries techniques',
+                      'High oxygen transmissibility & technical geometries'
+                    )}
+                  </span>
                 </div>
               </div>
             </div>
@@ -156,7 +198,10 @@ export function BrandStatement() {
               <div className="diptych-media-wrap">
                 <img
                   src="/images/master/visual-07-contactology.webp"
-                  alt="Lentille de contact cristalline posée sur surface miroir noire"
+                  alt={t(
+                    'Lentille de contact cristalline posée sur surface miroir noire',
+                    'Crystal-clear contact lens resting on a black mirror surface'
+                  )}
                   className="diptych-media-img"
                   loading="lazy"
                   decoding="async"
@@ -167,11 +212,18 @@ export function BrandStatement() {
               <figcaption className="diptych-overlay">
                 <div className="diptych-overlay-meta">
                   <span className="diptych-index">02</span>
-                  <span className="diptych-kicker">Contactologie de précision</span>
+                  <span className="diptych-kicker">
+                    {t('Contactologie de précision', 'Precision contactology')}
+                  </span>
                 </div>
-                <h4 className="diptych-title">Pureté physiologique</h4>
+                <h4 className="diptych-title">
+                  {t('Pureté physiologique', 'Physiological purity')}
+                </h4>
                 <p className="diptych-note">
-                  Biocompatibilité avancée, hydratation continue et tolérance durable au fil de la journée.
+                  {t(
+                    'Biocompatibilité avancée, hydratation continue et tolérance durable au fil de la journée.',
+                    'Advanced biocompatibility, continuous hydration and lasting comfort throughout the day.'
+                  )}
                 </p>
               </figcaption>
             </figure>

@@ -43,6 +43,7 @@ import { AnnuaireOphtalmologistesPage } from './pages/AnnuaireOphtalmologistesPa
 import { getArticleBySlug } from './data/actualites';
 import { getLensById } from './data/lentilles';
 import { getVerreById } from './data/verres';
+import { useLocale } from './i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -146,10 +147,18 @@ function routeToPath(r: AppRoute): string {
 }
 
 export function App() {
+  const { locale, t } = useLocale();
   const lenisRef = useRef<Lenis | null>(null);
   const [ophtalboxOpen, setOphtalboxOpen] = useState(false);
   const [route, setRoute] = useState<AppRoute>(() => readRoute());
   const [showHomePreloader, setShowHomePreloader] = useState(() => readRoute().page === 'home');
+
+  useEffect(() => {
+    document.title =
+      locale === 'en'
+        ? 'Ophtalmic Compagnie — French Optical Craftsmanship & Contactology'
+        : 'Ophtalmic Compagnie — Haute Optique & Contactologie Française';
+  }, [locale]);
 
   useEffect(() => {
     const onPop = () => {
@@ -441,9 +450,9 @@ export function App() {
     [route, navigateRoute]
   );
 
-  const activeArticle = route.page === 'article' ? getArticleBySlug(route.slug) : undefined;
-  const activeLens = route.page === 'lens' ? getLensById(route.id) : undefined;
-  const activeVerre = route.page === 'verre' ? getVerreById(route.id) : undefined;
+  const activeArticle = route.page === 'article' ? getArticleBySlug(route.slug, locale) : undefined;
+  const activeLens = route.page === 'lens' ? getLensById(route.id, locale) : undefined;
+  const activeVerre = route.page === 'verre' ? getVerreById(route.id, locale) : undefined;
 
   return (
     <>
@@ -451,7 +460,7 @@ export function App() {
         <SitePreloader onDone={() => setShowHomePreloader(false)} />
       )}
       <a href="#main-content" className="sr-only">
-        Aller au contenu principal
+        {t('Aller au contenu principal', 'Skip to main content')}
       </a>
 
       <Header

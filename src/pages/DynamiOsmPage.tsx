@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { siteUrl } from '../data/ophtalmic';
+import { useLocale } from '../i18n/LocaleContext';
 
 function formatTimecode(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -17,56 +18,87 @@ interface DynamiOsmPageProps {
   onOpenOphtalbox: () => void;
 }
 
-const MARQUEE_ITEMS = [
-  'Analyse VR en 3 minutes',
-  'Vision Naturelle',
-  'Algorithme Dynami OSM',
-  'Fabrication Française',
-  'Garantie 6 mois',
-  'Vision Binoculaire Renforcée',
-  'Champs Élargis',
-  'Origine France Garantie',
-];
-
-const HERO_NODES = [
-  { num: '01', tag: 'MESURE', label: 'Analyse de la dynamique oculaire' },
-  { num: '02', tag: 'CALCUL', label: 'Algorithme OSM' },
-  { num: '03', tag: 'RÉSULTAT', label: 'Verre progressif entièrement personnalisé' },
-];
-
-const CREATE_POINTS = [
-  'Une nouvelle génération de verres sur mesure',
-  'Analyse en simultané les mouvements des yeux et de la tête',
-  'Pour une perception naturelle qui respecte votre manière unique d’observer votre monde',
-];
-
-const AVANTAGES = [
-  {
-    num: '01',
-    title: 'Vision Naturelle',
-    desc: 'Respecte la singularité de votre regard pour un confort immédiat.',
-  },
-  {
-    num: '02',
-    title: 'Précision 3D',
-    desc: 'Renforce la vision binoculaire et offre une perception des reliefs précise.',
-  },
-  {
-    num: '03',
-    title: 'Champs Élargis',
-    desc: 'Optimisation fluide pour élargir les champs de vision naturels.',
-  },
-  {
-    num: '04',
-    title: 'Mesure 3 min',
-    desc: 'Analyse objective et rapide via casque VR immersif.',
-  },
-];
-
 export function DynamiOsmPage(_props: DynamiOsmPageProps) {
+  const { t } = useLocale();
   const scrollSectionRef = useRef<HTMLElement>(null);
   const techVideoRef = useRef<HTMLVideoElement>(null);
   const techTitleRef = useRef<HTMLDivElement>(null);
+
+  const marqueeItems = [
+    t('Analyse VR en 3 minutes', '3-Minute VR Analysis'),
+    t('Vision Naturelle', 'Natural Vision'),
+    t('Algorithme Dynami OSM', 'Dynami OSM Algorithm'),
+    t('Fabrication Française', 'Crafted in France'),
+    t('Garantie 6 mois', '6-Month Warranty'),
+    t('Vision Binoculaire Renforcée', 'Enhanced Binocular Vision'),
+    t('Champs Élargis', 'Expanded Visual Fields'),
+    'Origine France Garantie',
+  ];
+
+  const heroNodes = [
+    {
+      num: '01',
+      tag: t('MESURE', 'MEASURE'),
+      label: t('Analyse de la dynamique oculaire', 'Ocular dynamics analysis'),
+    },
+    {
+      num: '02',
+      tag: t('CALCUL', 'COMPUTE'),
+      label: t('Algorithme OSM', 'OSM Algorithm'),
+    },
+    {
+      num: '03',
+      tag: t('RÉSULTAT', 'RESULT'),
+      label: t('Verre progressif entièrement personnalisé', 'Fully bespoke progressive lens'),
+    },
+  ];
+
+  const createPoints = [
+    t('Une nouvelle génération de verres sur mesure', 'A new generation of bespoke lenses'),
+    t(
+      'Analyse en simultané les mouvements des yeux et de la tête',
+      'Simultaneously analyses eye and head movements'
+    ),
+    t(
+      'Pour une perception naturelle qui respecte votre manière unique d’observer votre monde',
+      'For natural visual perception that honours your unique way of observing the world'
+    ),
+  ];
+
+  const avantages = [
+    {
+      num: '01',
+      title: t('Vision Naturelle', 'Natural Vision'),
+      desc: t(
+        'Respecte la singularité de votre regard pour un confort immédiat.',
+        'Honours the singularity of your gaze for immediate visual comfort.'
+      ),
+    },
+    {
+      num: '02',
+      title: t('Précision 3D', '3D Precision'),
+      desc: t(
+        'Renforce la vision binoculaire et offre une perception des reliefs précise.',
+        'Enhances binocular vision and delivers crisp depth perception.'
+      ),
+    },
+    {
+      num: '03',
+      title: t('Champs Élargis', 'Expanded Fields'),
+      desc: t(
+        'Optimisation fluide pour élargir les champs de vision naturels.',
+        'Seamless optimisation to widen your natural fields of vision.'
+      ),
+    },
+    {
+      num: '04',
+      title: t('Mesure 3 min', '3-Min Measurement'),
+      desc: t(
+        'Analyse objective et rapide via casque VR immersif.',
+        'Fast, objective assessment via an immersive VR headset.'
+      ),
+    },
+  ];
 
   // Bespoke cinema player state for Dynami-Silm.mp4
   const filmWrapRef = useRef<HTMLDivElement>(null);
@@ -218,16 +250,20 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
 
               <div className="dynami-p-hero-statement">
                 <span className="dynami-p-hero-kicker">
-                  Verre progressif nouvelle génération · Origine France Garantie
+                  {t(
+                    'Verre progressif nouvelle génération · Origine France Garantie',
+                    'Next-generation progressive lens · Origine France Garantie (Certified French Origin)'
+                  )}
                 </span>
                 <p className="dynami-p-hero-tagline">
-                  Entièrement personnalisé à partir de votre <em>dynamique oculaire.</em>
+                  {t('Entièrement personnalisé à partir de votre ', 'Fully personalised around your ')}
+                  <em>{t('dynamique oculaire.', 'ocular dynamics.')}</em>
                 </p>
               </div>
             </div>
 
             <div className="dynami-p-nodes">
-              {HERO_NODES.map((node) => (
+              {heroNodes.map((node) => (
                 <div key={node.num} className="dynami-p-node">
                   <div className="dynami-p-node-top">
                     <span className="dynami-p-node-num">{node.num}</span>
@@ -242,9 +278,12 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
       </header>
 
       {/* ── MARQUEE STRIP ── */}
-      <div className="dynami-marquee-strip" aria-label="Points clés Ophtalmic Dynami OSM">
+      <div
+        className="dynami-marquee-strip"
+        aria-label={t('Points clés Ophtalmic Dynami OSM', 'Ophtalmic Dynami OSM highlights')}
+      >
         <div className="dynami-marquee-track">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+          {[...marqueeItems, ...marqueeItems].map((item, idx) => (
             <span key={`${item}-${idx}`} className="dynami-marquee-item">
               {item}
               <span className="dynami-marquee-dot" aria-hidden="true">·</span>
@@ -259,25 +298,34 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
           <div className="dynami-p-copy">
             <div className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Signature visuelle unique
+              {t('Signature visuelle unique', 'Unique visual signature')}
             </div>
             <h2 className="cartier-serif-editorial dynami-p-heading">
-              La dynamique oculaire est propre à <em>chaque individu.</em>
+              {t('La dynamique oculaire est propre à ', 'Ocular dynamics are unique to ')}
+              <em>{t('chaque individu.', 'every individual.')}</em>
             </h2>
             <p className="dynami-p-lead">
-              La dynamique oculaire est propre à chaque individu, façonnée par le développement du
-              système visuel et enrichie par l’expérience individuelle.
+              {t(
+                'La dynamique oculaire est propre à chaque individu, façonnée par le développement du système visuel et enrichie par l’expérience individuelle.',
+                'Ocular dynamics are unique to every individual, shaped by the development of the visual system and enriched by personal visual experience.'
+              )}
             </p>
             <p className="dynami-p-body">
-              <strong>Ophtalmic DYNAMI OSM</strong> ouvre la voie à des verres progressifs
-              sur-mesure, pensés pour une vision nouvelle génération.
+              <strong>Ophtalmic DYNAMI OSM</strong>
+              {t(
+                ' ouvre la voie à des verres progressifs sur-mesure, pensés pour une vision nouvelle génération.',
+                ' paves the way for bespoke progressive lenses engineered for next-generation vision.'
+              )}
             </p>
           </div>
 
           <div className="dynami-p-frame">
             <img
               src="/images/dynami/signature-visuelle-eye.webp"
-              alt="Macrophotographie haute précision d’un iris — Signature visuelle unique Ophtalmic DYNAMI OSM"
+              alt={t(
+                'Macrophotographie haute précision d’un iris — Signature visuelle unique Ophtalmic DYNAMI OSM',
+                'High-precision macro photograph of an iris — Ophtalmic DYNAMI OSM unique visual signature'
+              )}
               loading="lazy"
             />
           </div>
@@ -290,18 +338,26 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
           <div className="dynami-p-vr-header">
             <div className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Mesure comportementale · Casque VR
+              {t('Mesure comportementale · Casque VR', 'Behavioural measurement · VR Headset')}
               <span className="eyebrow-rule" />
             </div>
             <h2 className="cartier-serif-editorial dynami-p-heading">
-              Une expérience immersive en
+              {t('Une expérience immersive en', 'An immersive experience in')}
               <br />
-              <em>3 minutes.</em>
+              <em>{t('3 minutes.', '3 minutes.')}</em>
             </h2>
             <p className="dynami-p-lead" style={{ maxWidth: '68ch' }}>
-              Avec une <strong>expérience immersive</strong> dans un casque de réalité virtuelle qui
-              analyse simultanément les mouvements des yeux et de la tête,{' '}
-              <strong>Ophtalmic DYNAMI OSM</strong> conçoit un verre entièrement personnalisé.
+              {t('Avec une ', 'Through an ')}
+              <strong>{t('expérience immersive', 'immersive experience')}</strong>
+              {t(
+                ' dans un casque de réalité virtuelle qui analyse simultanément les mouvements des yeux et de la tête, ',
+                ' inside a virtual reality headset that simultaneously analyses eye and head movements, '
+              )}
+              <strong>Ophtalmic DYNAMI OSM</strong>
+              {t(
+                ' conçoit un verre entièrement personnalisé.',
+                ' crafts a completely bespoke progressive lens.'
+              )}
             </p>
           </div>
 
@@ -332,7 +388,7 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
                 type="button"
                 className="dynami-cinema-overlay"
                 onClick={togglePlay}
-                aria-label="Lancer le film Ophtalmic DYNAMI OSM"
+                aria-label={t('Lancer le film Ophtalmic DYNAMI OSM', 'Play the Ophtalmic DYNAMI OSM film')}
               >
                 <span className="dynami-cinema-play-ring">
                   <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
@@ -340,7 +396,7 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
                   </svg>
                 </span>
                 <span className="dynami-cinema-badge">
-                  Film officiel · Ophtalmic DYNAMI OSM · {formatTimecode(duration)}
+                  {t('Film officiel · Ophtalmic DYNAMI OSM', 'Official Film · Ophtalmic DYNAMI OSM')} · {formatTimecode(duration)}
                 </span>
               </button>
             )}
@@ -351,7 +407,7 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
                 type="button"
                 className="dynami-ctrl-btn"
                 onClick={togglePlay}
-                aria-label={isPlaying ? 'Mettre en pause' : 'Lire la vidéo'}
+                aria-label={isPlaying ? t('Mettre en pause', 'Pause') : t('Lire la vidéo', 'Play video')}
               >
                 {isPlaying ? (
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
@@ -383,7 +439,7 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
                   value={currentTime}
                   onChange={handleSeek}
                   className="dynami-ctrl-range"
-                  aria-label="Position dans la vidéo"
+                  aria-label={t('Position dans la vidéo', 'Video playback position')}
                 />
               </div>
 
@@ -391,7 +447,7 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
                 type="button"
                 className="dynami-ctrl-btn"
                 onClick={toggleMute}
-                aria-label={isMuted ? 'Activer le son' : 'Couper le son'}
+                aria-label={isMuted ? t('Activer le son', 'Unmute') : t('Couper le son', 'Mute')}
               >
                 {isMuted ? (
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -412,7 +468,7 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
                 type="button"
                 className="dynami-ctrl-btn"
                 onClick={toggleFullscreen}
-                aria-label="Plein écran"
+                aria-label={t('Plein écran', 'Fullscreen')}
               >
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                   <polyline points="15 3 21 3 21 9" />
@@ -441,22 +497,24 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
               />
             </div>
             <p className="dynami-p-caption">
-              Aperçu de l’intérieur du casque : suivi d’un drone à différentes distances et angles de
-              vision.
+              {t(
+                'Aperçu de l’intérieur du casque : suivi d’un drone à différentes distances et angles de vision.',
+                'Inside the headset: tracking a drone across multiple viewing distances and gaze angles.'
+              )}
             </p>
           </div>
 
           <div className="dynami-p-copy">
             <div className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Personnalisation intégrale
+              {t('Personnalisation intégrale', 'Complete personalisation')}
             </div>
             <h2 className="cartier-serif-editorial dynami-p-heading">
-              Un verre créé par vous, <em>pour vous.</em>
+              {t('Un verre créé par vous, ', 'A lens created by you, ')}<em>{t('pour vous.', 'for you.')}</em>
             </h2>
             <ol className="dynami-p-checklist">
-              {CREATE_POINTS.map((point, idx) => (
-                <li key={point}>
+              {createPoints.map((point, idx) => (
+                <li key={idx}>
                   <span className="dynami-p-check-num">0{idx + 1}</span>
                   <span>{point}</span>
                 </li>
@@ -477,7 +535,10 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
           <div className="shell dynami-scroll-inner">
             <div className="eyebrow">
               <span className="eyebrow-rule" />
-              Architecture optique Freeform · Faites défiler pour explorer
+              {t(
+                'Architecture optique Freeform · Faites défiler pour explorer',
+                'Freeform optical architecture · Scroll to explore'
+              )}
             </div>
             <div className="dynami-scroll-frame">
               <video
@@ -501,28 +562,32 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
           <div className="dynami-p-copy">
             <div className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Intelligence Artificielle
+              {t('Intelligence Artificielle', 'Artificial Intelligence')}
             </div>
             <h2 className="cartier-serif-editorial dynami-p-heading">
-              Technologie <em>OSM.</em>
+              {t('Technologie ', 'OSM ')}<em>{t('OSM.', 'Technology.')}</em>
             </h2>
             <p className="dynami-p-lead">
-              S’appuyant sur une technologie de conception avancée, le design intègre simultanément
-              la prescription, la monture et la position de port.
+              {t(
+                'S’appuyant sur une technologie de conception avancée, le design intègre simultanément la prescription, la monture et la position de port.',
+                'Powered by advanced optical design technology, the lens simultaneously integrates your prescription, frame geometry, and wearing position.'
+              )}
             </p>
             <p className="dynami-p-body">
-              Cette approche de calcul de haute précision optimise grâce à l’intelligence
-              artificielle chaque verre en maîtrisant la répartition des aberrations, en les
-              déplaçant vers les zones de regard les moins sollicitées, afin d’élargir les champs de
-              vision et de préserver une vision fluide et naturelle, respectant la dynamique
-              oculaire du porteur.
+              {t(
+                'Cette approche de calcul de haute précision optimise grâce à l’intelligence artificielle chaque verre en maîtrisant la répartition des aberrations, en les déplaçant vers les zones de regard les moins sollicitées, afin d’élargir les champs de vision et de préserver une vision fluide et naturelle, respectant la dynamique oculaire du porteur.',
+                'Using artificial intelligence, this high-precision computational approach optimises every lens by controlling the distribution of optical aberrations—shifting them toward the least-used gaze zones to widen visual fields and preserve fluid, natural vision in harmony with the wearer’s ocular dynamics.'
+              )}
             </p>
           </div>
 
           <div className="dynami-p-frame">
             <img
               src="/images/dynami/technologie-osm.jpg"
-              alt="Cartographie optique Technologie OSM — Intelligence Artificielle"
+              alt={t(
+                'Cartographie optique Technologie OSM — Intelligence Artificielle',
+                'OSM Technology optical mapping — Artificial Intelligence'
+              )}
               loading="lazy"
             />
           </div>
@@ -535,15 +600,15 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
           <div className="dynami-p-section-head">
             <div className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Bénéfices porteur
+              {t('Bénéfices porteur', 'Wearer benefits')}
             </div>
             <h2 className="cartier-serif-editorial dynami-p-heading">
-              Avantages <em>Produit.</em>
+              {t('Avantages ', 'Product ')}<em>{t('Produit.', 'Advantages.')}</em>
             </h2>
           </div>
 
           <div className="dynami-avantages-grid">
-            {AVANTAGES.map((item) => (
+            {avantages.map((item) => (
               <article key={item.num} className="dynami-avantage-card">
                 <span className="dynami-avantage-num">{item.num}</span>
                 <h3 className="dynami-avantage-title">{item.title}</h3>
@@ -560,10 +625,10 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
           <div className="dynami-p-section-head">
             <div className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Engagements &amp; recommandations
+              {t('Engagements & recommandations', 'Commitments & recommendations')}
             </div>
             <h2 className="cartier-serif-editorial dynami-p-heading">
-              Services &amp; Garanties <em>Dynami OSM.</em>
+              {t('Services & Garanties ', 'Services & Warranties ')}<em>Dynami OSM.</em>
             </h2>
           </div>
 
@@ -572,26 +637,31 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
               <div className="dynami-service-visual">
                 <img
                   src="/images/dynami/origine-france.png"
-                  alt="Label Origine France Garantie"
+                  alt={t('Label Origine France Garantie', 'Origine France Garantie (Certified French Origin) label')}
                   loading="lazy"
                 />
               </div>
-              <h3>Fabrication Française</h3>
-              <p>Commander les verres DYNAMI OSM avec le label Origine France Garantie.</p>
+              <h3>{t('Fabrication Française', 'Crafted in France')}</h3>
+              <p>
+                {t(
+                  'Commander les verres DYNAMI OSM avec le label Origine France Garantie.',
+                  'Order DYNAMI OSM lenses with the Origine France Garantie (Certified French Origin) label.'
+                )}
+              </p>
             </article>
 
             <article className="dynami-service-card">
               <div className="dynami-service-visual">
                 <img
                   src="/images/dynami/carte-porteur.png"
-                  alt="Carte Porteur digitale Ophtalmic DYNAMI OSM"
+                  alt={t('Carte Porteur digitale Ophtalmic DYNAMI OSM', 'Ophtalmic DYNAMI OSM digital Wearer Card')}
                   loading="lazy"
                 />
               </div>
-              <h3>Garantie &amp; Carte Porteur</h3>
+              <h3>{t('Garantie & Carte Porteur', 'Warranty & Wearer Card')}</h3>
               <ul className="dynami-service-checks">
-                <li>✓ Garantie adaptation 6 mois certifiée.</li>
-                <li>✓ Carte Porteur digitale certifiant l’origine.</li>
+                <li>{t('✓ Garantie adaptation 6 mois certifiée.', '✓ Certified 6-month adaptation warranty.')}</li>
+                <li>{t('✓ Carte Porteur digitale certifiant l’origine.', '✓ Digital Wearer Card certifying French origin.')}</li>
               </ul>
             </article>
 
@@ -599,15 +669,22 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
               <div className="dynami-service-visual">
                 <img
                   src="/images/dynami/astuces.png"
-                  alt="Technologies associées Cozylens et Seaclear"
+                  alt={t('Technologies associées Cozylens et Seaclear', 'Companion technologies Cozylens and Seaclear')}
                   loading="lazy"
                 />
               </div>
-              <h3>Nos Astuces en plus</h3>
+              <h3>{t('Nos Astuces en plus', 'Our Expert Recommendations')}</h3>
               <p>
-                Pour une performance optimale, associez à vos verres Dynami OSM la technologie{' '}
-                <strong>Cozylens®</strong> pour une protection contre la lumière bleue et les UV, et
-                le traitement antireflet d’une transparence inédite <strong>Seaclear®</strong>.
+                {t(
+                  'Pour une performance optimale, associez à vos verres Dynami OSM la technologie ',
+                  'For optimal visual performance, pair your Dynami OSM lenses with '
+                )}
+                <strong>Cozylens®</strong>
+                {t(
+                  ' pour une protection contre la lumière bleue et les UV, et le traitement antireflet d’une transparence inédite ',
+                  ' technology for blue-light and UV protection, and the ultra-transparent anti-reflective coating '
+                )}
+                <strong>Seaclear®</strong>.
               </p>
             </article>
           </div>
@@ -620,14 +697,16 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
           <div className="dynami-p-copy">
             <div className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Documentation
+              {t('Documentation', 'Documentation')}
             </div>
             <h2 className="cartier-serif-editorial dynami-p-heading">
-              Tout savoir sur <em>Dynami.</em>
+              {t('Tout savoir sur ', 'Everything about ')}<em>Dynami.</em>
             </h2>
             <p className="dynami-p-lead">
-              Consultez notre plaquette complète pour découvrir les détails techniques de nos verres
-              de nouvelle génération.
+              {t(
+                'Consultez notre plaquette complète pour découvrir les détails techniques de nos verres de nouvelle génération.',
+                'Download our complete brochure to explore the technical specifications of our next-generation progressive lenses.'
+              )}
             </p>
             <div className="dynami-p-cta-row">
               <a
@@ -636,7 +715,7 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
                 rel="noopener noreferrer"
                 className="cta-luxury cta-luxury--dark"
               >
-                <span>Voir la plaquette (PDF)</span>
+                <span>{t('Voir la plaquette (PDF)', 'View the brochure (PDF)')}</span>
                 <span className="cta-arrow" aria-hidden="true">↗</span>
               </a>
             </div>
@@ -645,7 +724,7 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
           <div className="dynami-p-frame dynami-p-frame--leaflet">
             <img
               src="/images/dynami/plaquette-mockup.jpg"
-              alt="Plaquette officielle Ophtalmic DYNAMI OSM"
+              alt={t('Plaquette officielle Ophtalmic DYNAMI OSM', 'Official Ophtalmic DYNAMI OSM brochure')}
               loading="lazy"
             />
           </div>
@@ -661,7 +740,9 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
               Ophtalmic DYNAMI OSM
             </div>
             <h2 className="cartier-serif-editorial dynami-p-heading dynami-p-heading--light">
-              Commandez dès maintenant vos verres <em>Dynami OSM</em> chez votre opticien.
+              {t('Commandez dès maintenant vos verres ', 'Order your ')}
+              <em>Dynami OSM</em>
+              {t(' chez votre opticien.', ' lenses today through your optician.')}
             </h2>
           </div>
           <div className="faq-help-actions">
@@ -671,7 +752,7 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
               rel="noopener noreferrer"
               className="cta-luxury"
             >
-              <span>Trouver un opticien partenaire</span>
+              <span>{t('Trouver un opticien partenaire', 'Find a partner optician')}</span>
               <span className="cta-arrow" aria-hidden="true">↗</span>
             </a>
             <a
@@ -680,7 +761,7 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
               rel="noopener noreferrer"
               className="news-action-ghost"
             >
-              <span>E-SPACE Opticiens</span>
+              <span>{t('E-SPACE Opticiens', 'E-SPACE for Opticians')}</span>
               <span aria-hidden="true">↗</span>
             </a>
           </div>

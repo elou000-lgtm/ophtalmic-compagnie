@@ -1,3 +1,14 @@
+import type { Locale } from '../i18n/LocaleContext';
+import {
+  COMPANY_INFO_EN,
+  EXPERTISE_AREAS_EN,
+  FRENCH_EXPERTISE_FACTS_EN,
+  MEGA_MENUS_EN,
+  OPHTALMIC_ACADEMY_EN,
+  PRODUCT_CATEGORIES_EN,
+  PROFESSIONAL_ECOSYSTEM_EN,
+} from './en/ophtalmic';
+
 export const SITE_BASE =
   (import.meta.env.VITE_OPHTALMIC_BASE_URL as string | undefined) ??
   'https://www.ophtalmic-compagnie.fr';
@@ -523,3 +534,43 @@ export const COMPANY_INFO = {
     { label: 'X', href: 'https://twitter.com/Ophtalmic_Lab' },
   ],
 };
+
+export function getMegaMenus(locale: Locale): Record<string, MegaMenuSection> {
+  return locale === 'en' ? MEGA_MENUS_EN : MEGA_MENUS;
+}
+
+export function getExpertiseAreas(locale: Locale): ExpertiseArea[] {
+  return locale === 'en' ? EXPERTISE_AREAS_EN : EXPERTISE_AREAS;
+}
+
+export function getProductCategories(locale: Locale): ProductCategory[] {
+  return locale === 'en' ? PRODUCT_CATEGORIES_EN : PRODUCT_CATEGORIES;
+}
+
+export function getFrenchExpertiseFacts(locale: Locale): VerifiedMilestone[] {
+  return locale === 'en' ? FRENCH_EXPERTISE_FACTS_EN : FRENCH_EXPERTISE_FACTS;
+}
+
+export function getProfessionalEcosystem(locale: Locale): ProfessionalGroup[] {
+  return locale === 'en' ? PROFESSIONAL_ECOSYSTEM_EN : PROFESSIONAL_ECOSYSTEM;
+}
+
+export function getOphtalmicAcademy(locale: Locale): typeof OPHTALMIC_ACADEMY {
+  return locale === 'en' ? OPHTALMIC_ACADEMY_EN : OPHTALMIC_ACADEMY;
+}
+
+export function getCompanyInfo(locale: Locale): typeof COMPANY_INFO {
+  return locale === 'en' ? COMPANY_INFO_EN : COMPANY_INFO;
+}
+
+export function getOphtalmicData(locale: Locale) {
+  return {
+    megaMenus: getMegaMenus(locale),
+    expertiseAreas: getExpertiseAreas(locale),
+    productCategories: getProductCategories(locale),
+    frenchExpertiseFacts: getFrenchExpertiseFacts(locale),
+    professionalEcosystem: getProfessionalEcosystem(locale),
+    ophtalmicAcademy: getOphtalmicAcademy(locale),
+    companyInfo: getCompanyInfo(locale),
+  };
+}

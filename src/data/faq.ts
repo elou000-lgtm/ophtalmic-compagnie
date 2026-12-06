@@ -1,3 +1,6 @@
+import type { Locale } from '../i18n/LocaleContext';
+import { FAQ_CATEGORY_LABELS_EN, FAQ_ITEMS_EN } from './en/faq';
+
 export type FaqCategory =
   | 'Toutes'
   | 'Verres & Solaire'
@@ -418,3 +421,29 @@ export const FAQ_ITEMS: FaqItem[] = [
     ]
   }
 ];
+
+export const FAQ_CATEGORY_LABELS_FR: Record<FaqCategory, string> = {
+  'Toutes': 'Toutes',
+  'Verres & Solaire': 'Verres & Solaire',
+  'Lentilles & Vision': 'Lentilles & Vision',
+  'Port & Entretien': 'Port & Entretien',
+  'Santé Oculaire': 'Santé Oculaire',
+};
+
+export function getFaqData(locale: Locale): {
+  categories: FaqCategory[];
+  categoryLabels: Record<FaqCategory, string>;
+  items: FaqItem[];
+} {
+  return locale === 'en'
+    ? {
+        categories: FAQ_CATEGORIES,
+        categoryLabels: FAQ_CATEGORY_LABELS_EN,
+        items: FAQ_ITEMS_EN,
+      }
+    : {
+        categories: FAQ_CATEGORIES,
+        categoryLabels: FAQ_CATEGORY_LABELS_FR,
+        items: FAQ_ITEMS,
+      };
+}

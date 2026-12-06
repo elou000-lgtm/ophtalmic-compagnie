@@ -1,3 +1,6 @@
+import type { Locale } from '../i18n/LocaleContext';
+import { HISTORIQUE_ERAS_EN, HISTORIQUE_FIGURES_EN } from './en/historique';
+
 export interface HistoriqueMilestone {
   year: string;
   title: string;
@@ -390,3 +393,12 @@ export const HISTORIQUE_ERAS: HistoriqueEra[] = [
     ]
   }
 ];
+
+export function getHistoriqueData(locale: Locale): {
+  figures: HistoriqueFigure[];
+  eras: HistoriqueEra[];
+} {
+  return locale === 'en'
+    ? { figures: HISTORIQUE_FIGURES_EN, eras: HISTORIQUE_ERAS_EN }
+    : { figures: HISTORIQUE_FIGURES, eras: HISTORIQUE_ERAS };
+}

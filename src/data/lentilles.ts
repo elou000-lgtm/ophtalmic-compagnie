@@ -1,3 +1,10 @@
+import type { Locale } from '../i18n/LocaleContext';
+import {
+  ALL_LENS_PRODUCTS_EN,
+  CORRECTION_FILTER_LABELS_EN,
+  LENS_FAMILIES_EN,
+} from './en/lentilles';
+
 export type CorrectionFilter =
   | 'Toutes'
   | 'Myopes / Hypermétropes'
@@ -5,7 +12,23 @@ export type CorrectionFilter =
   | 'Presbytes'
   | 'Freination de la myopie';
 
-export type RenewalType = 'Journalière' | 'Mensuelle' | 'RX Sur-mesure';
+export type RenewalType =
+  | 'Journalière'
+  | 'Mensuelle'
+  | 'RX Sur-mesure'
+  | 'Daily'
+  | 'Monthly'
+  | 'Custom RX';
+
+export type LensCategory =
+  | 'Journalières'
+  | 'Mensuelles'
+  | 'RX Sur-mesure'
+  | 'Freination'
+  | 'Daily'
+  | 'Monthly'
+  | 'Custom RX'
+  | 'Myopia Management';
 
 export interface LensProduct {
   id: string;
@@ -23,7 +46,7 @@ export interface LensFamily {
   index: string;
   name: string;
   subtitle: string;
-  category: 'Journalières' | 'Mensuelles' | 'RX Sur-mesure' | 'Freination';
+  category: LensCategory;
   materialBadge: string;
   description: string;
   accentTheme: 'dark' | 'light' | 'ivory';
@@ -40,6 +63,14 @@ export const CORRECTION_FILTERS: CorrectionFilter[] = [
   'Presbytes',
   'Freination de la myopie',
 ];
+
+export const CORRECTION_FILTER_LABELS_FR: Record<CorrectionFilter, string> = {
+  Toutes: 'Toutes',
+  'Myopes / Hypermétropes': 'Myopes / Hypermétropes',
+  Astigmates: 'Astigmates',
+  Presbytes: 'Presbytes',
+  'Freination de la myopie': 'Freination de la myopie',
+};
 
 export const LENS_FAMILIES: LensFamily[] = [
   {
@@ -426,10 +457,36 @@ export const ALL_LENS_PRODUCTS: (LensProduct & { familyName: string; familyId: s
     }))
   );
 
+export interface LentillesData {
+  correctionFilters: CorrectionFilter[];
+  correctionFilterLabels: Record<CorrectionFilter, string>;
+  families: LensFamily[];
+  allProducts: (LensProduct & { familyName: string; familyId: string })[];
+}
+
+export function getLentillesData(locale: Locale): LentillesData {
+  if (locale === 'en') {
+    return {
+      correctionFilters: CORRECTION_FILTERS,
+      correctionFilterLabels: CORRECTION_FILTER_LABELS_EN,
+      families: LENS_FAMILIES_EN,
+      allProducts: ALL_LENS_PRODUCTS_EN,
+    };
+  }
+  return {
+    correctionFilters: CORRECTION_FILTERS,
+    correctionFilterLabels: CORRECTION_FILTER_LABELS_FR,
+    families: LENS_FAMILIES,
+    allProducts: ALL_LENS_PRODUCTS,
+  };
+}
+
 export function getLensById(
-  id: string
+  id: string,
+  locale: Locale = 'fr'
 ): { product: LensProduct; family: LensFamily } | undefined {
-  for (const family of LENS_FAMILIES) {
+  const families = locale === 'en' ? LENS_FAMILIES_EN : LENS_FAMILIES;
+  for (const family of families) {
     const product = family.products.find((p) => p.id === id);
     if (product) return { product, family };
   }

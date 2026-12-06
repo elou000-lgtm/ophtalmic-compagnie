@@ -1,11 +1,8 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import {
-  DISTRIBUTION_EXPERTISE_CARDS,
-  ORDER_TO_DELIVERY_STEPS,
-  SERVICE_METRICS,
-} from '../data/services';
+import { getServicesData } from '../data/services';
+import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -140,6 +137,8 @@ function compileShader(gl: WebGL2RenderingContext, type: number, src: string): W
 }
 
 export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProps) {
+  const { locale, isEn, t } = useLocale();
+  const { metrics, orderToDeliverySteps, distributionExpertiseCards } = getServicesData(locale);
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
@@ -348,7 +347,10 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
         <div className="hist-hero-media" aria-hidden="true">
           <img
             src="/images/master/services-hero.webp"
-            alt="Ophtalmic Services — Plate-forme de distribution multimarques"
+            alt={t(
+              'Ophtalmic Services — Plate-forme de distribution multimarques',
+              'Ophtalmic Services — Multi-brand distribution platform'
+            )}
             className="hist-hero-bg-img srv-hero-bg-img"
             loading="eager"
             decoding="async"
@@ -360,15 +362,32 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
         <div className="shell hist-hero-content">
           <div className="hist-hero-bottom">
             <div className="hist-hero-titles">
-              <p className="lens-hero-kicker">Ophtalmic Services · Distribution multimarques</p>
+              <p className="lens-hero-kicker">
+                {t(
+                  'Ophtalmic Services · Distribution multimarques',
+                  'Ophtalmic Services · Multi-brand distribution'
+                )}
+              </p>
               <h1 className="display-hero hist-hero-h1">
-                LA FLUIDITÉ
-                <br />
-                SUR MESURE.
+                {isEn ? (
+                  <>
+                    BESPOKE
+                    <br />
+                    FLUIDITY.
+                  </>
+                ) : (
+                  <>
+                    LA FLUIDITÉ
+                    <br />
+                    SUR MESURE.
+                  </>
+                )}
               </h1>
               <p className="hist-hero-lead">
-                Ophtalmic Services s’est imposé comme la 1ʳᵉ plate-forme de distribution
-                multimarques de lentilles de contact en France — au service de tous les opticiens.
+                {t(
+                  'Ophtalmic Services s’est imposé comme la 1ʳᵉ plate-forme de distribution multimarques de lentilles de contact en France — au service de tous les opticiens.',
+                  'Ophtalmic Services has established itself as France’s leading multi-brand contact lens distribution platform — serving every optician nationwide.'
+                )}
               </p>
             </div>
           </div>
@@ -386,32 +405,43 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
             <div>
               <p className="eyebrow eyebrow--light" style={{ marginBottom: '1.25rem' }}>
                 <span className="eyebrow-rule" />
-                Distribution multimarques de lentilles &amp; produits
+                {t(
+                  'Distribution multimarques de lentilles & produits',
+                  'Multi-brand lens & optical care distribution'
+                )}
               </p>
               <h2 id="srv-intro-heading" className="srv-section-title">
-                Un accompagnement humain, <em>à chaque étape.</em>
+                {isEn ? (
+                  <>
+                    Human support, <em>at every step.</em>
+                  </>
+                ) : (
+                  <>
+                    Un accompagnement humain, <em>à chaque étape.</em>
+                  </>
+                )}
               </h2>
             </div>
 
             <div className="srv-intro-copy">
               <p>
-                Ophtalmic Services s’est imposé comme la 1ʳᵉ plate-forme de distribution
-                multimarques de lentilles de contact en France. Acteur historique, Ophtalmic
-                Services a révolutionné les codes de ce marché en apportant de la fluidité dans la
-                distribution des produits et des services à tous les opticiens français.
+                {t(
+                  'Ophtalmic Services s’est imposé comme la 1ʳᵉ plate-forme de distribution multimarques de lentilles de contact en France. Acteur historique, Ophtalmic Services a révolutionné les codes de ce marché en apportant de la fluidité dans la distribution des produits et des services à tous les opticiens français.',
+                  'Ophtalmic Services has established itself as France’s #1 multi-brand contact lens distribution platform. A pioneering force in the industry, Ophtalmic Services has redefined market standards by bringing seamless fluidity to product and service distribution for all French opticians.'
+                )}
               </p>
               <p>
-                De la distribution aux métiers de la vision, Ophtalmic Services renforce aujourd’hui
-                son expertise auprès de ses clients et partenaires à travers un accompagnement
-                renouvelé, du conseil et du service tout au long du process de distribution des
-                produits.
+                {t(
+                  'De la distribution aux métiers de la vision, Ophtalmic Services renforce aujourd’hui son expertise auprès de ses clients et partenaires à travers un accompagnement renouvelé, du conseil et du service tout au long du process de distribution des produits.',
+                  'From distribution to eyecare professions, Ophtalmic Services continues to deepen its expertise alongside its clients and partners through renewed support, tailored advice, and dedicated service throughout the entire distribution chain.'
+                )}
               </p>
             </div>
           </div>
 
           {/* Symmetrical 6-tile Architectural Bento (2 rows of 3) */}
           <div className="srv-metrics-grid">
-            {SERVICE_METRICS.map((m, idx) => (
+            {metrics.map((m, idx) => (
               <div
                 key={idx}
                 className={`hist-figure-card srv-metric-card ${idx === 0 ? 'hist-figure-card--featured' : ''}`}
@@ -435,14 +465,27 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
             <div className="srv-chapter-sticky">
               <p className="eyebrow">
                 <span className="eyebrow-rule" />
-                01 · De la prise de commande à la livraison
+                {t(
+                  '01 · De la prise de commande à la livraison',
+                  '01 · From order intake to delivery'
+                )}
               </p>
               <h2 id="srv-p1-heading" className="srv-chapter-title">
-                La garantie d’un contact humain <em>direct et efficace.</em>
+                {isEn ? (
+                  <>
+                    The assurance of <em>direct, responsive</em> human contact.
+                  </>
+                ) : (
+                  <>
+                    La garantie d’un contact humain <em>direct et efficace.</em>
+                  </>
+                )}
               </h2>
               <p className="srv-chapter-lead">
-                Une chaîne logistique et relationnelle conçue pour répondre en temps réel aux
-                exigences quotidiennes de votre magasin d’optique.
+                {t(
+                  'Une chaîne logistique et relationnelle conçue pour répondre en temps réel aux exigences quotidiennes de votre magasin d’optique.',
+                  'A logistics and client-service chain engineered to meet the daily demands of your optical practice in real time.'
+                )}
               </p>
 
               <div className="srv-chapter-visual">
@@ -454,14 +497,17 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
                   loop
                   playsInline
                   preload="metadata"
-                  aria-label="Chaîne automatisée de préparation et distribution Ophtalmic Services"
+                  aria-label={t(
+                    'Chaîne automatisée de préparation et distribution Ophtalmic Services',
+                    'Automated order fulfillment and distribution line at Ophtalmic Services'
+                  )}
                 />
               </div>
             </div>
           </div>
 
           <div className="srv-steps-col">
-            {ORDER_TO_DELIVERY_STEPS.map((step) => (
+            {orderToDeliverySteps.map((step) => (
               <article key={step.index} className="srv-step-card srv-reveal">
                 <div className="srv-step-top">
                   <span className="srv-step-num">{step.index}</span>
@@ -486,16 +532,29 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
             <div>
               <p className="eyebrow eyebrow--light" style={{ marginBottom: '1.25rem' }}>
                 <span className="eyebrow-rule" />
-                02 · Notre expertise de la distribution
+                {t(
+                  '02 · Notre expertise de la distribution',
+                  '02 · Our distribution expertise'
+                )}
               </p>
               <h2 id="srv-p2-heading" className="srv-section-title">
-                Une assistance permanente et <em>personnalisée.</em>
+                {isEn ? (
+                  <>
+                    Continuous, <em>personalized</em> assistance.
+                  </>
+                ) : (
+                  <>
+                    Une assistance permanente et <em>personnalisée.</em>
+                  </>
+                )}
               </h2>
             </div>
 
             <p className="srv-expertise-quote">
-              « Le référencement d’Ophtalmic Services par la plupart des enseignes et centrales est
-              une preuve de la confiance qu’elles nous témoignent. »
+              {t(
+                '« Le référencement d’Ophtalmic Services par la plupart des enseignes et centrales est une preuve de la confiance qu’elles nous témoignent. »',
+                '“Ophtalmic Services’ listing by most major optical chains and buying groups stands as proof of the trust they place in us.”'
+              )}
             </p>
           </div>
 
@@ -503,18 +562,26 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
             <figure className="srv-expertise-visual srv-reveal">
               <img
                 src="/images/master/services-expertise-optician.webp"
-                alt="Accompagnement personnalisé des opticiens partenaires Ophtalmic Services"
+                alt={t(
+                  'Accompagnement personnalisé des opticiens partenaires Ophtalmic Services',
+                  'Personalized support for Ophtalmic Services partner opticians'
+                )}
                 loading="lazy"
                 decoding="async"
               />
               <figcaption className="srv-expertise-visual-cap">
                 <span>Ophtalmic Services</span>
-                <strong>12 000 opticiens accompagnés en France</strong>
+                <strong>
+                  {t(
+                    '12 000 opticiens accompagnés en France',
+                    '12,000 opticians supported across France'
+                  )}
+                </strong>
               </figcaption>
             </figure>
 
             <div className="srv-expertise-grid">
-              {DISTRIBUTION_EXPERTISE_CARDS.map((card) => (
+              {distributionExpertiseCards.map((card) => (
                 <article key={card.index} className="srv-exp-card srv-reveal">
                   <div className="srv-exp-top">
                     <span className="srv-exp-num">{card.index}</span>
@@ -533,7 +600,10 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
       <section
         data-header-theme="light"
         className="section-ivory lens-pro-band"
-        aria-label="Portails et outils professionnels Ophtalmic"
+        aria-label={t(
+          'Portails et outils professionnels Ophtalmic',
+          'Ophtalmic professional portals and tools'
+        )}
       >
         <div className="shell lens-pro-grid">
           <a
@@ -542,13 +612,17 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
             rel="noopener noreferrer"
             className="lens-pro-card"
           >
-            <span className="eyebrow eyebrow--light">01 · Commandes 24/7</span>
+            <span className="eyebrow eyebrow--light">
+              {t('01 · Commandes 24/7', '01 · 24/7 Ordering')}
+            </span>
             <h3 className="lens-pro-title">E-SPACE Client</h3>
             <p className="lens-pro-desc">
-              Passez vos commandes multimarques en temps réel, suivez vos expéditions et gérez vos
-              retours et avoirs en ligne.
+              {t(
+                'Passez vos commandes multimarques en temps réel, suivez vos expéditions et gérez vos retours et avoirs en ligne.',
+                'Place multi-brand orders in real time, track shipments, and manage returns and credit notes online.'
+              )}
             </p>
-            <span className="lens-pro-cta">Accéder au portail ↗</span>
+            <span className="lens-pro-cta">{t('Accéder au portail ↗', 'Access the portal ↗')}</span>
           </a>
 
           <a
@@ -557,13 +631,17 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
             rel="noopener noreferrer"
             className="lens-pro-card"
           >
-            <span className="eyebrow eyebrow--light">02 · Adaptation &amp; Essais</span>
+            <span className="eyebrow eyebrow--light">
+              {t('02 · Adaptation & Essais', '02 · Fitting & Trials')}
+            </span>
             <h3 className="lens-pro-title">OPHTALWEB</h3>
             <p className="lens-pro-desc">
-              Outils d’aide à l’adaptation contactologique et commande de lentilles d’essai pour les
-              professionnels de la vue.
+              {t(
+                'Outils d’aide à l’adaptation contactologique et commande de lentilles d’essai pour les professionnels de la vue.',
+                'Contact lens fitting assistance tools and trial lens ordering for eyecare professionals.'
+              )}
             </p>
-            <span className="lens-pro-cta">Ouvrir OPHTALWEB ↗</span>
+            <span className="lens-pro-cta">{t('Ouvrir OPHTALWEB ↗', 'Open OPHTALWEB ↗')}</span>
           </a>
 
           <button
@@ -571,13 +649,17 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
             className="lens-pro-card lens-pro-card--dark"
             onClick={onOpenOphtalbox}
           >
-            <span className="eyebrow">03 · Réassort connecté</span>
+            <span className="eyebrow">{t('03 · Réassort connecté', '03 · Connected restocking')}</span>
             <h3 className="lens-pro-title">Ophtalbox</h3>
             <p className="lens-pro-desc">
-              Découvrez notre solution connectée de gestion des lentilles d’essai avec réassort
-              automatisé.
+              {t(
+                'Découvrez notre solution connectée de gestion des lentilles d’essai avec réassort automatisé.',
+                'Discover our connected trial contact lens management solution with automated restocking.'
+              )}
             </p>
-            <span className="lens-pro-cta">Voir la démonstration →</span>
+            <span className="lens-pro-cta">
+              {t('Voir la démonstration →', 'Watch the demonstration →')}
+            </span>
           </button>
         </div>
 
@@ -587,7 +669,7 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
             className="link-editorial"
             onClick={() => onNavigateTo('/lentilles-de-contact')}
           >
-            <span>Explorer les Lentilles de contact</span>
+            <span>{t('Explorer les Lentilles de contact', 'Explore Contact Lenses')}</span>
             <span className="arrow-icon" aria-hidden="true">→</span>
           </button>
           <button
@@ -595,7 +677,7 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
             className="link-editorial"
             onClick={() => onNavigateTo('/verres-et-montures')}
           >
-            <span>Explorer les Verres &amp; Montures</span>
+            <span>{t('Explorer les Verres & Montures', 'Explore Lenses & Frames')}</span>
             <span className="arrow-icon" aria-hidden="true">→</span>
           </button>
         </div>

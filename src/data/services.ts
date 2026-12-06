@@ -1,3 +1,10 @@
+import type { Locale } from '../i18n/LocaleContext';
+import {
+  DISTRIBUTION_EXPERTISE_CARDS_EN,
+  ORDER_TO_DELIVERY_STEPS_EN,
+  SERVICE_METRICS_EN,
+} from './en/services';
+
 export interface ServiceMetric {
   value: string;
   label: string;
@@ -105,3 +112,23 @@ export const DISTRIBUTION_EXPERTISE_CARDS: ServicePillarItem[] = [
       'À l’issue de la livraison, la gestion des produits multimarques se fait par EDI, une équipe informatique aidant à la mise en place et au développement de l’information au sein des enseignes et des centrales d’opticiens.',
   },
 ];
+
+export function getServiceMetrics(locale: Locale): ServiceMetric[] {
+  return locale === 'en' ? SERVICE_METRICS_EN : SERVICE_METRICS;
+}
+
+export function getOrderToDeliverySteps(locale: Locale): ServicePillarItem[] {
+  return locale === 'en' ? ORDER_TO_DELIVERY_STEPS_EN : ORDER_TO_DELIVERY_STEPS;
+}
+
+export function getDistributionExpertiseCards(locale: Locale): ServicePillarItem[] {
+  return locale === 'en' ? DISTRIBUTION_EXPERTISE_CARDS_EN : DISTRIBUTION_EXPERTISE_CARDS;
+}
+
+export function getServicesData(locale: Locale) {
+  return {
+    metrics: getServiceMetrics(locale),
+    orderToDeliverySteps: getOrderToDeliverySteps(locale),
+    distributionExpertiseCards: getDistributionExpertiseCards(locale),
+  };
+}

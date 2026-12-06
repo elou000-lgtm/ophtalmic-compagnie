@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { FAQ_CATEGORIES, FAQ_ITEMS, type FaqCategory } from '../data/faq';
+import { getFaqData, type FaqCategory } from '../data/faq';
+import { useLocale } from '../i18n/LocaleContext';
 
 interface FaqPageProps {
   onNavigateTo: (selector: string) => void;
@@ -7,23 +8,35 @@ interface FaqPageProps {
 
 const CATEGORY_META: Record<
   Exclude<FaqCategory, 'Toutes'>,
-  { num: string; desc: string }
+  { num: string; desc: { fr: string; en: string } }
 > = {
   'Verres & Solaire': {
     num: '01',
-    desc: 'Verres progressifs, unifocaux, Freeform, solaires & Drivewear.',
+    desc: {
+      fr: 'Verres progressifs, unifocaux, Freeform, solaires & Drivewear.',
+      en: 'Progressive, single-vision, Freeform, sun & Drivewear lenses.',
+    },
   },
   'Lentilles & Vision': {
     num: '02',
-    desc: 'Silicone-hydrogel, souples, rigides, myopie, astigmatisme & presbytie.',
+    desc: {
+      fr: 'Silicone-hydrogel, souples, rigides, myopie, astigmatisme & presbytie.',
+      en: 'Silicone hydrogel, soft, RGP, myopia, astigmatism & presbyopia.',
+    },
   },
   'Port & Entretien': {
     num: '03',
-    desc: 'Renouvellement, sport, baignade, maquillage & solutions d’entretien.',
+    desc: {
+      fr: 'Renouvellement, sport, baignade, maquillage & solutions d’entretien.',
+      en: 'Replacement schedules, sport, swimming, makeup & lens care solutions.',
+    },
   },
   'Santé Oculaire': {
     num: '04',
-    desc: 'Vieillissement oculaire, prévention & compléments alimentaires.',
+    desc: {
+      fr: 'Vieillissement oculaire, prévention & compléments alimentaires.',
+      en: 'Ocular ageing, prevention & nutritional supplements.',
+    },
   },
 };
 
@@ -156,6 +169,9 @@ function compileShader(gl: WebGL2RenderingContext, type: number, src: string): W
 }
 
 export function FaqPage({ onNavigateTo }: FaqPageProps) {
+  const { locale, t } = useLocale();
+  const { categories, categoryLabels, items } = getFaqData(locale);
+
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -164,22 +180,22 @@ export function FaqPage({ onNavigateTo }: FaqPageProps) {
 
   const counts = useMemo(() => {
     const map: Record<FaqCategory, number> = {
-      Toutes: FAQ_ITEMS.length,
+      Toutes: items.length,
       'Verres & Solaire': 0,
       'Lentilles & Vision': 0,
       'Port & Entretien': 0,
       'Santé Oculaire': 0,
     };
-    FAQ_ITEMS.forEach((f) => {
+    items.forEach((f) => {
       map[f.category] += 1;
     });
     return map;
-  }, []);
+  }, [items]);
 
   const filtered = useMemo(() => {
-    if (category === 'Toutes') return FAQ_ITEMS;
-    return FAQ_ITEMS.filter((item) => item.category === category);
-  }, [category]);
+    if (category === 'Toutes') return items;
+    return items.filter((item) => item.category === category);
+  }, [category, items]);
 
   // Interactive WebGL2 mouse cloud over FAQ Hero
   useEffect(() => {
@@ -337,11 +353,17 @@ export function FaqPage({ onNavigateTo }: FaqPageProps) {
         <canvas ref={canvasRef} className="faq-hero-canvas" aria-hidden="true" />
 
         <div className="shell faq-hero-inner">
-          <p className="lens-hero-kicker">Ophtalmic Compagnie · Centre d’aide</p>
-          <h1 className="display-hero faq-hero-title">QUESTIONS FRÉQUENTES.</h1>
+          <p className="lens-hero-kicker">
+            {t('Ophtalmic Compagnie · Centre d’aide', 'Ophtalmic Compagnie · Help Centre')}
+          </p>
+          <h1 className="display-hero faq-hero-title">
+            {t('QUESTIONS FRÉQUENTES.', 'FREQUENTLY ASKED QUESTIONS.')}
+          </h1>
           <p className="faq-hero-sub">
-            Verres ophtalmiques, lentilles de contact, entretien et santé visuelle : trouvez une
-            réponse claire par thématique.
+            {t(
+              'Verres ophtalmiques, lentilles de contact, entretien et santé visuelle : trouvez une réponse claire par thématique.',
+              'Ophthalmic lenses, contact lenses, lens care and ocular health: find clear answers by topic.'
+            )}
           </p>
         </div>
       </header>
@@ -349,8 +371,12 @@ export function FaqPage({ onNavigateTo }: FaqPageProps) {
       {/* ── INTERACTIVE 4-TOPIC CARDS BAND ────────────────────────────────── */}
       <section className="section-ivory faq-topics-section" data-header-theme="light">
         <div className="shell">
-          <div className="faq-topics-grid" role="tablist" aria-label="Filtrer par thématique">
-            {(FAQ_CATEGORIES.filter((c) => c !== 'Toutes') as Exclude<FaqCategory, 'Toutes'>[]).map(
+          <div
+            className="faq-topics-grid"
+            role="tablist"
+            aria-label={t('Filtrer par thématique', 'Filter by topic')}
+          >
+            {(categories.filter((c) => c !== 'Toutes') as Exclude<FaqCategory, 'Toutes'>[]).map(
               (cat) => {
                 const isActive = category === cat;
                 const meta = CATEGORY_META[cat];
@@ -368,10 +394,12 @@ export function FaqPage({ onNavigateTo }: FaqPageProps) {
                   >
                     <div className="faq-topic-top">
                       <span className="faq-topic-num">{meta.num}</span>
-                      <span className="faq-topic-count">{counts[cat]} questions</span>
+                      <span className="faq-topic-count">
+                        {counts[cat]} {t('questions', counts[cat] === 1 ? 'question' : 'questions')}
+                      </span>
                     </div>
-                    <h2 className="faq-topic-title">{cat}</h2>
-                    <p className="faq-topic-desc">{meta.desc}</p>
+                    <h2 className="faq-topic-title">{categoryLabels[cat]}</h2>
+                    <p className="faq-topic-desc">{t(meta.desc.fr, meta.desc.en)}</p>
                   </button>
                 );
               }
@@ -387,10 +415,16 @@ export function FaqPage({ onNavigateTo }: FaqPageProps) {
             <div className="faq-list-status">
               <span className="eyebrow eyebrow--light">
                 <span className="eyebrow-rule" />
-                {category === 'Toutes' ? 'Toutes les thématiques' : category}
+                {category === 'Toutes'
+                  ? t('Toutes les thématiques', 'All topics')
+                  : categoryLabels[category]}
               </span>
               <span className="faq-result-count">
-                {filtered.length} réponse{filtered.length > 1 ? 's' : ''}
+                {filtered.length}{' '}
+                {t(
+                  filtered.length > 1 ? 'réponses' : 'réponse',
+                  filtered.length === 1 ? 'answer' : 'answers'
+                )}
               </span>
             </div>
 
@@ -403,20 +437,20 @@ export function FaqPage({ onNavigateTo }: FaqPageProps) {
                   setOpenId('');
                 }}
               >
-                Voir toutes les thématiques ×
+                {t('Voir toutes les thématiques ×', 'View all topics ×')}
               </button>
             )}
           </div>
 
           {filtered.length === 0 ? (
             <div className="faq-empty">
-              <p>Aucune question dans cette thématique.</p>
+              <p>{t('Aucune question dans cette thématique.', 'No questions in this topic.')}</p>
               <button
                 type="button"
                 className="dynami-primary-cta"
                 onClick={() => setCategory('Toutes')}
               >
-                Voir toutes les questions
+                {t('Voir toutes les questions', 'View all questions')}
               </button>
             </div>
           ) : (
@@ -433,7 +467,7 @@ export function FaqPage({ onNavigateTo }: FaqPageProps) {
                     >
                       <span className="faq-item-num">{String(idx + 1).padStart(2, '0')}</span>
                       <div className="faq-item-head">
-                        <span className="faq-item-cat">{item.category}</span>
+                        <span className="faq-item-cat">{categoryLabels[item.category]}</span>
                         <h3 className="faq-item-q">{item.question}</h3>
                       </div>
                       <span className="faq-item-icon" aria-hidden="true">
@@ -462,10 +496,11 @@ export function FaqPage({ onNavigateTo }: FaqPageProps) {
           <div>
             <p className="eyebrow" style={{ marginBottom: '1rem' }}>
               <span className="eyebrow-rule" />
-              Besoin d’aller plus loin ?
+              {t('Besoin d’aller plus loin ?', 'Need further guidance?')}
             </p>
             <h2 className="srv-chapter-title">
-              Nos équipes et nos gammes <em>à votre écoute.</em>
+              {t('Nos équipes et nos gammes ', 'Our teams and collections ')}
+              <em>{t('à votre écoute.', 'at your service.')}</em>
             </h2>
           </div>
 
@@ -478,7 +513,7 @@ export function FaqPage({ onNavigateTo }: FaqPageProps) {
                 onNavigateTo('/contact');
               }}
             >
-              <span>Nous contacter</span>
+              <span>{t('Nous contacter', 'Contact us')}</span>
               <span className="cta-arrow" aria-hidden="true">→</span>
             </a>
             <button
@@ -486,7 +521,7 @@ export function FaqPage({ onNavigateTo }: FaqPageProps) {
               className="news-action-ghost"
               onClick={() => onNavigateTo('/lentilles-de-contact')}
             >
-              <span>Lentilles de contact</span>
+              <span>{t('Lentilles de contact', 'Contact Lenses')}</span>
               <span aria-hidden="true">→</span>
             </button>
             <button
@@ -494,7 +529,7 @@ export function FaqPage({ onNavigateTo }: FaqPageProps) {
               className="news-action-ghost"
               onClick={() => onNavigateTo('/verres-et-montures')}
             >
-              <span>Verres ophtalmiques</span>
+              <span>{t('Verres ophtalmiques', 'Ophthalmic Lenses')}</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>

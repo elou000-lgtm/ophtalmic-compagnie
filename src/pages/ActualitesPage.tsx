@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { NEWS_ARTICLES, type NewsArticle } from '../data/actualites';
+import { getArticles, type NewsArticle } from '../data/actualites';
+import { useLocale } from '../i18n/LocaleContext';
 
 interface ActualitesPageProps {
   onOpenArticle: (slug: string) => void;
@@ -139,15 +140,21 @@ function compileShader(gl: WebGL2RenderingContext, type: number, src: string): W
 }
 
 export function ActualitesPage({ onOpenArticle }: ActualitesPageProps) {
+  const { locale, isEn, t } = useLocale();
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const archiveFloatRef = useRef<HTMLDivElement>(null);
 
   const [hoveredArchive, setHoveredArchive] = useState<NewsArticle | null>(null);
 
-  const heroArticle = NEWS_ARTICLES[0];
-  const spotlightArticle = NEWS_ARTICLES[1];
-  const gridArticles = NEWS_ARTICLES.slice(2);
+  const articles = getArticles(locale);
+  const heroArticle = articles[0];
+  const spotlightArticle = articles[1];
+  const gridArticles = articles.slice(2);
+
+  useEffect(() => {
+    setHoveredArchive(null);
+  }, [locale]);
 
   // Interactive WebGL2 FBM cloud shader in the Actualités Hero
   useEffect(() => {
@@ -337,18 +344,30 @@ export function ActualitesPage({ onOpenArticle }: ActualitesPageProps) {
           <div className="news-hero-grid">
             <div>
               <h1 id="news-hero-heading" className="news-hero-title">
-                ACTUALITÉS &amp;
-                <br />
-                <em>TEMPS FORTS.</em>
+                {isEn ? (
+                  <>
+                    NEWS &amp;
+                    <br />
+                    <em>HIGHLIGHTS.</em>
+                  </>
+                ) : (
+                  <>
+                    ACTUALITÉS &amp;
+                    <br />
+                    <em>TEMPS FORTS.</em>
+                  </>
+                )}
               </h1>
             </div>
 
             <div className="news-hero-aside">
               <div className="news-hero-stat">
                 <span className="news-hero-count">
-                  {String(NEWS_ARTICLES.length).padStart(2, '0')}
+                  {String(articles.length).padStart(2, '0')}
                 </span>
-                <span className="news-hero-count-label">Publications vérifiées · 2026</span>
+                <span className="news-hero-count-label">
+                  {t('Publications vérifiées · 2026', 'Verified publications · 2026')}
+                </span>
               </div>
             </div>
           </div>
@@ -356,7 +375,7 @@ export function ActualitesPage({ onOpenArticle }: ActualitesPageProps) {
       </section>
 
       {/* ── FEATURED DUAL SHOWCASE (À LA UNE + SILMO D'OR 2026 VIDEO) ──────── */}
-      <section className="section-ivory news-featured-section" aria-label="À la une">
+      <section className="section-ivory news-featured-section" aria-label={t('À la une', 'Featured')}>
         <div className="shell">
           <div className="news-featured-bento">
             {/* Feature 01 — Ophtalmic Eyewear */}
@@ -377,7 +396,7 @@ export function ActualitesPage({ onOpenArticle }: ActualitesPageProps) {
 
               <div className="news-feature-overlay">
                 <div className="news-meta-line">
-                  <span className="news-badge-pill">À la une</span>
+                  <span className="news-badge-pill">{t('À la une', 'Featured')}</span>
                   <span>{heroArticle.tag}</span>
                   <span aria-hidden="true">·</span>
                   <time dateTime={heroArticle.isoDate}>{heroArticle.date}</time>
@@ -394,7 +413,7 @@ export function ActualitesPage({ onOpenArticle }: ActualitesPageProps) {
                       onOpenArticle(heroArticle.slug);
                     }}
                   >
-                    <span>Lire l’article</span>
+                    <span>{t('Lire l’article', 'Read article')}</span>
                     <span aria-hidden="true">→</span>
                   </a>
                 </div>
@@ -432,7 +451,7 @@ export function ActualitesPage({ onOpenArticle }: ActualitesPageProps) {
                 <h2 className="news-spotlight-title">{spotlightArticle.title}</h2>
                 <p className="news-spotlight-excerpt">{spotlightArticle.excerpt}</p>
                 <div className="news-card-foot">
-                  <span className="news-read-cue">Lire l’article</span>
+                  <span className="news-read-cue">{t('Lire l’article', 'Read article')}</span>
                   <span className="portal-arrow-pill" aria-hidden="true">→</span>
                 </div>
               </div>
@@ -442,7 +461,7 @@ export function ActualitesPage({ onOpenArticle }: ActualitesPageProps) {
       </section>
 
       {/* ── ASYMMETRIC EDITORIAL MAGAZINE GRID ─────────────────────────────── */}
-      <section className="section-white news-grid-section" aria-label="Toutes les actualités">
+      <section className="section-white news-grid-section" aria-label={t('Toutes les actualités', 'All news')}>
         <div className="shell">
           <div className="news-editorial-grid">
             {gridArticles.map((article, idx) => {
@@ -480,7 +499,7 @@ export function ActualitesPage({ onOpenArticle }: ActualitesPageProps) {
                     <p className="news-card-excerpt">{article.excerpt}</p>
 
                     <div className="news-card-foot">
-                      <span className="news-read-cue">Lire l’article</span>
+                      <span className="news-read-cue">{t('Lire l’article', 'Read article')}</span>
                       <span className="portal-arrow-pill" aria-hidden="true">→</span>
                     </div>
                   </div>
@@ -500,10 +519,10 @@ export function ActualitesPage({ onOpenArticle }: ActualitesPageProps) {
           <div className="news-archive-head">
             <p className="eyebrow">
               <span className="eyebrow-rule" />
-              Index chronologique · 2026
+              {t('Index chronologique · 2026', 'Chronological index · 2026')}
             </p>
             <h2 id="news-archive-heading" className="display-md">
-              Toutes les parutions en un regard.
+              {t('Toutes les parutions en un regard.', 'All publications at a glance.')}
             </h2>
           </div>
 
@@ -530,7 +549,7 @@ export function ActualitesPage({ onOpenArticle }: ActualitesPageProps) {
               )}
             </div>
 
-            {NEWS_ARTICLES.map((article) => (
+            {articles.map((article) => (
               <button
                 key={article.id}
                 type="button"

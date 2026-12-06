@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { EXPERTISE_AREAS } from '../data/ophtalmic';
+import { getExpertiseAreas } from '../data/ophtalmic';
+import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -135,10 +136,12 @@ function compileShader(gl: WebGL2RenderingContext, type: number, src: string) {
 }
 
 export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
+  const { locale, t } = useLocale();
+  const expertiseAreas = getExpertiseAreas(locale);
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
-  const activeArea = EXPERTISE_AREAS[activeIdx];
+  const activeArea = expertiseAreas[activeIdx] ?? expertiseAreas[0];
 
   // Interactive WebGL2 swirling FBM optical nebula cloud following cursor
   useEffect(() => {
@@ -359,7 +362,7 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
         <div className="sunlit-header">
           <p className="eyebrow eyebrow--light">
             <span className="eyebrow-rule" />
-            Nos métiers · Quatre pôles d’expertise
+            {t('Nos métiers · Quatre pôles d’expertise', 'Our disciplines · Four centres of expertise')}
             <span className="eyebrow-rule" />
           </p>
         </div>
@@ -368,9 +371,12 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
         <div
           className="specimens-row"
           role="tablist"
-          aria-label="Sélectionner un pôle d’expertise Ophtalmic"
+          aria-label={t(
+            'Sélectionner un pôle d’expertise Ophtalmic',
+            'Select an Ophtalmic centre of expertise'
+          )}
         >
-          {EXPERTISE_AREAS.map((area, idx) => {
+          {expertiseAreas.map((area, idx) => {
             const isSelected = activeIdx === idx;
             const sizeClass =
               idx === 1 || idx === 2 ? 'specimen-orb--mid' : 'specimen-orb--edge';
@@ -404,7 +410,7 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
                 <span className="specimen-index">{area.index}</span>
                 <span className="specimen-short-label">
                   {area.id === 'ois'
-                    ? 'Instruments & unités d’examen'
+                    ? t('Instruments & unités d’examen', 'Instruments & examination units')
                     : area.title.replace('Ophtalmic ', '')}
                 </span>
               </button>
@@ -433,7 +439,7 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
                   onNavigateTo(activeArea.href);
                 }}
               >
-                <span>Découvrir {activeArea.title}</span>
+                <span>{t(`Découvrir ${activeArea.title}`, `Discover ${activeArea.title}`)}</span>
                 <span className="arrow-icon" aria-hidden="true">→</span>
               </a>
             ) : (
@@ -443,7 +449,7 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
                 rel="noopener noreferrer"
                 className="link-editorial"
               >
-                <span>Découvrir {activeArea.title}</span>
+                <span>{t(`Découvrir ${activeArea.title}`, `Discover ${activeArea.title}`)}</span>
                 <span className="arrow-icon" aria-hidden="true">↗</span>
               </a>
             )}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { MEGA_MENUS } from '../data/ophtalmic';
+import { getMegaMenus } from '../data/ophtalmic';
+import { useLocale } from '../i18n/LocaleContext';
 
 interface HeaderProps {
   routeKey: string;
@@ -7,9 +8,12 @@ interface HeaderProps {
   onOpenOphtalbox: () => void;
 }
 
-type MegaKey = keyof typeof MEGA_MENUS;
+type MegaKey = 'metiers' | 'produits' | 'innovation' | 'groupe';
 
 export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps) {
+  const { locale, setLocale, t } = useLocale();
+  const megaMenus = getMegaMenus(locale);
+
   const [compact, setCompact] = useState(false);
   const [overDark, setOverDark] = useState(true);
   const [openMega, setOpenMega] = useState<MegaKey | null>(null);
@@ -17,23 +21,6 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
   const [isHoveringList, setIsHoveringList] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<MegaKey | null>(null);
-  const [lang, setLang] = useState<'fr' | 'en'>(() => {
-    try {
-      return window.localStorage.getItem('ophtalmic-lang') === 'en' ? 'en' : 'fr';
-    } catch {
-      return 'fr';
-    }
-  });
-
-  const handleSelectLang = (next: 'fr' | 'en') => {
-    setLang(next);
-    document.documentElement.lang = next;
-    try {
-      window.localStorage.setItem('ophtalmic-lang', next);
-    } catch {
-      // ignore storage errors
-    }
-  };
 
   const openMenuTab = (key: MegaKey | null) => {
     setOpenMega(key);
@@ -87,7 +74,7 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
     };
   }, [mobileOpen]);
 
-  const activeMenu = openMega ? MEGA_MENUS[openMega] : null;
+  const activeMenu = openMega ? megaMenus[openMega] : null;
   const activePreviewIdx =
     activeMenu && hoveredIdx >= 0 && hoveredIdx < activeMenu.links.length ? hoveredIdx : 0;
   const activePreviewItem = activeMenu ? activeMenu.links[activePreviewIdx] : null;
@@ -122,7 +109,10 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
           <a
             href="#hero"
             className="brand-logo-link"
-            aria-label="Ophtalmic Compagnie — Retour en haut de page"
+            aria-label={t(
+              'Ophtalmic Compagnie — Retour en haut de page',
+              'Ophtalmic Compagnie — Back to top'
+            )}
             onClick={(e) => {
               e.preventDefault();
               handleInternalClick('#hero');
@@ -141,7 +131,7 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
             />
           </a>
 
-          <nav className="primary-nav" aria-label="Navigation principale">
+          <nav className="primary-nav" aria-label={t('Navigation principale', 'Primary navigation')}>
             <button
               type="button"
               className={`nav-item-btn ${openMega === 'metiers' ? 'is-active' : ''}`}
@@ -150,7 +140,7 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
               onMouseEnter={() => openMenuTab('metiers')}
               onClick={() => openMenuTab(openMega === 'metiers' ? null : 'metiers')}
             >
-              Nos métiers
+              {t('Nos métiers', 'Our Expertise')}
             </button>
 
             <button
@@ -161,7 +151,7 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
               onMouseEnter={() => openMenuTab('produits')}
               onClick={() => openMenuTab(openMega === 'produits' ? null : 'produits')}
             >
-              Nos produits
+              {t('Nos produits', 'Our Products')}
             </button>
 
             <button
@@ -172,7 +162,7 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
               onMouseEnter={() => openMenuTab('innovation')}
               onClick={() => openMenuTab(openMega === 'innovation' ? null : 'innovation')}
             >
-              Innovation
+              {t('Innovation', 'Innovation')}
             </button>
 
             <a
@@ -184,7 +174,7 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
                 handleInternalClick('/actualites');
               }}
             >
-              Actualités
+              {t('Actualités', 'News')}
             </a>
 
             <button
@@ -195,7 +185,7 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
               onMouseEnter={() => openMenuTab('groupe')}
               onClick={() => openMenuTab(openMega === 'groupe' ? null : 'groupe')}
             >
-              La Compagnie
+              {t('La Compagnie', 'The Company')}
             </button>
           </nav>
 
@@ -203,8 +193,8 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
             <a
               href="/opticiens-partenaires"
               className={`header-locator-btn ${routeKey === '/opticiens-partenaires' ? 'is-active' : ''}`}
-              aria-label="Opticiens partenaires"
-              data-tooltip="Opticiens partenaires"
+              aria-label={t('Opticiens partenaires', 'Partner Opticians')}
+              data-tooltip={t('Opticiens partenaires', 'Partner Opticians')}
               onClick={(e) => {
                 e.preventDefault();
                 handleInternalClick('/opticiens-partenaires');
@@ -226,21 +216,21 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
               </svg>
             </a>
 
-            <div className="lang-switch" role="group" aria-label="Changer de langue">
+            <div className="lang-switch" role="group" aria-label={t('Changer de langue', 'Change language')}>
               <button
                 type="button"
-                className={`lang-switch-btn ${lang === 'fr' ? 'is-active' : ''}`}
-                aria-pressed={lang === 'fr'}
-                onClick={() => handleSelectLang('fr')}
+                className={`lang-switch-btn ${locale === 'fr' ? 'is-active' : ''}`}
+                aria-pressed={locale === 'fr'}
+                onClick={() => setLocale('fr')}
               >
                 FR
               </button>
               <span className="lang-switch-sep" aria-hidden="true">/</span>
               <button
                 type="button"
-                className={`lang-switch-btn ${lang === 'en' ? 'is-active' : ''}`}
-                aria-pressed={lang === 'en'}
-                onClick={() => handleSelectLang('en')}
+                className={`lang-switch-btn ${locale === 'en' ? 'is-active' : ''}`}
+                aria-pressed={locale === 'en'}
+                onClick={() => setLocale('en')}
               >
                 EN
               </button>
@@ -250,7 +240,7 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
           <button
             type="button"
             className={`mobile-menu-toggle ${mobileOpen ? 'is-open' : ''}`}
-            aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-label={mobileOpen ? t('Fermer le menu', 'Close menu') : t('Ouvrir le menu', 'Open menu')}
             aria-expanded={mobileOpen}
             onClick={() => {
               openMenuTab(null);
@@ -406,10 +396,10 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
 
       {/* Luminous Light Mobile Fullscreen Navigation Drawer */}
       <div className={`mobile-drawer ${mobileOpen ? 'is-open' : ''}`} aria-hidden={!mobileOpen}>
-        <nav aria-label="Navigation mobile">
+        <nav aria-label={t('Navigation mobile', 'Mobile navigation')}>
           <ul className="mobile-nav-list">
             {(['metiers', 'produits', 'innovation'] as MegaKey[]).map((key) => {
-              const section = MEGA_MENUS[key];
+              const section = megaMenus[key];
               const isExpanded = mobileSection === key;
               return (
                 <li key={key} className={`mobile-nav-group ${isExpanded ? 'is-expanded' : ''}`}>
@@ -476,7 +466,7 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
                   handleInternalClick('/actualites');
                 }}
               >
-                <span>Actualités</span>
+                <span>{t('Actualités', 'News')}</span>
                 <span aria-hidden="true">→</span>
               </a>
             </li>
@@ -489,14 +479,14 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
                 aria-expanded={mobileSection === 'groupe'}
                 onClick={() => setMobileSection(mobileSection === 'groupe' ? null : 'groupe')}
               >
-                <span>La Compagnie</span>
+                <span>{t('La Compagnie', 'The Company')}</span>
                 <span className="mobile-nav-toggle-icon" aria-hidden="true">
                   {mobileSection === 'groupe' ? '−' : '+'}
                 </span>
               </button>
               {mobileSection === 'groupe' && (
                 <ul className="mobile-subnav-list">
-                  {MEGA_MENUS.groupe.links.map((item) => (
+                  {megaMenus.groupe.links.map((item) => (
                     <li key={item.label}>
                       <button
                         type="button"
@@ -525,28 +515,28 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
                   handleInternalClick('/contact');
                 }}
               >
-                <span>Contact</span>
+                <span>{t('Contact', 'Contact')}</span>
                 <span aria-hidden="true">→</span>
               </a>
             </li>
           </ul>
         </nav>
 
-        <div className="mobile-lang-row" role="group" aria-label="Changer de langue">
+        <div className="mobile-lang-row" role="group" aria-label={t('Changer de langue', 'Change language')}>
           <button
             type="button"
-            className={`lang-switch-btn ${lang === 'fr' ? 'is-active' : ''}`}
-            aria-pressed={lang === 'fr'}
-            onClick={() => handleSelectLang('fr')}
+            className={`lang-switch-btn ${locale === 'fr' ? 'is-active' : ''}`}
+            aria-pressed={locale === 'fr'}
+            onClick={() => setLocale('fr')}
           >
             FR
           </button>
           <span className="lang-switch-sep" aria-hidden="true">/</span>
           <button
             type="button"
-            className={`lang-switch-btn ${lang === 'en' ? 'is-active' : ''}`}
-            aria-pressed={lang === 'en'}
-            onClick={() => handleSelectLang('en')}
+            className={`lang-switch-btn ${locale === 'en' ? 'is-active' : ''}`}
+            aria-pressed={locale === 'en'}
+            onClick={() => setLocale('en')}
           >
             EN
           </button>
@@ -555,7 +545,7 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
         <div>
           <p className="eyebrow eyebrow--light" style={{ marginBottom: '1.25rem' }}>
             <span className="eyebrow-rule" />
-            Accès directs professionnels
+            {t('Accès directs professionnels', 'Direct Professional Access')}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
             <a

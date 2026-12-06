@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -140,6 +141,7 @@ function compileShader(gl: WebGL2RenderingContext, type: number, src: string): W
 }
 
 export function FinalStatement({ onNavigateTo }: FinalStatementProps) {
+  const { t } = useLocale();
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -389,7 +391,10 @@ export function FinalStatement({ onNavigateTo }: FinalStatementProps) {
 
       <div className="shell closing-inner">
         <h2 id="closing-heading" className="display-xl">
-          ENSEMBLE, DONNONS UNE NOUVELLE DIMENSION À LA VISION.
+          {t(
+            'ENSEMBLE, DONNONS UNE NOUVELLE DIMENSION À LA VISION.',
+            'TOGETHER, LET US GIVE VISION A NEW DIMENSION.'
+          )}
         </h2>
 
         <div className="reveal-fade">
@@ -401,7 +406,7 @@ export function FinalStatement({ onNavigateTo }: FinalStatementProps) {
               onNavigateTo?.('/contact');
             }}
           >
-            <span>Contactez-nous</span>
+            <span>{t('Contactez-nous', 'Contact us')}</span>
             <span className="cta-arrow" aria-hidden="true">→</span>
           </a>
         </div>

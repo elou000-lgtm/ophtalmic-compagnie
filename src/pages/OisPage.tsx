@@ -1,34 +1,56 @@
+import { useLocale } from '../i18n/LocaleContext';
+
 interface OisPageProps {
   onNavigateTo: (selector: string) => void;
 }
 
 const OIS_URL = 'https://www.ophtalmic-ois.com/';
 
-const OIS_PILLARS = [
-  {
-    num: '01',
-    title: 'Formation & SAV en France',
-    desc: 'Installation sur site, prise en main personnalisée de vos équipes et service après-vente réactif basé en France.',
-    image: '/images/ois/ois-support.jpg',
-    alt: 'Formation et accompagnement technique Ophtalmic Intelligence System',
-  },
-  {
-    num: '02',
-    title: 'Financement sur mesure',
-    desc: 'Solutions de financement et leasing jusqu’à 60 mois avec nos partenaires pour accompagner vos investissements.',
-    image: '/images/ois/ois-financement.jpg',
-    alt: 'Accompagnement financement équipements ophtalmologiques OIS',
-  },
-  {
-    num: '03',
-    title: 'Garantie 2 ans & Réactivité',
-    desc: 'Instruments certifiés CE, expédition 24–48 h sur stock et suivi qualité dédié pour pérenniser votre matériel.',
-    image: '/images/ois/ois-garantie.jpg',
-    alt: 'Garantie 2 ans sur les instruments ophtalmologiques Ophtalmic OIS',
-  },
-];
-
 export function OisPage({ onNavigateTo }: OisPageProps) {
+  const { t } = useLocale();
+
+  const oisPillars = [
+    {
+      num: '01',
+      title: t('Formation & SAV en France', 'Training & After-Sales Service in France'),
+      desc: t(
+        'Installation sur site, prise en main personnalisée de vos équipes et service après-vente réactif basé en France.',
+        'On-site installation, tailored onboarding for your teams, and responsive after-sales service based in France.'
+      ),
+      image: '/images/ois/ois-support.jpg',
+      alt: t(
+        'Formation et accompagnement technique Ophtalmic Intelligence System',
+        'Ophtalmic Intelligence System training and technical support'
+      ),
+    },
+    {
+      num: '02',
+      title: t('Financement sur mesure', 'Tailored Financing'),
+      desc: t(
+        'Solutions de financement et leasing jusqu’à 60 mois avec nos partenaires pour accompagner vos investissements.',
+        'Financing and leasing solutions up to 60 months with our partners to support your equipment investments.'
+      ),
+      image: '/images/ois/ois-financement.jpg',
+      alt: t(
+        'Accompagnement financement équipements ophtalmologiques OIS',
+        'Financing support for OIS ophthalmic equipment'
+      ),
+    },
+    {
+      num: '03',
+      title: t('Garantie 2 ans & Réactivité', '2-Year Warranty & Responsiveness'),
+      desc: t(
+        'Instruments certifiés CE, expédition 24–48 h sur stock et suivi qualité dédié pour pérenniser votre matériel.',
+        'CE-certified instruments, 24–48 h dispatch from stock, and dedicated quality follow-up to protect your equipment long-term.'
+      ),
+      image: '/images/ois/ois-garantie.jpg',
+      alt: t(
+        'Garantie 2 ans sur les instruments ophtalmologiques Ophtalmic OIS',
+        '2-year warranty on Ophtalmic OIS ophthalmic instruments'
+      ),
+    },
+  ];
+
   return (
     <div className="ois-page">
       {/* ── SECTION 1: CINEMATIC VIDEO HERO ── */}
@@ -48,14 +70,16 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
         <div className="shell ois-hero-inner">
           <div className="ois-hero-copy">
             <h1 className="cartier-serif-display ois-hero-title">
-              Équiper les
+              {t('Équiper les', 'Equipping')}
               <br />
-              <em>professionnels de la vue.</em>
+              <em>{t('professionnels de la vue.', 'eye care professionals.')}</em>
             </h1>
 
             <p className="ois-hero-lead">
-              Instruments de précision, unités d’examen et accompagnement clé en main pour les
-              cabinets ophtalmologiques et magasins d’optique.
+              {t(
+                'Instruments de précision, unités d’examen et accompagnement clé en main pour les cabinets ophtalmologiques et magasins d’optique.',
+                'Precision instruments, examination units, and turnkey support for ophthalmology practices and optical stores.'
+              )}
             </p>
 
             <div className="ois-hero-actions">
@@ -65,7 +89,7 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
                 rel="noopener noreferrer"
                 className="cta-luxury"
               >
-                <span>Découvrir ophtalmic-ois.com</span>
+                <span>{t('Découvrir ophtalmic-ois.com', 'Explore ophtalmic-ois.com')}</span>
                 <span className="cta-arrow" aria-hidden="true">↗</span>
               </a>
             </div>
@@ -79,7 +103,10 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
           <div className="ois-activity-visual">
             <img
               src="/images/mega/mega-ois.webp?v=2"
-              alt="Instrumentation ophtalmologique professionnelle Ophtalmic Intelligence System"
+              alt={t(
+                'Instrumentation ophtalmologique professionnelle Ophtalmic Intelligence System',
+                'Ophtalmic Intelligence System professional ophthalmic instrumentation'
+              )}
               loading="lazy"
             />
           </div>
@@ -87,24 +114,26 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
           <div className="ois-activity-copy">
             <div className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Notre activité · Depuis 1986
+              {t('Notre activité · Depuis 1986', 'Our Expertise · Since 1986')}
             </div>
 
             <h2 className="cartier-serif-editorial sol-heading">
-              Haute précision, <em>accompagnement global.</em>
+              {t('Haute précision, ', 'High precision, ')}<em>{t('accompagnement global.', 'end-to-end support.')}</em>
             </h2>
 
             <p className="ois-activity-text">
-              Partenaire des ophtalmologistes et des opticiens, la division{' '}
-              <strong>Ophtalmic Intelligence System</strong> sélectionne des équipements certifiés
-              CE auprès des meilleurs fabricants mondiaux pour moderniser et optimiser chaque point
-              de prise en charge.
+              {t('Partenaire des ophtalmologistes et des opticiens, la division ', 'A trusted partner to ophthalmologists and opticians, the ')}
+              <strong>Ophtalmic Intelligence System</strong>
+              {t(
+                ' sélectionne des équipements certifiés CE auprès des meilleurs fabricants mondiaux pour moderniser et optimiser chaque point de prise en charge.',
+                ' division selects CE-certified equipment from the world’s leading manufacturers to modernise and optimise every stage of patient care.'
+              )}
             </p>
 
             <div className="ois-activity-tags">
-              <span>Cabinets ophtalmologiques</span>
-              <span>Magasins d’optique</span>
-              <span>Certification CE</span>
+              <span>{t('Cabinets ophtalmologiques', 'Ophthalmology Practices')}</span>
+              <span>{t('Magasins d’optique', 'Optical Stores')}</span>
+              <span>{t('Certification CE', 'CE Certification')}</span>
             </div>
 
             <div className="ois-activity-actions">
@@ -114,7 +143,7 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
                 rel="noopener noreferrer"
                 className="cta-luxury cta-luxury--dark"
               >
-                <span>Accéder au site OIS</span>
+                <span>{t('Accéder au site OIS', 'Visit the OIS Website')}</span>
                 <span className="cta-arrow" aria-hidden="true">↗</span>
               </a>
             </div>
@@ -128,15 +157,15 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
           <div className="ois-pillars-head">
             <div className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Services &amp; Engagements OIS
+              {t('Services & Engagements OIS', 'OIS Services & Commitments')}
             </div>
             <h2 className="cartier-serif-editorial sol-heading">
-              Un partenaire présent <em>à chaque étape.</em>
+              {t('Un partenaire présent ', 'A dedicated partner ')}<em>{t('à chaque étape.', 'at every stage.')}</em>
             </h2>
           </div>
 
           <div className="ois-pillars-grid">
-            {OIS_PILLARS.map((item) => (
+            {oisPillars.map((item) => (
               <a
                 key={item.num}
                 href={OIS_URL}
@@ -151,7 +180,7 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
                   <h3>{item.title}</h3>
                   <p>{item.desc}</p>
                   <span className="ois-pillar-link">
-                    Voir sur ophtalmic-ois.com <span aria-hidden="true">↗</span>
+                    {t('Voir sur ophtalmic-ois.com', 'View on ophtalmic-ois.com')} <span aria-hidden="true">↗</span>
                   </span>
                 </div>
               </a>
@@ -166,10 +195,13 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
           <div>
             <div className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Service OIS · 01 49 90 74 83 · support-ois@ophtalmic.fr
+              {t(
+                'Service OIS · 01 49 90 74 83 · support-ois@ophtalmic.fr',
+                'OIS Service · 01 49 90 74 83 · support-ois@ophtalmic.fr'
+              )}
             </div>
             <h2 className="cartier-serif-editorial dynami-p-heading">
-              Équiper votre cabinet ou <em>magasin d’optique.</em>
+              {t('Équiper votre cabinet ou ', 'Equip your practice or ')}<em>{t('magasin d’optique.', 'optical store.')}</em>
             </h2>
           </div>
           <div className="faq-help-actions">
@@ -179,7 +211,7 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
               rel="noopener noreferrer"
               className="cta-luxury cta-luxury--dark"
             >
-              <span>Visiter ophtalmic-ois.com</span>
+              <span>{t('Visiter ophtalmic-ois.com', 'Visit ophtalmic-ois.com')}</span>
               <span className="cta-arrow" aria-hidden="true">↗</span>
             </a>
             <button
@@ -187,7 +219,7 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
               className="btn-lux btn-lux-ghost-dark"
               onClick={() => onNavigateTo('/contact')}
             >
-              Contacter l’équipe →
+              {t('Contacter l’équipe →', 'Contact the team →')}
             </button>
           </div>
         </div>

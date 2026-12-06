@@ -1,56 +1,80 @@
 import { useEffect, useRef, useState } from 'react';
 import { MonturesScrollHero } from '../components/MonturesScrollHero';
-import { VERRES_DETAILS } from '../data/verresDetails';
+import { getVerresDetails } from '../data/verresDetails';
+import { useLocale } from '../i18n/LocaleContext';
 
 interface MonturesPageProps {
   onOpenOphtalbox: () => void;
   onNavigateTo: (selector: string) => void;
 }
 
-const EYEWEAR_SEGMENTS = [
-  {
-    num: '01',
-    label: 'Lunettes de vue',
-    detail: 'Collections optiques hommes, femmes et mixtes',
-    image: '/images/montures/seg-01-vue.webp',
-  },
-  {
-    num: '02',
-    label: 'Solaires',
-    detail: 'Styles tendance et protection solaire haute précision',
-    image: '/images/montures/seg-02-solaires.webp',
-  },
-  {
-    num: '03',
-    label: 'Lecture',
-    detail: 'Montures légères dédiées au confort de près',
-    image: '/images/montures/seg-03-lecture.webp',
-  },
-  {
-    num: '04',
-    label: 'Sport',
-    detail: 'Maintien, technicité et résistance aux chocs',
-    image: '/images/montures/seg-04-sport.webp',
-  },
-  {
-    num: '05',
-    label: 'Enfants',
-    detail: 'Ergonomie et fraîcheur avec La Ptite Collection',
-    image: '/images/montures/seg-05-enfants.webp',
-  },
-  {
-    num: '06',
-    label: 'Clips & Clip-on',
-    detail: 'Modularité solaire instantanée sur-mesure',
-    image: '/images/montures/seg-06-clips.webp',
-  },
-];
-
 export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProps) {
-  const binome = VERRES_DETAILS['collection-binome'];
-  const ptite = VERRES_DETAILS['la-ptite-collection'];
+  const { locale, t } = useLocale();
+  const verresDetails = getVerresDetails(locale);
+  const binome = verresDetails['collection-binome'];
+  const ptite = verresDetails['la-ptite-collection'];
 
-  const [hoveredSeg, setHoveredSeg] = useState<(typeof EYEWEAR_SEGMENTS)[number] | null>(null);
+  const eyewearSegments = [
+    {
+      num: '01',
+      label: t('Lunettes de vue', 'Optical Frames'),
+      detail: t(
+        'Collections optiques hommes, femmes et mixtes',
+        'Optical collections for men, women, and unisex styles'
+      ),
+      image: '/images/montures/seg-01-vue.webp',
+    },
+    {
+      num: '02',
+      label: t('Solaires', 'Sunglasses'),
+      detail: t(
+        'Styles tendance et protection solaire haute précision',
+        'Contemporary silhouettes and high-precision sun protection'
+      ),
+      image: '/images/montures/seg-02-solaires.webp',
+    },
+    {
+      num: '03',
+      label: t('Lecture', 'Reading'),
+      detail: t(
+        'Montures légères dédiées au confort de près',
+        'Lightweight frames crafted for near-vision comfort'
+      ),
+      image: '/images/montures/seg-03-lecture.webp',
+    },
+    {
+      num: '04',
+      label: t('Sport', 'Sport'),
+      detail: t(
+        'Maintien, technicité et résistance aux chocs',
+        'Secure fit, technical design, and impact resistance'
+      ),
+      image: '/images/montures/seg-04-sport.webp',
+    },
+    {
+      num: '05',
+      label: t('Enfants', 'Children'),
+      detail: t(
+        'Ergonomie et fraîcheur avec La Ptite Collection',
+        'Ergonomic fit and fresh design with La Ptite Collection'
+      ),
+      image: '/images/montures/seg-05-enfants.webp',
+    },
+    {
+      num: '06',
+      label: t('Clips & Clip-on', 'Clips & Clip-ons'),
+      detail: t(
+        'Modularité solaire instantanée sur-mesure',
+        'Instant custom sun-clip versatility'
+      ),
+      image: '/images/montures/seg-06-clips.webp',
+    },
+  ];
+
+  const [hoveredSegNum, setHoveredSegNum] = useState<string | null>(null);
+  const hoveredSeg = hoveredSegNum
+    ? eyewearSegments.find((s) => s.num === hoveredSegNum) ?? null
+    : null;
   const floatRef = useRef<HTMLDivElement>(null);
   const posRef = useRef({ tx: 0, ty: 0, cx: 0, cy: 0, active: false });
 
@@ -75,7 +99,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
     };
   }, []);
 
-  const handleSegEnter = (e: React.MouseEvent, seg: (typeof EYEWEAR_SEGMENTS)[number]) => {
+  const handleSegEnter = (e: React.MouseEvent, segNum: string) => {
     if (window.innerWidth <= 768) return;
     const maxX = window.innerWidth - 310;
     const x = Math.min(maxX, e.clientX + 26);
@@ -88,7 +112,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
     st.tx = x;
     st.ty = y;
     st.active = true;
-    setHoveredSeg(seg);
+    setHoveredSegNum(segNum);
   };
 
   const handleSegMove = (e: React.MouseEvent) => {
@@ -100,7 +124,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
 
   const handleSegLeave = () => {
     posRef.current.active = false;
-    setHoveredSeg(null);
+    setHoveredSegNum(null);
   };
 
   return (
@@ -125,7 +149,10 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
             <div className="mnt-eyewear-brand">
               <span className="eyebrow">
                 <span className="eyebrow-rule" />
-                01 · Nouveau portail professionnel dédié aux montures
+                {t(
+                  '01 · Nouveau portail professionnel dédié aux montures',
+                  '01 · New professional portal dedicated to frames'
+                )}
               </span>
               <img
                 src="/images/master/ophtalmic-eyewear-logo.png"
@@ -133,24 +160,28 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
                 className="mnt-eyewear-logo"
               />
               <h2 id="mnt-eyewear-heading" className="mnt-eyewear-title">
-                Votre nouveau portail pro <em>dédié aux montures.</em>
+                {t('Votre nouveau portail pro ', 'Your new professional portal ')}<em>{t('dédié aux montures.', 'dedicated to frames.')}</em>
               </h2>
             </div>
 
             <div className="mnt-eyewear-copy">
               <p className="mnt-eyewear-lead">
-                Pensé pour vous offrir davantage de choix et simplifier les commandes, Ophtalmic
-                Eyewear réunit les différentes collections et marques proposées par Ophtalmic
-                Compagnie.
+                {t(
+                  'Pensé pour vous offrir davantage de choix et simplifier les commandes, Ophtalmic Eyewear réunit les différentes collections et marques proposées par Ophtalmic Compagnie.',
+                  'Designed to offer greater choice and streamline ordering, Ophtalmic Eyewear brings together all the collections and brands curated by Ophtalmic Compagnie.'
+                )}
               </p>
               <p>
-                Accessible directement depuis notre E-Space Pro réservé aux opticiens, Ophtalmic
-                Eyewear vous permet de découvrir les collections et de passer vos commandes en
-                quelques clics, à tout moment.
+                {t(
+                  'Accessible directement depuis notre E-Space Pro réservé aux opticiens, Ophtalmic Eyewear vous permet de découvrir les collections et de passer vos commandes en quelques clics, à tout moment.',
+                  'Accessible directly from our E-Space Pro portal reserved for opticians, Ophtalmic Eyewear lets you explore every collection and place orders in just a few clicks, anytime.'
+                )}
               </p>
               <p>
-                Notre plateforme a vocation à s’enrichir régulièrement de nouvelles collections, de
-                grandes marques et d’offres exclusives tout au long de l’année.
+                {t(
+                  'Notre plateforme a vocation à s’enrichir régulièrement de nouvelles collections, de grandes marques et d’offres exclusives tout au long de l’année.',
+                  'Our platform is continuously enriched with new collections, leading brands, and exclusive offers throughout the year.'
+                )}
               </p>
 
               <div className="lens-detail-actions" style={{ marginTop: '0.5rem' }}>
@@ -160,7 +191,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
                   rel="noopener noreferrer"
                   className="cta-luxury"
                 >
-                  <span>Accéder à Ophtalmic Eyewear</span>
+                  <span>{t('Accéder à Ophtalmic Eyewear', 'Access Ophtalmic Eyewear')}</span>
                   <span className="cta-arrow" aria-hidden="true">↗</span>
                 </a>
                 <button
@@ -170,7 +201,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
                     onNavigateTo('/actualites/ophtalmic-eyewear-toutes-les-montures-un-seul-espace')
                   }
                 >
-                  <span>Lire l’annonce officielle</span>
+                  <span>{t('Lire l’annonce officielle', 'Read the official announcement')}</span>
                   <span aria-hidden="true">→</span>
                 </button>
               </div>
@@ -179,11 +210,11 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
 
           {/* 6 Eyewear Segments Bento with Cursor-Following Hover Preview */}
           <div className="mnt-segments-grid">
-            {EYEWEAR_SEGMENTS.map((seg) => (
+            {eyewearSegments.map((seg) => (
               <div
                 key={seg.num}
                 className="mnt-segment-card"
-                onMouseEnter={(e) => handleSegEnter(e, seg)}
+                onMouseEnter={(e) => handleSegEnter(e, seg.num)}
                 onMouseMove={handleSegMove}
                 onMouseLeave={handleSegLeave}
               >
@@ -207,14 +238,23 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
           <div className="lens-family-sticky">
             <div className="lens-family-meta">
               <span className="lens-family-index">02</span>
-              <span className="lens-family-badge">30 montures tendance · Hommes, Femmes &amp; Mixtes</span>
+              <span className="lens-family-badge">
+                {t(
+                  '30 montures tendance · Hommes, Femmes & Mixtes',
+                  '30 contemporary frames · Men, Women & Unisex'
+                )}
+              </span>
             </div>
 
             <h2 id="mnt-binome-heading" className="lens-family-title">
               Collection Binôme
             </h2>
             <p className="lens-family-subtitle">
-              {binome?.subtitle || 'Collection de 30 montures tendance hommes et femmes'}
+              {binome?.subtitle ||
+                t(
+                  'Collection de 30 montures tendance hommes et femmes',
+                  'Collection of 30 contemporary frames for men and women'
+                )}
             </p>
             <p className="lens-family-desc">
               {binome?.paragraphs[0]}
@@ -233,7 +273,9 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
 
           <div className="lens-products-column">
             <div className="lens-products-head">
-              <span className="lens-products-kicker">Collection clé en main · Prête à livrer</span>
+              <span className="lens-products-kicker">
+                {t('Collection clé en main · Prête à livrer', 'Turnkey collection · Ready to ship')}
+              </span>
             </div>
 
             <div className="mnt-collection-card">
@@ -269,7 +311,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
                     rel="noopener noreferrer"
                     className="lens-tile-link"
                   >
-                    <span>Commander sur E-SPACE</span>
+                    <span>{t('Commander sur E-SPACE', 'Order on E-SPACE')}</span>
                     <span aria-hidden="true">↗</span>
                   </a>
                 </div>
@@ -290,14 +332,16 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
           <div className="lens-family-sticky">
             <div className="lens-family-meta">
               <span className="lens-family-index">03</span>
-              <span className="lens-family-badge">Gamme exclusive de montures</span>
+              <span className="lens-family-badge">
+                {t('Gamme exclusive de montures', 'Exclusive eyewear range')}
+              </span>
             </div>
 
             <h2 id="mnt-ptite-heading" className="lens-family-title">
               La Ptite Collection
             </h2>
             <p className="lens-family-subtitle">
-              {ptite?.subtitle || 'Gamme exclusive de montures'}
+              {ptite?.subtitle || t('Gamme exclusive de montures', 'Exclusive eyewear range')}
             </p>
             <p className="lens-family-desc">
               {ptite?.paragraphs[0]}
@@ -316,7 +360,9 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
 
           <div className="lens-products-column">
             <div className="lens-products-head">
-              <span className="lens-products-kicker">Gamme exclusive Ophtalmic Vision</span>
+              <span className="lens-products-kicker">
+                {t('Gamme exclusive Ophtalmic Vision', 'Ophtalmic Vision Exclusive Range')}
+              </span>
             </div>
 
             <div className="mnt-collection-card mnt-collection-card--ivory">
@@ -352,7 +398,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
                     rel="noopener noreferrer"
                     className="lens-tile-link"
                   >
-                    <span>Découvrir laptitecollection.com</span>
+                    <span>{t('Découvrir laptitecollection.com', 'Explore laptitecollection.com')}</span>
                     <span aria-hidden="true">↗</span>
                   </a>
                   <a
@@ -361,7 +407,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
                     rel="noopener noreferrer"
                     className="lens-tile-link lens-tile-link--subtle"
                   >
-                    <span>Commander sur E-SPACE</span>
+                    <span>{t('Commander sur E-SPACE', 'Order on E-SPACE')}</span>
                     <span aria-hidden="true">↗</span>
                   </a>
                 </div>
@@ -375,7 +421,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
       <section
         data-header-theme="light"
         className="section-ivory lens-pro-band"
-        aria-label="Portails montures et verres"
+        aria-label={t('Portails montures et verres', 'Frames and lenses portals')}
       >
         <div className="shell lens-pro-grid">
           <a
@@ -384,13 +430,15 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
             rel="noopener noreferrer"
             className="lens-pro-card"
           >
-            <span className="eyebrow eyebrow--light">01 · Portail Pro</span>
+            <span className="eyebrow eyebrow--light">{t('01 · Portail Pro', '01 · Pro Portal')}</span>
             <h3 className="lens-pro-title">Ophtalmic Eyewear</h3>
             <p className="lens-pro-desc">
-              Découvrez toutes les collections de montures et passez vos commandes 24h/24 depuis
-              votre E-SPACE Client.
+              {t(
+                'Découvrez toutes les collections de montures et passez vos commandes 24h/24 depuis votre E-SPACE Client.',
+                'Explore all frame collections and place your orders 24/7 via your E-SPACE Client portal.'
+              )}
             </p>
-            <span className="lens-pro-cta">Accéder au portail ↗</span>
+            <span className="lens-pro-cta">{t('Accéder au portail ↗', 'Access the portal ↗')}</span>
           </a>
 
           <button
@@ -398,13 +446,15 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
             className="lens-pro-card"
             onClick={() => onNavigateTo('/verres-et-montures')}
           >
-            <span className="eyebrow eyebrow--light">02 · Haute Optique</span>
-            <h3 className="lens-pro-title">Verres Ophtalmiques</h3>
+            <span className="eyebrow eyebrow--light">{t('02 · Haute Optique', '02 · Haute Optique')}</span>
+            <h3 className="lens-pro-title">{t('Verres Ophtalmiques', 'Ophthalmic Lenses')}</h3>
             <p className="lens-pro-desc">
-              Associez vos montures aux 37 solutions verres Origine France Garantie, traitements et
-              filtres Ophtalmic Vision.
+              {t(
+                'Associez vos montures aux 37 solutions verres Origine France Garantie, traitements et filtres Ophtalmic Vision.',
+                'Pair your frames with 37 Origine France Garantie (Certified French Origin) lens solutions, coatings, and filters by Ophtalmic Vision.'
+              )}
             </p>
-            <span className="lens-pro-cta">Explorer les verres →</span>
+            <span className="lens-pro-cta">{t('Explorer les verres →', 'Explore lenses →')}</span>
           </button>
 
           <button
@@ -412,12 +462,15 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
             className="lens-pro-card lens-pro-card--dark"
             onClick={onOpenOphtalbox}
           >
-            <span className="eyebrow">03 · Écosystème connecté</span>
+            <span className="eyebrow">{t('03 · Écosystème connecté', '03 · Connected Ecosystem')}</span>
             <h3 className="lens-pro-title">Ophtalbox</h3>
             <p className="lens-pro-desc">
-              Découvrez l’ensemble des outils connectés Ophtalmic au service de votre magasin.
+              {t(
+                'Découvrez l’ensemble des outils connectés Ophtalmic au service de votre magasin.',
+                'Discover the complete suite of Ophtalmic connected tools designed for your practice.'
+              )}
             </p>
-            <span className="lens-pro-cta">Voir la démonstration →</span>
+            <span className="lens-pro-cta">{t('Voir la démonstration →', 'Watch the demo →')}</span>
           </button>
         </div>
       </section>

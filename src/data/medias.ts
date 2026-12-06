@@ -1,16 +1,23 @@
+import type { Locale } from '../i18n/LocaleContext';
+import { MEDIA_CATEGORIES_EN, OFFICIAL_VIDEOS_EN } from './en/medias';
+
 export type MediaCategory =
   | 'Toutes'
   | 'Innovation & Vision'
   | 'Contactologie'
   | 'Congrès & Salons'
-  | 'Santé & Services';
+  | 'Santé & Services'
+  | 'All'
+  | 'Contactology'
+  | 'Congresses & Trade Shows'
+  | 'Health & Services';
 
 export interface OfficialVideo {
   id: string;
   youtubeId: string;
   index: string;
   title: string;
-  category: Exclude<MediaCategory, 'Toutes'>;
+  category: Exclude<MediaCategory, 'Toutes' | 'All'>;
   tag: string;
   thumbnail: string;
   summary: string;
@@ -237,3 +244,18 @@ export const OFFICIAL_VIDEOS: OfficialVideo[] = [
       'Haute respirabilité en silicone-hydrogel et confort longue durée en port journalier.',
   },
 ];
+
+export function getMediaCategories(locale: Locale): MediaCategory[] {
+  return locale === 'en' ? MEDIA_CATEGORIES_EN : MEDIA_CATEGORIES;
+}
+
+export function getOfficialVideos(locale: Locale): OfficialVideo[] {
+  return locale === 'en' ? OFFICIAL_VIDEOS_EN : OFFICIAL_VIDEOS;
+}
+
+export function getMediasData(locale: Locale) {
+  return {
+    categories: getMediaCategories(locale),
+    videos: getOfficialVideos(locale),
+  };
+}

@@ -1,10 +1,7 @@
 import { useMemo, useState } from 'react';
-import {
-  CORRECTION_FILTERS,
-  LENS_FAMILIES,
-  type CorrectionFilter,
-} from '../data/lentilles';
+import { getLentillesData, type CorrectionFilter } from '../data/lentilles';
 import { LentillesScrollHero } from '../components/LentillesScrollHero';
+import { useLocale } from '../i18n/LocaleContext';
 
 interface LentillesPageProps {
   onOpenOphtalbox: () => void;
@@ -12,15 +9,19 @@ interface LentillesPageProps {
 }
 
 export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProps) {
+  const { locale, t } = useLocale();
+  const { correctionFilters, correctionFilterLabels, families } = getLentillesData(locale);
   const [correction, setCorrection] = useState<CorrectionFilter>('Toutes');
 
   const filteredFamilies = useMemo(() => {
-    if (correction === 'Toutes') return LENS_FAMILIES;
-    return LENS_FAMILIES.map((fam) => ({
-      ...fam,
-      products: fam.products.filter((p) => p.correctionKey.includes(correction)),
-    })).filter((fam) => fam.products.length > 0);
-  }, [correction]);
+    if (correction === 'Toutes') return families;
+    return families
+      .map((fam) => ({
+        ...fam,
+        products: fam.products.filter((p) => p.correctionKey.includes(correction)),
+      }))
+      .filter((fam) => fam.products.length > 0);
+  }, [correction, families]);
 
   const scrollToFamily = (id: string) => {
     const el = document.getElementById(`fam-${id}`);
@@ -36,18 +37,22 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
       <section
         data-header-theme="light"
         className="section-white lens-selector-band"
-        aria-label="Sélectionner une correction"
+        aria-label={t('Sélectionner une correction', 'Select a visual correction')}
       >
         <div className="shell lens-selector-inner">
           <div className="lens-selector-head">
             <span className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Correction visuelle
+              {t('Correction visuelle', 'Visual correction')}
             </span>
           </div>
 
-          <div className="lens-correction-pills" role="tablist" aria-label="Filtrer par amétropie">
-            {CORRECTION_FILTERS.map((c) => {
+          <div
+            className="lens-correction-pills"
+            role="tablist"
+            aria-label={t('Filtrer par amétropie', 'Filter by visual correction')}
+          >
+            {correctionFilters.map((c) => {
               const active = correction === c;
               return (
                 <button
@@ -58,14 +63,14 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
                   className={`lens-corr-btn ${active ? 'is-active' : ''}`}
                   onClick={() => setCorrection(c)}
                 >
-                  {c}
+                  {correctionFilterLabels[c]}
                 </button>
               );
             })}
           </div>
 
           <div className="lens-jump-strip lens-jump-strip--light">
-            {LENS_FAMILIES.map((fam) => (
+            {families.map((fam) => (
               <button
                 key={fam.id}
                 type="button"
@@ -141,8 +146,11 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
               <div className="lens-products-column">
                 <div className="lens-products-head">
                   <span className="lens-products-kicker">
-                    {String(fam.products.length).padStart(2, '0')} référence
-                    {fam.products.length > 1 ? 's' : ''} dans cette gamme
+                    {String(fam.products.length).padStart(2, '0')}{' '}
+                    {t(
+                      `référence${fam.products.length > 1 ? 's' : ''} dans cette gamme`,
+                      `reference${fam.products.length > 1 ? 's' : ''} in this range`
+                    )}
                   </span>
                 </div>
 
@@ -184,7 +192,7 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
                               onOpenLens(prod.id);
                             }}
                           >
-                            <span>Voir la fiche produit</span>
+                            <span>{t('Voir la fiche produit', 'View product sheet')}</span>
                             <span aria-hidden="true">→</span>
                           </a>
                           <a
@@ -194,7 +202,7 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
                             className="lens-tile-link lens-tile-link--subtle"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            <span>Commander sur E-SPACE</span>
+                            <span>{t('Commander sur E-SPACE', 'Order on E-SPACE')}</span>
                             <span aria-hidden="true">↗</span>
                           </a>
                         </div>
@@ -212,7 +220,7 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
       <section
         data-header-theme="light"
         className="section-ivory lens-pro-band"
-        aria-label="Outils professionnels contactologie"
+        aria-label={t('Outils professionnels contactologie', 'Professional contactology tools')}
       >
         <div className="shell lens-pro-grid">
           <a
@@ -221,12 +229,15 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
             rel="noopener noreferrer"
             className="lens-pro-card"
           >
-            <span className="eyebrow eyebrow--light">01 · Opticiens</span>
-            <h3 className="lens-pro-title">E-SPACE Client</h3>
+            <span className="eyebrow eyebrow--light">{t('01 · Opticiens', '01 · Opticians')}</span>
+            <h3 className="lens-pro-title">{t('E-SPACE Client', 'E-SPACE Client Portal')}</h3>
             <p className="lens-pro-desc">
-              Commande rapide de l’ensemble des gammes de lentilles, suivi logistique et réassort.
+              {t(
+                'Commande rapide de l’ensemble des gammes de lentilles, suivi logistique et réassort.',
+                'Fast ordering across all contact lens ranges, logistics tracking and replenishment.'
+              )}
             </p>
-            <span className="lens-pro-cta">Accéder au portail ↗</span>
+            <span className="lens-pro-cta">{t('Accéder au portail ↗', 'Access portal ↗')}</span>
           </a>
 
           <a
@@ -235,12 +246,17 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
             rel="noopener noreferrer"
             className="lens-pro-card"
           >
-            <span className="eyebrow eyebrow--light">02 · Ophtalmologistes</span>
+            <span className="eyebrow eyebrow--light">
+              {t('02 · Ophtalmologistes', '02 · Ophthalmologists')}
+            </span>
             <h3 className="lens-pro-title">OPHTALWEB</h3>
             <p className="lens-pro-desc">
-              Calculateurs d’adaptation contactologique et commande de lentilles d’essai RX.
+              {t(
+                'Calculateurs d’adaptation contactologique et commande de lentilles d’essai RX.',
+                'Contact lens fitting calculators and custom RX trial lens ordering.'
+              )}
             </p>
-            <span className="lens-pro-cta">Ouvrir OPHTALWEB ↗</span>
+            <span className="lens-pro-cta">{t('Ouvrir OPHTALWEB ↗', 'Open OPHTALWEB ↗')}</span>
           </a>
 
           <button
@@ -248,12 +264,19 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
             className="lens-pro-card lens-pro-card--dark"
             onClick={onOpenOphtalbox}
           >
-            <span className="eyebrow">03 · Cabinet connecté</span>
+            <span className="eyebrow">
+              {t('03 · Cabinet connecté', '03 · Connected practice')}
+            </span>
             <h3 className="lens-pro-title">OPHTALBOX</h3>
             <p className="lens-pro-desc">
-              Meuble connecté de lentilles d’essai avec recherche lumineuse et réassort automatisé.
+              {t(
+                'Meuble connecté de lentilles d’essai avec recherche lumineuse et réassort automatisé.',
+                'Connected trial lens cabinet with illuminated search and automated replenishment.'
+              )}
             </p>
-            <span className="lens-pro-cta">Voir la démonstration →</span>
+            <span className="lens-pro-cta">
+              {t('Voir la démonstration →', 'View demonstration →')}
+            </span>
           </button>
         </div>
       </section>

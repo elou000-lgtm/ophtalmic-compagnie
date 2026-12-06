@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { useLocale } from '../i18n/LocaleContext';
 
 interface AnnuaireOphtalmologistesPageProps {
   onNavigateTo: (selector: string) => void;
@@ -36,6 +37,14 @@ const LENS_SPECIALTIES = [
   'Lentille sclérale',
 ] as const;
 
+const LENS_SPECIALTY_LABELS_EN: Record<string, string> = {
+  'Lentille souple': 'Soft lens',
+  'Lentille rigide': 'Rigid (RGP) lens',
+  'Orthokératologie': 'Orthokeratology',
+  'Kératocône': 'Keratoconus',
+  'Lentille sclérale': 'Scleral lens',
+};
+
 function normalizeText(str: string): string {
   return str
     .normalize('NFD')
@@ -66,6 +75,7 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
 export function AnnuaireOphtalmologistesPage({
   onNavigateTo,
 }: AnnuaireOphtalmologistesPageProps) {
+  const { isEn, t } = useLocale();
   const [practitioners, setPractitioners] = useState<Ophthalmologist[]>([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
@@ -157,8 +167,9 @@ export function AnnuaireOphtalmologistesPage({
     if (q) {
       const tokens = q.split(/\s+/).filter(Boolean);
       list = list.filter((doc) => {
+        const translatedLenses = doc.lenses.map((l) => LENS_SPECIALTY_LABELS_EN[l] ?? l).join(' ');
         const haystack = normalizeText(
-          `${doc.name} ${doc.city} ${doc.zip} ${doc.address} ${doc.lenses.join(' ')}`
+          `${doc.name} ${doc.city} ${doc.zip} ${doc.address} ${doc.lenses.join(' ')} ${translatedLenses}`
         );
         return tokens.every((tok) => haystack.includes(tok));
       });
@@ -262,10 +273,13 @@ export function AnnuaireOphtalmologistesPage({
         fillColor: '#3d94eb',
         fillOpacity: 1,
       })
-        .bindTooltip('Votre position', { direction: 'top', className: 'opt-map-tooltip' })
+        .bindTooltip(t('Votre position', 'Your location'), {
+          direction: 'top',
+          className: 'opt-map-tooltip',
+        })
         .addTo(map);
     }
-  }, [userCoords]);
+  }, [userCoords, t]);
 
   const handleSelectFromList = (doc: ScoredOphthalmologist) => {
     setSelectedDoc(doc);
@@ -315,13 +329,21 @@ export function AnnuaireOphtalmologistesPage({
     }
   };
 
+  const formatLensLabel = (lens: string) =>
+    isEn ? (LENS_SPECIALTY_LABELS_EN[lens] ?? lens) : lens;
+
+  const formatDistance = (km: number) =>
+    km < 10
+      ? `${isEn ? km.toFixed(1) : km.toFixed(1).replace('.', ',')} km`
+      : `${Math.round(km)} km`;
+
   const activeScopeLabel = selectedLens
-    ? selectedLens
+    ? formatLensLabel(selectedLens)
     : query.trim()
       ? query.trim()
       : userCoords
-        ? 'Autour de vous'
-        : 'France entière';
+        ? t('Autour de vous', 'Near you')
+        : t('France entière', 'All of France');
 
   return (
     <div className="opt-page">
@@ -332,10 +354,13 @@ export function AnnuaireOphtalmologistesPage({
         <div className="shell opt-hero-top">
           <div className="opt-hero-heading">
             <p className="lens-hero-kicker">
-              Annuaire SFOALC · {practitioners.length || 136} ophtalmologistes adaptateurs
+              {t(
+                `Annuaire SFOALC · ${practitioners.length || 136} ophtalmologistes adaptateurs`,
+                `SFOALC Directory · ${practitioners.length || 136} contact lens fitting ophthalmologists`
+              )}
             </p>
             <h1 className="display-hero opt-hero-title opt-hero-title--compact">
-              ANNUAIRE OPHTALMOLOGISTES.
+              {t('ANNUAIRE OPHTALMOLOGISTES.', 'OPHTHALMOLOGISTS DIRECTORY.')}
             </h1>
           </div>
 
@@ -368,8 +393,14 @@ export function AnnuaireOphtalmologistesPage({
                   setQuery(e.target.value);
                   setSelectedDoc(null);
                 }}
-                placeholder="Nom du praticien, ville ou code postal..."
-                aria-label="Rechercher un ophtalmologiste adaptateur par nom, ville ou code postal"
+                placeholder={t(
+                  'Nom du praticien, ville ou code postal...',
+                  'Practitioner name, city, or postcode...'
+                )}
+                aria-label={t(
+                  'Rechercher un ophtalmologiste adaptateur par nom, ville ou code postal',
+                  'Search for a contact lens fitting ophthalmologist by name, city, or postcode'
+                )}
               />
               <button
                 type="button"
@@ -389,24 +420,35 @@ export function AnnuaireOphtalmologistesPage({
                   <circle cx="12" cy="12" r="3" />
                   <path d="M12 2v3M12 19v3M2 12h3M19 12h3" strokeLinecap="round" />
                 </svg>
-                <span>{geoStatus === 'locating' ? 'Localisation…' : 'Autour de moi'}</span>
+                <span>
+                  {geoStatus === 'locating'
+                    ? t('Localisation…', 'Locating…')
+                    : t('Autour de moi', 'Near me')}
+                </span>
               </button>
             </form>
 
             {geoStatus === 'error' && (
               <p className="opt-geo-msg">
-                Géolocalisation indisponible — saisissez votre ville ou code postal.
+                {t(
+                  'Géolocalisation indisponible — saisissez votre ville ou code postal.',
+                  'Geolocation unavailable — please enter your city or postcode.'
+                )}
               </p>
             )}
 
             {/* Official SFOALC Lens-Type Specialty Filters */}
-            <div className="opt-city-chips" role="group" aria-label="Filtrer par type de lentille">
+            <div
+              className="opt-city-chips"
+              role="group"
+              aria-label={t('Filtrer par type de lentille', 'Filter by lens specialty')}
+            >
               <button
                 type="button"
                 className={`opt-city-chip ${!selectedLens && !query && !userCoords ? 'is-active' : ''}`}
                 onClick={handleReset}
               >
-                Toutes les lentilles
+                {t('Toutes les lentilles', 'All lens types')}
               </button>
               {LENS_SPECIALTIES.map((lens) => {
                 const isActive = selectedLens === lens;
@@ -420,7 +462,7 @@ export function AnnuaireOphtalmologistesPage({
                       setSelectedDoc(null);
                     }}
                   >
-                    {lens}
+                    {formatLensLabel(lens)}
                   </button>
                 );
               })}
@@ -433,9 +475,16 @@ export function AnnuaireOphtalmologistesPage({
       <section
         className="section-ivory opt-map-section"
         data-header-theme="light"
-        aria-label="Carte interactive des ophtalmologistes adaptateurs de lentilles de contact"
+        aria-label={t(
+          'Carte interactive des ophtalmologistes adaptateurs de lentilles de contact',
+          'Interactive map of contact lens fitting ophthalmologists'
+        )}
       >
-        <div className="opt-mobile-switch" role="tablist" aria-label="Affichage mobile">
+        <div
+          className="opt-mobile-switch"
+          role="tablist"
+          aria-label={t('Affichage mobile', 'Mobile view')}
+        >
           <button
             type="button"
             role="tab"
@@ -446,7 +495,7 @@ export function AnnuaireOphtalmologistesPage({
               window.setTimeout(() => mapRef.current?.invalidateSize(), 80);
             }}
           >
-            Carte
+            {t('Carte', 'Map')}
           </button>
           <button
             type="button"
@@ -455,7 +504,7 @@ export function AnnuaireOphtalmologistesPage({
             className={`opt-mobile-tab ${mobileView === 'list' ? 'is-active' : ''}`}
             onClick={() => setMobileView('list')}
           >
-            Liste ({loading ? '…' : filtered.length})
+            {t('Liste', 'List')} ({loading ? '…' : filtered.length})
           </button>
         </div>
 
@@ -467,8 +516,10 @@ export function AnnuaireOphtalmologistesPage({
             <div className="opt-map-pill" aria-live="polite">
               <span className="opt-map-dot opt-map-dot--gold" aria-hidden="true" />
               {loading
-                ? 'Chargement de l’annuaire…'
-                : `${activeScopeLabel} · ${filtered.length} praticien${filtered.length > 1 ? 's' : ''}`}
+                ? t('Chargement de l’annuaire…', 'Loading directory…')
+                : isEn
+                  ? `${activeScopeLabel} · ${filtered.length} practitioner${filtered.length !== 1 ? 's' : ''}`
+                  : `${activeScopeLabel} · ${filtered.length} praticien${filtered.length > 1 ? 's' : ''}`}
             </div>
 
             {selectedDoc && (
@@ -477,22 +528,21 @@ export function AnnuaireOphtalmologistesPage({
                   type="button"
                   className="opt-float-close"
                   onClick={() => setSelectedDoc(null)}
-                  aria-label="Fermer la fiche"
+                  aria-label={t('Fermer la fiche', 'Close details')}
                 >
                   ✕
                 </button>
-                <span className="opt-selected-kicker">Ophtalmologiste adaptateur · SFOALC</span>
+                <span className="opt-selected-kicker">
+                  {t(
+                    'Ophtalmologiste adaptateur · SFOALC',
+                    'Contact Lens Fitting Ophthalmologist · SFOALC'
+                  )}
+                </span>
                 <h2 className="opt-selected-name">{selectedDoc.name}</h2>
                 <p className="opt-selected-addr">
                   {selectedDoc.address}
                   {typeof selectedDoc.distanceKm === 'number' && (
-                    <>
-                      {' '}
-                      ·{' '}
-                      {selectedDoc.distanceKm < 10
-                        ? `${selectedDoc.distanceKm.toFixed(1).replace('.', ',')} km`
-                        : `${Math.round(selectedDoc.distanceKm)} km`}
-                    </>
+                    <> · {formatDistance(selectedDoc.distanceKm)}</>
                   )}
                 </p>
 
@@ -500,7 +550,7 @@ export function AnnuaireOphtalmologistesPage({
                   <div className="oph-lens-tags oph-lens-tags--dark">
                     {selectedDoc.lenses.map((l) => (
                       <span key={l} className="oph-lens-tag">
-                        {l}
+                        {formatLensLabel(l)}
                       </span>
                     ))}
                   </div>
@@ -508,7 +558,11 @@ export function AnnuaireOphtalmologistesPage({
 
                 <div className="opt-selected-actions">
                   {selectedDoc.phone && (
-                    <a href={`tel:${selectedDoc.phone}`} className="btn-ghost-light">
+                    <a
+                      href={`tel:${selectedDoc.phone}`}
+                      className="btn-ghost-light"
+                      aria-label={t(`Appeler ${selectedDoc.name}`, `Call ${selectedDoc.name}`)}
+                    >
                       {formatPhone(selectedDoc.phone)}
                     </a>
                   )}
@@ -519,7 +573,7 @@ export function AnnuaireOphtalmologistesPage({
                       rel="noopener noreferrer"
                       className="btn-solid-light"
                     >
-                      Itinéraire <span aria-hidden="true">↗</span>
+                      {t('Itinéraire', 'Directions')} <span aria-hidden="true">↗</span>
                     </a>
                   )}
                   {selectedDoc.profileUrl && (
@@ -529,7 +583,7 @@ export function AnnuaireOphtalmologistesPage({
                       rel="noopener noreferrer"
                       className="btn-ghost-light"
                     >
-                      Fiche SFOALC <span aria-hidden="true">↗</span>
+                      {t('Fiche SFOALC', 'SFOALC Profile')} <span aria-hidden="true">↗</span>
                     </a>
                   )}
                 </div>
@@ -538,19 +592,27 @@ export function AnnuaireOphtalmologistesPage({
           </div>
 
           {/* Right Companion Panel: Scrollable Directory */}
-          <aside className="opt-side-panel" aria-label="Liste des ophtalmologistes adaptateurs">
+          <aside
+            className="opt-side-panel"
+            aria-label={t(
+              'Liste des ophtalmologistes adaptateurs',
+              'List of contact lens fitting ophthalmologists'
+            )}
+          >
             <div className="opt-side-header">
               <div className="opt-side-heading">
                 <span className="opt-side-city">{activeScopeLabel}</span>
                 <span className="opt-side-count">
                   {loading
-                    ? 'Chargement…'
-                    : `${filtered.length} praticien${filtered.length > 1 ? 's' : ''} référencé${filtered.length > 1 ? 's' : ''}`}
+                    ? t('Chargement…', 'Loading…')
+                    : isEn
+                      ? `${filtered.length} listed practitioner${filtered.length !== 1 ? 's' : ''}`
+                      : `${filtered.length} praticien${filtered.length > 1 ? 's' : ''} référencé${filtered.length > 1 ? 's' : ''}`}
                 </span>
               </div>
               {(query || selectedLens || userCoords) && (
                 <button type="button" className="opt-side-reset" onClick={handleReset}>
-                  Tout voir
+                  {t('Tout voir', 'Show all')}
                 </button>
               )}
             </div>
@@ -558,9 +620,14 @@ export function AnnuaireOphtalmologistesPage({
             <div className="opt-side-scroll" data-lenis-prevent>
               {!loading && filtered.length === 0 ? (
                 <div className="opt-empty">
-                  <p className="opt-empty-title">Aucun praticien trouvé.</p>
+                  <p className="opt-empty-title">
+                    {t('Aucun praticien trouvé.', 'No practitioners found.')}
+                  </p>
                   <p className="opt-empty-copy">
-                    Essayez avec un autre nom, code postal ou réinitialisez le filtre lentilles.
+                    {t(
+                      'Essayez avec un autre nom, code postal ou réinitialisez le filtre lentilles.',
+                      'Try another name or postcode, or reset the lens specialty filter.'
+                    )}
                   </p>
                 </div>
               ) : (
@@ -576,9 +643,7 @@ export function AnnuaireOphtalmologistesPage({
                         <h3 className="opt-row-name">{doc.name}</h3>
                         {typeof doc.distanceKm === 'number' && (
                           <span className="opt-card-dist">
-                            {doc.distanceKm < 10
-                              ? `${doc.distanceKm.toFixed(1).replace('.', ',')} km`
-                              : `${Math.round(doc.distanceKm)} km`}
+                            {formatDistance(doc.distanceKm)}
                           </span>
                         )}
                       </div>
@@ -589,7 +654,7 @@ export function AnnuaireOphtalmologistesPage({
                         <div className="oph-lens-tags">
                           {doc.lenses.map((l) => (
                             <span key={l} className="oph-lens-tag">
-                              {l}
+                              {formatLensLabel(l)}
                             </span>
                           ))}
                         </div>
@@ -600,13 +665,14 @@ export function AnnuaireOphtalmologistesPage({
                           <a
                             href={`tel:${doc.phone}`}
                             className="opt-card-phone"
+                            aria-label={t(`Appeler ${doc.name}`, `Call ${doc.name}`)}
                             onClick={(e) => e.stopPropagation()}
                           >
                             {formatPhone(doc.phone)}
                           </a>
                         ) : (
                           <span className="opt-card-phone opt-card-phone--muted">
-                            Fiche praticien
+                            {t('Fiche praticien', 'Practitioner profile')}
                           </span>
                         )}
                         {doc.profileUrl && (
@@ -617,7 +683,7 @@ export function AnnuaireOphtalmologistesPage({
                             className="opt-card-dir"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            Fiche SFOALC <span aria-hidden="true">↗</span>
+                            {t('Fiche SFOALC', 'SFOALC Profile')} <span aria-hidden="true">↗</span>
                           </a>
                         )}
                       </div>
@@ -636,19 +702,37 @@ export function AnnuaireOphtalmologistesPage({
           <div className="oph-source-copy">
             <span className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Source officielle · SFOALC
+              {t('Source officielle · SFOALC', 'Official Source · SFOALC')}
             </span>
             <p className="oph-source-text">
-              Cet annuaire recense les ophtalmologistes membres adaptateurs de lentilles de contact
-              référencés par la{' '}
-              <a
-                href="https://sfo-alc.fr/annuaire-des-ophtalmologistes-adaptateurs-de-lentilles-de-contact/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Société Française des Ophtalmologistes Adaptateurs de Lentilles de Contact (SFOALC)
-              </a>
-              .
+              {isEn ? (
+                <>
+                  This directory lists contact lens fitting ophthalmologists who are registered
+                  members of the{' '}
+                  <a
+                    href="https://sfo-alc.fr/annuaire-des-ophtalmologistes-adaptateurs-de-lentilles-de-contact/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    French Society of Contact Lens Fitting Ophthalmologists (SFOALC)
+                  </a>
+                  .
+                </>
+              ) : (
+                <>
+                  Cet annuaire recense les ophtalmologistes membres adaptateurs de lentilles de
+                  contact référencés par la{' '}
+                  <a
+                    href="https://sfo-alc.fr/annuaire-des-ophtalmologistes-adaptateurs-de-lentilles-de-contact/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Société Française des Ophtalmologistes Adaptateurs de Lentilles de Contact
+                    (SFOALC)
+                  </a>
+                  .
+                </>
+              )}
             </p>
           </div>
 
@@ -658,14 +742,14 @@ export function AnnuaireOphtalmologistesPage({
               className="btn-lux btn-lux-dark"
               onClick={() => onNavigateTo('/lentilles-de-contact')}
             >
-              Nos lentilles de contact <span aria-hidden="true">→</span>
+              {t('Nos lentilles de contact', 'Our contact lenses')} <span aria-hidden="true">→</span>
             </button>
             <button
               type="button"
               className="btn-lux btn-lux-ghost-dark"
               onClick={() => onNavigateTo('/opticiens-partenaires')}
             >
-              Opticiens partenaires <span aria-hidden="true">→</span>
+              {t('Opticiens partenaires', 'Partner opticians')} <span aria-hidden="true">→</span>
             </button>
           </div>
         </div>

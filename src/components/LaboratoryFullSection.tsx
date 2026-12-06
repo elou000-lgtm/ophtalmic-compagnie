@@ -2,10 +2,12 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { siteUrl } from '../data/ophtalmic';
+import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function LaboratoryFullSection() {
+  const { t } = useLocale();
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -86,12 +88,21 @@ export function LaboratoryFullSection() {
         <div className="lab-full-header reveal-fade">
           <p className="eyebrow">
             <span className="eyebrow-rule" />
-            Laboratoire de Villepinte · Île-de-France
+            {t('Laboratoire de Villepinte · Île-de-France', 'Villepinte Laboratory · Île-de-France')}
           </p>
           <h2 id="lab-full-heading" className="lab-full-title">
-            La métrologie optique,
-            <br />
-            au service de chaque <em>micron.</em>
+            {t(
+              <>
+                La métrologie optique,
+                <br />
+                au service de chaque <em>micron.</em>
+              </>,
+              <>
+                Optical metrology,
+                <br />
+                down to every single <em>micron.</em>
+              </>
+            )}
           </h2>
         </div>
 
@@ -103,11 +114,17 @@ export function LaboratoryFullSection() {
             </div>
             <div className="lab-full-spec">
               <span className="lab-full-spec-val">Freeform</span>
-              <span className="lab-full-spec-label">Surfaçage numérique point par point</span>
+              <span className="lab-full-spec-label">
+                {t('Surfaçage numérique point par point', 'Point-by-point digital surfacing')}
+              </span>
             </div>
             <div className="lab-full-spec">
-              <span className="lab-full-spec-val">Contrôle unitaire</span>
-              <span className="lab-full-spec-label">Métrologie &amp; traitements haute précision</span>
+              <span className="lab-full-spec-val">
+                {t('Contrôle unitaire', 'Unit-by-unit inspection')}
+              </span>
+              <span className="lab-full-spec-label">
+                {t('Métrologie & traitements haute précision', 'Metrology & high-precision coatings')}
+              </span>
             </div>
           </div>
 
@@ -117,7 +134,7 @@ export function LaboratoryFullSection() {
             rel="noopener noreferrer"
             className="link-editorial lab-full-cta"
           >
-            <span>Découvrir le laboratoire</span>
+            <span>{t('Découvrir le laboratoire', 'Discover the laboratory')}</span>
             <span className="arrow-icon" aria-hidden="true">↗</span>
           </a>
         </div>

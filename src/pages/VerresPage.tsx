@@ -1,10 +1,7 @@
 import { useMemo, useState } from 'react';
-import {
-  VERRE_FAMILIES,
-  VERRE_FILTERS,
-  type VerreCategory,
-} from '../data/verres';
+import { getVerresData, type VerreCategory } from '../data/verres';
 import { VerresScrollHero } from '../components/VerresScrollHero';
+import { useLocale } from '../i18n/LocaleContext';
 
 interface VerresPageProps {
   onOpenOphtalbox: () => void;
@@ -12,16 +9,29 @@ interface VerresPageProps {
   onNavigateTo: (selector: string) => void;
 }
 
-const VERRES_ONLY_FILTERS = VERRE_FILTERS.filter((c) => c !== 'Montures');
-const VERRES_ONLY_FAMILIES = VERRE_FAMILIES.filter((f) => f.category !== 'Montures');
-
 export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: VerresPageProps) {
+  const { locale, t } = useLocale();
   const [category, setCategory] = useState<VerreCategory>('Tous');
 
+  const { filters, categoryLabels, families } = useMemo(
+    () => getVerresData(locale),
+    [locale]
+  );
+
+  const verresOnlyFilters = useMemo(
+    () => filters.filter((c) => c !== 'Montures'),
+    [filters]
+  );
+
+  const verresOnlyFamilies = useMemo(
+    () => families.filter((f) => f.category !== 'Montures'),
+    [families]
+  );
+
   const filteredFamilies = useMemo(() => {
-    if (category === 'Tous') return VERRES_ONLY_FAMILIES;
-    return VERRES_ONLY_FAMILIES.filter((fam) => fam.category === category);
-  }, [category]);
+    if (category === 'Tous') return verresOnlyFamilies;
+    return verresOnlyFamilies.filter((fam) => fam.category === category);
+  }, [category, verresOnlyFamilies]);
 
   const scrollToFamily = (id: string) => {
     const el = document.getElementById(`verre-fam-${id}`);
@@ -37,18 +47,22 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
       <section
         data-header-theme="light"
         className="section-white lens-selector-band"
-        aria-label="Sélectionner une catégorie"
+        aria-label={t('Sélectionner une catégorie', 'Select a category')}
       >
         <div className="shell lens-selector-inner">
           <div className="lens-selector-head">
             <span className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Univers optique
+              {t('Univers optique', 'Optical universe')}
             </span>
           </div>
 
-          <div className="lens-correction-pills" role="tablist" aria-label="Filtrer par catégorie">
-            {VERRES_ONLY_FILTERS.map((c) => {
+          <div
+            className="lens-correction-pills"
+            role="tablist"
+            aria-label={t('Filtrer par catégorie', 'Filter by category')}
+          >
+            {verresOnlyFilters.map((c) => {
               const active = category === c;
               return (
                 <button
@@ -59,14 +73,14 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
                   className={`lens-corr-btn ${active ? 'is-active' : ''}`}
                   onClick={() => setCategory(c)}
                 >
-                  {c}
+                  {categoryLabels[c]}
                 </button>
               );
             })}
           </div>
 
           <div className="lens-jump-strip lens-jump-strip--light">
-            {VERRES_ONLY_FAMILIES.map((fam) => (
+            {verresOnlyFamilies.map((fam) => (
               <button
                 key={fam.id}
                 type="button"
@@ -141,8 +155,11 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
               <div className="lens-products-column">
                 <div className="lens-products-head">
                   <span className="lens-products-kicker">
-                    {String(fam.products.length).padStart(2, '0')} solution
-                    {fam.products.length > 1 ? 's' : ''} dans cet univers
+                    {String(fam.products.length).padStart(2, '0')}{' '}
+                    {t(
+                      `solution${fam.products.length > 1 ? 's' : ''} dans cet univers`,
+                      `solution${fam.products.length > 1 ? 's' : ''} in this universe`
+                    )}
                   </span>
                 </div>
 
@@ -165,7 +182,9 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
                       <div className="lens-tile-content">
                         <div className="lens-tile-top">
                           <div className="lens-tile-tags">
-                            <span className="lens-tile-renewal">{prod.category}</span>
+                            <span className="lens-tile-renewal">
+                              {categoryLabels[prod.category]}
+                            </span>
                             <span className="lens-tile-material">Ophtalmic Vision</span>
                           </div>
                         </div>
@@ -183,7 +202,7 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
                               onOpenVerre(prod.id);
                             }}
                           >
-                            <span>Voir la fiche produit</span>
+                            <span>{t('Voir la fiche produit', 'View product sheet')}</span>
                             <span aria-hidden="true">→</span>
                           </a>
                           <a
@@ -193,7 +212,7 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
                             className="lens-tile-link lens-tile-link--subtle"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            <span>Commander sur E-SPACE</span>
+                            <span>{t('Commander sur E-SPACE', 'Order on E-SPACE')}</span>
                             <span aria-hidden="true">↗</span>
                           </a>
                         </div>
@@ -211,7 +230,10 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
       <section
         data-header-theme="light"
         className="section-ivory lens-pro-band"
-        aria-label="Outils professionnels verres et montures"
+        aria-label={t(
+          'Outils professionnels verres et montures',
+          'Professional tools for lenses and frames'
+        )}
       >
         <div className="shell lens-pro-grid">
           <a
@@ -220,12 +242,15 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
             rel="noopener noreferrer"
             className="lens-pro-card"
           >
-            <span className="eyebrow eyebrow--light">01 · Opticiens</span>
+            <span className="eyebrow eyebrow--light">{t('01 · Opticiens', '01 · Opticians')}</span>
             <h3 className="lens-pro-title">E-SPACE Client</h3>
             <p className="lens-pro-desc">
-              Commande en ligne 24h/24 de l’ensemble des verres Origine France Garantie et montures.
+              {t(
+                'Commande en ligne 24h/24 de l’ensemble des verres Origine France Garantie et montures.',
+                '24/7 online ordering for all Origine France Garantie lenses and frames.'
+              )}
             </p>
-            <span className="lens-pro-cta">Accéder au portail ↗</span>
+            <span className="lens-pro-cta">{t('Accéder au portail ↗', 'Access the portal ↗')}</span>
           </a>
 
           <button
@@ -233,12 +258,19 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
             className="lens-pro-card"
             onClick={() => onNavigateTo('/innovation')}
           >
-            <span className="eyebrow eyebrow--light">02 · Laboratoire Villepinte</span>
+            <span className="eyebrow eyebrow--light">
+              {t('02 · Laboratoire Villepinte', '02 · Villepinte Laboratory')}
+            </span>
             <h3 className="lens-pro-title">Ophtalmic Vision</h3>
             <p className="lens-pro-desc">
-              Surfaçage Freeform point par point, traitements antireflet et contrôle métrologique unitaire.
+              {t(
+                'Surfaçage Freeform point par point, traitements antireflet et contrôle métrologique unitaire.',
+                'Point-by-point Freeform surfacing, anti-reflective coatings, and individual metrological inspection.'
+              )}
             </p>
-            <span className="lens-pro-cta">Découvrir le laboratoire →</span>
+            <span className="lens-pro-cta">
+              {t('Découvrir le laboratoire →', 'Discover the laboratory →')}
+            </span>
           </button>
 
           <button
@@ -246,12 +278,19 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
             className="lens-pro-card lens-pro-card--dark"
             onClick={onOpenOphtalbox}
           >
-            <span className="eyebrow">03 · Écosystème connecté</span>
+            <span className="eyebrow">
+              {t('03 · Écosystème connecté', '03 · Connected ecosystem')}
+            </span>
             <h3 className="lens-pro-title">OPHTALBOX</h3>
             <p className="lens-pro-desc">
-              Accès unifié aux outils d’accompagnement optique, mesures 3D Dynami OSM et services pro.
+              {t(
+                'Accès unifié aux outils d’accompagnement optique, mesures 3D Dynami OSM et services pro.',
+                'Unified access to optical support tools, Dynami OSM 3D measurements, and professional services.'
+              )}
             </p>
-            <span className="lens-pro-cta">Voir la démonstration →</span>
+            <span className="lens-pro-cta">
+              {t('Voir la démonstration →', 'Watch the demonstration →')}
+            </span>
           </button>
         </div>
       </section>

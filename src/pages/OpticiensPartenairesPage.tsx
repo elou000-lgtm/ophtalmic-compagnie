@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { useLocale } from '../i18n/LocaleContext';
 
 interface OpticiensPartenairesPageProps {
   onNavigateTo: (selector: string) => void;
@@ -62,6 +63,7 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
 }
 
 export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesPageProps) {
+  const { isEn, t } = useLocale();
   const [opticians, setOpticians] = useState<PartnerOptician[]>([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
@@ -332,12 +334,12 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
         opacity: 1,
         fillOpacity: 0.95,
       })
-        .bindTooltip('Votre position', { direction: 'top', offset: [0, -6] })
+        .bindTooltip(t('Votre position', 'Your location'), { direction: 'top', offset: [0, -6] })
         .addTo(map);
       userPinRef.current = pin;
       map.flyTo([userCoords.lat, userCoords.lng], 11, { duration: 0.8 });
     }
-  }, [userCoords]);
+  }, [userCoords, t]);
 
   const handleSelectFromList = (opt: ScoredOptician) => {
     setSelectedOptician(opt);
@@ -392,8 +394,13 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
     : query.trim()
       ? query.trim()
       : userCoords
-        ? 'Autour de vous'
-        : 'France entière';
+        ? t('Autour de vous', 'Near you')
+        : t('France entière', 'All of France');
+
+  const formatDistance = (km: number) =>
+    km < 10
+      ? `${isEn ? km.toFixed(1) : km.toFixed(1).replace('.', ',')} km`
+      : `${Math.round(km)} km`;
 
   return (
     <div className="opt-page">
@@ -436,10 +443,13 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
         <div className="shell opt-hero-top">
           <div className="opt-hero-heading">
             <p className="lens-hero-kicker">
-              Réseau France · {opticians.length || 934} partenaires
+              {t(
+                `Réseau France · ${opticians.length || 934} partenaires`,
+                `France Network · ${opticians.length || 934} partners`
+              )}
             </p>
             <h1 className="display-hero opt-hero-title opt-hero-title--compact">
-              OPTICIENS PARTENAIRES.
+              {t('OPTICIENS PARTENAIRES.', 'PARTNER OPTICIANS.')}
             </h1>
           </div>
 
@@ -474,8 +484,14 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
                   setSelectedOptician(null);
                   setVisibleCount(40);
                 }}
-                placeholder="Ville, code postal ou nom d’un opticien..."
-                aria-label="Rechercher un opticien partenaire par ville ou code postal"
+                placeholder={t(
+                  'Ville, code postal ou nom d’un opticien...',
+                  'City, postcode, or optician name...'
+                )}
+                aria-label={t(
+                  'Rechercher un opticien partenaire par ville ou code postal',
+                  'Search for a partner optician by city or postcode'
+                )}
               />
               <button
                 type="button"
@@ -495,23 +511,30 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
                   <circle cx="12" cy="12" r="3" />
                   <path d="M12 2v3M12 19v3M2 12h3M19 12h3" strokeLinecap="round" />
                 </svg>
-                <span>{geoStatus === 'locating' ? 'Localisation…' : 'Autour de moi'}</span>
+                <span>
+                  {geoStatus === 'locating'
+                    ? t('Localisation…', 'Locating…')
+                    : t('Autour de moi', 'Near me')}
+                </span>
               </button>
             </form>
 
             {geoStatus === 'error' && (
               <p className="opt-geo-msg">
-                Géolocalisation indisponible — saisissez votre ville ou code postal.
+                {t(
+                  'Géolocalisation indisponible — saisissez votre ville ou code postal.',
+                  'Geolocation unavailable — please enter your city or postcode.'
+                )}
               </p>
             )}
 
-            <div className="opt-city-chips" aria-label="Raccourcis villes">
+            <div className="opt-city-chips" aria-label={t('Raccourcis villes', 'Quick city shortcuts')}>
               <button
                 type="button"
                 className={`opt-city-chip ${!query && !userCoords ? 'is-active' : ''}`}
                 onClick={handleResetFrance}
               >
-                France entière
+                {t('France entière', 'All of France')}
               </button>
               {QUICK_CITIES.map((city) => {
                 const isActive =
@@ -542,10 +565,17 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
       <section
         className="section-ivory opt-map-section"
         data-header-theme="light"
-        aria-label="Carte interactive de France des opticiens partenaires"
+        aria-label={t(
+          'Carte interactive de France des opticiens partenaires',
+          'Interactive map of partner opticians across France'
+        )}
       >
         {/* Mobile-only Carte / Liste segmented switcher */}
-        <div className="opt-mobile-switch" role="tablist" aria-label="Affichage mobile">
+        <div
+          className="opt-mobile-switch"
+          role="tablist"
+          aria-label={t('Affichage mobile', 'Mobile view')}
+        >
           <button
             type="button"
             role="tab"
@@ -556,7 +586,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
               window.setTimeout(() => mapRef.current?.invalidateSize(), 80);
             }}
           >
-            Carte
+            {t('Carte', 'Map')}
           </button>
           <button
             type="button"
@@ -565,7 +595,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
             className={`opt-mobile-tab ${mobileView === 'list' ? 'is-active' : ''}`}
             onClick={() => setMobileView('list')}
           >
-            Liste ({loading ? '…' : filtered.length})
+            {t('Liste', 'List')} ({loading ? '…' : filtered.length})
           </button>
         </div>
 
@@ -577,8 +607,10 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
             <div className="opt-map-pill" aria-live="polite">
               <span className="opt-map-dot" aria-hidden="true" />
               {loading
-                ? 'Chargement des partenaires…'
-                : `${activeScopeLabel} · ${filtered.length} opticien${filtered.length > 1 ? 's' : ''}`}
+                ? t('Chargement des partenaires…', 'Loading partner opticians…')
+                : isEn
+                  ? `${activeScopeLabel} · ${filtered.length} optician${filtered.length !== 1 ? 's' : ''}`
+                  : `${activeScopeLabel} · ${filtered.length} opticien${filtered.length > 1 ? 's' : ''}`}
             </div>
 
             {selectedOptician && (
@@ -587,29 +619,32 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
                   type="button"
                   className="opt-float-close"
                   onClick={() => setSelectedOptician(null)}
-                  aria-label="Fermer la fiche"
+                  aria-label={t('Fermer la fiche', 'Close details')}
                 >
                   ✕
                 </button>
-                <span className="opt-selected-kicker">Opticien partenaire Ophtalmic</span>
+                <span className="opt-selected-kicker">
+                  {t('Opticien partenaire Ophtalmic', 'Ophtalmic Partner Optician')}
+                </span>
                 <h2 className="opt-selected-name">{selectedOptician.name}</h2>
                 <p className="opt-selected-addr">
                   {selectedOptician.address}
                   <br />
                   {selectedOptician.zip} {selectedOptician.city}
                   {typeof selectedOptician.distanceKm === 'number' && (
-                    <>
-                      {' '}
-                      ·{' '}
-                      {selectedOptician.distanceKm < 10
-                        ? `${selectedOptician.distanceKm.toFixed(1).replace('.', ',')} km`
-                        : `${Math.round(selectedOptician.distanceKm)} km`}
-                    </>
+                    <> · {formatDistance(selectedOptician.distanceKm)}</>
                   )}
                 </p>
                 <div className="opt-selected-actions">
                   {selectedOptician.phone && (
-                    <a href={`tel:${selectedOptician.phone}`} className="btn-ghost-light">
+                    <a
+                      href={`tel:${selectedOptician.phone}`}
+                      className="btn-ghost-light"
+                      aria-label={t(
+                        `Appeler ${selectedOptician.name}`,
+                        `Call ${selectedOptician.name}`
+                      )}
+                    >
                       {formatPhone(selectedOptician.phone)}
                     </a>
                   )}
@@ -619,7 +654,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
                     rel="noopener noreferrer"
                     className="btn-solid-light"
                   >
-                    Itinéraire <span aria-hidden="true">↗</span>
+                    {t('Itinéraire', 'Directions')} <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
@@ -627,19 +662,24 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
           </div>
 
           {/* Right Companion Panel: Scrollable Directory */}
-          <aside className="opt-side-panel" aria-label="Liste des opticiens partenaires">
+          <aside
+            className="opt-side-panel"
+            aria-label={t('Liste des opticiens partenaires', 'List of partner opticians')}
+          >
             <div className="opt-side-header">
               <div className="opt-side-heading">
                 <span className="opt-side-city">{activeScopeLabel}</span>
                 <span className="opt-side-count">
                   {loading
-                    ? 'Chargement…'
-                    : `${filtered.length} point${filtered.length > 1 ? 's' : ''} de vente`}
+                    ? t('Chargement…', 'Loading…')
+                    : isEn
+                      ? `${filtered.length} location${filtered.length !== 1 ? 's' : ''}`
+                      : `${filtered.length} point${filtered.length > 1 ? 's' : ''} de vente`}
                 </span>
               </div>
               {(query || selectedCity || userCoords) && (
                 <button type="button" className="opt-side-reset" onClick={handleResetFrance}>
-                  Vue France
+                  {t('Vue France', 'All of France')}
                 </button>
               )}
             </div>
@@ -647,9 +687,14 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
             <div className="opt-side-scroll" data-lenis-prevent>
               {!loading && filtered.length === 0 ? (
                 <div className="opt-empty">
-                  <p className="opt-empty-title">Aucun résultat pour « {query} ».</p>
+                  <p className="opt-empty-title">
+                    {isEn ? `No results for “${query}”.` : `Aucun résultat pour « ${query} ».`}
+                  </p>
                   <p className="opt-empty-copy">
-                    Essayez avec un code postal, un numéro de département ou une ville voisine.
+                    {t(
+                      'Essayez avec un code postal, un numéro de département ou une ville voisine.',
+                      'Try a postcode, department number, or a nearby city.'
+                    )}
                   </p>
                 </div>
               ) : (
@@ -666,9 +711,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
                           <h3 className="opt-row-name">{opt.name}</h3>
                           {typeof opt.distanceKm === 'number' && (
                             <span className="opt-card-dist">
-                              {opt.distanceKm < 10
-                                ? `${opt.distanceKm.toFixed(1).replace('.', ',')} km`
-                                : `${Math.round(opt.distanceKm)} km`}
+                              {formatDistance(opt.distanceKm)}
                             </span>
                           )}
                         </div>
@@ -680,6 +723,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
                             <a
                               href={`tel:${opt.phone}`}
                               className="opt-card-link"
+                              aria-label={t(`Appeler ${opt.name}`, `Call ${opt.name}`)}
                               onClick={(e) => e.stopPropagation()}
                             >
                               {formatPhone(opt.phone)}
@@ -692,7 +736,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
                             className="opt-card-dir"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            Itinéraire ↗
+                            {t('Itinéraire ↗', 'Directions ↗')}
                           </a>
                         </div>
                       </article>
@@ -705,7 +749,9 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
                       className="opt-more-btn"
                       onClick={() => setVisibleCount((c) => c + 40)}
                     >
-                      Afficher plus ({filtered.length - visibleCount} restants)
+                      {isEn
+                        ? `Show more (${filtered.length - visibleCount} remaining)`
+                        : `Afficher plus (${filtered.length - visibleCount} restants)`}
                     </button>
                   )}
                 </>
@@ -720,14 +766,24 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
         <div className="shell opt-pro-inner">
           <p className="eyebrow">
             <span className="eyebrow-rule" />
-            Professionnels de la vue
+            {t('Professionnels de la vue', 'Eye Care Professionals')}
           </p>
           <h2 className="opt-pro-title">
-            Rejoindre le réseau <em>Ophtalmic Compagnie.</em>
+            {isEn ? (
+              <>
+                Join the <em>Ophtalmic Compagnie</em> network.
+              </>
+            ) : (
+              <>
+                Rejoindre le réseau <em>Ophtalmic Compagnie.</em>
+              </>
+            )}
           </h2>
           <p className="opt-pro-copy">
-            Vous êtes opticien et souhaitez proposer nos verres Origine France Garantie, nos
-            lentilles de contact et nos solutions d’entretien à vos porteurs ?
+            {t(
+              'Vous êtes opticien et souhaitez proposer nos verres Origine France Garantie, nos lentilles de contact et nos solutions d’entretien à vos porteurs ?',
+              'Are you an optician interested in offering our Origine France Garantie (Certified French Origin) spectacle lenses, contact lenses, and lens care solutions to your wearers?'
+            )}
           </p>
           <div className="opt-pro-actions">
             <button
@@ -735,7 +791,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
               className="btn-solid-light"
               onClick={() => onNavigateTo('/contact')}
             >
-              Contacter nos équipes <span aria-hidden="true">→</span>
+              {t('Contacter nos équipes', 'Contact our teams')} <span aria-hidden="true">→</span>
             </button>
             <a
               href="https://www.ophtalmic-espace.fr"
@@ -743,7 +799,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
               rel="noopener noreferrer"
               className="btn-ghost-light"
             >
-              Accéder à E-SPACE <span aria-hidden="true">↗</span>
+              {t('Accéder à E-SPACE', 'Access E-SPACE')} <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>

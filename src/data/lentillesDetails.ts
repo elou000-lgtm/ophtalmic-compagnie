@@ -1,3 +1,6 @@
+import type { Locale } from '../i18n/LocaleContext';
+import { LENS_DETAILS_EN } from './en/lentillesDetails';
+
 export interface LensSpec {
   label: string;
   value: string;
@@ -1615,3 +1618,15 @@ export const LENS_DETAILS: Record<string, LensDetailContent> = {
     ]
   }
 };
+
+export function getAllLensDetails(locale: Locale = 'fr'): Record<string, LensDetailContent> {
+  return locale === 'en' ? LENS_DETAILS_EN : LENS_DETAILS;
+}
+
+export function getLensDetail(
+  id: string,
+  locale: Locale = 'fr'
+): LensDetailContent | undefined {
+  const map = locale === 'en' ? LENS_DETAILS_EN : LENS_DETAILS;
+  return map[id] ?? LENS_DETAILS[id];
+}

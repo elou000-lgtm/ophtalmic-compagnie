@@ -1,3 +1,13 @@
+import type { Locale } from '../i18n/LocaleContext';
+import { CULTURE_PILLARS_EN, JOB_OFFERS_EN } from './en/recrutement';
+
+export interface CulturePillar {
+  index: string;
+  value: string;
+  title: string;
+  detail: string;
+}
+
 export interface JobSection {
   heading: string;
   items: string[];
@@ -18,7 +28,7 @@ export interface JobOffer {
   applyNote: string;
 }
 
-export const CULTURE_PILLARS = [
+export const CULTURE_PILLARS: CulturePillar[] = [
   {
     index: '01',
     value: '160',
@@ -156,3 +166,12 @@ export const JOB_OFFERS: JobOffer[] = [
       'Envoyez votre CV et votre lettre de motivation directement à cv@ophtalmic.fr.',
   },
 ];
+
+export function getRecrutementData(locale: Locale): {
+  culturePillars: CulturePillar[];
+  jobOffers: JobOffer[];
+} {
+  return locale === 'en'
+    ? { culturePillars: CULTURE_PILLARS_EN, jobOffers: JOB_OFFERS_EN }
+    : { culturePillars: CULTURE_PILLARS, jobOffers: JOB_OFFERS };
+}

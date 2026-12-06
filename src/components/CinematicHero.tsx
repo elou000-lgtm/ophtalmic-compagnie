@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HeroOpticalEngine } from '../lib/heroOpticalEngine';
+import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,6 +11,7 @@ interface CinematicHeroProps {
 }
 
 export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProps) {
+  const { isEn, t } = useLocale();
   const wrapperRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -189,15 +191,29 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
 
   if (reducedMotion) {
     return (
-      <section id="hero" className="hero-wrapper" aria-label="Ophtalmic Compagnie — L’Art de la Vision">
+      <section
+        id="hero"
+        className="hero-wrapper"
+        aria-label={t('Ophtalmic Compagnie — L’Art de la Vision', 'Ophtalmic Compagnie — The Art of Vision')}
+      >
         <div className="hero-stage">
           <div className="hero-vignette" />
           <div className="hero-layer hero-layer--s1-classic is-interactive">
             <div className="hero-scene1-pure">
               <h1 className="display-hero">
-                <span style={{ marginRight: '0.08em' }}>L’</span>ART DE
-                <br />
-                VOIR JUSTE.
+                {isEn ? (
+                  <>
+                    THE ART OF
+                    <br />
+                    TRUE VISION.
+                  </>
+                ) : (
+                  <>
+                    <span style={{ marginRight: '0.08em' }}>L’</span>ART DE
+                    <br />
+                    VOIR JUSTE.
+                  </>
+                )}
               </h1>
             </div>
           </div>
@@ -212,13 +228,13 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
       ref={wrapperRef}
       data-header-theme="dark"
       className="hero-wrapper"
-      aria-label="Ophtalmic Compagnie — L’Art de la Vision"
+      aria-label={t('Ophtalmic Compagnie — L’Art de la Vision', 'Ophtalmic Compagnie — The Art of Vision')}
     >
       <div ref={stageRef} className="hero-stage">
         <canvas ref={canvasRef} className="hero-canvas" aria-hidden="true" />
         <div ref={vignetteRef} className="hero-vignette" aria-hidden="true" />
 
-        {/* SCENE 1 — ULTRA-PURE OPENING: "L’ART DE VOIR JUSTE." */}
+        {/* SCENE 1 — ULTRA-PURE OPENING: "L’ART DE VOIR JUSTE." / "THE ART OF TRUE VISION." */}
         <div
           ref={scene1Ref}
           className={`hero-layer hero-layer--s1-classic ${activeScene === 0 ? 'is-interactive' : ''
@@ -226,9 +242,19 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
         >
           <div className="hero-scene1-pure">
             <h1 className="display-hero hero-intro-reveal">
-              <span style={{ marginRight: '0.08em' }}>L’</span>ART DE
-              <br />
-              VOIR JUSTE.
+              {isEn ? (
+                <>
+                  THE ART OF
+                  <br />
+                  TRUE VISION.
+                </>
+              ) : (
+                <>
+                  <span style={{ marginRight: '0.08em' }}>L’</span>ART DE
+                  <br />
+                  VOIR JUSTE.
+                </>
+              )}
             </h1>
           </div>
         </div>
@@ -241,7 +267,10 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
         >
           <div className="cartier-hero-stack">
             <p className="cartier-serif-statement">
-              Dompter chaque rayon pour révéler l’essentiel.
+              {t(
+                'Dompter chaque rayon pour révéler l’essentiel.',
+                'Mastering every ray to reveal the essential.'
+              )}
             </p>
           </div>
         </div>
@@ -257,7 +286,7 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
               className="cartier-hero-title cartier-hero-title--sm"
               style={{ textTransform: 'none', letterSpacing: '0.02em' }}
             >
-              Taillé pour la clarté
+              {t('Taillé pour la clarté', 'Sculpted for clarity')}
             </p>
           </div>
         </div>
@@ -310,7 +339,10 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
             className="hero-debossed-seal"
             viewBox="0 0 180 180"
             fill="none"
-            aria-label="Sceau Ophtalmic Compagnie — Origine France Garantie — 1986"
+            aria-label={t(
+              'Sceau Ophtalmic Compagnie — Origine France Garantie — 1986',
+              'Ophtalmic Compagnie Seal — Origine France Garantie — 1986'
+            )}
           >
             <defs>
               <path
@@ -358,7 +390,7 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
               OPHTALMIC COMPAGNIE
             </p>
             <p className="cartier-hero-title cartier-hero-title--ink">
-              QUATRE DÉCENNIES DE HAUTE OPTIQUE
+              {t('QUATRE DÉCENNIES DE HAUTE OPTIQUE', 'FOUR DECADES OF HAUTE OPTIQUE')}
             </p>
           </div>
         </div>

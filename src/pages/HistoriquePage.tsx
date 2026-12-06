@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { HISTORIQUE_ERAS, HISTORIQUE_FIGURES } from '../data/historique';
+import { getHistoriqueData } from '../data/historique';
+import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -136,6 +137,9 @@ function compileShader(gl: WebGL2RenderingContext, type: number, src: string): W
 }
 
 export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
+  const { locale, t } = useLocale();
+  const { figures, eras } = getHistoriqueData(locale);
+
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const voyageWrapRef = useRef<HTMLElement>(null);
@@ -147,7 +151,7 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
   // Flatten all 29 milestones with their era metadata for the continuous horizontal time voyage
   const allMilestones = useMemo(
     () =>
-      HISTORIQUE_ERAS.flatMap((era, eraIdx) =>
+      eras.flatMap((era, eraIdx) =>
         era.milestones.map((ms) => ({
           ...ms,
           eraIdx,
@@ -158,7 +162,7 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
           eraImage: era.image,
         }))
       ),
-    []
+    [eras]
   );
 
   // First milestone index for each era (for clickable era jump buttons)
@@ -653,13 +657,15 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
             <div className="hist-hero-titles">
               <p className="lens-hero-kicker">Ophtalmic Compagnie · 1986 — 2026</p>
               <h1 className="display-hero hist-hero-h1">
-                40 ANS
+                {t('40 ANS', '40 YEARS')}
                 <br />
-                D’EXIGENCE OPTIQUE.
+                {t('D’EXIGENCE OPTIQUE.', 'OF OPTICAL EXCELLENCE.')}
               </h1>
               <p className="hist-hero-lead">
-                Partenaire indépendant de la vue des Français depuis 1986 — parcourez quatre
-                décennies d’innovation au fil du scroll.
+                {t(
+                  'Partenaire indépendant de la vue des Français depuis 1986 — parcourez quatre décennies d’innovation au fil du scroll.',
+                  'An independent French partner in visual health since 1986 — explore four decades of optical innovation as you scroll.'
+                )}
               </p>
             </div>
 
@@ -682,15 +688,16 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
           <div className="hist-figures-head">
             <p className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Chiffres clés officiels · 2025 — 2026
+              {t('Chiffres clés officiels · 2025 — 2026', 'Official key figures · 2025 — 2026')}
             </p>
             <h2 id="hist-figures-heading" className="hist-figures-title">
-              L’empreinte d’un <em>acteur français indépendant.</em>
+              {t('L’empreinte d’un ', 'The footprint of an ')}
+              <em>{t('acteur français indépendant.', 'independent French optical house.')}</em>
             </h2>
           </div>
 
           <div className="hist-figures-grid">
-            {HISTORIQUE_FIGURES.map((fig, i) => (
+            {figures.map((fig, i) => (
               <div
                 key={i}
                 className={`hist-figure-card ${i < 3 ? 'hist-figure-card--major' : 'hist-figure-card--minor'} ${i === 0 ? 'hist-figure-card--featured' : ''}`}
@@ -708,7 +715,7 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
         ref={voyageWrapRef}
         className="section-dark hist-voyage-wrap"
         data-header-theme="dark"
-        aria-label="Voyage chronologique de 1986 à 2026"
+        aria-label={t('Voyage chronologique de 1986 à 2026', 'Chronological journey from 1986 to 2026')}
       >
         <div
           ref={voyageStageRef}
@@ -723,7 +730,7 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
 
           {/* Dynamic Era Crossfading Backdrops */}
           <div className="hist-voyage-backdrops" aria-hidden="true">
-            {HISTORIQUE_ERAS.map((era, idx) => (
+            {eras.map((era, idx) => (
               <img
                 key={era.id}
                 src={era.image}
@@ -751,8 +758,8 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
               <h2 className="hist-voyage-era-title">{activeItem.eraTitle}</h2>
             </div>
 
-            <div className="hist-voyage-era-pills" role="tablist" aria-label="Sauter à une époque">
-              {HISTORIQUE_ERAS.map((era) => {
+            <div className="hist-voyage-era-pills" role="tablist" aria-label={t('Sauter à une époque', 'Jump to an era')}>
+              {eras.map((era) => {
                 const isCurrent = activeItem.eraId === era.id;
                 return (
                   <button
@@ -791,7 +798,11 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
                     <div className="hist-vcard-top">
                       <span className="hist-vcard-year">{ms.year}</span>
                       <span className="hist-vcard-tag">
-                        {isCard40 ? '40 ans · 1986 — 2026' : ms.highlight ? 'Date clé' : ms.eraTitle}
+                        {isCard40
+                          ? t('40 ans · 1986 — 2026', '40 years · 1986 — 2026')
+                          : ms.highlight
+                            ? t('Date clé', 'Key milestone')
+                            : ms.eraTitle}
                       </span>
                     </div>
 
@@ -828,8 +839,11 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
                         }}
                       >
                         {isExpanded
-                          ? 'Réduire −'
-                          : `Lire la suite (+${ms.paragraphs.length - 2} paragraphes) +`}
+                          ? t('Réduire −', 'Show less −')
+                          : t(
+                              `Lire la suite (+${ms.paragraphs.length - 2} paragraphes) +`,
+                              `Read more (+${ms.paragraphs.length - 2} ${ms.paragraphs.length - 2 > 1 ? 'paragraphs' : 'paragraph'}) +`
+                            )}
                       </button>
                     )}
 
@@ -865,7 +879,7 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
                       type="button"
                       className={`hist-ruler-dot ${isCurrent ? 'is-active' : ''} ${ms.highlight ? 'is-key' : ''}`}
                       onClick={() => scrollToMilestoneIndex(idx)}
-                      aria-label={`Aller à l’année ${ms.year}`}
+                      aria-label={t(`Aller à l’année ${ms.year}`, `Jump to year ${ms.year}`)}
                       title={`${ms.year} — ${ms.title}`}
                     >
                       <span className="hist-ruler-pip" />
@@ -898,16 +912,17 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
           <div className="hist-closing-copy">
             <p className="eyebrow">
               <span className="eyebrow-rule" />
-              1986 — 2026 · Cap sur demain
+              {t('1986 — 2026 · Cap sur demain', '1986 — 2026 · Looking ahead')}
             </p>
             <h2 className="hist-closing-title">
-              Quarante ans d’indépendance, <em>au service de chaque regard.</em>
+              {t('Quarante ans d’indépendance, ', 'Forty years of independence, ')}
+              <em>{t('au service de chaque regard.', 'dedicated to every gaze.')}</em>
             </h2>
             <p className="hist-closing-text">
-              De la contactologie aux verres ophtalmiques, de la santé oculaire aux instruments de
-              précision, Ophtalmic Compagnie poursuit son développement avec une ambition intacte :
-              accompagner durablement les professionnels de la vue et améliorer la qualité de vision
-              de chaque patient.
+              {t(
+                'De la contactologie aux verres ophtalmiques, de la santé oculaire aux instruments de précision, Ophtalmic Compagnie poursuit son développement avec une ambition intacte : accompagner durablement les professionnels de la vue et améliorer la qualité de vision de chaque patient.',
+                'From contactology to ophthalmic lenses, from ocular health to precision instruments, Ophtalmic Compagnie continues to grow with an undiminished ambition: supporting eye care professionals for the long term and elevating the visual quality of every patient.'
+              )}
             </p>
 
             <div className="hist-closing-links">
@@ -916,7 +931,7 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
                 className="cta-luxury"
                 onClick={() => onNavigateTo('/verres-et-montures')}
               >
-                <span>Verres &amp; Montures</span>
+                <span>{t('Verres & Montures', 'Lenses & Frames')}</span>
                 <span className="cta-arrow" aria-hidden="true">→</span>
               </button>
               <button
@@ -924,7 +939,7 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
                 className="news-action-ghost"
                 onClick={() => onNavigateTo('/lentilles-de-contact')}
               >
-                <span>Lentilles de contact</span>
+                <span>{t('Lentilles de contact', 'Contact Lenses')}</span>
                 <span aria-hidden="true">→</span>
               </button>
               <button
@@ -932,7 +947,7 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
                 className="news-action-ghost"
                 onClick={() => onNavigateTo('/actualites')}
               >
-                <span>Actualités 2026</span>
+                <span>{t('Actualités 2026', '2026 News')}</span>
                 <span aria-hidden="true">→</span>
               </button>
             </div>

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { FRENCH_EXPERTISE_FACTS } from '../data/ophtalmic';
+import { getFrenchExpertiseFacts } from '../data/ophtalmic';
+import { useLocale } from '../i18n/LocaleContext';
 import { ObsidianCloudTransition } from './ObsidianCloudTransition';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -11,6 +12,8 @@ interface FrenchExpertiseProps {
 }
 
 export function FrenchExpertise({ onNavigateTo }: FrenchExpertiseProps) {
+  const { locale, t } = useLocale();
+  const frenchExpertiseFacts = getFrenchExpertiseFacts(locale);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -80,39 +83,64 @@ export function FrenchExpertise({ onNavigateTo }: FrenchExpertiseProps) {
               <div className="media-frame atelier-frame-lg">
                 <img
                   src="/images/master/visual-04-manufacturing.webp"
-                  alt="Usinage diamant Freeform d’un verre ophtalmique de haute précision"
+                  alt={t(
+                    'Usinage diamant Freeform d’un verre ophtalmique de haute précision',
+                    'Freeform diamond surfacing of a high-precision ophthalmic lens'
+                  )}
                   loading="lazy"
                   decoding="async"
                 />
               </div>
               <p className="atelier-caption">
-                Unité de surfaçage numérique Freeform · Villepinte
+                {t(
+                  'Unité de surfaçage numérique Freeform · Villepinte',
+                  'Freeform digital surfacing unit · Villepinte'
+                )}
               </p>
             </div>
 
             <div className="atelier-editorial-col reveal-fade">
               <p className="cartier-serif-quote">
-                Surfacé en Île-de-France.
-                <br />
-                Certifié <em>Origine France Garantie.</em>
+                {t(
+                  <>
+                    Surfacé en Île-de-France.
+                    <br />
+                    Certifié <em>Origine France Garantie.</em>
+                  </>,
+                  <>
+                    Surfaced in Île-de-France.
+                    <br />
+                    Certified <em>Origine France Garantie.</em>
+                  </>
+                )}
               </p>
 
               <p className="body-copy atelier-brief-copy">
-                Depuis 2019 à Villepinte : usinage Freeform point par point, traitements haute
-                transparence et contrôle métrologique.
+                {t(
+                  'Depuis 2019 à Villepinte : usinage Freeform point par point, traitements haute transparence et contrôle métrologique.',
+                  'Since 2019 in Villepinte: point-by-point Freeform surfacing, high-transparency coatings and metrological inspection.'
+                )}
               </p>
 
               <div className="atelier-editorial-footer">
                 <div className="savoir-badge-ofg">
                   <img
                     src="/images/brand/origine-france-garantie.png"
-                    alt="Label Origine France Garantie"
+                    alt={t(
+                      'Label Origine France Garantie',
+                      'Origine France Garantie certification mark'
+                    )}
                     className="savoir-badge-logo"
                     loading="lazy"
                   />
                   <div className="savoir-badge-text">
                     <span className="savoir-badge-title">Origine France Garantie</span>
-                    <span className="savoir-badge-sub">Certification AFNOR 83956 · Villepinte</span>
+                    <span className="savoir-badge-sub">
+                      {t(
+                        'Certification AFNOR 83956 · Villepinte',
+                        'AFNOR Certification 83956 · Villepinte'
+                      )}
+                    </span>
                   </div>
                 </div>
 
@@ -125,7 +153,7 @@ export function FrenchExpertise({ onNavigateTo }: FrenchExpertiseProps) {
                     onNavigateTo('/historique');
                   }}
                 >
-                  <span>Découvrir notre histoire</span>
+                  <span>{t('Découvrir notre histoire', 'Discover our heritage')}</span>
                   <span className="arrow-icon" aria-hidden="true">→</span>
                 </a>
               </div>
@@ -133,10 +161,10 @@ export function FrenchExpertise({ onNavigateTo }: FrenchExpertiseProps) {
           </div>
 
           <div className="savoir-facts-grid savoir-facts-grid--atelier">
-            {FRENCH_EXPERTISE_FACTS.map((item) => {
+            {frenchExpertiseFacts.map((item, idx) => {
               const isNumeric = /^\d{4}$/.test(item.value);
               return (
-                <div key={item.label} className="savoir-fact-col reveal-fade">
+                <div key={idx} className="savoir-fact-col reveal-fade">
                   <p
                     className="savoir-fact-value"
                     data-count-target={isNumeric ? item.value : undefined}

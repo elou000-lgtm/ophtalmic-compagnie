@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { NEWS_ARTICLES } from '../data/actualites';
+import { getArticles } from '../data/actualites';
+import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,9 +11,9 @@ interface RecentNewsSectionProps {
   onNavigateTo: (selector: string) => void;
 }
 
-const RECENT_ARTICLES = NEWS_ARTICLES.slice(0, 3);
-
 export function RecentNewsSection({ onOpenArticle, onNavigateTo }: RecentNewsSectionProps) {
+  const { locale, t } = useLocale();
+  const recentArticles = getArticles(locale).slice(0, 3);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -59,10 +60,17 @@ export function RecentNewsSection({ onOpenArticle, onNavigateTo }: RecentNewsSec
           <div>
             <p className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              Actualités · Journal de la Compagnie
+              {t('Actualités · Journal de la Compagnie', 'News · Company Journal')}
             </p>
             <h2 id="home-news-heading" className="home-news-title">
-              Nouveautés &amp; <em>rendez-vous.</em>
+              {t(
+                <>
+                  Nouveautés &amp; <em>rendez-vous.</em>
+                </>,
+                <>
+                  News &amp; <em>highlights.</em>
+                </>
+              )}
             </h2>
           </div>
 
@@ -71,12 +79,12 @@ export function RecentNewsSection({ onOpenArticle, onNavigateTo }: RecentNewsSec
             className="home-news-all-btn"
             onClick={() => onNavigateTo('/actualites')}
           >
-            Toutes les actualités <span aria-hidden="true">→</span>
+            {t('Toutes les actualités', 'All news')} <span aria-hidden="true">→</span>
           </button>
         </div>
 
         <div className="home-news-grid">
-          {RECENT_ARTICLES.map((article) => (
+          {recentArticles.map((article) => (
             <article key={article.id} className="home-news-card">
               <button
                 type="button"
@@ -104,7 +112,8 @@ export function RecentNewsSection({ onOpenArticle, onNavigateTo }: RecentNewsSec
                   <p className="home-news-excerpt">{article.excerpt}</p>
 
                   <span className="home-news-read">
-                    Lire l’article <span className="home-news-arrow" aria-hidden="true">→</span>
+                    {t('Lire l’article', 'Read article')}{' '}
+                    <span className="home-news-arrow" aria-hidden="true">→</span>
                   </span>
                 </div>
               </button>

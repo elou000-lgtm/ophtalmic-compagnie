@@ -1,4 +1,5 @@
-import { COMPANY_INFO, EXPERTISE_AREAS } from '../data/ophtalmic';
+import { getCompanyInfo, getExpertiseAreas } from '../data/ophtalmic';
+import { useLocale } from '../i18n/LocaleContext';
 
 interface FooterProps {
   onNavigateTo: (selector: string) => void;
@@ -6,6 +7,10 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
+  const { locale, t } = useLocale();
+  const companyInfo = getCompanyInfo(locale);
+  const expertiseAreas = getExpertiseAreas(locale);
+
   return (
     <footer className="site-footer" data-header-theme="dark">
       <div className="shell">
@@ -14,7 +19,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
           <div>
             <a
               href="#hero"
-              aria-label="Ophtalmic Compagnie — Haut de page"
+              aria-label={t('Ophtalmic Compagnie — Haut de page', 'Ophtalmic Compagnie — Back to top')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigateTo('#hero');
@@ -31,18 +36,18 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
             </a>
 
             <address className="footer-address">
-              {COMPANY_INFO.addressLines.map((line) => (
+              {companyInfo.addressLines.map((line) => (
                 <div key={line}>{line}</div>
               ))}
-              <a href={COMPANY_INFO.phoneHref} className="footer-phone">
-                {COMPANY_INFO.phoneDisplay}
+              <a href={companyInfo.phoneHref} className="footer-phone">
+                {companyInfo.phoneDisplay}
               </a>
             </address>
           </div>
 
           {/* Main Navigation */}
           <div>
-            <h3 className="footer-col-title">Navigation</h3>
+            <h3 className="footer-col-title">{t('Navigation', 'Navigation')}</h3>
             <ul className="footer-links">
               <li>
                 <a
@@ -52,7 +57,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
                     onNavigateTo('/innovation');
                   }}
                 >
-                  Innovation &amp; R&amp;D
+                  {t('Innovation & R&D', 'Innovation & R&D')}
                 </a>
               </li>
               <li>
@@ -63,7 +68,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
                     onNavigateTo('/actualites');
                   }}
                 >
-                  Actualités
+                  {t('Actualités', 'News')}
                 </a>
               </li>
               <li>
@@ -74,7 +79,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
                     onNavigateTo('/historique');
                   }}
                 >
-                  La Compagnie &amp; Historique
+                  {t('La Compagnie & Historique', 'The Company & Heritage')}
                 </a>
               </li>
               <li>
@@ -85,7 +90,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
                     onNavigateTo('/contact');
                   }}
                 >
-                  Contactez-nous
+                  {t('Contactez-nous', 'Contact Us')}
                 </a>
               </li>
             </ul>
@@ -93,9 +98,9 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
 
           {/* Business Areas */}
           <div>
-            <h3 className="footer-col-title">Nos métiers</h3>
+            <h3 className="footer-col-title">{t('Nos métiers', 'Our Expertise')}</h3>
             <ul className="footer-links">
-              {EXPERTISE_AREAS.map((area) => (
+              {expertiseAreas.map((area) => (
                 <li key={area.id}>
                   {area.href.startsWith('/') ? (
                     <a
@@ -130,7 +135,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
 
           {/* Professional Portals */}
           <div>
-            <h3 className="footer-col-title">Espaces pros</h3>
+            <h3 className="footer-col-title">{t('Espaces pros', 'Pro Portals')}</h3>
             <ul className="footer-links">
               <li>
                 <a
@@ -138,12 +143,12 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  E-SPACE (Opticiens)
+                  {t('E-SPACE (Opticiens)', 'E-SPACE (Opticians)')}
                 </a>
               </li>
               <li>
                 <a href="https://www.ophtalweb.fr" target="_blank" rel="noopener noreferrer">
-                  OPHTALWEB (Ophtalmologistes)
+                  {t('OPHTALWEB (Ophtalmologistes)', 'OPHTALWEB (Ophthalmologists)')}
                 </a>
               </li>
               <li>
@@ -153,7 +158,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
               </li>
               <li>
                 <a href="https://epharma.ophtalmic.fr" target="_blank" rel="noopener noreferrer">
-                  E-PHARMA (Pharmaciens)
+                  {t('E-PHARMA (Pharmaciens)', 'E-PHARMA (Pharmacists)')}
                 </a>
               </li>
               <li>
@@ -166,7 +171,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
 
           {/* Company & Recruitment */}
           <div>
-            <h3 className="footer-col-title">La Compagnie</h3>
+            <h3 className="footer-col-title">{t('La Compagnie', 'The Company')}</h3>
             <ul className="footer-links">
               <li>
                 <a
@@ -176,7 +181,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
                     onNavigateTo('/le-mot-du-president');
                   }}
                 >
-                  Le mot du Président
+                  {t('Le mot du Président', "President's Message")}
                 </a>
               </li>
               <li>
@@ -187,7 +192,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
                     onNavigateTo('/recrutement');
                   }}
                 >
-                  Recrutement
+                  {t('Recrutement', 'Careers')}
                 </a>
               </li>
               <li>
@@ -198,7 +203,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
                     onNavigateTo('/questions-frequentes');
                   }}
                 >
-                  Questions fréquentes
+                  {t('Questions fréquentes', 'FAQ')}
                 </a>
               </li>
               <li>
@@ -209,7 +214,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
                     onNavigateTo('/medias-et-videos');
                   }}
                 >
-                  Médias & Vidéos
+                  {t('Médias & Vidéos', 'Media & Videos')}
                 </a>
               </li>
             </ul>
@@ -218,7 +223,9 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
 
         {/* Dedicated Public Locators Strip (Opticiens partenaires + Annuaire Ophtalmologistes) */}
         <div className="footer-locators-bar">
-          <span className="footer-locators-label">Trouver un professionnel</span>
+          <span className="footer-locators-label">
+            {t('Trouver un professionnel', 'Find a Professional')}
+          </span>
           <div className="footer-locators-links">
             <a
               href="/opticiens-partenaires"
@@ -228,7 +235,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
                 onNavigateTo('/opticiens-partenaires');
               }}
             >
-              <span>Opticiens partenaires</span>
+              <span>{t('Opticiens partenaires', 'Partner Opticians')}</span>
               <span className="footer-locator-arrow" aria-hidden="true">→</span>
             </a>
             <a
@@ -239,7 +246,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
                 onNavigateTo('/annuaire-ophtalmologistes');
               }}
             >
-              <span>Annuaire Ophtalmologistes</span>
+              <span>{t('Annuaire Ophtalmologistes', 'Ophthalmologists Directory')}</span>
               <span className="footer-locator-arrow" aria-hidden="true">→</span>
             </a>
           </div>
@@ -247,11 +254,11 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
 
         <div className="footer-bottom">
           <div>
-            <span>{COMPANY_INFO.copyright}</span>
+            <span>{companyInfo.copyright}</span>
           </div>
 
           <ul className="footer-legal-list">
-            {COMPANY_INFO.legalLinks.map((item) => (
+            {companyInfo.legalLinks.map((item) => (
               <li key={item.label}>
                 {item.href.startsWith('/') ? (
                   <a
@@ -272,8 +279,8 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
             ))}
           </ul>
 
-          <ul className="footer-social-list" aria-label="Réseaux sociaux">
-            {COMPANY_INFO.socialLinks.map((item) => (
+          <ul className="footer-social-list" aria-label={t('Réseaux sociaux', 'Social media')}>
+            {companyInfo.socialLinks.map((item) => (
               <li key={item.label}>
                 <a href={item.href} target="_blank" rel="noopener noreferrer">
                   {item.label}

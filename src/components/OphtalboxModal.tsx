@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useLocale } from '../i18n/LocaleContext';
 
 interface OphtalboxModalProps {
   open: boolean;
@@ -6,6 +7,8 @@ interface OphtalboxModalProps {
 }
 
 export function OphtalboxModal({ open, onClose }: OphtalboxModalProps) {
+  const { t } = useLocale();
+
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -30,7 +33,7 @@ export function OphtalboxModal({ open, onClose }: OphtalboxModalProps) {
           <div>
             <p className="eyebrow" style={{ marginBottom: '0.6rem' }}>
               <span className="eyebrow-rule" />
-              Ophtalmologistes · Meuble connecté
+              {t('Ophtalmologistes · Meuble connecté', 'Ophthalmologists · Connected Cabinet')}
             </p>
             <h2 id="ophtalbox-modal-title" className="display-md">
               Ophtalbox
@@ -38,14 +41,17 @@ export function OphtalboxModal({ open, onClose }: OphtalboxModalProps) {
           </div>
 
           <button type="button" className="modal-close" onClick={onClose}>
-            Fermer
+            {t('Fermer', 'Close')}
           </button>
         </div>
 
         <div className="modal-video-wrap">
           <iframe
             src="https://www.youtube-nocookie.com/embed/-9ep-YdoIJk?rel=0"
-            title="Présentation Ophtalbox — Meuble connecté de lentilles d’essai"
+            title={t(
+              'Présentation Ophtalbox — Meuble connecté de lentilles d’essai',
+              'Ophtalbox Presentation — Connected Trial Contact Lens Cabinet'
+            )}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
