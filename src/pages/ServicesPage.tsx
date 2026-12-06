@@ -416,7 +416,6 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
                 key={idx}
                 className={`hist-figure-card srv-metric-card ${idx === 0 ? 'hist-figure-card--featured' : ''}`}
               >
-                <span className="hist-figure-idx">{String(idx + 1).padStart(2, '0')}</span>
                 <span className="hist-figure-val">{m.value}</span>
                 <span className="hist-figure-label">{m.label}</span>
               </div>

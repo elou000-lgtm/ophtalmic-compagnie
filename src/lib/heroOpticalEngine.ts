@@ -17,6 +17,7 @@
 
 export interface HeroEngineAssets {
   eye: string;
+  eyeHover?: string;
   eyeSequence?: {
     basePath: string;
     frameCount: number;
@@ -48,9 +49,11 @@ in vec2 vUv;
 out vec4 fragColor;
 
 uniform sampler2D uTexEye;
+uniform sampler2D uTexEyeHover;
 uniform sampler2D uTexIris;
 uniform sampler2D uTexLens;
 uniform sampler2D uTexLab;
+uniform float uHasEyeHover;
 
 uniform vec2 uResolution;
 uniform vec2 uEyeSize;
@@ -176,6 +179,20 @@ void main() {
   float eyeZoom = mix(1.0, 1.14, pow(sstep(0.0, 0.28, prog), 1.35)) * (1.0 + sin(uTime * 0.5) * 0.004);
   vec2 eyeUv = coverUv(uv, uEyeSize, uResolution, eyeZoom, parallax * 0.65);
   vec3 colEye = texture(uTexEye, clamp(eyeUv, 0.001, 0.999)).rgb;
+
+  // Interactive optical-lens hover reveal of the glasses portrait on Act 1 (fades cleanly on scroll)
+  float act1HoverEnv = uHasEyeHover * uHover * (1.0 - sstep(0.025, 0.11, prog)) * (1.0 - uMobile);
+  if (act1HoverEnv > 0.002) {
+    vec2 pScreenH = (uv - 0.5) * vec2(aspect, 1.0);
+    vec2 mPosH = (uMouse - 0.5) * vec2(aspect, 1.0);
+    float dHover = length(pScreenH - mPosH);
+    float edgeNoise = (cloudNoise - 0.5) * 0.055;
+    float revealMask = (1.0 - smoothstep(0.14, 0.34, dHover + edgeNoise)) * act1HoverEnv;
+    vec3 colEyeHover = texture(uTexEyeHover, clamp(eyeUv, 0.001, 0.999)).rgb;
+    colEye = mix(colEye, colEyeHover, revealMask);
+    float rim = exp(-pow((dHover + edgeNoise - 0.23) * 18.0, 2.0)) * act1HoverEnv * 0.18;
+    colEye += mix(vec3(0.95, 0.96, 1.0), luxGrad, 0.55) * rim;
+  }
 
   // Preserve organic liquid caustic waves + infuse them with the sumptuous 3-color gradient glow
   float cWave1 = liquidCaustic(p * 0.92, uTime);
@@ -355,18 +372,20 @@ export class HeroOpticalEngine {
   private program: WebGLProgram | null = null;
   private vao: WebGLVertexArrayObject | null = null;
 
-  private textures: Record<'eye' | 'iris' | 'lens' | 'lab', WebGLTexture | null> = {
+  private textures: Record<'eye' | 'eyeHover' | 'iris' | 'lens' | 'lab', WebGLTexture | null> = {
     eye: null,
+    eyeHover: null,
     iris: null,
     lens: null,
     lab: null,
   };
-  private images: Partial<Record<'eye' | 'iris' | 'lens' | 'lab', HTMLImageElement>> = {};
+  private images: Partial<Record<'eye' | 'eyeHover' | 'iris' | 'lens' | 'lab', HTMLImageElement>> = {};
   private eyeFrames: Array<HTMLImageElement | null> = [];
   private eyeFrameCount = 0;
   private lastUploadedEyeFrame = -1;
-  private sizes: Record<'eye' | 'iris' | 'lens' | 'lab', [number, number]> = {
+  private sizes: Record<'eye' | 'eyeHover' | 'iris' | 'lens' | 'lab', [number, number]> = {
     eye: [1920, 1080],
+    eyeHover: [1280, 720],
     iris: [1600, 900],
     lens: [1920, 1080],
     lab: [1920, 1080],
@@ -430,9 +449,11 @@ export class HeroOpticalEngine {
 
             const names = [
               'uTexEye',
+              'uTexEyeHover',
               'uTexIris',
               'uTexLens',
               'uTexLab',
+              'uHasEyeHover',
               'uResolution',
               'uEyeSize',
               'uIrisSize',
@@ -451,7 +472,13 @@ export class HeroOpticalEngine {
               this.uniforms[n] = gl.getUniformLocation(prog, n);
             }
 
-            const keys: Array<'eye' | 'iris' | 'lens' | 'lab'> = ['eye', 'iris', 'lens', 'lab'];
+            const keys: Array<'eye' | 'iris' | 'lens' | 'lab' | 'eyeHover'> = [
+              'eye',
+              'iris',
+              'lens',
+              'lab',
+              'eyeHover',
+            ];
             keys.forEach((k, idx) => {
               const tex = gl.createTexture();
               gl.activeTexture(gl.TEXTURE0 + idx);
@@ -478,6 +505,8 @@ export class HeroOpticalEngine {
             gl.uniform1i(this.uniforms.uTexIris, 1);
             gl.uniform1i(this.uniforms.uTexLens, 2);
             gl.uniform1i(this.uniforms.uTexLab, 3);
+            gl.uniform1i(this.uniforms.uTexEyeHover, 4);
+            gl.uniform1f(this.uniforms.uHasEyeHover, 0.0);
             return;
           }
         }
@@ -488,8 +517,9 @@ export class HeroOpticalEngine {
   }
 
   private async loadAssets(assets: HeroEngineAssets) {
-    const order: Array<['eye' | 'iris' | 'lens' | 'lab', string, number]> = [
+    const order: Array<['eye' | 'eyeHover' | 'iris' | 'lens' | 'lab', string, number]> = [
       ['eye', assets.eye, 0],
+      ...(assets.eyeHover ? ([['eyeHover', assets.eyeHover, 4]] as Array<['eyeHover', string, number]>) : []),
       ['iris', assets.iris, 1],
       ['lens', assets.lens, 2],
       ['lab', assets.lab, 3],
@@ -512,6 +542,10 @@ export class HeroOpticalEngine {
           gl.activeTexture(gl.TEXTURE0 + unit);
           gl.bindTexture(gl.TEXTURE_2D, this.textures[key]);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          if (key === 'eyeHover') {
+            gl.useProgram(this.program);
+            gl.uniform1f(this.uniforms.uHasEyeHover, 1.0);
+          }
         }
         this.renderFrame();
       } catch (err) {

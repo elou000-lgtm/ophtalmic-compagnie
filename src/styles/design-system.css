@@ -17066,3 +17066,33 @@ img {
     letter-spacing: 0.11em;
   }
 }
+
+
+/* ── PAGE INNOVATION — SECTION ÉCO-RESPONSABLE MOBILE ADAPTATION ──────────── */
+@media (max-width: 768px) {
+  .inno-figure-frame.inno-eco-frame {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .inno-eco-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin-top: 1.75rem;
+  }
+
+  .inno-eco-card {
+    padding: 1.25rem 1.2rem;
+  }
+
+  .inno-circular-strip {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 0.5rem 0.7rem;
+    padding: 0.85rem 1rem;
+    font-size: 0.63rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+  }
+}

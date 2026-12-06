@@ -45,6 +45,7 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
       canvas,
       {
         eye: '/images/hero-act1-seq/frame-001.webp',
+        eyeHover: '/images/hero-act1-hover.webp',
         eyeSequence: {
           basePath: '/images/hero-act1-seq/frame-',
           frameCount: 72,
