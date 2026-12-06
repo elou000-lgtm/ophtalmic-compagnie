@@ -62,7 +62,7 @@ export function RecentNewsSection({ onOpenArticle, onNavigateTo }: RecentNewsSec
               Actualités · Journal de la Compagnie
             </p>
             <h2 id="home-news-heading" className="home-news-title">
-              Les dernières <em>actualités.</em>
+              Nouveautés &amp; <em>rendez-vous.</em>
             </h2>
           </div>
 
