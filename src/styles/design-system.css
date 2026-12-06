@@ -15958,24 +15958,35 @@ img {
 
 @media (max-width: 640px) {
   .opt-hero--compact {
-    padding-top: 6.2rem;
-    padding-bottom: 1.5rem;
-  }
-
-  .opt-hero-title--compact {
-    font-size: clamp(1.75rem, 7.6vw, 2.35rem);
-    margin: 0.55rem 0 0;
+    padding-top: 5.8rem;
+    padding-bottom: 1.35rem;
   }
 
   .opt-hero-top {
-    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+
+  .opt-hero-heading,
+  .opt-hero-controls {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .opt-hero-title--compact {
+    font-size: clamp(1.48rem, 6.4vw, 2.05rem);
+    margin: 0.5rem 0 0;
   }
 
   .opt-search-pill {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
     flex-direction: column;
     align-items: stretch;
     gap: 0.55rem;
-    padding: 0.65rem;
+    padding: 0.6rem;
     border-radius: 16px;
   }
 
@@ -15984,31 +15995,36 @@ img {
   }
 
   .opt-search-pill .opt-search-input {
+    box-sizing: border-box;
     width: 100%;
     height: 44px;
-    padding: 0 0.75rem;
+    padding: 0 0.85rem;
     font-size: 16px;
     background: rgba(255, 255, 255, 0.06);
     border-radius: 10px;
   }
 
   .opt-search-pill .opt-geo-btn {
+    box-sizing: border-box;
     width: 100%;
     justify-content: center;
     height: 44px;
+    padding: 0 1rem;
     border-radius: 10px;
     font-size: 0.72rem;
   }
 
-  /* Single-row swipeable city chips on mobile */
+  /* Single-row swipeable city chips on mobile — strictly contained inside viewport */
   .opt-hero-controls .opt-city-chips {
+    width: 100%;
+    max-width: 100%;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
     -webkit-overflow-scrolling: touch;
-    margin-top: 0.9rem;
-    padding-bottom: 0.25rem;
+    margin-top: 0.85rem;
+    padding-bottom: 0.2rem;
   }
 
   .opt-hero-controls .opt-city-chips::-webkit-scrollbar {

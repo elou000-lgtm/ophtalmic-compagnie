@@ -24,6 +24,8 @@ interface ScoredOptician extends PartnerOptician {
 
 const FRANCE_CENTER: [number, number] = [46.65, 2.35];
 const FRANCE_ZOOM = 6;
+const getFranceZoom = () =>
+  typeof window !== 'undefined' && window.innerWidth <= 640 ? 5 : FRANCE_ZOOM;
 
 const QUICK_CITIES = [
   'Paris',
@@ -163,7 +165,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
 
     const map = L.map(container, {
       center: FRANCE_CENTER,
-      zoom: FRANCE_ZOOM,
+      zoom: getFranceZoom(),
       minZoom: 5,
       maxZoom: 18,
       zoomControl: false,
@@ -283,7 +285,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
         map.flyToBounds(bounds, { padding: [48, 48], maxZoom: 13, duration: 0.75 });
       }
     } else if (!query.trim() && !userCoords) {
-      map.flyTo(FRANCE_CENTER, FRANCE_ZOOM, { duration: 0.7 });
+      map.flyTo(FRANCE_CENTER, getFranceZoom(), { duration: 0.7 });
     }
   }, [filtered, query, userCoords]);
 
@@ -381,7 +383,7 @@ export function OpticiensPartenairesPage({ onNavigateTo }: OpticiensPartenairesP
     setSelectedOptician(null);
     setVisibleCount(40);
     if (mapRef.current) {
-      mapRef.current.flyTo(FRANCE_CENTER, FRANCE_ZOOM, { duration: 0.7 });
+      mapRef.current.flyTo(FRANCE_CENTER, getFranceZoom(), { duration: 0.7 });
     }
   };
 
