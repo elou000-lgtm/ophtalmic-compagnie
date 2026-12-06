@@ -583,7 +583,6 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
               {distributionExpertiseCards.map((card) => (
                 <article key={card.index} className="srv-exp-card srv-reveal">
                   <div className="srv-exp-top">
-                    <span className="srv-exp-num">{card.index}</span>
                     <span className="srv-exp-badge">{card.badge}</span>
                   </div>
                   <h3 className="srv-exp-title">{card.title}</h3>

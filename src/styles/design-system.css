@@ -7436,8 +7436,18 @@ img {
 
 /* Pillar 02 Expertise Bento */
 .srv-expertise-section {
+  position: relative;
+  overflow: hidden;
   padding-block: clamp(5rem, 9vw, 8.5rem);
   border-bottom: 1px solid var(--line-light);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(248, 248, 245, 0.68) 0%,
+      rgba(248, 248, 245, 0.36) 48%,
+      rgba(248, 248, 245, 0.66) 100%
+    ),
+    url('/images/master/services-expertise-light-bg.webp') center / cover no-repeat;
 }
 
 .srv-expertise-head {
@@ -7467,27 +7477,30 @@ img {
 
 .srv-exp-card {
   padding: clamp(1.75rem, 3vw, 2.6rem);
-  background: var(--ivory);
-  border: 1px solid rgba(8, 8, 8, 0.08);
+  background: rgba(11, 12, 16, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 22px 48px rgba(8, 10, 16, 0.14);
   display: flex;
   flex-direction: column;
   gap: 0.95rem;
   transition:
     transform 0.45s var(--ease-expo),
     border-color 0.3s ease,
-    background-color 0.3s ease;
+    background-color 0.3s ease,
+    box-shadow 0.35s ease;
 }
 
 .srv-exp-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(8, 8, 8, 0.26);
-  background: var(--white);
+  border-color: rgba(232, 193, 122, 0.55);
+  background: #0a0b0f;
+  box-shadow: 0 28px 58px rgba(8, 10, 16, 0.22);
 }
 
 .srv-exp-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 1rem;
 }
 
@@ -7495,7 +7508,7 @@ img {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.2rem;
-  color: var(--mineral-dark);
+  color: #e8c17a;
 }
 
 .srv-exp-badge {
@@ -7504,24 +7517,24 @@ img {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   padding: 0.28rem 0.68rem;
-  border: 1px solid rgba(8, 8, 8, 0.16);
-  color: var(--obsidian);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .srv-exp-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.4rem, 1.95vw, 1.75rem);
+  font-size: clamp(1.45rem, 2.05vw, 1.85rem);
   font-weight: 400;
-  line-height: 1.2;
-  color: var(--obsidian);
+  line-height: 1.18;
+  color: var(--white);
 }
 
 .srv-exp-desc {
   margin: 0;
   font-size: 0.96rem;
   line-height: 1.72;
-  color: rgba(8, 8, 8, 0.76);
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .srv-bottom-nav {

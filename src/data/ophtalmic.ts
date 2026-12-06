@@ -218,13 +218,6 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         previewImage: '/images/mega/mega-medias.webp',
         previewCaption: 'Médiathèque officielle — Films, reportages & innovations',
       },
-      {
-        label: 'Questions fréquentes',
-        href: '/questions-frequentes',
-        description: 'Réponses sur les verres, lentilles de contact et la santé oculaire',
-        previewImage: '/images/mega/mega-faq.webp',
-        previewCaption: 'Questions fréquentes — Verres, lentilles, port & santé visuelle',
-      },
     ],
   },
 };

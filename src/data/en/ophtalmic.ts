@@ -193,13 +193,6 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
         previewImage: '/images/mega/mega-medias.webp',
         previewCaption: 'Official Media Library — Films, reports & innovations',
       },
-      {
-        label: 'Frequently Asked Questions',
-        href: '/questions-frequentes',
-        description: 'Answers regarding ophthalmic lenses, contact lenses, and eye health',
-        previewImage: '/images/mega/mega-faq.webp',
-        previewCaption: 'Frequently Asked Questions — Lenses, wear & visual health',
-      },
     ],
   },
 };
