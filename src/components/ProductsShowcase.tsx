@@ -19,19 +19,8 @@ interface SignaturePiece {
 
 const SIGNATURE_PIECES: SignaturePiece[] = [
   {
-    id: 'dynami-osm',
-    index: '01',
-    category: 'Verres progressifs · SILMO d’Or',
-    name: 'Ophtalmic Dynami OSM',
-    caption: 'Le verre sculpté par la dynamique du regard.',
-    href: '/verres-et-montures/dynami-osm',
-    image: '/videos/dynami-casque-poster.webp?v=2',
-    video: '/videos/dynami-casque.mp4',
-    imageAlt: 'Casque de mesure oculaire dynamique Ophtalmic Dynami OSM',
-  },
-  {
     id: 'sweet-1-day',
-    index: '02',
+    index: '01',
     category: 'Contactologie · Journalière',
     name: 'Ophtalmic Sweet 1 Day',
     caption: 'Liberté absolue et hydratation haute performance.',
@@ -42,7 +31,7 @@ const SIGNATURE_PIECES: SignaturePiece[] = [
   },
   {
     id: 'myorelax',
-    index: '03',
+    index: '02',
     category: 'Freination de la myopie',
     name: 'Ophtalmic MyoRelax',
     caption: 'Préserver aujourd’hui le regard de demain.',
@@ -54,7 +43,7 @@ const SIGNATURE_PIECES: SignaturePiece[] = [
   },
   {
     id: 'jazz-essentiel',
-    index: '04',
+    index: '03',
     category: 'Solutions d’entretien',
     name: 'Ophtalmic Jazz Essentiel',
     caption: 'L’essentiel pour le confort et la planète.',
@@ -65,7 +54,7 @@ const SIGNATURE_PIECES: SignaturePiece[] = [
   },
   {
     id: 'hydrofeel',
-    index: '05',
+    index: '04',
     category: 'Santé oculaire',
     name: 'Ophtalmic Hydrofeel®',
     caption: 'Nourrir de l’intérieur, apaiser en surface.',
@@ -175,7 +164,7 @@ export function ProductsShowcase({ onNavigateTo }: ProductsShowcaseProps) {
           <div className="sig-gallery-heading">
             <span className="eyebrow">Nos signatures</span>
             <h2 id="produits-heading" className="display-section sig-gallery-title">
-              Cinq créations phares.
+              Nos gammes emblématiques.
             </h2>
           </div>
 
