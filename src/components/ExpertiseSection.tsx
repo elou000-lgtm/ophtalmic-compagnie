@@ -491,7 +491,8 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
         {/* Monumental Mixed-Serif Presentation Underneath */}
         <div className="sunlit-spotlight" aria-live="polite">
           <h2 id="expertise-heading" className="sunlit-mixed-title">
-            <span className="sunlit-italic">Ophtalmic</span>{' '}
+            <span className="sunlit-italic">Ophtalmic</span>
+            {activeArea.id === 'vision' || activeArea.id === 'sante' ? <br /> : ' '}
             <span className="sunlit-caps">{titleParts}</span>
           </h2>
 
