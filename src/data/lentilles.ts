@@ -119,6 +119,7 @@ export const LENS_FAMILIES: LensFamily[] = [
       'Une architecture sur-mesure complète déclinée en double matériau — Hydrogel et Silicone-Hydrogel — pour répondre avec une précision millimétrique à chaque géométrie oculaire.',
     accentTheme: 'light',
     image: '/images/lentilles/rx-universel-monochrome.webp',
+    video: '/videos/rx-universel.mp4',
     imagePosition: '50% 52%',
     products: [
       {
