@@ -627,9 +627,9 @@ export function VerresScrollHero() {
                 OPHTALMIC VISION
               </p>
               <p className="cartier-hero-title cartier-hero-title--ink">
-                ACCOMPAGNER CHAQUE
+                CHAQUE INSTANT
                 <br />
-                INSTANT DE LA VISION
+                DE LA VISION
               </p>
             </div>
 
