@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FAQ_CATEGORIES, FAQ_ITEMS, type FaqCategory } from '../data/faq';
-import { siteUrl } from '../data/ophtalmic';
 
 interface FaqPageProps {
   onNavigateTo: (selector: string) => void;
@@ -472,13 +471,15 @@ export function FaqPage({ onNavigateTo }: FaqPageProps) {
 
           <div className="faq-help-actions">
             <a
-              href={siteUrl('/compagnie/Contactez-nous/')}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact"
               className="cta-luxury"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateTo('/contact');
+              }}
             >
               <span>Nous contacter</span>
-              <span className="cta-arrow" aria-hidden="true">↗</span>
+              <span className="cta-arrow" aria-hidden="true">→</span>
             </a>
             <button
               type="button"

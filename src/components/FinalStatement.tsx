@@ -1,9 +1,12 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { siteUrl } from '../data/ophtalmic';
 
 gsap.registerPlugin(ScrollTrigger);
+
+interface FinalStatementProps {
+  onNavigateTo?: (selector: string) => void;
+}
 
 const VERT_SRC = `#version 300 es
 precision highp float;
@@ -136,7 +139,7 @@ function compileShader(gl: WebGL2RenderingContext, type: number, src: string): W
   return s;
 }
 
-export function FinalStatement() {
+export function FinalStatement({ onNavigateTo }: FinalStatementProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -391,10 +394,12 @@ export function FinalStatement() {
 
         <div className="reveal-fade">
           <a
-            href={siteUrl('/compagnie/Contactez-nous/')}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/contact"
             className="cta-luxury"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateTo?.('/contact');
+            }}
           >
             <span>Contactez-nous</span>
             <span className="cta-arrow" aria-hidden="true">→</span>

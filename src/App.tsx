@@ -560,7 +560,7 @@ export function App() {
               onNavigateTo={handleNavigateTo}
             />
             <ProfessionalEcosystem onOpenOphtalbox={() => setOphtalboxOpen(true)} />
-            <FinalStatement />
+            <FinalStatement onNavigateTo={handleNavigateTo} />
           </>
         )}
       </main>

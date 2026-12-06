@@ -161,17 +161,6 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
                   Ophtalmic Academy
                 </a>
               </li>
-              <li>
-                <a
-                  href="/opticiens-partenaires"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigateTo('/opticiens-partenaires');
-                  }}
-                >
-                  Opticiens partenaires
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -223,18 +212,36 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
                   Médias & Vidéos
                 </a>
               </li>
-              <li>
-                <a
-                  href="/annuaire-ophtalmologistes"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigateTo('/annuaire-ophtalmologistes');
-                  }}
-                >
-                  Annuaire Ophtalmologistes
-                </a>
-              </li>
             </ul>
+          </div>
+        </div>
+
+        {/* Dedicated Public Locators Strip (Opticiens partenaires + Annuaire Ophtalmologistes) */}
+        <div className="footer-locators-bar">
+          <span className="footer-locators-label">Trouver un professionnel</span>
+          <div className="footer-locators-links">
+            <a
+              href="/opticiens-partenaires"
+              className="footer-locator-link"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateTo('/opticiens-partenaires');
+              }}
+            >
+              <span>Opticiens partenaires</span>
+              <span className="footer-locator-arrow" aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/annuaire-ophtalmologistes"
+              className="footer-locator-link"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateTo('/annuaire-ophtalmologistes');
+              }}
+            >
+              <span>Annuaire Ophtalmologistes</span>
+              <span className="footer-locator-arrow" aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
 
