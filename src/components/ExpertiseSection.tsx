@@ -499,32 +499,6 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
           <p className="sunlit-chapter-sub">{activeArea.subtitle.toUpperCase()}</p>
 
           <p className="sunlit-description">{activeArea.description}</p>
-
-          <div className="sunlit-actions">
-            {activeArea.href.startsWith('/') && onNavigateTo ? (
-              <a
-                href={activeArea.href}
-                className="link-editorial"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigateTo(activeArea.href);
-                }}
-              >
-                <span>{t(`Découvrir ${activeArea.title}`, `Discover ${activeArea.title}`)}</span>
-                <span className="arrow-icon" aria-hidden="true">→</span>
-              </a>
-            ) : (
-              <a
-                href={activeArea.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-editorial"
-              >
-                <span>{t(`Découvrir ${activeArea.title}`, `Discover ${activeArea.title}`)}</span>
-                <span className="arrow-icon" aria-hidden="true">↗</span>
-              </a>
-            )}
-          </div>
         </div>
       </div>
     </section>
