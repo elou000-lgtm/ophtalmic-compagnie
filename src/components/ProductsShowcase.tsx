@@ -50,7 +50,7 @@ const SIGNATURE_PIECES_FR: SignaturePiece[] = [
     caption: 'L’essentiel pour le confort et la planète.',
     href: '/solutions-dentretien',
     image: '/images/solutions/jazz-essentiel-studio.webp',
-    video: '/videos/jazz-essentiel.mp4',
+    video: '/videos/jazz-essentiel-vertical.mp4',
     imageAlt: 'Flacon Ophtalmic Jazz Essentiel avec étui intégré',
   },
   {
@@ -98,7 +98,7 @@ const SIGNATURE_PIECES_EN: SignaturePiece[] = [
     caption: 'The essential choice for comfort and the planet.',
     href: '/solutions-dentretien',
     image: '/images/solutions/jazz-essentiel-studio.webp',
-    video: '/videos/jazz-essentiel.mp4',
+    video: '/videos/jazz-essentiel-vertical.mp4',
     imageAlt: 'Ophtalmic Jazz Essentiel bottle with integrated lens case',
   },
   {
