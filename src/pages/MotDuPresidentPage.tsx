@@ -17,11 +17,11 @@ interface ChapterItem {
 }
 
 const CHAPTERS: ChapterItem[] = [
-  { id: 'chap-40ans', num: '01', label: '40 ans à vos côtés', labelEn: '40 Years at Your Side' },
-  { id: 'chap-humain', num: '02', label: 'L’humain & la RSE', labelEn: 'Human Care & CSR' },
-  { id: 'chap-sante', num: '03', label: 'Ophtalmic Santé', labelEn: 'Ophtalmic Santé' },
-  { id: 'chap-myopie', num: '04', label: 'Myopie & Instruments', labelEn: 'Myopia & Instruments' },
-  { id: 'chap-ambition', num: '05', label: 'Ambition 2026', labelEn: '2026 Ambition' },
+  { id: 'chap-elan', num: '01', label: 'Un nouvel élan', labelEn: 'A New Momentum' },
+  { id: 'chap-optique', num: '02', label: 'Verres & Contactologie', labelEn: 'Lenses & Contactology' },
+  { id: 'chap-diversification', num: '03', label: 'EyeWear, OIS & Santé', labelEn: 'EyeWear, OIS & Health' },
+  { id: 'chap-humain', num: '04', label: 'Humain & Cancer@Work', labelEn: 'Human Care & Cancer@Work' },
+  { id: 'chap-2027', num: '05', label: 'Cap 2027', labelEn: '2027 Horizon' },
 ];
 
 const MILESTONES = [
@@ -34,72 +34,71 @@ const MILESTONES = [
   {
     value: '40 ans',
     valueEn: '40 yrs',
-    label: 'D’innovation, d’expertise et de confiance partagée',
-    labelEn: 'Of innovation, expertise and shared trust',
+    label: 'De savoir-faire célébrés en 2026 au service de la vue',
+    labelEn: 'Of optical craftsmanship celebrated in 2026',
   },
   {
-    value: '1er',
-    valueEn: '1st',
-    label: 'Laboratoire français en freination myopique complète',
-    labelEn: 'French laboratory in comprehensive myopia management',
+    value: '2026',
+    valueEn: '2026',
+    label: 'Verre Ophtalmic OSM nominé aux SILMO d’Or',
+    labelEn: 'Ophtalmic OSM lens nominated at the SILMO d’Or',
   },
   {
-    value: '5',
-    valueEn: '5',
-    label: 'Divisions complémentaires au service de la vue',
-    labelEn: 'Complementary divisions dedicated to vision',
+    value: '2027',
+    valueEn: '2027',
+    label: 'Ophtalmic EyeWear, Rexon-Eye® (QMR) & charte Cancer@Work',
+    labelEn: 'Ophtalmic EyeWear, Rexon-Eye® (QMR) & Cancer@Work Charter',
   },
 ];
 
 const STRATEGIC_AXES = [
   {
     num: '01',
-    division: 'Ophtalmic R&D · RSE',
-    divisionEn: 'Ophtalmic R&D · CSR',
-    title: 'Recyclage pionnier & service résolument humain',
-    titleEn: 'Pioneering Recycling & Resolutely Human Service',
-    desc: 'À l’ère de l’intelligence artificielle, allier les technologies les plus avancées à une relation humaine de proximité, tout en développant des solutions pionnières pour le recyclage des matériaux de l’optique-lunetterie.',
-    descEn: 'In the age of artificial intelligence, uniting the most advanced technologies with close human relationships, while pioneering solutions to recycle eyewear and optical materials.',
-    cta: 'Découvrir Ophtalmic R&D',
-    ctaEn: 'Discover Ophtalmic R&D',
-    href: '/innovation',
+    division: 'Ophtalmic Vision & Contactologie',
+    divisionEn: 'Ophtalmic Vision & Contactology',
+    title: 'Ophtalmic OSM, RX Universel, HR PerfeXion & Sweet 1 Day',
+    titleEn: 'Ophtalmic OSM, RX Universel, HR PerfeXion & Sweet 1 Day',
+    desc: 'Du verre progressif personnalisé Ophtalmic OSM nominé aux SILMO d’Or 2026 aux lentilles sur mesure RX Universel, HR PerfeXion aux paramètres élargis et Sweet 1 Day pour les sportifs.',
+    descEn: 'From the personalized Ophtalmic OSM progressive lens nominated at the 2026 SILMO d’Or to custom RX Universel, extended-parameter HR PerfeXion and Sweet 1 Day lenses for athletes.',
+    cta: 'Voir nos verres & lentilles',
+    ctaEn: 'Explore Our Lenses',
+    href: '/verres-et-montures',
   },
   {
     num: '02',
-    division: 'Ophtalmic Santé · Pharmacies',
-    divisionEn: 'Ophtalmic Santé · Pharmacies',
-    title: 'La nouvelle gamme Hydrofeel®',
-    titleEn: 'The New Hydrofeel® Range',
-    desc: 'Gouttes pour yeux secs ou sensibles, lingettes pour l’hygiène des paupières et compléments alimentaires : une approche globale disponible dans nos pharmacies partenaires.',
-    descEn: 'Eye drops for dry or sensitive eyes, eyelid hygiene wipes and nutritional supplements: a comprehensive approach available across our partner pharmacies.',
+    division: 'Diversification 2027 · Montures',
+    divisionEn: '2027 Diversification · Eyewear',
+    title: 'Le nouveau portail Ophtalmic EyeWear',
+    titleEn: 'The New Ophtalmic EyeWear Portal',
+    desc: 'Un nouvel espace professionnel dédié aux opticiens, rassemblant un large choix de montures tendance pour prolonger l’exigence optique jusqu’au design.',
+    descEn: 'A new professional portal dedicated to opticians, curating a wide selection of contemporary frames that extend optical precision into eyewear design.',
+    cta: 'Découvrir Ophtalmic EyeWear',
+    ctaEn: 'Discover Ophtalmic EyeWear',
+    href: '/montures',
+  },
+  {
+    num: '03',
+    division: 'Division OIS & Ophtalmic Santé',
+    divisionEn: 'OIS Division & Ophtalmic Santé',
+    title: 'Rexon-Eye® (QMR) & gamme Ophtalmic Hydrofeel',
+    titleEn: 'Rexon-Eye® (QMR) & Ophtalmic Hydrofeel Range',
+    desc: 'Distribution officielle en France du dispositif non invasif Rexon-Eye® (Résonance Moléculaire Quantique), en synergie avec la gamme Ophtalmic Hydrofeel pour soulager les yeux secs.',
+    descEn: 'Official French distribution of the non-invasive Rexon-Eye® device (Quantum Molecular Resonance), working in synergy with the Ophtalmic Hydrofeel range to relieve dry eye.',
     cta: 'Explorer Ophtalmic Santé',
     ctaEn: 'Explore Ophtalmic Santé',
     href: '/sante',
   },
   {
-    num: '03',
-    division: 'Freination Myopique · 1er en France',
-    divisionEn: 'Myopia Management · 1st in France',
-    title: 'Ophtalmic Myorelax & RX Universel Myorelax',
-    titleEn: 'Ophtalmic Myorelax & RX Universel Myorelax',
-    desc: 'Le premier dispositif complet conçu par un laboratoire français pour accompagner la freination de la myopie chez l’enfant, en verres optiques comme en lentilles de contact.',
-    descEn: 'The first complete system designed by a French laboratory to support myopia management in children, available in both ophthalmic lenses and contact lenses.',
-    cta: 'Voir nos verres & lentilles',
-    ctaEn: 'View Our Lenses & Contact Lenses',
-    href: '/verres-et-montures',
-  },
-  {
     num: '04',
-    division: 'Division Instruments · OIS',
-    divisionEn: 'Instruments Division · OIS',
-    title: 'Ophtalmic Intelligence System',
-    titleEn: 'Ophtalmic Intelligence System',
-    desc: 'Des équipements, unités d’examen et outils parmi les plus modernes du secteur pour optimiser la prise en charge des patients et faciliter le quotidien des professionnels.',
-    descEn: 'Among the industry’s most advanced diagnostic instruments, examination units and clinical tools to elevate patient care and streamline daily practice.',
-    cta: 'Découvrir la division OIS',
-    ctaEn: 'Discover the OIS Division',
-    href: 'https://www.ophtalmic-ois.com/',
-    external: true,
+    division: 'Ophtalmic R&D · Engagement Sociétal',
+    divisionEn: 'Ophtalmic R&D · Social Commitment',
+    title: 'Charte Cancer@Work & innovation écoresponsable',
+    titleEn: 'Cancer@Work Charter & Eco-Responsible Innovation',
+    desc: 'Performance optique et écoresponsabilité portées par Ophtalmic R&D, alliées à notre adhésion à la charte Cancer@Work pour le maintien dans l’emploi face à la maladie.',
+    descEn: 'Optical performance and eco-responsibility driven by Ophtalmic R&D, united with our commitment to the Cancer@Work Charter supporting employment retention during illness.',
+    cta: 'Découvrir Ophtalmic R&D',
+    ctaEn: 'Discover Ophtalmic R&D',
+    href: '/innovation',
   },
 ];
 
@@ -373,16 +372,16 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
         <div className="shell pres-hero-inner">
           <div className="pres-hero-copy">
             <h1 className="cartier-serif-display pres-hero-title">
-              {t('Quarante ans', 'Forty Years')}
+              {t('Un nouvel élan', 'A New Momentum')}
               <br />
-              {t('d’exigence ', 'of Excellence ')}
-              <em>{t('& de confiance.', '& Trust.')}</em>
+              {t('pour la vision ', 'for the Vision ')}
+              <em>{t('de demain.', 'of Tomorrow.')}</em>
             </h1>
 
             <p className="pres-hero-quote">
               {t(
-                '« Ensemble, continuons à façonner l’avenir de la santé visuelle ! »',
-                '“Together, let us continue to shape the future of visual health!”'
+                '« Ensemble, continuons en 2027 à façonner l’avenir de la santé visuelle ! »',
+                '“Together, let us continue in 2027 to shape the future of visual health!”'
               )}
             </p>
 
@@ -393,7 +392,7 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
 
             <div className="pres-hero-actions">
               <button type="button" className="cta-luxury" onClick={scrollToLetter}>
-                <span>{t('Lire le message 2026', 'Read the 2026 Message')}</span>
+                <span>{t('Lire le message 2027', 'Read the 2027 Message')}</span>
                 <span className="cta-arrow" aria-hidden="true">↓</span>
               </button>
               <button
@@ -497,66 +496,177 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
             <div className="pres-letter-header">
               <span className="pres-letter-salutation">
                 {t(
-                  'Chers partenaires, clients et collaborateurs,',
-                  'Dear partners, clients and colleagues,'
+                  'Chers Partenaires, Clients et Collaborateurs,',
+                  'Dear Partners, Clients and Colleagues,'
                 )}
               </span>
-              <span className="pres-letter-year-mark" aria-hidden="true">2026</span>
+              <span className="pres-letter-year-mark" aria-hidden="true">2027</span>
             </div>
 
-            <div id="chap-40ans" className="pres-passage">
+            <div id="chap-elan" className="pres-passage">
               <p className="pres-lead-para">
                 {isEn ? (
                   <>
-                    This year marks a historic milestone for Ophtalmic Compagnie:{' '}
-                    <strong>40 years at your side!</strong> Since 1986, we have passionately
-                    supported eye care professionals in preserving the ocular health of millions of
-                    wearers. Four decades of commitment, innovation and shared trust.
+                    In 2026, Ophtalmic Compagnie celebrated <strong>40 years of craftsmanship</strong>{' '}
+                    at the service of eye care professionals. This milestone marks a major step, but
+                    above all a <strong>new momentum</strong>: pursuing our commitment at your side
+                    with ever greater ambition and innovating for tomorrow’s visual health! This
+                    drive for innovation is powered by our{' '}
+                    <button
+                      type="button"
+                      className="pres-inline-link"
+                      onClick={() => onNavigateTo('/innovation')}
+                    >
+                      Ophtalmic R&amp;D
+                    </button>{' '}
+                    hub, whose research enriches our scientific expertise and gives rise to
+                    pioneering solutions uniting <strong>optical performance and eco-responsibility</strong>.
                   </>
                 ) : (
                   <>
-                    Cette année marque une étape historique pour Ophtalmic Compagnie :{' '}
-                    <strong>40 ans à vos côtés !</strong> Depuis 1986, nous accompagnons avec
-                    passion les professionnels de la vue pour préserver la santé oculaire de
-                    millions de personnes. Quatre décennies d’engagement, d’innovation et de
-                    confiance partagée.
+                    En 2026, Ophtalmic Compagnie a célébré <strong>40 ans de savoir-faire</strong>{' '}
+                    au service des professionnels de la vue. Cet anniversaire marque une étape
+                    importante, mais surtout un <strong>nouvel élan</strong> : poursuivre avec
+                    toujours plus d’ambition notre engagement à vos côtés et innover pour la santé
+                    visuelle de demain ! Cette volonté d’innovation s’appuie notamment sur notre
+                    pôle{' '}
+                    <button
+                      type="button"
+                      className="pres-inline-link"
+                      onClick={() => onNavigateTo('/innovation')}
+                    >
+                      Ophtalmic R&amp;D
+                    </button>
+                    , dont les recherches enrichissent notre expertise scientifique et donnent
+                    naissance à des solutions novatrices, alliant{' '}
+                    <strong>performance optique et écoresponsabilité</strong>.
                   </>
                 )}
               </p>
             </div>
 
-            <div id="chap-humain" className="pres-passage">
+            <div id="chap-optique" className="pres-passage">
               <p>
                 {isEn ? (
                   <>
-                    In the age of artificial intelligence, Ophtalmic Compagnie reaffirms its
-                    dedication to <strong>resolutely human service</strong>, while integrating the
-                    most advanced technologies across all of its activities. Giving concrete form to
-                    our <strong>CSR commitment</strong>, our{' '}
+                    The personalized{' '}
                     <button
                       type="button"
                       className="pres-inline-link"
-                      onClick={() => onNavigateTo('/innovation')}
+                      onClick={() => onNavigateTo('/verres-et-montures/dynami-osm')}
                     >
-                      Ophtalmic R&amp;D
+                      Ophtalmic OSM (Ocular System Measurement)
                     </button>{' '}
-                    Division is pioneering solutions for recycling eyewear and optical materials.
+                    progressive lens, nominated at the <strong>2026 SILMO d’Or</strong>, is a prime
+                    illustration of this vision. The same precision defines our{' '}
+                    <button
+                      type="button"
+                      className="pres-inline-link"
+                      onClick={() => onNavigateTo('/lentilles-de-contact')}
+                    >
+                      contactology
+                    </button>{' '}
+                    portfolio, with custom-made <strong>Ophtalmic RX Universel</strong> contact
+                    lenses and the extended-parameter <strong>Ophtalmic HR PerfeXion</strong> range.
+                    Meanwhile, our <strong>Ophtalmic Sweet 1 Day</strong> lenses meet the demands of
+                    athletes by uniting visual clarity with complete freedom of movement.
                   </>
                 ) : (
                   <>
-                    À l’ère de l’intelligence artificielle, Ophtalmic Compagnie réaffirme son
-                    attachement à un <strong>service résolument humain</strong>, tout en intégrant
-                    les technologies les plus avancées dans l’ensemble de ses activités.
-                    Concrétisant notre <strong>engagement RSE</strong>, notre Division{' '}
+                    Le verre progressif personnalisé{' '}
                     <button
                       type="button"
                       className="pres-inline-link"
-                      onClick={() => onNavigateTo('/innovation')}
+                      onClick={() => onNavigateTo('/verres-et-montures/dynami-osm')}
                     >
-                      Ophtalmic R&amp;D
+                      Ophtalmic OSM (Ocular System Measurement)
+                    </button>
+                    , nominé aux <strong>SILMO d’Or 2026</strong>, en est une belle illustration.
+                    Cette approche se retrouve également en{' '}
+                    <button
+                      type="button"
+                      className="pres-inline-link"
+                      onClick={() => onNavigateTo('/lentilles-de-contact')}
+                    >
+                      contactologie
+                    </button>
+                    , avec les lentilles <strong>Ophtalmic RX Universel</strong> conçues sur mesure
+                    et la gamme <strong>Ophtalmic HR Perfexion</strong> aux paramètres élargis. Nos
+                    lentilles <strong>Ophtalmic Sweet 1 Day</strong> répondent, quant à elles, aux
+                    besoins des sportifs en associant qualité de vision et liberté de mouvement.
+                  </>
+                )}
+              </p>
+            </div>
+
+            <div id="chap-diversification" className="pres-passage">
+              <p>
+                {isEn ? (
+                  <>
+                    The diversification of our activities continues in 2027 with{' '}
+                    <button
+                      type="button"
+                      className="pres-inline-link"
+                      onClick={() => onNavigateTo('/montures')}
+                    >
+                      Ophtalmic EyeWear
+                    </button>
+                    , a new portal dedicated to opticians bringing together a wide selection of
+                    contemporary frames. Our{' '}
+                    <button
+                      type="button"
+                      className="pres-inline-link"
+                      onClick={() => onNavigateTo('/instruments')}
+                    >
+                      Ophtalmic Intelligence System (OIS)
                     </button>{' '}
-                    élabore notamment des solutions pionnières pour le recyclage des matériaux de
-                    l’optique-lunetterie.
+                    division continually expands its range of professional instruments and
+                    accessories, and serves as the official distributor in France of the{' '}
+                    <strong>Rexon-Eye®</strong> device, a non-invasive dry eye solution based on{' '}
+                    <strong>QMR (Quantum Molecular Resonance)</strong> technology. This device works
+                    in synergy with the <strong>Ophtalmic Hydrofeel</strong> range from our{' '}
+                    <button
+                      type="button"
+                      className="pres-inline-link"
+                      onClick={() => onNavigateTo('/sante')}
+                    >
+                      Ophtalmic Santé
+                    </button>{' '}
+                    division, designed to relieve dry eyes and preserve daily ocular health.
+                  </>
+                ) : (
+                  <>
+                    La diversification de nos activités se poursuit en 2027 avec{' '}
+                    <button
+                      type="button"
+                      className="pres-inline-link"
+                      onClick={() => onNavigateTo('/montures')}
+                    >
+                      Ophtalmic EyeWear
+                    </button>
+                    , nouveau portail dédié aux opticiens, qui rassemble un large choix de montures
+                    tendance. Notre division{' '}
+                    <button
+                      type="button"
+                      className="pres-inline-link"
+                      onClick={() => onNavigateTo('/instruments')}
+                    >
+                      Ophtalmic Intelligence System (OIS)
+                    </button>{' '}
+                    enrichit régulièrement son offre d’équipements et d’accessoires professionnels
+                    et assure la distribution officielle en France du dispositif{' '}
+                    <strong>Rexon-Eye®</strong>, solution non invasive contre la sécheresse oculaire
+                    basée sur la technologie <strong>QMR (Résonance Moléculaire Quantique)</strong>.
+                    Ce dispositif s’articule avec la gamme <strong>Ophtalmic Hydrofeel</strong> de
+                    la division{' '}
+                    <button
+                      type="button"
+                      className="pres-inline-link"
+                      onClick={() => onNavigateTo('/sante')}
+                    >
+                      Ophtalmic Santé
+                    </button>
+                    , visant à soulager les yeux secs et préserver la santé oculaire.
                   </>
                 )}
               </p>
@@ -566,143 +676,52 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
               <span className="pres-pullquote-mark" aria-hidden="true">“</span>
               <p>
                 {t(
-                  'À l’ère de l’intelligence artificielle, Ophtalmic Compagnie réaffirme son attachement à un service résolument humain.',
-                  'In the age of artificial intelligence, Ophtalmic Compagnie reaffirms its dedication to resolutely human service.'
+                  'À l’ère de l’intelligence artificielle et de l’automatisation, notre engagement reste avant tout humain et sociétal.',
+                  'In the age of artificial intelligence and automation, our commitment remains above all human and societal.'
                 )}
               </p>
             </blockquote>
 
-            <div id="chap-sante" className="pres-passage">
+            <div id="chap-humain" className="pres-passage">
               <p>
                 {isEn ? (
                   <>
-                    Because ocular health extends far beyond simple vision correction, our{' '}
-                    <button
-                      type="button"
-                      className="pres-inline-link"
-                      onClick={() => onNavigateTo('/sante')}
-                    >
-                      Ophtalmic Santé
-                    </button>{' '}
-                    Division is proud to unveil its new <strong>Hydrofeel</strong> range: eye drops
-                    for dry or sensitive eyes, eyelid hygiene wipes and nutritional supplements.
-                    Available across partner pharmacies, the Ophtalmic Hydrofeel range helps
-                    preserve daily ocular health and effectively combat dry eye.
+                    In the age of artificial intelligence and automation, our commitment remains
+                    above all <strong>human and societal</strong>. By joining the{' '}
+                    <strong>Cancer@Work</strong> charter, we affirm our determination to support
+                    employment retention for people affected by cancer or a chronic illness.
                   </>
                 ) : (
                   <>
-                    Parce que la santé oculaire va bien au-delà de la simple correction visuelle,
-                    notre Division{' '}
-                    <button
-                      type="button"
-                      className="pres-inline-link"
-                      onClick={() => onNavigateTo('/sante')}
-                    >
-                      Ophtalmic Santé
-                    </button>{' '}
-                    présente aujourd’hui sa nouvelle gamme <strong>Hydrofeel</strong> : gouttes pour
-                    yeux secs ou sensibles, lingettes pour l’hygiène des paupières et compléments
-                    alimentaires. Disponible dans les pharmacies partenaires, la gamme Ophtalmic
-                    Hydrofeel contribue à préserver la santé oculaire au quotidien et à lutter
-                    efficacement contre la sécheresse oculaire.
+                    À l’ère de l’intelligence artificielle et de l’automatisation, notre engagement
+                    reste avant tout <strong>humain et sociétal</strong>. En adhérant à la charte{' '}
+                    <strong>Cancer@Work</strong>, nous affirmons notre volonté de favoriser le
+                    maintien dans l’emploi des personnes touchées par un cancer ou une maladie
+                    chronique.
                   </>
                 )}
               </p>
             </div>
 
-            <div id="chap-myopie" className="pres-passage">
+            <div id="chap-2027" className="pres-passage">
               <p>
                 {isEn ? (
                   <>
-                    Faced with the growing prevalence of myopia in children, Ophtalmic Compagnie
-                    becomes the <strong>first French laboratory</strong> to offer a complete myopia
-                    management system available in both{' '}
-                    <button
-                      type="button"
-                      className="pres-inline-link"
-                      onClick={() => onNavigateTo('/verres-et-montures')}
-                    >
-                      ophthalmic lenses
-                    </button>{' '}
-                    and{' '}
-                    <button
-                      type="button"
-                      className="pres-inline-link"
-                      onClick={() => onNavigateTo('/lentilles-de-contact')}
-                    >
-                      contact lenses
-                    </button>
-                    : <strong>Ophtalmic Myorelax</strong> and{' '}
-                    <strong>Ophtalmic RX Universel Myorelax</strong>. To elevate patient care and
-                    streamline daily practice for professionals, our Instruments Division is
-                    expanding its{' '}
-                    <a
-                      href="https://www.ophtalmic-ois.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="pres-inline-link"
-                    >
-                      Ophtalmic Intelligence System
-                    </a>{' '}
-                    range with some of the most advanced equipment, examination units and clinical
-                    tools in the industry.
+                    I would like to warmly thank the thousands of eye care professionals who place
+                    their trust in us and contribute every day to this remarkable collective
+                    journey.{' '}
+                    <strong>
+                      Together, let us continue in 2027 to shape the future of visual health!
+                    </strong>
                   </>
                 ) : (
                   <>
-                    Face à la prévalence croissante de la myopie chez les enfants, Ophtalmic
-                    Compagnie devient le <strong>premier laboratoire français</strong> à proposer un
-                    dispositif complet de freination myopique disponible en{' '}
-                    <button
-                      type="button"
-                      className="pres-inline-link"
-                      onClick={() => onNavigateTo('/verres-et-montures')}
-                    >
-                      verres optiques
-                    </button>{' '}
-                    et en{' '}
-                    <button
-                      type="button"
-                      className="pres-inline-link"
-                      onClick={() => onNavigateTo('/lentilles-de-contact')}
-                    >
-                      lentilles de contact
-                    </button>{' '}
-                    : <strong>Ophtalmic Myorelax</strong> et{' '}
-                    <strong>Ophtalmic RX Universel Myorelax</strong>. Pour optimiser la prise en
-                    charge des patients et faciliter le travail des professionnels, notre Division
-                    Instruments enrichit sa gamme{' '}
-                    <a
-                      href="https://www.ophtalmic-ois.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="pres-inline-link"
-                    >
-                      Ophtalmic Intelligence System
-                    </a>{' '}
-                    avec des équipements, unités d’examen et outils parmi les plus modernes du
-                    secteur.
-                  </>
-                )}
-              </p>
-            </div>
-
-            <div id="chap-ambition" className="pres-passage">
-              <p>
-                {isEn ? (
-                  <>
-                    More than ever, in 2026 Ophtalmic Compagnie reaffirms its ambition:{' '}
-                    <strong>to unite innovation, expertise and proximity.</strong> Our deepest
-                    gratitude goes to our thousands of professional partners for these 40 years of
-                    trust and shared commitment. Together, let us continue to shape the future of
-                    visual health!
-                  </>
-                ) : (
-                  <>
-                    Plus que jamais, Ophtalmic Compagnie réaffirme en 2026 son ambition :{' '}
-                    <strong>allier innovation, expertise et proximité.</strong> Un immense merci à
-                    nos milliers de partenaires professionnels pour ces 40 années de confiance et
-                    d’engagement commun. Ensemble, continuons à façonner l’avenir de la santé
-                    visuelle !
+                    Je tiens à remercier chaleureusement les milliers de professionnels qui nous
+                    accordent leur confiance et contribuent chaque jour à cette belle aventure
+                    collective.{' '}
+                    <strong>
+                      Ensemble, continuons en 2027 à façonner l’avenir de la santé visuelle !
+                    </strong>
                   </>
                 )}
               </p>
@@ -730,20 +749,20 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
               <div className="pres-signature-meta">
                 <strong>Charli Tamsot</strong>
                 <span>{t('Président Fondateur · Ophtalmic Compagnie', 'Founding Chairman · Ophtalmic Compagnie')}</span>
-                <span className="pres-signature-place">Villepinte · Paris Nord 2 · 2026</span>
+                <span className="pres-signature-place">Villepinte · Paris Nord 2 · 2027</span>
               </div>
             </footer>
           </article>
         </div>
       </section>
 
-      {/* ── SECTION 4: LES 4 CAPITAUX STRATÉGIQUES 2026 ── */}
+      {/* ── SECTION 4: LES 4 CAPITAUX STRATÉGIQUES 2027 ── */}
       <section className="section-dark pres-axes-section" data-header-theme="dark">
         <div className="shell">
           <div className="pres-axes-head">
             <div className="eyebrow">
               <span className="eyebrow-rule" />
-              {t('Cap 2026 · Les engagements de la Maison', '2026 Vision · Commitments of the Maison')}
+              {t('Cap 2027 · Les engagements de la Maison', '2027 Vision · Commitments of the Maison')}
             </div>
             <h2 className="cartier-serif-editorial sante-pillars-title">
               {t('Quatre piliers pour ', 'Four Pillars for ')}
