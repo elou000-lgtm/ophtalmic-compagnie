@@ -166,7 +166,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
 
           {/* Company & Recruitment */}
           <div>
-            <h3 className="footer-col-title">Entreprise</h3>
+            <h3 className="footer-col-title">La Compagnie</h3>
             <ul className="footer-links">
               <li>
                 <a
