@@ -1213,7 +1213,7 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
           <div key="step-1" className="advisor-stage">
             <div className="advisor-stage-head advisor-stage-head--center">
               <h1 id="advisor-question-heading" className="advisor-question">
-                {t('Quel est votre besoin visuel principal ?', 'What is your primary visual need?')}
+                {t('De quoi vos yeux ont-ils besoin aujourd’hui ?', 'What do your eyes need today?')}
               </h1>
             </div>
             <div className="advisor-options advisor-options--6">
@@ -1250,7 +1250,7 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
                 </button>
               </div>
               <h1 id="advisor-question-heading" className="advisor-question">
-                {t('Quelle approche correspond le mieux à votre attente ?', 'Which approach best matches your expectation?')}
+                {t('Que préférez-vous au quotidien ?', 'What feels best in your daily life?')}
               </h1>
             </div>
             <div className="advisor-options advisor-options--4">
@@ -1286,7 +1286,7 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
                 </button>
               </div>
               <h1 id="advisor-question-heading" className="advisor-question">
-                {t('Quelle est votre priorité au quotidien ?', 'What is your top everyday priority?')}
+                {t('Qu’est-ce qui compte le plus pour vous ?', 'What matters most to you?')}
               </h1>
             </div>
             <div className="advisor-options advisor-options--4">
