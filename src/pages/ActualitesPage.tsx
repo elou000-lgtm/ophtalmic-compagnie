@@ -366,7 +366,7 @@ export function ActualitesPage({ onOpenArticle }: ActualitesPageProps) {
                   {String(articles.length).padStart(2, '0')}
                 </span>
                 <span className="news-hero-count-label">
-                  {t('Publications vérifiées · 2026', 'Verified publications · 2026')}
+                  {t('Articles · Journal de la Maison', 'Articles · Maison Journal')}
                 </span>
               </div>
             </div>
@@ -465,11 +465,13 @@ export function ActualitesPage({ onOpenArticle }: ActualitesPageProps) {
         <div className="shell">
           <div className="news-editorial-grid">
             {gridArticles.map((article, idx) => {
-              const isWide = idx === 0 || idx === 3;
+              const isLoneLast =
+                gridArticles.length % 2 === 1 && idx === gridArticles.length - 1;
+              const isWide = !isLoneLast && (idx % 4 === 0 || idx % 4 === 3);
               return (
                 <article
                   key={article.id}
-                  className={`news-card ${isWide ? 'news-card--wide' : ''}`}
+                  className={`news-card ${isLoneLast ? 'news-card--full' : isWide ? 'news-card--wide' : ''}`}
                   onClick={() => onOpenArticle(article.slug)}
                 >
                   <div className="news-card-media">

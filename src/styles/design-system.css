@@ -4144,6 +4144,10 @@ img {
   grid-column: span 7;
 }
 
+.news-card--full {
+  grid-column: span 12;
+}
+
 .news-card:hover {
   border-color: rgba(8, 8, 8, 0.28);
   box-shadow: 0 28px 56px -18px rgba(8, 8, 8, 0.08);
