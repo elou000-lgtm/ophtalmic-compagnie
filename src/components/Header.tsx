@@ -6,11 +6,12 @@ interface HeaderProps {
   routeKey: string;
   onNavigateTo: (selector: string) => void;
   onOpenOphtalbox: () => void;
+  onOpenSearch: () => void;
 }
 
 type MegaKey = 'metiers' | 'produits' | 'innovation' | 'groupe';
 
-export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps) {
+export function Header({ routeKey, onNavigateTo, onOpenOphtalbox, onOpenSearch }: HeaderProps) {
   const { locale, setLocale, t } = useLocale();
   const megaMenus = getMegaMenus(locale);
 
@@ -191,6 +192,32 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
 
           <div className="header-right-actions" onMouseEnter={() => openMenuTab(null)}>
             <div className="header-icon-group">
+              <button
+                type="button"
+                className="header-locator-btn"
+                aria-label={t('Rechercher sur le site (⌘K)', 'Search the site (⌘K)')}
+                data-tooltip={t('Rechercher', 'Search')}
+                onClick={() => {
+                  openMenuTab(null);
+                  onOpenSearch();
+                }}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.55"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="6.8" />
+                  <path d="m19.5 19.5-3.8-3.8" />
+                </svg>
+              </button>
+
               <a
                 href="/opticiens-partenaires"
                 className={`header-locator-btn ${routeKey === '/opticiens-partenaires' ? 'is-active' : ''}`}
@@ -552,6 +579,36 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
                   ))}
                 </ul>
               )}
+            </li>
+
+            <li>
+              <button
+                type="button"
+                className="mobile-nav-link"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setMobileSection(null);
+                  onOpenSearch();
+                }}
+              >
+                <span>{t('Rechercher', 'Search')}</span>
+                <span aria-hidden="true">⌕</span>
+              </button>
+            </li>
+
+            <li>
+              <a
+                href="/trouver-ma-solution"
+                className="mobile-nav-link"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileSection(null);
+                  handleInternalClick('/trouver-ma-solution');
+                }}
+              >
+                <span>{t('Trouver ma solution', 'Find my solution')}</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </li>
 
             <li>

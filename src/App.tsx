@@ -15,6 +15,8 @@ import { ProfessionalEcosystem } from './components/ProfessionalEcosystem';
 import { FinalStatement } from './components/FinalStatement';
 import { Footer } from './components/Footer';
 import { OphtalboxModal } from './components/OphtalboxModal';
+import { GlobalSearchModal } from './components/GlobalSearchModal';
+import { VisualAdvisorSection } from './components/VisualAdvisorSection';
 import { SitePreloader } from './components/SitePreloader';
 import { ActualitesPage } from './pages/ActualitesPage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
@@ -71,7 +73,8 @@ type AppRoute =
   | { page: 'ois' }
   | { page: 'medias' }
   | { page: 'partenaires' }
-  | { page: 'annuaire' };
+  | { page: 'annuaire' }
+  | { page: 'advisor' };
 
 function readRoute(): AppRoute {
   const p = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -95,6 +98,7 @@ function readRoute(): AppRoute {
   if (p === '/medias-et-videos') return { page: 'medias' };
   if (p === '/opticiens-partenaires') return { page: 'partenaires' };
   if (p === '/annuaire-ophtalmologistes') return { page: 'annuaire' };
+  if (p === '/trouver-ma-solution') return { page: 'advisor' };
   if (p.startsWith('/verres-et-montures/')) {
     const id = p.slice('/verres-et-montures/'.length);
     if (id && getVerreById(id)) {
@@ -142,6 +146,7 @@ function routeToPath(r: AppRoute): string {
   if (r.page === 'medias') return '/medias-et-videos';
   if (r.page === 'partenaires') return '/opticiens-partenaires';
   if (r.page === 'annuaire') return '/annuaire-ophtalmologistes';
+  if (r.page === 'advisor') return '/trouver-ma-solution';
   if (r.page === 'article') return `/actualites/${r.slug}`;
   return '/';
 }
@@ -150,8 +155,20 @@ export function App() {
   const { locale, t } = useLocale();
   const lenisRef = useRef<Lenis | null>(null);
   const [ophtalboxOpen, setOphtalboxOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [route, setRoute] = useState<AppRoute>(() => readRoute());
   const [showHomePreloader, setShowHomePreloader] = useState(() => readRoute().page === 'home');
+
+  useEffect(() => {
+    const onGlobalKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onGlobalKey);
+    return () => window.removeEventListener('keydown', onGlobalKey);
+  }, []);
 
   useEffect(() => {
     document.title =
@@ -446,6 +463,11 @@ export function App() {
         return;
       }
 
+      if (selector === '/trouver-ma-solution') {
+        navigateRoute({ page: 'advisor' }, hashAfter);
+        return;
+      }
+
       if (selector.startsWith('/verres-et-montures/')) {
         const id = selector.slice('/verres-et-montures/'.length);
         navigateRoute({ page: 'verre', id }, hashAfter);
@@ -505,6 +527,7 @@ export function App() {
         routeKey={routeToPath(route)}
         onNavigateTo={handleNavigateTo}
         onOpenOphtalbox={() => setOphtalboxOpen(true)}
+        onOpenSearch={() => setSearchOpen(true)}
       />
 
       <main id="main-content">
@@ -594,12 +617,15 @@ export function App() {
           <OpticiensPartenairesPage onNavigateTo={handleNavigateTo} />
         ) : route.page === 'annuaire' ? (
           <AnnuaireOphtalmologistesPage onNavigateTo={handleNavigateTo} />
+        ) : route.page === 'advisor' ? (
+          <VisualAdvisorSection onNavigateTo={handleNavigateTo} standalone />
         ) : (
           <>
             <CinematicHero onNavigateTo={handleNavigateTo} />
             <BrandStatement />
             <ExpertiseSection onNavigateTo={handleNavigateTo} />
             <ProductsShowcase onNavigateTo={handleNavigateTo} />
+            <VisualAdvisorSection onNavigateTo={handleNavigateTo} />
             <FrenchExpertise onNavigateTo={handleNavigateTo} />
             <LaboratoryFullSection />
             <ResearchSection onNavigateTo={handleNavigateTo} />
@@ -622,6 +648,11 @@ export function App() {
       />
 
       <OphtalboxModal open={ophtalboxOpen} onClose={() => setOphtalboxOpen(false)} />
+      <GlobalSearchModal
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onNavigateTo={handleNavigateTo}
+      />
     </>
   );
 }
