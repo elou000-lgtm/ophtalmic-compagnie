@@ -161,10 +161,26 @@ export function App() {
   }, [locale]);
 
   useEffect(() => {
-    const onPop = () => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    const onPop = (e: PopStateEvent) => {
+      const savedY =
+        typeof (e.state as { scrollY?: unknown } | null)?.scrollY === 'number'
+          ? (e.state as { scrollY: number }).scrollY
+          : 0;
       ScrollTrigger.getAll().forEach((st) => st.kill(true));
       setRoute(readRoute());
-      window.scrollTo({ top: 0 });
+      const restore = () => {
+        ScrollTrigger.refresh();
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(savedY, { immediate: true });
+        } else {
+          window.scrollTo({ top: savedY, behavior: 'auto' });
+        }
+      };
+      window.setTimeout(restore, 180);
+      window.setTimeout(restore, 440);
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -274,11 +290,24 @@ export function App() {
   }, [route]);
 
   const navigateRoute = useCallback((nextRoute: AppRoute, hashAfter?: string) => {
+    // Capture current scroll position BEFORE killing GSAP pin-spacers so Back restores exact spot
+    const currentScrollY = window.scrollY;
+    try {
+      window.history.replaceState(
+        { ...(window.history.state || {}), scrollY: currentScrollY },
+        '',
+        window.location.pathname + window.location.search + window.location.hash
+      );
+    } catch {
+      // ignore history errors
+    }
+
     // Revert GSAP pin-spacers cleanly before React unmounts pinned sections
     ScrollTrigger.getAll().forEach((st) => st.kill(true));
     const nextPath = routeToPath(nextRoute);
-    if (window.location.pathname !== nextPath) {
-      window.history.pushState({}, '', nextPath);
+    const nextUrl = hashAfter ? `${nextPath}${hashAfter}` : nextPath;
+    if (window.location.pathname + window.location.hash !== nextUrl) {
+      window.history.pushState({ scrollY: 0 }, '', nextUrl);
     }
     setRoute(nextRoute);
     if (lenisRef.current) {
@@ -287,136 +316,145 @@ export function App() {
       window.scrollTo({ top: 0 });
     }
     window.setTimeout(() => ScrollTrigger.refresh(), 160);
-    if (hashAfter && nextRoute.page === 'home') {
+    if (hashAfter) {
       window.setTimeout(() => {
+        ScrollTrigger.refresh();
         const el = document.querySelector<HTMLElement>(hashAfter);
         if (!el) return;
         if (lenisRef.current) {
-          lenisRef.current.scrollTo(el, { offset: -64, duration: 1.2 });
+          lenisRef.current.scrollTo(el, { offset: -80, duration: 1.0 });
         } else {
           el.scrollIntoView({ behavior: 'smooth' });
         }
-      }, 220);
+      }, 280);
     }
   }, []);
 
   const handleNavigateTo = useCallback(
-    (selector: string) => {
+    (rawSelector: string) => {
+      let selector = rawSelector;
+      let hashAfter: string | undefined;
+      if (rawSelector.startsWith('/') && rawSelector.includes('#')) {
+        const hashIdx = rawSelector.indexOf('#');
+        selector = rawSelector.slice(0, hashIdx) || '/';
+        hashAfter = rawSelector.slice(hashIdx);
+      }
+
       if (selector === '/actualites') {
-        navigateRoute({ page: 'actualites' });
+        navigateRoute({ page: 'actualites' }, hashAfter);
         return;
       }
 
       if (selector === '/lentilles-de-contact') {
-        navigateRoute({ page: 'lentilles' });
+        navigateRoute({ page: 'lentilles' }, hashAfter);
         return;
       }
 
       if (selector.startsWith('/lentilles-de-contact/')) {
         const id = selector.slice('/lentilles-de-contact/'.length);
-        navigateRoute({ page: 'lens', id });
+        navigateRoute({ page: 'lens', id }, hashAfter);
         return;
       }
 
       if (selector === '/verres-et-montures') {
-        navigateRoute({ page: 'verres' });
+        navigateRoute({ page: 'verres' }, hashAfter);
         return;
       }
 
       if (selector === '/historique') {
-        navigateRoute({ page: 'historique' });
+        navigateRoute({ page: 'historique' }, hashAfter);
         return;
       }
 
       if (selector === '/services') {
-        navigateRoute({ page: 'services' });
+        navigateRoute({ page: 'services' }, hashAfter);
         return;
       }
 
       if (selector === '/montures') {
-        navigateRoute({ page: 'montures' });
+        navigateRoute({ page: 'montures' }, hashAfter);
         return;
       }
 
       if (selector === '/recrutement') {
-        navigateRoute({ page: 'recrutement' });
+        navigateRoute({ page: 'recrutement' }, hashAfter);
         return;
       }
 
       if (selector === '/questions-frequentes') {
-        navigateRoute({ page: 'faq' });
+        navigateRoute({ page: 'faq' }, hashAfter);
         return;
       }
 
       if (selector === '/mentions-legales') {
-        navigateRoute({ page: 'mentions' });
+        navigateRoute({ page: 'mentions' }, hashAfter);
         return;
       }
 
       if (selector === '/sunshine-act') {
-        navigateRoute({ page: 'sunshine' });
+        navigateRoute({ page: 'sunshine' }, hashAfter);
         return;
       }
 
       if (selector === '/egalite-professionnelle') {
-        navigateRoute({ page: 'egalite' });
+        navigateRoute({ page: 'egalite' }, hashAfter);
         return;
       }
 
       if (selector === '/innovation') {
-        navigateRoute({ page: 'innovation' });
+        navigateRoute({ page: 'innovation' }, hashAfter);
         return;
       }
 
       if (selector === '/solutions-dentretien') {
-        navigateRoute({ page: 'solutions' });
+        navigateRoute({ page: 'solutions' }, hashAfter);
         return;
       }
 
       if (selector === '/contact') {
-        navigateRoute({ page: 'contact' });
+        navigateRoute({ page: 'contact' }, hashAfter);
         return;
       }
 
       if (selector === '/sante') {
-        navigateRoute({ page: 'sante' });
+        navigateRoute({ page: 'sante' }, hashAfter);
         return;
       }
 
       if (selector === '/le-mot-du-president') {
-        navigateRoute({ page: 'president' });
+        navigateRoute({ page: 'president' }, hashAfter);
         return;
       }
 
       if (selector === '/instruments') {
-        navigateRoute({ page: 'ois' });
+        navigateRoute({ page: 'ois' }, hashAfter);
         return;
       }
 
       if (selector === '/medias-et-videos') {
-        navigateRoute({ page: 'medias' });
+        navigateRoute({ page: 'medias' }, hashAfter);
         return;
       }
 
       if (selector === '/opticiens-partenaires') {
-        navigateRoute({ page: 'partenaires' });
+        navigateRoute({ page: 'partenaires' }, hashAfter);
         return;
       }
 
       if (selector === '/annuaire-ophtalmologistes') {
-        navigateRoute({ page: 'annuaire' });
+        navigateRoute({ page: 'annuaire' }, hashAfter);
         return;
       }
 
       if (selector.startsWith('/verres-et-montures/')) {
         const id = selector.slice('/verres-et-montures/'.length);
-        navigateRoute({ page: 'verre', id });
+        navigateRoute({ page: 'verre', id }, hashAfter);
         return;
       }
 
       if (selector.startsWith('/actualites/')) {
         const slug = selector.slice('/actualites/'.length);
-        navigateRoute({ page: 'article', slug });
+        navigateRoute({ page: 'article', slug }, hashAfter);
         return;
       }
 

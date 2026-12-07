@@ -672,7 +672,7 @@ export function SantePage({ onNavigateTo }: SantePageProps) {
       </section>
 
       {/* ── SECTION 3: DARK INTERACTIVE COLLECTION SHOWCASE (HOVER / CLICK) ── */}
-      <section className="section-dark sante-collection-dark" data-header-theme="dark">
+      <section id="hydrofeel" className="section-dark sante-collection-dark" data-header-theme="dark">
         <div className="shell">
           <div className="sante-coll-head">
             <div className="eyebrow">
