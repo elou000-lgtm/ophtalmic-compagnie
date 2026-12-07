@@ -1726,19 +1726,11 @@ img {
     inset 0 0 0 1px rgba(255, 255, 255, 0.82);
 }
 
-.specimen-orb--hero .specimen-ring {
-  width: clamp(162px, 18vw, 250px);
-  height: clamp(162px, 18vw, 250px);
-}
-
-.specimen-orb--mid .specimen-ring {
-  width: clamp(134px, 15vw, 204px);
-  height: clamp(134px, 15vw, 204px);
-}
-
+.specimen-orb--hero .specimen-ring,
+.specimen-orb--mid .specimen-ring,
 .specimen-orb--edge .specimen-ring {
-  width: clamp(112px, 12.5vw, 170px);
-  height: clamp(112px, 12.5vw, 170px);
+  width: clamp(142px, 15.5vw, 212px);
+  height: clamp(142px, 15.5vw, 212px);
 }
 
 .specimen-img {
