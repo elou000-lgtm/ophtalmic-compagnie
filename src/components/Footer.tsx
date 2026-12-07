@@ -219,7 +219,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox: _onOpenOphtalbox }: Foot
         {/* Dedicated Public Locators Strip (Opticiens partenaires + Annuaire Ophtalmologistes) */}
         <div className="footer-locators-bar">
           <span className="footer-locators-label">
-            {t('Trouver un professionnel', 'Find a Professional')}
+            {t('Conseil & réseau optique', 'Guidance & Eye Care Network')}
           </span>
           <div className="footer-locators-links">
             <a
