@@ -306,6 +306,7 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
                 >
                   {activeMenu.links.map((item, idx) => {
                     const isFocused = isHoveringList && activePreviewIdx === idx;
+                    const isStaticItem = !item.href && !item.action;
                     const rowContent = (
                       <>
                         <div className="mega-link-left">
@@ -316,15 +317,28 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
                             )}
                           </div>
                         </div>
-                        <span className="mega-link-arrow" aria-hidden="true">
-                          {item.action === 'ophtalbox' || item.href.startsWith('#') ? '→' : '↗'}
-                        </span>
+                        {!isStaticItem && (
+                          <span className="mega-link-arrow" aria-hidden="true">
+                            {item.action === 'ophtalbox' || item.href.startsWith('#') ? '→' : '↗'}
+                          </span>
+                        )}
                       </>
                     );
 
                     return (
                       <li key={item.label}>
-                        {item.action === 'ophtalbox' ||
+                        {isStaticItem ? (
+                          <div
+                            className={`mega-link-row ${isFocused ? 'is-focused' : ''}`}
+                            style={{ cursor: 'default' }}
+                            onMouseEnter={() => {
+                              setHoveredIdx(idx);
+                              setIsHoveringList(true);
+                            }}
+                          >
+                            {rowContent}
+                          </div>
+                        ) : item.action === 'ophtalbox' ||
                           item.href.startsWith('#') ||
                           item.href.startsWith('/') ? (
                           <button
@@ -447,7 +461,14 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox }: HeaderProps)
                     <ul className="mobile-subnav-list">
                       {section.links.map((item) => (
                         <li key={item.label}>
-                          {item.action === 'ophtalbox' ||
+                          {!item.href && !item.action ? (
+                            <span
+                              className="mobile-subnav-link"
+                              style={{ cursor: 'default', opacity: 0.72 }}
+                            >
+                              <span>{item.label}</span>
+                            </span>
+                          ) : item.action === 'ophtalbox' ||
                           item.href.startsWith('/') ||
                           item.href.startsWith('#') ? (
                             <button

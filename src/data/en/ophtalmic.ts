@@ -148,7 +148,7 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
       },
       {
         label: 'Villepinte Laboratory',
-        href: '#savoir-faire',
+        href: '',
         description: 'Freeform surfacing facility certified Origine France Garantie',
         previewImage: '/images/master/visual-04-manufacturing.webp',
         previewCaption: 'Villepinte Laboratory — Digital surfacing AFNOR Cert. 83956',

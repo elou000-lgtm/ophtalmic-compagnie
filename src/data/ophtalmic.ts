@@ -173,7 +173,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
       },
       {
         label: 'Laboratoire de Villepinte',
-        href: '#savoir-faire',
+        href: '',
         description: 'Unité de surfaçage Freeform certifiée Origine France Garantie',
         previewImage: '/images/master/visual-04-manufacturing.webp',
         previewCaption: 'Laboratoire de Villepinte — Surfaçage numérique AFNOR Cert. 83956',
