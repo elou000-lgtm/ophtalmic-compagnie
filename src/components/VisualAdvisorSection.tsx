@@ -1213,10 +1213,12 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
           <div key="step-1" className="advisor-stage">
             <div className="advisor-stage-head advisor-stage-head--center">
               <h1 id="advisor-question-heading" className="advisor-question">
-                {t('De quoi vos yeux ont-ils besoin aujourd’hui ?', 'What do your eyes need today?')}
+                {t('De quoi vos yeux ont-ils ', 'What do your eyes ')}
+                <em>{t('besoin aujourd’hui ?', 'need today?')}</em>
               </h1>
+              <span className="advisor-head-rule" aria-hidden="true" />
             </div>
-            <div className="advisor-options advisor-options--6">
+            <div className="advisor-options advisor-options--2">
               {needs.map((opt) => (
                 <button
                   key={opt.id}
@@ -1246,10 +1248,12 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
                 </button>
               </div>
               <h1 id="advisor-question-heading" className="advisor-question">
-                {t('Que préférez-vous au quotidien ?', 'What feels best in your daily life?')}
+                {t('Que préférez-vous ', 'What feels best ')}
+                <em>{t('au quotidien ?', 'in your daily life?')}</em>
               </h1>
+              <span className="advisor-head-rule" aria-hidden="true" />
             </div>
-            <div className="advisor-options advisor-options--4">
+            <div className="advisor-options advisor-options--2">
               {subOptions.map((opt) => (
                 <button
                   key={opt.id}
@@ -1278,10 +1282,12 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
                 </button>
               </div>
               <h1 id="advisor-question-heading" className="advisor-question">
-                {t('Qu’est-ce qui compte le plus pour vous ?', 'What matters most to you?')}
+                {t('Qu’est-ce qui compte ', 'What matters ')}
+                <em>{t('le plus pour vous ?', 'most to you?')}</em>
               </h1>
+              <span className="advisor-head-rule" aria-hidden="true" />
             </div>
-            <div className="advisor-options advisor-options--4">
+            <div className="advisor-options advisor-options--2">
               {priorities.map((opt) => (
                 <button
                   key={opt.id}
