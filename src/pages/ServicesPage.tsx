@@ -577,6 +577,21 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
                   )}
                 </strong>
               </figcaption>
+              <div className="srv-expertise-visual-cta">
+                <button
+                  type="button"
+                  className="cta-luxury srv-expertise-partner-btn"
+                  onClick={() => onNavigateTo('/opticiens-partenaires')}
+                >
+                  <span>
+                    {t(
+                      'Consulter les opticiens partenaires',
+                      'Browse partner opticians'
+                    )}
+                  </span>
+                  <span className="cta-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
             </figure>
 
             <div className="srv-expertise-grid">
