@@ -141,37 +141,6 @@ export function InnovationPage({ onNavigateTo, onOpenOphtalbox }: InnovationPage
                 </button>
               </div>
             </div>
-
-            {/* Interactive Video Preview Card */}
-            <button
-              type="button"
-              className="inno-hero-videocard"
-              onClick={() => setVideoOpen(true)}
-              aria-label={t(
-                'Découvrir nos laboratoires Ophtalmic R&D en vidéo',
-                'Discover our Ophtalmic R&D laboratories on video'
-              )}
-            >
-              <img
-                src="/images/innovation/romain-jagu.png"
-                alt={t(
-                  'Laboratoire Ophtalmic R&D — Technopole Bordeaux Montesquieu',
-                  'Ophtalmic R&D Laboratory — Technopole Bordeaux Montesquieu'
-                )}
-              />
-              <div className="inno-hero-videocard-scrim" />
-              <span className="inno-play-ring" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                  <path d="M8 5.5v13l11-6.5-11-6.5z" />
-                </svg>
-              </span>
-              <div className="inno-hero-videocard-meta">
-                <span className="inno-vc-kicker">{t('Film laboratoire · Bordeaux', 'Laboratory Film · Bordeaux')}</span>
-                <strong className="inno-vc-title">
-                  {t('Entrez au cœur d’Ophtalmic R&D', 'Step Inside Ophtalmic R&D')}
-                </strong>
-              </div>
-            </button>
           </div>
         </div>
       </header>

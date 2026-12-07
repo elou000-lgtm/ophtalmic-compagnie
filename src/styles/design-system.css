@@ -10121,16 +10121,17 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 62% center;
   opacity: 1;
-  filter: brightness(1.06) contrast(1.04);
+  filter: brightness(0.74) contrast(1.06) saturate(0.92);
 }
 
 .inno-hero-scrim {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(8, 8, 8, 0.28) 0%, rgba(8, 8, 8, 0) 24%, rgba(8, 8, 8, 0.16) 100%),
-    linear-gradient(90deg, rgba(8, 8, 8, 0.64) 0%, rgba(8, 8, 8, 0.36) 36%, rgba(8, 8, 8, 0.08) 62%, rgba(8, 8, 8, 0) 100%);
+    linear-gradient(180deg, rgba(6, 8, 12, 0.44) 0%, rgba(6, 8, 12, 0.08) 28%, rgba(6, 8, 12, 0.38) 100%),
+    linear-gradient(90deg, rgba(6, 8, 12, 0.90) 0%, rgba(6, 8, 12, 0.76) 42%, rgba(6, 8, 12, 0.34) 72%, rgba(6, 8, 12, 0.14) 100%);
 }
 
 .inno-hero-inner {
@@ -10140,28 +10141,28 @@ img {
   flex-direction: column;
   justify-content: center;
   padding-top: clamp(8rem, 13vh, 11rem);
-  padding-bottom: clamp(3rem, 6vh, 4.5rem);
+  padding-bottom: clamp(3.5rem, 7vh, 5rem);
   gap: 3rem;
 }
 
 .inno-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 560px);
-  gap: clamp(2.5rem, 4.5vw, 5rem);
+  grid-template-columns: minmax(0, 680px);
   align-items: center;
 }
 
 .inno-hero-title {
-  margin-top: 1.25rem;
+  margin-top: 0;
   color: var(--white);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45);
 }
 
 .inno-hero-lead {
   margin-top: 1.65rem;
-  max-width: 58ch;
-  font-size: clamp(1rem, 1.3vw, 1.16rem);
+  max-width: 52ch;
+  font-size: clamp(1.02rem, 1.3vw, 1.16rem);
   line-height: 1.75;
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .inno-hero-lead strong {
