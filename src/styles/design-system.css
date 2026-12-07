@@ -17625,6 +17625,26 @@ img {
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(230, 210, 168, 0.32) transparent;
+}
+
+.gsearch-results::-webkit-scrollbar {
+  width: 6px;
+}
+
+.gsearch-results::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 6px;
+}
+
+.gsearch-results::-webkit-scrollbar-thumb {
+  background: rgba(230, 210, 168, 0.26);
+  border-radius: 999px;
+}
+
+.gsearch-results::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 210, 168, 0.55);
 }
 
 .gsearch-list {
