@@ -202,18 +202,6 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
                   <span>{t('Résonance Moléculaire Quantique de haute précision', 'High-precision Quantum Molecular Resonance')}</span>
                 </div>
               </li>
-              <li>
-                <span className="ois-rexon-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 3.5C12 3.5 6.5 10 6.5 14.2a5.5 5.5 0 0 0 11 0C17.5 10 12 3.5 12 3.5z" />
-                    <path d="M9.5 14.8a2.6 2.6 0 0 0 2.2 2.2" strokeOpacity="0.55" />
-                  </svg>
-                </span>
-                <div>
-                  <strong>{t('Synergie Ophtalmic Hydrofeel®', 'Ophtalmic Hydrofeel® synergy')}</strong>
-                  <span>{t('Complémentarité clinique avec Ophtalmic Santé', 'Clinical synergy with Ophtalmic Santé')}</span>
-                </div>
-              </li>
             </ul>
 
             <div className="ois-rexon-actions">
