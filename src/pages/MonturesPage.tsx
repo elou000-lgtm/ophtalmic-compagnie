@@ -147,13 +147,6 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
         <div className="shell">
           <div className="mnt-eyewear-header">
             <div className="mnt-eyewear-brand">
-              <span className="eyebrow">
-                <span className="eyebrow-rule" />
-                {t(
-                  '01 · Nouveau portail professionnel dédié aux montures',
-                  '01 · New professional portal dedicated to frames'
-                )}
-              </span>
               <img
                 src="/images/master/ophtalmic-eyewear-logo.png"
                 alt="Ophtalmic Eyewear"
@@ -218,7 +211,6 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
                 onMouseMove={handleSegMove}
                 onMouseLeave={handleSegLeave}
               >
-                <span className="mnt-segment-num">{seg.num}</span>
                 <h3 className="mnt-segment-title">{seg.label}</h3>
                 <p className="mnt-segment-desc">{seg.detail}</p>
               </div>

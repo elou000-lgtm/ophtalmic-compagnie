@@ -7717,7 +7717,7 @@ img {
   font-size: clamp(1.65rem, 2.2vw, 2.05rem);
   font-weight: 400;
   line-height: 1.15;
-  color: var(--white);
+  color: #e6d2a8;
 }
 
 .mnt-segment-desc {
