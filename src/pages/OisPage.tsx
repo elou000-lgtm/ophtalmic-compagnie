@@ -172,13 +172,8 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
               {t(', le dispositif ', ', ')}
               <strong>RexonEye®</strong>
               {t(
-                ' propose une prise en charge non invasive et indolore de la sécheresse oculaire. Grâce à la technologie brevetée de ',
-                ' offers a non-invasive, painless treatment for dry eye syndrome. Powered by patented '
-              )}
-              <strong>{t('Résonance Moléculaire Quantique (QMR)', 'Quantum Molecular Resonance (QMR)')}</strong>
-              {t(
-                ', il stimule la régénération cellulaire naturelle des glandes lacrymales et de Meibomius, en parfaite synergie avec la gamme Ophtalmic Hydrofeel® d’Ophtalmic Santé.',
-                ' technology, it stimulates the natural cellular regeneration of the lacrimal and Meibomian glands—working in seamless synergy with the Ophtalmic Hydrofeel® range from Ophtalmic Santé.'
+                ' propose une prise en charge non invasive et indolore de la sécheresse oculaire.',
+                ' offers a non-invasive, painless treatment for dry eye syndrome.'
               )}
             </p>
 
