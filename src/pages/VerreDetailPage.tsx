@@ -21,7 +21,7 @@ export function VerreDetailPage({
   family,
   onNavigateBack,
   onOpenVerre,
-  onOpenOphtalbox,
+  onOpenOphtalbox: _onOpenOphtalbox,
 }: VerreDetailPageProps) {
   const { locale, t } = useLocale();
 
@@ -125,15 +125,6 @@ export function VerreDetailPage({
                   <span>{t('Commander sur E-SPACE Client', 'Order on E-SPACE Client')}</span>
                   <span className="cta-arrow" aria-hidden="true">↗</span>
                 </a>
-
-                <button
-                  type="button"
-                  className="news-action-ghost"
-                  onClick={onOpenOphtalbox}
-                >
-                  <span>{t('Accès Ophtalbox', 'Access Ophtalbox')}</span>
-                  <span aria-hidden="true">→</span>
-                </button>
               </div>
             </div>
 
