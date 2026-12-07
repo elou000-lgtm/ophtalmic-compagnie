@@ -13264,12 +13264,12 @@ img {
   margin-top: 1.85rem;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.22rem, 1.8vw, 1.55rem);
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.86);
-  max-width: 34ch;
-  padding-left: 1.25rem;
-  border-left: 1px solid rgba(214, 189, 143, 0.48);
+  font-size: clamp(1.48rem, 2.3vw, 2rem);
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 36ch;
+  padding-left: 1.35rem;
+  border-left: 1px solid rgba(214, 189, 143, 0.55);
 }
 
 .pres-hero-attrib {

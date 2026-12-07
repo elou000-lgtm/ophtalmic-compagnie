@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -154,6 +154,7 @@ function routeToPath(r: AppRoute): string {
 export function App() {
   const { locale, t } = useLocale();
   const lenisRef = useRef<Lenis | null>(null);
+  const isPopNavRef = useRef(false);
   const [ophtalboxOpen, setOphtalboxOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [advisorKey, setAdvisorKey] = useState(0);
@@ -183,6 +184,7 @@ export function App() {
       window.history.scrollRestoration = 'manual';
     }
     const onPop = (e: PopStateEvent) => {
+      isPopNavRef.current = true;
       const savedY =
         typeof (e.state as { scrollY?: unknown } | null)?.scrollY === 'number'
           ? (e.state as { scrollY: number }).scrollY
@@ -307,6 +309,21 @@ export function App() {
     };
   }, [route]);
 
+  // Guarantee scrollY === 0 synchronously BEFORE child useEffects (GSAP ScrollTrigger heroes) mount
+  useLayoutEffect(() => {
+    if (isPopNavRef.current) {
+      isPopNavRef.current = false;
+      return;
+    }
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true, force: true });
+      lenisRef.current.resize();
+    }
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [route]);
+
   const navigateRoute = useCallback((nextRoute: AppRoute, hashAfter?: string) => {
     // Capture current scroll position BEFORE killing GSAP pin-spacers so Back restores exact spot
     const currentScrollY = window.scrollY;
@@ -322,6 +339,15 @@ export function App() {
 
     // Revert GSAP pin-spacers cleanly before React unmounts pinned sections
     ScrollTrigger.getAll().forEach((st) => st.kill(true));
+
+    // Reset scroll position BEFORE mounting the next route so GSAP scrub heroes start at progress 0
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true, force: true });
+    }
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+
     const nextPath = routeToPath(nextRoute);
     const nextUrl = hashAfter ? `${nextPath}${hashAfter}` : nextPath;
     if (window.location.pathname + window.location.hash !== nextUrl) {
@@ -330,20 +356,12 @@ export function App() {
     if (nextRoute.page === 'advisor') {
       setAdvisorKey((k) => k + 1);
     }
+    isPopNavRef.current = false;
     setRoute(nextRoute);
-    const scrollToTop = () => {
-      if (lenisRef.current) {
-        lenisRef.current.resize();
-        lenisRef.current.scrollTo(0, { immediate: true, force: true });
-      }
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    };
-    scrollToTop();
-    window.requestAnimationFrame(scrollToTop);
     window.setTimeout(() => {
-      scrollToTop();
+      lenisRef.current?.resize();
       ScrollTrigger.refresh();
-    }, 120);
+    }, 160);
     if (hashAfter) {
       window.setTimeout(() => {
         ScrollTrigger.refresh();
