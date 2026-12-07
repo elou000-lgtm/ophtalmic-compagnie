@@ -6,7 +6,7 @@ interface FooterProps {
   onOpenOphtalbox: () => void;
 }
 
-export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
+export function Footer({ onNavigateTo, onOpenOphtalbox: _onOpenOphtalbox }: FooterProps) {
   const { locale, t } = useLocale();
   const companyInfo = getCompanyInfo(locale);
   const expertiseAreas = getExpertiseAreas(locale);
@@ -150,11 +150,6 @@ export function Footer({ onNavigateTo, onOpenOphtalbox }: FooterProps) {
                 <a href="https://www.ophtalweb.fr" target="_blank" rel="noopener noreferrer">
                   {t('OPHTALWEB (Ophtalmologistes)', 'OPHTALWEB (Ophthalmologists)')}
                 </a>
-              </li>
-              <li>
-                <button type="button" onClick={onOpenOphtalbox}>
-                  Ophtalbox
-                </button>
               </li>
               <li>
                 <a href="https://epharma.ophtalmic.fr" target="_blank" rel="noopener noreferrer">
