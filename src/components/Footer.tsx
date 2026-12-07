@@ -224,7 +224,7 @@ export function Footer({ onNavigateTo, onOpenOphtalbox: _onOpenOphtalbox }: Foot
           <div className="footer-locators-links">
             <a
               href="/trouver-ma-solution"
-              className="footer-locator-link"
+              className="footer-locator-link footer-locator-link--guide"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigateTo('/trouver-ma-solution');
