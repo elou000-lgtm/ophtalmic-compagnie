@@ -17763,16 +17763,56 @@ img {
 /* ═══════════════════════════════════════════════════════════════════════════
    INTERACTIVE 3-STEP VISUAL ADVISOR (« TROUVER MA SOLUTION »)
    ═══════════════════════════════════════════════════════════════════════════ */
-.advisor-section {
-  padding: clamp(5.5rem, 9.5vh, 8.5rem) 0;
-  background: var(--ivory);
-  border-top: 1px solid var(--line-light);
-  border-bottom: 1px solid var(--line-light);
+.advisor-fullscreen {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: #0a0b0f;
+  color: var(--white);
+  padding: clamp(6.5rem, 11vh, 8.5rem) 0 clamp(3.5rem, 6vh, 5rem);
 }
 
-.advisor-section--standalone {
-  padding-top: clamp(8.5rem, 14vh, 11.5rem);
-  min-height: 92svh;
+.advisor-fullscreen .advisor-bar-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1200;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.advisor-fs-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+}
+
+.advisor-stage-head--center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: clamp(2.25rem, 4.5vh, 3.5rem);
+}
+
+.advisor-fs-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.advisor-fs-nav .advisor-step-kicker {
+  margin-bottom: 0;
+}
+
+.advisor-fullscreen .advisor-question {
+  font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+  max-width: 24ch;
 }
 
 .advisor-head {
