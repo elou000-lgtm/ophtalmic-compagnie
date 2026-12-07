@@ -161,7 +161,7 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
             </div>
 
             <h2 className="cartier-serif-editorial ois-rexon-title">
-              {t('RexonEye, la ', 'RexonEye, ')}
+              {t('RexonEye®, la ', 'RexonEye®, ')}
               <em>{t('résonance', 'resonance')}</em>
               {t(' contre la sécheresse oculaire.', ' against dry eye.')}
             </h2>
@@ -170,7 +170,7 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
               {t('Distribué officiellement en France par ', 'Officially distributed in France by ')}
               <strong>Ophtalmic Intelligence System</strong>
               {t(', le dispositif ', ', ')}
-              <strong>RexonEye</strong>
+              <strong>RexonEye®</strong>
               {t(
                 ' propose une prise en charge non invasive et indolore de la sécheresse oculaire. Grâce à la technologie brevetée de ',
                 ' offers a non-invasive, painless treatment for dry eye syndrome. Powered by patented '
@@ -219,8 +219,8 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
                 playsInline
                 preload="metadata"
                 aria-label={t(
-                  'Démonstration du dispositif RexonEye pour le traitement de la sécheresse oculaire',
-                  'Demonstration of the RexonEye device for dry eye treatment'
+                  'Démonstration du dispositif RexonEye® pour le traitement de la sécheresse oculaire',
+                  'Demonstration of the RexonEye® device for dry eye treatment'
                 )}
               />
             </div>
