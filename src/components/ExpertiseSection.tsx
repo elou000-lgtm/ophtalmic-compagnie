@@ -116,10 +116,9 @@ void main() {
     trailEnergy = max(trailEnergy, (1.0 - smoothstep(rad - 0.18, rad + 0.16, f)) * weight * 0.85);
   }
 
-  float cursorEnergy = trailEnergy * uHover * (0.56 + cloud * 0.52 + speed * 0.26);
-  // Full-section lush cloud wash when hovering any medallion
+  // Full-section lush cloud wash ONLY when hovering one of the 4 medallions
   float fullCloud = (0.48 + cloud * 0.52 + caustic * 0.22) * uOrbHover;
-  float energy = max(cursorEnergy * 0.52, fullCloud * 0.54);
+  float energy = fullCloud * 0.54;
   vec3 gradCol = opticalGradient(uv + (uMouse - 0.5) * 0.26 + q * 0.14, uTime, cloud);
   vec3 rgb = gradCol * (0.84 + caustic * 0.22);
   float alpha = clamp(energy, 0.0, 0.56);
