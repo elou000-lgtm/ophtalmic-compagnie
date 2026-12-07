@@ -18086,9 +18086,9 @@ img {
 
 .advisor-option strong {
   font-family: var(--font-serif);
-  font-size: 1.62rem;
+  font-size: clamp(1.85rem, 2.2vw, 2.15rem);
   font-weight: 400;
-  line-height: 1.18;
+  line-height: 1.14;
   color: var(--white);
 }
 
@@ -18303,7 +18303,7 @@ img {
 
 .advisor-comp-card strong {
   font-family: var(--font-serif);
-  font-size: 1.22rem;
+  font-size: 1.45rem;
   font-weight: 400;
   color: var(--white);
 }
