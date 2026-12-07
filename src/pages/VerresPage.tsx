@@ -243,7 +243,7 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
             className="lens-pro-card"
           >
             <span className="eyebrow eyebrow--light">{t('01 · Opticiens', '01 · Opticians')}</span>
-            <h3 className="lens-pro-title">E-SPACE Client</h3>
+            <h3 className="lens-pro-title">E-SPACE</h3>
             <p className="lens-pro-desc">
               {t(
                 'Commande en ligne 24h/24 de l’ensemble des verres Origine France Garantie et montures.',

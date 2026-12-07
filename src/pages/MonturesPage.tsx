@@ -434,8 +434,8 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
             <h3 className="lens-pro-title">Ophtalmic Eyewear</h3>
             <p className="lens-pro-desc">
               {t(
-                'Découvrez toutes les collections de montures et passez vos commandes 24h/24 depuis votre E-SPACE Client.',
-                'Explore all frame collections and place your orders 24/7 via your E-SPACE Client portal.'
+                'Découvrez toutes les collections de montures et passez vos commandes 24h/24 depuis votre portail E-SPACE.',
+                'Explore all frame collections and place your orders 24/7 via your E-SPACE portal.'
               )}
             </p>
             <span className="lens-pro-cta">{t('Accéder au portail ↗', 'Access the portal ↗')}</span>

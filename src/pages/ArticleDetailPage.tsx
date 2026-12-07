@@ -212,7 +212,7 @@ export function ArticleDetailPage({
                 rel="noopener noreferrer"
                 className="cta-luxury cta-luxury--dark"
               >
-                <span>{t('Accéder à E-SPACE Client', 'Access E-SPACE Client')}</span>
+                <span>{t('Accéder à E-SPACE', 'Access E-SPACE')}</span>
                 <span className="cta-arrow" aria-hidden="true">↗</span>
               </a>
             </div>

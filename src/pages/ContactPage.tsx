@@ -62,7 +62,7 @@ const PRO_PORTALS = [
     num: '01',
     audienceFr: 'Opticiens',
     audienceEn: 'Opticians',
-    title: 'E-SPACE Client',
+    title: 'E-SPACE',
     descFr:
       'Commandes de verres, lentilles, montures, solutions d’entretien et suivi logistique en temps réel.',
     descEn:

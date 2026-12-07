@@ -122,7 +122,7 @@ export function VerreDetailPage({
                   rel="noopener noreferrer"
                   className="cta-luxury"
                 >
-                  <span>{t('Commander sur E-SPACE Client', 'Order on E-SPACE Client')}</span>
+                  <span>{t('Commander sur E-SPACE', 'Order on E-SPACE')}</span>
                   <span className="cta-arrow" aria-hidden="true">↗</span>
                 </a>
               </div>
@@ -240,8 +240,8 @@ export function VerreDetailPage({
                   <span className="verre-benefit-num">02</span>
                   <p className="verre-benefit-text">
                     {t(
-                      'Disponible sur commande pour les opticiens partenaires via le portail E-SPACE Client.',
-                      'Available to order for partner opticians via the E-SPACE Client portal.'
+                      'Disponible sur commande pour les opticiens partenaires via le portail E-SPACE.',
+                      'Available to order for partner opticians via the E-SPACE portal.'
                     )}
                   </p>
                 </div>
@@ -280,7 +280,7 @@ export function VerreDetailPage({
                 className="link-editorial"
                 style={{ color: '#ffffff' }}
               >
-                <span>{t('Commander sur E-SPACE Client', 'Order on E-SPACE Client')}</span>
+                <span>{t('Commander sur E-SPACE', 'Order on E-SPACE')}</span>
                 <span className="arrow-icon" aria-hidden="true">↗</span>
               </a>
             </div>

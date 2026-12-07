@@ -628,7 +628,7 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
             <span className="eyebrow eyebrow--light">
               {t('01 · Commandes 24/7', '01 · 24/7 Ordering')}
             </span>
-            <h3 className="lens-pro-title">E-SPACE Client</h3>
+            <h3 className="lens-pro-title">E-SPACE</h3>
             <p className="lens-pro-desc">
               {t(
                 'Passez vos commandes multimarques en temps réel, suivez vos expéditions et gérez vos retours et avoirs en ligne.',

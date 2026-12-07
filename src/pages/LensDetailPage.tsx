@@ -88,7 +88,7 @@ export function LensDetailPage({
                   className="cta-luxury"
                 >
                   <span>
-                    {t('Commander sur E-SPACE Client', 'Order on E-SPACE Client Portal')}
+                    {t('Commander sur E-SPACE', 'Order on E-SPACE')}
                   </span>
                   <span className="cta-arrow" aria-hidden="true">↗</span>
                 </a>

@@ -230,7 +230,7 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
             className="lens-pro-card"
           >
             <span className="eyebrow eyebrow--light">{t('01 · Opticiens', '01 · Opticians')}</span>
-            <h3 className="lens-pro-title">{t('E-SPACE Client', 'E-SPACE Client Portal')}</h3>
+            <h3 className="lens-pro-title">E-SPACE</h3>
             <p className="lens-pro-desc">
               {t(
                 'Commande rapide de l’ensemble des gammes de lentilles, suivi logistique et réassort.',
