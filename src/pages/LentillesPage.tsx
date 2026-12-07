@@ -40,13 +40,6 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
         aria-label={t('Sélectionner une correction', 'Select a visual correction')}
       >
         <div className="shell lens-selector-inner">
-          <div className="lens-selector-head">
-            <span className="eyebrow eyebrow--light">
-              <span className="eyebrow-rule" />
-              {t('Correction visuelle', 'Visual correction')}
-            </span>
-          </div>
-
           <div
             className="lens-correction-pills"
             role="tablist"
