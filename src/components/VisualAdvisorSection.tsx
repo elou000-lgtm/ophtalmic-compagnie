@@ -1228,9 +1228,6 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
                     setStep(2);
                   }}
                 >
-                  <span className="advisor-opt-icon" aria-hidden="true">
-                    {opt.icon}
-                  </span>
                   <strong>{opt.title}</strong>
                   <em aria-hidden="true">→</em>
                 </button>
@@ -1263,9 +1260,6 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
                     setStep(3);
                   }}
                 >
-                  <span className="advisor-opt-icon" aria-hidden="true">
-                    {opt.icon}
-                  </span>
                   <strong>{t(opt.title, opt.titleEn)}</strong>
                   <em aria-hidden="true">→</em>
                 </button>
@@ -1298,9 +1292,6 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
                     setStep(4);
                   }}
                 >
-                  <span className="advisor-opt-icon" aria-hidden="true">
-                    {opt.icon}
-                  </span>
                   <strong>{opt.title}</strong>
                   <em aria-hidden="true">→</em>
                 </button>
