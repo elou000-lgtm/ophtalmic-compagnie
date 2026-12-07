@@ -151,6 +151,89 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
         </div>
       </section>
 
+      {/* ── SECTION 2B: REXON-EYE® QMR SHOWCASE ── */}
+      <section id="rexon-eye" className="section-dark ois-rexon-band" data-header-theme="dark">
+        <div className="shell ois-rexon-grid">
+          <div className="ois-rexon-copy">
+            <div className="eyebrow eyebrow--dark">
+              <span className="eyebrow-rule" />
+              {t('Distribution officielle France · Technologie QMR', 'Official Distributor in France · QMR Technology')}
+            </div>
+
+            <h2 className="cartier-serif-editorial ois-rexon-title">
+              {t('Rexon-Eye®, la ', 'Rexon-Eye®, ')}
+              <em>{t('résonance', 'resonance')}</em>
+              {t(' contre la sécheresse oculaire.', ' against dry eye.')}
+            </h2>
+
+            <p className="ois-rexon-text">
+              {t('Distribué officiellement en France par ', 'Officially distributed in France by ')}
+              <strong>Ophtalmic Intelligence System</strong>
+              {t(', le dispositif ', ', ')}
+              <strong>Rexon-Eye®</strong>
+              {t(
+                ' propose une prise en charge non invasive et indolore de la sécheresse oculaire. Grâce à la technologie brevetée de ',
+                ' offers a non-invasive, painless treatment for dry eye syndrome. Powered by patented '
+              )}
+              <strong>{t('Résonance Moléculaire Quantique (QMR)', 'Quantum Molecular Resonance (QMR)')}</strong>
+              {t(
+                ', il stimule la régénération cellulaire naturelle des glandes lacrymales et de Meibomius, en parfaite synergie avec la gamme Ophtalmic Hydrofeel® d’Ophtalmic Santé.',
+                ' technology, it stimulates the natural cellular regeneration of the lacrimal and Meibomian glands—working in seamless synergy with the Ophtalmic Hydrofeel® range from Ophtalmic Santé.'
+              )}
+            </p>
+
+            <div className="ois-rexon-tags">
+              <span>{t('Non invasif · Indolore', 'Non-invasive · Painless')}</span>
+              <span>{t('Technologie QMR brevetée', 'Patented QMR Technology')}</span>
+              <span>{t('Synergie Ophtalmic Hydrofeel®', 'Ophtalmic Hydrofeel® Synergy')}</span>
+            </div>
+
+            <div className="ois-rexon-actions">
+              <a
+                href={OIS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cta-luxury"
+              >
+                <span>{t('Découvrir sur ophtalmic-ois.com', 'Explore on ophtalmic-ois.com')}</span>
+                <span className="cta-arrow" aria-hidden="true">↗</span>
+              </a>
+              <button
+                type="button"
+                className="btn-lux btn-lux-ghost-light"
+                onClick={() => onNavigateTo('/sante')}
+              >
+                {t('Explorer Ophtalmic Santé →', 'Explore Ophtalmic Santé →')}
+              </button>
+            </div>
+          </div>
+
+          <div className="ois-rexon-visual">
+            <div className="ois-rexon-frame">
+              <video
+                src="/videos/rexon-eye.mp4"
+                poster="/images/ois/rexon-eye-poster.webp"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={t(
+                  'Démonstration du dispositif Rexon-Eye® pour le traitement de la sécheresse oculaire',
+                  'Demonstration of the Rexon-Eye® device for dry eye treatment'
+                )}
+              />
+            </div>
+            <p className="ois-rexon-caption">
+              {t(
+                'Dispositif médical CE · Traitement de la sécheresse oculaire par Résonance Moléculaire Quantique',
+                'CE Medical Device · Dry eye treatment powered by Quantum Molecular Resonance'
+              )}
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* ── SECTION 3: 3 VISUAL ACCOMPANIMENT PILLARS ── */}
       <section className="section-ivory ois-pillars-band" data-header-theme="light">
         <div className="shell">
