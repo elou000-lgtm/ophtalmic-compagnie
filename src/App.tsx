@@ -625,7 +625,6 @@ export function App() {
             <BrandStatement />
             <ExpertiseSection onNavigateTo={handleNavigateTo} />
             <ProductsShowcase onNavigateTo={handleNavigateTo} />
-            <VisualAdvisorSection onNavigateTo={handleNavigateTo} />
             <FrenchExpertise onNavigateTo={handleNavigateTo} />
             <LaboratoryFullSection />
             <ResearchSection onNavigateTo={handleNavigateTo} />

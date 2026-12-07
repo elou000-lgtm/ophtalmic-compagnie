@@ -273,8 +273,8 @@ export function GlobalSearchModal({ open, onClose, onNavigateTo }: GlobalSearchM
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t(
-              'Rechercher un verre, une lentille, RexonEye®, un opticien…',
-              'Search a lens, contact lens, RexonEye®, an optician…'
+              'Rechercher un verre, une lentille, RexonEye®…',
+              'Search a lens, contact lens, RexonEye®…'
             )}
             autoComplete="off"
             spellCheck={false}

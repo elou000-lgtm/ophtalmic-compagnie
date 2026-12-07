@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { useLocale } from '../i18n/LocaleContext';
 
 interface VisualAdvisorSectionProps {
@@ -236,7 +236,6 @@ function resolveRecommendation(need: NeedId, mode: ModeId, rhythm: RhythmId): Re
     };
   }
 
-  // Default: écrans & fatigue visuelle
   return {
     badge: 'Ophtalmic Vision · Confort Digital',
     badgeEn: 'Ophtalmic Vision · Digital Comfort',
@@ -269,77 +268,154 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
   const [mode, setMode] = useState<ModeId | null>(null);
   const [rhythm, setRhythm] = useState<RhythmId | null>(null);
 
-  const needs: { id: NeedId; title: string; desc: string }[] = [
+  const needs: { id: NeedId; title: string; desc: string; icon: ReactNode }[] = [
     {
       id: 'presbytie',
       title: t('Presbytie & toutes distances', 'Presbyopia & all distances'),
-      desc: t('Lecture, écrans et vision lointaine en douceur', 'Reading, screens and distance vision seamlessly'),
+      desc: t('Lecture, écrans et vision lointaine en toute fluidité', 'Reading, screens and distance vision seamlessly'),
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6z" />
+          <circle cx="12" cy="12" r="2.8" />
+        </svg>
+      ),
     },
     {
       id: 'ecrans',
       title: t('Écrans & fatigue visuelle', 'Screens & digital strain'),
       desc: t('Journées connectées, reflets et confort prolongé', 'Connected workdays, glare and lasting comfort'),
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="4.5" width="18" height="12" rx="1.5" />
+          <path d="M8 20h8M12 16.5V20" />
+        </svg>
+      ),
     },
     {
       id: 'myopie-enfant',
       title: t('Myopie de l’enfant', 'Childhood myopia'),
       desc: t('Accompagner et freiner l’évolution de la myopie', 'Support and manage myopia progression'),
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
+          <circle cx="12" cy="11" r="2.2" />
+        </svg>
+      ),
     },
     {
       id: 'secheresse',
       title: t('Sécheresse oculaire', 'Dry eye & hydration'),
-      desc: t('Apaiser les yeux secs, sensibles ou irrités', 'Soothe dry, sensitive or irritated eyes'),
+      desc: t('Apaiser durablement les yeux secs, sensibles ou irrités', 'Soothe dry, sensitive or irritated eyes'),
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 3.5C12 3.5 6.5 10 6.5 14.2a5.5 5.5 0 0 0 11 0C17.5 10 12 3.5 12 3.5z" />
+          <path d="M9.6 14.8a2.5 2.5 0 0 0 2.1 2.1" strokeOpacity="0.6" />
+        </svg>
+      ),
     },
     {
       id: 'lentilles',
-      title: t('Port de lentilles', 'Contact lens wear'),
-      desc: t('Liberté au quotidien, sport et haute respirabilité', 'Everyday freedom, sports and high breathability'),
+      title: t('Liberté en lentilles', 'Contact lens freedom'),
+      desc: t('Port quotidien, sport et haute respirabilité cornéenne', 'Everyday freedom, sports and high breathability'),
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M8.5 9.2a5.2 5.2 0 0 1 7 0" strokeOpacity="0.65" />
+        </svg>
+      ),
     },
   ];
 
-  const modes: { id: ModeId; title: string; desc: string }[] = [
+  const modes: { id: ModeId; title: string; desc: string; icon: ReactNode }[] = [
     {
       id: 'verres',
       title: t('Verres de lunettes', 'Eyeglass lenses'),
       desc: t('Précision optique façonnée en France', 'Optical precision crafted in France'),
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="7.5" cy="12.5" r="4" />
+          <circle cx="16.5" cy="12.5" r="4" />
+          <path d="M11.5 12.5h1" />
+        </svg>
+      ),
     },
     {
       id: 'lentilles',
       title: t('Lentilles de contact', 'Contact lenses'),
       desc: t('Journalières ou mensuelles haute tolérance', 'High-tolerance daily or monthly lenses'),
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="3.5" strokeOpacity="0.45" />
+        </svg>
+      ),
     },
     {
       id: 'soin',
       title: t('Soin & hydratation', 'Ocular care & hydration'),
       desc: t('Gouttes sans conservateur et confort oculaire', 'Preservative-free drops and ocular comfort'),
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 3.5C12 3.5 6.5 10 6.5 14.2a5.5 5.5 0 0 0 11 0C17.5 10 12 3.5 12 3.5z" />
+        </svg>
+      ),
     },
     {
       id: 'conseil',
       title: t('Laissez-vous guider', 'Guide me'),
       desc: t('La recommandation la plus adaptée à votre besoin', 'The most relevant solution for your need'),
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <polygon points="12 3 14.5 9.5 21 12 14.5 14.5 12 21 9.5 14.5 3 12 9.5 9.5 12 3" />
+        </svg>
+      ),
     },
   ];
 
-  const rhythms: { id: RhythmId; title: string; desc: string }[] = [
+  const rhythms: { id: RhythmId; title: string; desc: string; icon: ReactNode }[] = [
     {
       id: 'ecrans',
       title: t('Connecté & écrans', 'Connected & screens'),
       desc: t('Plusieurs heures par jour sur ordinateur ou mobile', 'Several hours a day on computer or mobile'),
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="4.5" width="18" height="12" rx="1.5" />
+          <path d="M8 20h8M12 16.5V20" />
+        </svg>
+      ),
     },
     {
       id: 'actif',
       title: t('Actif & extérieur', 'Active & outdoors'),
       desc: t('Déplacements fréquents, sport et lumière changeante', 'Frequent travel, sports and shifting light'),
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12H5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+        </svg>
+      ),
     },
     {
       id: 'sensible',
       title: t('Yeux sensibles', 'Sensitive eyes'),
       desc: t('Recherche de douceur, d’hydratation et de tolérance', 'Seeking gentleness, hydration and high tolerance'),
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 20s-7-4.4-7-10a4.2 4.2 0 0 1 7-3.1A4.2 4.2 0 0 1 19 10c0 5.6-7 10-7 10z" />
+        </svg>
+      ),
     },
     {
       id: 'sur-mesure',
       title: t('Exigence sur-mesure', 'Bespoke precision'),
       desc: t('Personnalisation avancée et performance optique', 'Advanced personalisation and optical performance'),
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4" />
+          <circle cx="12" cy="12" r="1.5" />
+        </svg>
+      ),
     },
   ];
 
@@ -347,6 +423,12 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
     if (!need || !mode || !rhythm) return null;
     return resolveRecommendation(need, mode, rhythm);
   }, [need, mode, rhythm]);
+
+  const selectedNeedTitle = needs.find((n) => n.id === need)?.title;
+  const selectedModeTitle = modes.find((m) => m.id === mode)?.title;
+  const selectedRhythmTitle = rhythms.find((r) => r.id === rhythm)?.title;
+
+  const progressPct = step === 1 ? 25 : step === 2 ? 55 : step === 3 ? 82 : 100;
 
   const handleReset = () => {
     setStep(1);
@@ -366,7 +448,7 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
         <div className="advisor-head">
           <div className="eyebrow eyebrow--light">
             <span className="eyebrow-rule" />
-            {t('Conseil sur-mesure · 3 questions', 'Tailored Guidance · 3 Questions')}
+            {t('Diagnostic visuel · 3 étapes', 'Visual Guidance · 3 Steps')}
           </div>
           <h2 id="advisor-heading" className="cartier-serif-editorial advisor-title">
             {t('Trouver ', 'Find ')}
@@ -380,187 +462,235 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
           </p>
         </div>
 
-        <div className="advisor-card">
-          {/* Progress Rail */}
-          <div className="advisor-progress" aria-label={t('Progression du guide', 'Guide progress')}>
-            {[1, 2, 3].map((n) => {
-              const isDone = step > n;
-              const isCurrent = step === n;
-              return (
-                <button
-                  key={n}
-                  type="button"
-                  className={`advisor-step-dot ${isCurrent ? 'is-current' : ''} ${isDone ? 'is-done' : ''}`}
-                  disabled={n > step}
-                  onClick={() => {
-                    if (n < step) setStep(n as 1 | 2 | 3);
-                  }}
-                >
-                  <span className="advisor-step-num">0{n}</span>
-                  <span className="advisor-step-label">
-                    {n === 1
-                      ? t('Besoin', 'Need')
-                      : n === 2
-                      ? t('Format', 'Format')
-                      : t('Quotidien', 'Lifestyle')}
-                  </span>
-                </button>
-              );
-            })}
-            <div className={`advisor-step-dot ${step === 4 ? 'is-current' : ''}`}>
-              <span className="advisor-step-num">04</span>
-              <span className="advisor-step-label">{t('Recommandation', 'Recommendation')}</span>
-            </div>
+        <div className="advisor-wizard" data-step={step}>
+          {/* Ambient optical glow */}
+          <div className="advisor-wizard-glow" aria-hidden="true" />
+
+          {/* Continuous animated champagne progress rail */}
+          <div className="advisor-bar-track" aria-hidden="true">
+            <div className="advisor-bar-fill" style={{ width: `${progressPct}%` }} />
           </div>
 
-          {/* Step 1 */}
-          {step === 1 && (
-            <div className="advisor-stage">
-              <h3 className="advisor-question">
-                {t('Quel est votre besoin visuel principal ?', 'What is your primary visual need?')}
-              </h3>
-              <div className="advisor-options advisor-options--5">
-                {needs.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    className={`advisor-option ${need === opt.id ? 'is-selected' : ''}`}
-                    onClick={() => {
-                      setNeed(opt.id);
-                      setStep(2);
-                    }}
-                  >
-                    <strong>{opt.title}</strong>
-                    <span>{opt.desc}</span>
-                    <em aria-hidden="true">→</em>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Step 2 */}
-          {step === 2 && (
-            <div className="advisor-stage">
-              <div className="advisor-stage-top">
-                <button type="button" className="advisor-back-btn" onClick={() => setStep(1)}>
-                  ← {t('Retour', 'Back')}
-                </button>
-              </div>
-              <h3 className="advisor-question">
-                {t('Quelle solution préférez-vous au quotidien ?', 'Which solution do you prefer day to day?')}
-              </h3>
-              <div className="advisor-options advisor-options--4">
-                {modes.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    className={`advisor-option ${mode === opt.id ? 'is-selected' : ''}`}
-                    onClick={() => {
-                      setMode(opt.id);
-                      setStep(3);
-                    }}
-                  >
-                    <strong>{opt.title}</strong>
-                    <span>{opt.desc}</span>
-                    <em aria-hidden="true">→</em>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Step 3 */}
-          {step === 3 && (
-            <div className="advisor-stage">
-              <div className="advisor-stage-top">
-                <button type="button" className="advisor-back-btn" onClick={() => setStep(2)}>
-                  ← {t('Retour', 'Back')}
-                </button>
-              </div>
-              <h3 className="advisor-question">
-                {t('Comment décririez-vous votre rythme de vie ?', 'How would you describe your daily lifestyle?')}
-              </h3>
-              <div className="advisor-options advisor-options--4">
-                {rhythms.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    className={`advisor-option ${rhythm === opt.id ? 'is-selected' : ''}`}
-                    onClick={() => {
-                      setRhythm(opt.id);
-                      setStep(4);
-                    }}
-                  >
-                    <strong>{opt.title}</strong>
-                    <span>{opt.desc}</span>
-                    <em aria-hidden="true">→</em>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Step 4: Personalized Recommendation */}
-          {step === 4 && recommendation && (
-            <div className="advisor-result">
-              <div className="advisor-result-media">
-                <img src={recommendation.image} alt={recommendation.name} />
-              </div>
-
-              <div className="advisor-result-body">
-                <span className="advisor-result-badge">
-                  {t(recommendation.badge, recommendation.badgeEn)}
-                </span>
-                <h3 className="advisor-result-name">{recommendation.name}</h3>
-                <p className="advisor-result-tagline">
-                  {t(recommendation.tagline, recommendation.taglineEn)}
-                </p>
-                <p className="advisor-result-desc">
-                  {t(recommendation.description, recommendation.descriptionEn)}
-                </p>
-
-                <ul className="advisor-result-points">
-                  {recommendation.highlights.map((pt, i) => (
-                    <li key={i}>{t(pt.fr, pt.en)}</li>
-                  ))}
-                </ul>
-
-                <div className="advisor-result-actions">
-                  <button
-                    type="button"
-                    className="cta-luxury cta-luxury--dark"
-                    onClick={() => onNavigateTo(recommendation.href)}
-                  >
-                    <span>{t('Découvrir cette gamme', 'Explore this range')}</span>
-                    <span className="cta-arrow" aria-hidden="true">→</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-lux btn-lux-ghost-dark"
-                    onClick={() => onNavigateTo('/opticiens-partenaires')}
-                  >
-                    {t('Trouver un opticien partenaire →', 'Find a partner optician →')}
-                  </button>
-                </div>
-
-                <div className="advisor-result-foot">
-                  {recommendation.companion && (
+          <div className="advisor-wizard-inner">
+            {/* Top Navigation Bar */}
+            <div className="advisor-topbar">
+              <div className="advisor-progress" aria-label={t('Progression du guide', 'Guide progress')}>
+                {[1, 2, 3, 4].map((n) => {
+                  const isDone = step > n;
+                  const isCurrent = step === n;
+                  return (
                     <button
+                      key={n}
                       type="button"
-                      className="advisor-companion-link"
-                      onClick={() => onNavigateTo(recommendation.companion!.href)}
+                      className={`advisor-step-dot ${isCurrent ? 'is-current' : ''} ${isDone ? 'is-done' : ''}`}
+                      disabled={n > step}
+                      onClick={() => {
+                        if (n < step) setStep(n as 1 | 2 | 3);
+                      }}
                     >
-                      {t(recommendation.companion.label, recommendation.companion.labelEn)} →
+                      <span className="advisor-step-num">0{n}</span>
+                      <span className="advisor-step-label">
+                        {n === 1
+                          ? t('Besoin', 'Need')
+                          : n === 2
+                          ? t('Format', 'Format')
+                          : n === 3
+                          ? t('Quotidien', 'Lifestyle')
+                          : t('Votre solution', 'Your solution')}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {(selectedNeedTitle || selectedModeTitle || selectedRhythmTitle) && (
+                <div className="advisor-summary-chips" aria-label={t('Vos sélections', 'Your selections')}>
+                  {selectedNeedTitle && (
+                    <button type="button" className="advisor-chip" onClick={() => setStep(1)}>
+                      {selectedNeedTitle}
                     </button>
                   )}
-                  <button type="button" className="advisor-reset-btn" onClick={handleReset}>
-                    ↺ {t('Recommencer', 'Start over')}
-                  </button>
+                  {selectedModeTitle && step >= 3 && (
+                    <button type="button" className="advisor-chip" onClick={() => setStep(2)}>
+                      {selectedModeTitle}
+                    </button>
+                  )}
+                  {selectedRhythmTitle && step === 4 && (
+                    <button type="button" className="advisor-chip" onClick={() => setStep(3)}>
+                      {selectedRhythmTitle}
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Step 1 */}
+            {step === 1 && (
+              <div key="step-1" className="advisor-stage">
+                <div className="advisor-stage-head">
+                  <span className="advisor-step-kicker">{t('Étape 01 / 03', 'Step 01 / 03')}</span>
+                  <h3 className="advisor-question">
+                    {t('Quel est votre besoin visuel principal ?', 'What is your primary visual need?')}
+                  </h3>
+                </div>
+                <div className="advisor-options advisor-options--5">
+                  {needs.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className={`advisor-option ${need === opt.id ? 'is-selected' : ''}`}
+                      onClick={() => {
+                        setNeed(opt.id);
+                        setStep(2);
+                      }}
+                    >
+                      <span className="advisor-opt-icon" aria-hidden="true">
+                        {opt.icon}
+                      </span>
+                      <strong>{opt.title}</strong>
+                      <span>{opt.desc}</span>
+                      <em aria-hidden="true">→</em>
+                    </button>
+                  ))}
                 </div>
               </div>
-            </div>
-          )}
+            )}
+
+            {/* Step 2 */}
+            {step === 2 && (
+              <div key="step-2" className="advisor-stage">
+                <div className="advisor-stage-head">
+                  <div className="advisor-stage-meta">
+                    <button type="button" className="advisor-back-btn" onClick={() => setStep(1)}>
+                      ← {t('Étape précédente', 'Previous step')}
+                    </button>
+                    <span className="advisor-step-kicker">{t('Étape 02 / 03', 'Step 02 / 03')}</span>
+                  </div>
+                  <h3 className="advisor-question">
+                    {t('Quelle solution préférez-vous au quotidien ?', 'Which solution do you prefer day to day?')}
+                  </h3>
+                </div>
+                <div className="advisor-options advisor-options--4">
+                  {modes.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className={`advisor-option ${mode === opt.id ? 'is-selected' : ''}`}
+                      onClick={() => {
+                        setMode(opt.id);
+                        setStep(3);
+                      }}
+                    >
+                      <span className="advisor-opt-icon" aria-hidden="true">
+                        {opt.icon}
+                      </span>
+                      <strong>{opt.title}</strong>
+                      <span>{opt.desc}</span>
+                      <em aria-hidden="true">→</em>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Step 3 */}
+            {step === 3 && (
+              <div key="step-3" className="advisor-stage">
+                <div className="advisor-stage-head">
+                  <div className="advisor-stage-meta">
+                    <button type="button" className="advisor-back-btn" onClick={() => setStep(2)}>
+                      ← {t('Étape précédente', 'Previous step')}
+                    </button>
+                    <span className="advisor-step-kicker">{t('Étape 03 / 03', 'Step 03 / 03')}</span>
+                  </div>
+                  <h3 className="advisor-question">
+                    {t('Comment décririez-vous votre rythme de vie ?', 'How would you describe your daily lifestyle?')}
+                  </h3>
+                </div>
+                <div className="advisor-options advisor-options--4">
+                  {rhythms.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className={`advisor-option ${rhythm === opt.id ? 'is-selected' : ''}`}
+                      onClick={() => {
+                        setRhythm(opt.id);
+                        setStep(4);
+                      }}
+                    >
+                      <span className="advisor-opt-icon" aria-hidden="true">
+                        {opt.icon}
+                      </span>
+                      <strong>{opt.title}</strong>
+                      <span>{opt.desc}</span>
+                      <em aria-hidden="true">→</em>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Step 4: Personalized Recommendation */}
+            {step === 4 && recommendation && (
+              <div key="step-4" className="advisor-result advisor-stage">
+                <div className="advisor-result-media">
+                  <img src={recommendation.image} alt={recommendation.name} />
+                </div>
+
+                <div className="advisor-result-body">
+                  <span className="advisor-result-badge">
+                    {t(recommendation.badge, recommendation.badgeEn)}
+                  </span>
+                  <h3 className="advisor-result-name">{recommendation.name}</h3>
+                  <p className="advisor-result-tagline">
+                    {t(recommendation.tagline, recommendation.taglineEn)}
+                  </p>
+                  <p className="advisor-result-desc">
+                    {t(recommendation.description, recommendation.descriptionEn)}
+                  </p>
+
+                  <ul className="advisor-result-points">
+                    {recommendation.highlights.map((pt, i) => (
+                      <li key={i}>{t(pt.fr, pt.en)}</li>
+                    ))}
+                  </ul>
+
+                  <div className="advisor-result-actions">
+                    <button
+                      type="button"
+                      className="cta-luxury"
+                      onClick={() => onNavigateTo(recommendation.href)}
+                    >
+                      <span>{t('Découvrir cette gamme', 'Explore this range')}</span>
+                      <span className="cta-arrow" aria-hidden="true">→</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-lux btn-lux-ghost-light"
+                      onClick={() => onNavigateTo('/opticiens-partenaires')}
+                    >
+                      {t('Trouver un opticien partenaire →', 'Find a partner optician →')}
+                    </button>
+                  </div>
+
+                  <div className="advisor-result-foot">
+                    {recommendation.companion && (
+                      <button
+                        type="button"
+                        className="advisor-companion-link"
+                        onClick={() => onNavigateTo(recommendation.companion!.href)}
+                      >
+                        {t(recommendation.companion.label, recommendation.companion.labelEn)} →
+                      </button>
+                    )}
+                    <button type="button" className="advisor-reset-btn" onClick={handleReset}>
+                      ↺ {t('Recommencer', 'Start over')}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>

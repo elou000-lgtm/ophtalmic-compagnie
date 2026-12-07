@@ -84,6 +84,17 @@ export function Footer({ onNavigateTo, onOpenOphtalbox: _onOpenOphtalbox }: Foot
               </li>
               <li>
                 <a
+                  href="/trouver-ma-solution"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateTo('/trouver-ma-solution');
+                  }}
+                >
+                  {t('Trouver ma solution', 'Find my solution')}
+                </a>
+              </li>
+              <li>
+                <a
                   href="/contact"
                   onClick={(e) => {
                     e.preventDefault();
