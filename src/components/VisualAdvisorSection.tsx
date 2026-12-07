@@ -388,7 +388,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
             { fr: 'Filtre UV intégré · Zéro entretien', en: 'Built-in UV filter · Zero maintenance' },
           ],
           href: '/lentilles-de-contact/hr-1-day-progressive',
-          image: '/images/mega/ophtalmic-hr-monochrome.webp',
+          image: '/images/lentilles/hr-1-day-progressive.webp',
           companions: [
             { category: 'Alternative douceur', categoryEn: 'Softness Option', name: 'Sweet 1 Day Progressive', desc: 'Journalière ultra-hydratante', descEn: 'Ultra-hydrating daily progressive', href: '/lentilles-de-contact/sweet-1-day-progressive' },
             { category: 'Hydratation', categoryEn: 'Hydration', name: 'Ophtalmic Hydrofeel®', desc: 'Compatible port de lentilles', descEn: 'Contact lens compatible', href: '/sante#hydrofeel' },
@@ -411,7 +411,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
           { fr: 'Hygiène irréprochable · Renouvellement journalier', en: 'Impeccable hygiene · Daily replacement' },
         ],
         href: '/lentilles-de-contact/sweet-1-day-progressive',
-        image: '/images/mega/mega-lentilles.webp',
+        image: '/images/lentilles/sweet-1-day-progressive.webp',
         companions: [
           { category: 'Haute respirabilité', categoryEn: 'High Breathability', name: 'HR 1 Day Progressive', desc: 'Silicone-hydrogel journalière', descEn: 'Daily silicone hydrogel', href: '/lentilles-de-contact/hr-1-day-progressive' },
           { category: 'En lunettes', categoryEn: 'Eyeglass Option', name: 'Ophtalmic MIND®', desc: 'Verre progressif Multi-Design®', descEn: 'Multi-Design® progressive lens', href: '/verres-et-montures/mind' },
@@ -437,7 +437,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
             { fr: 'Paramètres individualisés par votre adaptateur', en: 'Individualised parameters fitted by your specialist' },
           ],
           href: '/lentilles-de-contact/hr-perfexion-rx-toric-progressive',
-          image: '/images/mega/ophtalmic-hr-monochrome.webp',
+          image: '/images/lentilles/hr-perfexion-rx-toric-progressive.webp',
           companions: [
             { category: 'Entretien dédié', categoryEn: 'Dedicated Care', name: 'Jazz Essentiel', desc: 'Solution multifonction haute tolérance', descEn: 'High-tolerance multipurpose solution', href: '/solutions-dentretien#jazz-essentiel' },
             { category: 'Sans astigmatisme', categoryEn: 'Non-Toric', name: 'HR PerfeXion Progressive', desc: 'Mensuelle silicone-hydrogel', descEn: 'Monthly silicone hydrogel', href: '/lentilles-de-contact/hr-perfexion-progressive' },
@@ -460,7 +460,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
           { fr: 'Entretien simplifié avec la gamme Jazz', en: 'Effortless care with the Jazz range' },
         ],
         href: '/lentilles-de-contact/hr-perfexion-progressive',
-        image: '/images/mega/ophtalmic-hr-monochrome.webp',
+        image: '/images/lentilles/hr-perfexion-progressive.webp',
         companions: [
           { category: 'Entretien', categoryEn: 'Lens Care', name: 'Jazz Essentiel', desc: 'Nettoyage & hydratation quotidienne', descEn: 'Daily cleansing & hydration', href: '/solutions-dentretien#jazz-essentiel' },
           { category: 'Alternative mensuelle', categoryEn: 'Monthly Option', name: 'Ophtalmic Sweet Progressive', desc: 'Confort doux mensuel', descEn: 'Soft monthly progressive', href: '/lentilles-de-contact/sweet-progressive' },
@@ -597,7 +597,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
           { fr: 'Adaptée au travail sur écran comme au sport', en: 'Suited to both screen work and sports' },
         ],
         href: priority === 'actif' ? '/lentilles-de-contact/hr-1-day-toric' : '/lentilles-de-contact/hr-perfexion-toric',
-        image: '/images/mega/ophtalmic-hr-monochrome.webp',
+        image: priority === 'actif' ? '/images/lentilles/hr-1-day-toric.webp' : '/images/lentilles/hr-perfexion-toric.webp',
         companions: [
           { category: 'Alternative douceur', categoryEn: 'Soft Option', name: 'Ophtalmic Sweet Toric', desc: 'Mensuelle torique haute douceur', descEn: 'Soft monthly toric lens', href: '/lentilles-de-contact/sweet-toric' },
           { category: 'Hydrogel', categoryEn: 'Hydrogel', name: 'Hydrofeel 55 Toric', desc: 'Hydratation 55 % pour yeux sensibles', descEn: '55% hydration for sensitive eyes', href: '/lentilles-de-contact/hydrofeel-55-toric' },
@@ -623,7 +623,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
           { fr: 'Accompagnement technique dédié pour votre adaptateur', en: 'Dedicated technical support for your fitter' },
         ],
         href: '/lentilles-de-contact/rx-universel-spheric-sih',
-        image: '/images/mega/ophtalmic-hr-monochrome.webp',
+        image: '/images/lentilles/rx-universel-spheric-sih.webp',
         companions: [
           { category: 'Astigmatisme RX', categoryEn: 'RX Toric', name: 'RX Universel Toric SiH', desc: 'Sur-mesure torique respirante', descEn: 'Breathable custom toric', href: '/lentilles-de-contact/rx-universel-toric-sih' },
           { category: 'Haute tolérance', categoryEn: 'High Tolerance', name: 'RX Universel Hydrogel', desc: 'Alternative hydrogel sur-mesure', descEn: 'Custom hydrogel option', href: '/lentilles-de-contact/rx-universel-spheric-hydrogel' },
@@ -805,7 +805,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
           { fr: 'Suivi encadré par ophtalmologiste et opticien', en: 'Guided follow-up with ophthalmologist & optician' },
         ],
         href: isToric ? '/lentilles-de-contact/rx-universel-myorelax-toric' : '/lentilles-de-contact/rx-universel-myorelax',
-        image: '/images/verres/ophtalmic-myorelax.webp',
+        image: isToric ? '/images/lentilles/rx-universel-myorelax-toric.webp' : '/images/lentilles/rx-universel-myorelax.webp',
         companions: [
           { category: 'En lunettes', categoryEn: 'Eyeglasses', name: 'Verres Ophtalmic MyoRelax', desc: 'Relais lunettes au quotidien', descEn: 'Everyday eyeglass companion', href: '/verres-et-montures/ophtalmic-myorelax' },
           { category: 'Entretien doux', categoryEn: 'Gentle Care', name: 'Jazz Essentiel', desc: 'Solution multifonction haute tolérance', descEn: 'High-tolerance multipurpose solution', href: '/solutions-dentretien#jazz-essentiel' },
@@ -858,7 +858,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
             { fr: 'Existe aussi en Toric et Progressive', en: 'Also available in Toric and Progressive' },
           ],
           href: '/lentilles-de-contact/hr-1-day',
-          image: '/images/mega/ophtalmic-hr-monochrome.webp',
+          image: '/images/lentilles/hr-1-day.webp',
           companions: [
             { category: 'Douceur biomimétique', categoryEn: 'Biomimetic Softness', name: 'Sweet 1 Day Spheric', desc: 'Hydratation soyeuse au quotidien', descEn: 'Silky everyday hydration', href: '/lentilles-de-contact/sweet-1-day-spheric' },
             { category: 'Essentiel', categoryEn: 'Essential', name: 'Access 1 Day', desc: 'Journalière accessible & pratique', descEn: 'Accessible, practical daily lens', href: '/lentilles-de-contact/access-1-day' },
@@ -882,7 +882,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
             { fr: 'Zéro entretien · Une paire neuve à chaque port', en: 'Zero maintenance · A fresh pair every wear' },
           ],
           href: '/lentilles-de-contact/access-1-day',
-          image: '/images/mega/mega-lentilles.webp',
+          image: '/images/lentilles/access-1-day.webp',
           companions: [
             { category: 'Confort supérieur', categoryEn: 'Superior Comfort', name: 'Sweet 1 Day Spheric', desc: 'Hydratation biomimétique longue durée', descEn: 'Long-lasting biomimetic hydration', href: '/lentilles-de-contact/sweet-1-day-spheric' },
             { category: 'Hydratation', categoryEn: 'Hydration', name: 'Ophtalmic Hydrofeel®', desc: 'Gouttes de confort compatibles lentilles', descEn: 'Lens-compatible comfort drops', href: '/sante#hydrofeel' },
@@ -905,7 +905,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
           { fr: 'Filtre UV intégré', en: 'Built-in UV filter' },
         ],
         href: '/lentilles-de-contact/sweet-1-day-spheric',
-        image: '/images/mega/mega-lentilles.webp',
+        image: '/images/lentilles/sweet-1-day-spheric.webp',
         companions: [
           { category: 'Silicone-Hydrogel', categoryEn: 'Silicone Hydrogel', name: 'HR 1 Day', desc: 'Haute oxygénation journalière', descEn: 'High-oxygen daily lens', href: '/lentilles-de-contact/hr-1-day' },
           { category: 'Hydratation', categoryEn: 'Hydration', name: 'Ophtalmic Hydrofeel®', desc: 'Confort oculaire sans conservateur', descEn: 'Preservative-free ocular comfort', href: '/sante#hydrofeel' },
@@ -930,7 +930,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
           { fr: 'Disponible en journalière, mensuelle et sur-mesure RX', en: 'Available in daily, monthly and custom RX' },
         ],
         href: priority === 'actif' ? '/lentilles-de-contact/hr-1-day-toric' : '/lentilles-de-contact/hr-perfexion-toric',
-        image: '/images/mega/ophtalmic-hr-monochrome.webp',
+        image: priority === 'actif' ? '/images/lentilles/hr-1-day-toric.webp' : '/images/lentilles/hr-perfexion-toric.webp',
         companions: [
           { category: 'Mensuelle douceur', categoryEn: 'Soft Monthly', name: 'Sweet Toric', desc: 'Confort hydratant mensuel', descEn: 'Hydrating monthly comfort', href: '/lentilles-de-contact/sweet-toric' },
           { category: 'Hydrogel', categoryEn: 'Hydrogel', name: 'Hydrofeel 55 Toric', desc: 'Haute teneur en eau', descEn: 'High water content', href: '/lentilles-de-contact/hydrofeel-55-toric' },
@@ -956,7 +956,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
           { fr: 'Expertise contactologique Ophtalmic depuis 1986', en: 'Ophtalmic contactology expertise since 1986' },
         ],
         href: '/lentilles-de-contact/rx-universel-spheric-sih',
-        image: '/images/mega/ophtalmic-hr-monochrome.webp',
+        image: '/images/lentilles/rx-universel-spheric-sih.webp',
         companions: [
           { category: 'Torique RX', categoryEn: 'RX Toric', name: 'HR PerfeXion RX Toric', desc: 'Astigmatisme complexe haute respirabilité', descEn: 'High-breathability complex astigmatism', href: '/lentilles-de-contact/hr-perfexion-rx-toric' },
           { category: 'Hydrogel RX', categoryEn: 'RX Hydrogel', name: 'RX Universel Hydrogel', desc: 'Version hydrogel haute douceur', descEn: 'Soft hydrogel version', href: '/lentilles-de-contact/rx-universel-spheric-hydrogel' },
@@ -988,7 +988,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
         { fr: 'Synergie idéale avec la solution Jazz Essentiel', en: 'Ideal synergy with Jazz Essentiel solution' },
       ],
       href: priority === 'confort' ? '/lentilles-de-contact/sweet-spheric' : '/lentilles-de-contact/hr-perfexion-spheric',
-      image: priority === 'confort' ? '/images/mega/mega-lentilles.webp' : '/images/mega/ophtalmic-hr-monochrome.webp',
+      image: priority === 'confort' ? '/images/lentilles/sweet-spheric.webp' : '/images/lentilles/hr-perfexion-spheric.webp',
       companions: [
         { category: 'Entretien', categoryEn: 'Lens Care', name: 'Jazz Essentiel', desc: 'Nettoyage, rinçage & hydratation', descEn: 'Cleansing, rinsing & hydration', href: '/solutions-dentretien#jazz-essentiel' },
         { category: 'Hydrogel', categoryEn: 'Hydrogel', name: 'Hydrofeel 55 Aspheric', desc: 'Teneur en eau 55 % haute tolérance', descEn: '55% water content high tolerance', href: '/lentilles-de-contact/hydrofeel-55-aspheric' },
@@ -1046,7 +1046,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
         { fr: 'Compatible silicone-hydrogel et hydrogel', en: 'Compatible with silicone hydrogel and hydrogel' },
       ],
       href: '/solutions-dentretien#jazz-essentiel',
-      image: '/images/mega/mega-lentilles.webp',
+      image: priority === 'precision' ? '/images/solutions/jazz-peroxyde-studio.webp' : '/images/solutions/jazz-essentiel-studio.webp',
       companions: [
         { category: 'Hydratation', categoryEn: 'Hydration', name: 'Ophtalmic Hydrofeel®', desc: 'Gouttes compatibles port de lentilles', descEn: 'Contact lens compatible drops', href: '/sante#hydrofeel' },
         { category: 'Lentilles mensuelles', categoryEn: 'Monthly Lenses', name: 'HR PerfeXion', desc: 'Silicone-hydrogel haute respirabilité', descEn: 'High-breathability silicone hydrogel', href: '/lentilles-de-contact/hr-perfexion-spheric' },

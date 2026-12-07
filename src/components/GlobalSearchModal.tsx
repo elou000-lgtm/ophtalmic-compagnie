@@ -54,7 +54,7 @@ export function GlobalSearchModal({ open, onClose, onNavigateTo }: GlobalSearchM
       category: t('Lentilles de contact', 'Contact Lenses'),
       href: `/lentilles-de-contact/${l.id}`,
       keywords: `${l.name} ${l.tagline} ${l.familyName} lentille contactologie`,
-      image: familyImages.get(l.familyId) ?? '/images/mega/mega-lentilles.webp',
+      image: familyImages.get(l.familyId) ?? '/images/mega/mega-contactologie.webp',
     }));
 
     const articles = getArticles(locale).map((a) => ({
