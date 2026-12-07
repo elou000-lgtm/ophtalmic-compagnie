@@ -50,13 +50,6 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
         aria-label={t('Sélectionner une catégorie', 'Select a category')}
       >
         <div className="shell lens-selector-inner">
-          <div className="lens-selector-head">
-            <span className="eyebrow eyebrow--light">
-              <span className="eyebrow-rule" />
-              {t('Univers optique', 'Optical universe')}
-            </span>
-          </div>
-
           <div
             className="lens-correction-pills"
             role="tablist"
