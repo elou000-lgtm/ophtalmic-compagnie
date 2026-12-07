@@ -315,8 +315,8 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
     },
     {
       id: 'lentilles',
-      title: t('Liberté en lentilles', 'Contact lens freedom'),
-      desc: t('Port quotidien, sport et haute respirabilité cornéenne', 'Everyday freedom, sports and high breathability'),
+      title: t('Confort en lentilles', 'Contact lens comfort'),
+      desc: t('Port quotidien, sport et haute respirabilité cornéenne', 'Everyday wear, sports and high corneal breathability'),
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="8.5" />
