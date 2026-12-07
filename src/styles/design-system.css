@@ -1225,7 +1225,7 @@ img {
 .hero-debossed-seal {
   position: absolute;
   top: calc(var(--header-compact-h) + clamp(1.5rem, 4vh, 3.2rem));
-  right: clamp(1.5rem, 5vw, 5.5rem);
+  right: clamp(2.5rem, 9.5vw, 10.5rem);
   width: clamp(156px, 16vw, 232px);
   height: auto;
   font-family: var(--font-body);
