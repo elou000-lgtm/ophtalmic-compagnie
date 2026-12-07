@@ -18446,3 +18446,19 @@ img {
   letter-spacing: 0.02em;
   color: rgba(255, 255, 255, 0.44);
 }
+
+.ofg-france-tricolore {
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    #4c84f5 0%,
+    #4c84f5 28%,
+    #ffffff 43%,
+    #ffffff 57%,
+    #e54d58 72%,
+    #e54d58 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
