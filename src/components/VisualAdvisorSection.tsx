@@ -1212,7 +1212,6 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
         {step === 1 && (
           <div key="step-1" className="advisor-stage">
             <div className="advisor-stage-head advisor-stage-head--center">
-              <span className="advisor-step-kicker">01 / 03</span>
               <h1 id="advisor-question-heading" className="advisor-question">
                 {t('Quel est votre besoin visuel principal ?', 'What is your primary visual need?')}
               </h1>
@@ -1249,7 +1248,6 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
                 <button type="button" className="advisor-back-btn" onClick={() => setStep(1)}>
                   ← {t('Retour', 'Back')}
                 </button>
-                <span className="advisor-step-kicker">02 / 03</span>
               </div>
               <h1 id="advisor-question-heading" className="advisor-question">
                 {t('Quelle approche correspond le mieux à votre attente ?', 'Which approach best matches your expectation?')}
@@ -1286,7 +1284,6 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
                 <button type="button" className="advisor-back-btn" onClick={() => setStep(2)}>
                   ← {t('Retour', 'Back')}
                 </button>
-                <span className="advisor-step-kicker">03 / 03</span>
               </div>
               <h1 id="advisor-question-heading" className="advisor-question">
                 {t('Quelle est votre priorité au quotidien ?', 'What is your top everyday priority?')}
