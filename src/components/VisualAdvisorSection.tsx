@@ -1382,6 +1382,13 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
             )}
           </div>
         )}
+
+        <p className="advisor-disclaimer">
+          {t(
+            'Ce guide a une vocation purement indicative et informative. Il ne constitue pas un avis médical et ne remplace en aucun cas un examen de la vue réalisé par un ophtalmologiste ni le conseil personnalisé de votre opticien.',
+            'This guide is provided for informational and indicative purposes only. It does not constitute medical advice and is no substitute for an eye examination by an ophthalmologist or personalised guidance from your optician.'
+          )}
+        </p>
       </div>
     </section>
   );
