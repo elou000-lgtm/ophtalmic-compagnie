@@ -18017,19 +18017,8 @@ img {
   gap: 1.15rem;
 }
 
-.advisor-options--5 {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-.advisor-options--5 .advisor-option:nth-child(1),
-.advisor-options--5 .advisor-option:nth-child(2),
-.advisor-options--5 .advisor-option:nth-child(3) {
-  grid-column: span 2;
-}
-
-.advisor-options--5 .advisor-option:nth-child(4),
-.advisor-options--5 .advisor-option:nth-child(5) {
-  grid-column: span 3;
+.advisor-options--6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .advisor-options--4 {
@@ -18257,19 +18246,98 @@ img {
   color: #f0e1be;
 }
 
+.advisor-companions {
+  margin-top: 2.75rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.advisor-companions-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.advisor-companions-head > span {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.advisor-companions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.95rem;
+}
+
+.advisor-comp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  padding: 1.15rem 2.4rem 1.2rem 1.25rem;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.28s var(--ease-expo);
+}
+
+.advisor-comp-card:hover {
+  background: rgba(230, 210, 168, 0.09);
+  border-color: rgba(230, 210, 168, 0.55);
+  transform: translateY(-2px);
+}
+
+.advisor-comp-cat {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e6d2a8;
+}
+
+.advisor-comp-card strong {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 400;
+  color: var(--white);
+}
+
+.advisor-comp-desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.advisor-comp-card em {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  color: rgba(230, 210, 168, 0.7);
+  transition: transform 0.22s ease;
+}
+
+.advisor-comp-card:hover em {
+  transform: translate(3px, -50%);
+}
+
 @media (max-width: 960px) {
-  .advisor-options--5,
+  .advisor-options--6,
   .advisor-options--4,
   .advisor-result {
     grid-template-columns: 1fr;
   }
 
-  .advisor-options--5 .advisor-option:nth-child(n) {
-    grid-column: span 1;
-  }
-
-  .advisor-progress {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .advisor-companions-head {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
