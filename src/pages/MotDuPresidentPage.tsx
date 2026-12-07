@@ -496,8 +496,8 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
             <div className="pres-letter-header">
               <span className="pres-letter-salutation">
                 {t(
-                  'Chers Partenaires, Clients et Collaborateurs,',
-                  'Dear Partners, Clients and Colleagues,'
+                  'Chers partenaires, clients et collaborateurs,',
+                  'Dear partners, clients and colleagues,'
                 )}
               </span>
               <span className="pres-letter-year-mark" aria-hidden="true">2027</span>
@@ -507,11 +507,46 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
               <p className="pres-lead-para">
                 {isEn ? (
                   <>
-                    In 2026, Ophtalmic Compagnie celebrated <strong>40 years of craftsmanship</strong>{' '}
-                    at the service of eye care professionals. This milestone marks a major step, but
-                    above all a <strong>new momentum</strong>: pursuing our commitment at your side
-                    with ever greater ambition and innovating for tomorrow’s visual health! This
-                    drive for innovation is powered by our{' '}
+                    In 2026, Ophtalmic Compagnie celebrated its <strong>40th anniversary</strong>.
+                    Forty years during which our company was built, developed and renewed thanks to
+                    the craftsmanship, commitment and energy of all those who crossed its path.
+                  </>
+                ) : (
+                  <>
+                    En 2026, Ophtalmic Compagnie a célébré ses <strong>40 ans</strong>. Quarante
+                    années au cours desquelles notre entreprise s’est construite, développée et
+                    renouvelée grâce au savoir-faire, à l’engagement et à l’énergie de toutes celles
+                    et ceux qui ont croisé son chemin.
+                  </>
+                )}
+              </p>
+
+              <p>
+                {isEn ? (
+                  <>
+                    Past and present colleagues, partners and eye care professionals: each has
+                    contributed to building this edifice. It is this collective adventure that has
+                    enabled Ophtalmic to grow, navigate the evolutions of our industry, and forge
+                    over time a relationship of lasting trust with eye care professionals.
+                  </>
+                ) : (
+                  <>
+                    Collaborateurs d’hier et d’aujourd’hui, partenaires et professionnels de la
+                    vue : chacun a apporté sa pierre à l’édifice. C’est cette aventure collective
+                    qui a permis à Ophtalmic de grandir, de traverser les évolutions de notre
+                    secteur et de bâtir, au fil du temps, une relation de confiance avec les
+                    professionnels de la vue.
+                  </>
+                )}
+              </p>
+
+              <p>
+                {isEn ? (
+                  <>
+                    This anniversary is a major milestone, but also a <strong>new momentum</strong>.
+                    Drawing strength from this history and from those who wrote it, we continue with
+                    ambition our commitment at your side and our determination to innovate for
+                    tomorrow’s visual health. This drive relies in particular on our{' '}
                     <button
                       type="button"
                       className="pres-inline-link"
@@ -520,16 +555,16 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
                       Ophtalmic R&amp;D
                     </button>{' '}
                     hub, whose research enriches our scientific expertise and gives rise to
-                    pioneering solutions uniting <strong>optical performance and eco-responsibility</strong>.
+                    pioneering solutions uniting{' '}
+                    <strong>optical performance and eco-responsibility</strong>.
                   </>
                 ) : (
                   <>
-                    En 2026, Ophtalmic Compagnie a célébré <strong>40 ans de savoir-faire</strong>{' '}
-                    au service des professionnels de la vue. Cet anniversaire marque une étape
-                    importante, mais surtout un <strong>nouvel élan</strong> : poursuivre avec
-                    toujours plus d’ambition notre engagement à vos côtés et innover pour la santé
-                    visuelle de demain ! Cette volonté d’innovation s’appuie notamment sur notre
-                    pôle{' '}
+                    Cet anniversaire est une étape importante, mais aussi un{' '}
+                    <strong>nouvel élan</strong>. Forts de cette histoire et de celles et ceux qui
+                    l’ont écrite, nous poursuivons avec ambition notre engagement à vos côtés et
+                    notre volonté d’innover pour la santé visuelle de demain. Cette volonté s’appuie
+                    notamment sur notre pôle{' '}
                     <button
                       type="button"
                       className="pres-inline-link"
@@ -553,23 +588,37 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
                     <button
                       type="button"
                       className="pres-inline-link"
-                      onClick={() => onNavigateTo('/verres-et-montures/dynami-osm')}
+                      onClick={() =>
+                        onNavigateTo('/actualites/le-verre-ophtalmic-dynami-nomine-aux-silmo-dor-2026')
+                      }
                     >
-                      Ophtalmic OSM (Ocular System Measurement)
+                      Ophtalmic OSM
                     </button>{' '}
-                    progressive lens, nominated at the <strong>2026 SILMO d’Or</strong>, is a prime
-                    illustration of this vision. The same precision defines our{' '}
+                    progressive lens, nominated at the <strong>2026 SILMO d’Or</strong>, is a fine
+                    illustration of this. This same approach is reflected in contactology, with our
+                    custom-made{' '}
                     <button
                       type="button"
                       className="pres-inline-link"
                       onClick={() => onNavigateTo('/lentilles-de-contact')}
                     >
-                      contactology
+                      Ophtalmic RX Universel
                     </button>{' '}
-                    portfolio, with custom-made <strong>Ophtalmic RX Universel</strong> contact
-                    lenses and the extended-parameter <strong>Ophtalmic HR PerfeXion</strong> range.
-                    Meanwhile, our <strong>Ophtalmic Sweet 1 Day</strong> lenses meet the demands of
-                    athletes by uniting visual clarity with complete freedom of movement.
+                    lenses and the extended-parameter <strong>Ophtalmic HR Perfexion</strong> range.
+                    Meanwhile, our{' '}
+                    <button
+                      type="button"
+                      className="pres-inline-link"
+                      onClick={() =>
+                        onNavigateTo(
+                          '/actualites/performance-et-liberte-les-athletes-plebiscitent-ophtalmic-sweet-1-day'
+                        )
+                      }
+                    >
+                      Ophtalmic Sweet 1 Day
+                    </button>{' '}
+                    lenses meet the needs of athletes by combining quality of vision with freedom of
+                    movement.
                   </>
                 ) : (
                   <>
@@ -577,23 +626,36 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
                     <button
                       type="button"
                       className="pres-inline-link"
-                      onClick={() => onNavigateTo('/verres-et-montures/dynami-osm')}
+                      onClick={() =>
+                        onNavigateTo('/actualites/le-verre-ophtalmic-dynami-nomine-aux-silmo-dor-2026')
+                      }
                     >
-                      Ophtalmic OSM (Ocular System Measurement)
+                      Ophtalmic OSM
                     </button>
                     , nominé aux <strong>SILMO d’Or 2026</strong>, en est une belle illustration.
-                    Cette approche se retrouve également en{' '}
+                    Cette approche se retrouve également en contactologie, avec les lentilles{' '}
                     <button
                       type="button"
                       className="pres-inline-link"
                       onClick={() => onNavigateTo('/lentilles-de-contact')}
                     >
-                      contactologie
+                      Ophtalmic RX Universel
                     </button>
-                    , avec les lentilles <strong>Ophtalmic RX Universel</strong> conçues sur mesure
-                    et la gamme <strong>Ophtalmic HR Perfexion</strong> aux paramètres élargis. Nos
-                    lentilles <strong>Ophtalmic Sweet 1 Day</strong> répondent, quant à elles, aux
-                    besoins des sportifs en associant qualité de vision et liberté de mouvement.
+                    , conçues sur mesure, et la gamme <strong>Ophtalmic HR Perfexion</strong>, aux
+                    paramètres élargis. Nos lentilles{' '}
+                    <button
+                      type="button"
+                      className="pres-inline-link"
+                      onClick={() =>
+                        onNavigateTo(
+                          '/actualites/performance-et-liberte-les-athletes-plebiscitent-ophtalmic-sweet-1-day'
+                        )
+                      }
+                    >
+                      Ophtalmic Sweet 1 Day
+                    </button>{' '}
+                    répondent quant à elles aux besoins des sportifs, en associant qualité de vision
+                    et liberté de mouvement.
                   </>
                 )}
               </p>
@@ -603,28 +665,29 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
               <p>
                 {isEn ? (
                   <>
-                    The diversification of our activities continues in 2027 with{' '}
+                    In 2027, we will also continue diversifying our activities.{' '}
                     <button
                       type="button"
                       className="pres-inline-link"
-                      onClick={() => onNavigateTo('/montures')}
+                      onClick={() =>
+                        onNavigateTo('/actualites/ophtalmic-eyewear-toutes-les-montures-un-seul-espace')
+                      }
                     >
                       Ophtalmic EyeWear
                     </button>
-                    , a new portal dedicated to opticians bringing together a wide selection of
-                    contemporary frames. Our{' '}
+                    , our new portal dedicated to opticians, brings together a wide choice of
+                    contemporary frames. Our Ophtalmic Intelligence System (OIS) division regularly
+                    expands its range of professional equipment and accessories. It also serves as
+                    the official distributor in France of{' '}
                     <button
                       type="button"
                       className="pres-inline-link"
-                      onClick={() => onNavigateTo('/instruments')}
+                      onClick={() => onNavigateTo('/instruments#rexon-eye')}
                     >
-                      Ophtalmic Intelligence System (OIS)
-                    </button>{' '}
-                    division continually expands its range of professional instruments and
-                    accessories, and serves as the official distributor in France of the{' '}
-                    <strong>Rexon-Eye®</strong> device, a non-invasive dry eye solution based on{' '}
-                    <strong>QMR (Quantum Molecular Resonance)</strong> technology. This device works
-                    in synergy with the <strong>Ophtalmic Hydrofeel</strong> range from our{' '}
+                      Rexon-Eye®
+                    </button>
+                    , a non-invasive dry eye solution based on QMR (Quantum Molecular Resonance)
+                    technology. This device complements the Ophtalmic Hydrofeel range from our{' '}
                     <button
                       type="button"
                       className="pres-inline-link"
@@ -632,33 +695,34 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
                     >
                       Ophtalmic Santé
                     </button>{' '}
-                    division, designed to relieve dry eyes and preserve daily ocular health.
+                    division, designed to relieve dry eyes and preserve ocular health.
                   </>
                 ) : (
                   <>
-                    La diversification de nos activités se poursuit en 2027 avec{' '}
+                    En 2027, nous poursuivrons également la diversification de nos activités.{' '}
                     <button
                       type="button"
                       className="pres-inline-link"
-                      onClick={() => onNavigateTo('/montures')}
+                      onClick={() =>
+                        onNavigateTo('/actualites/ophtalmic-eyewear-toutes-les-montures-un-seul-espace')
+                      }
                     >
                       Ophtalmic EyeWear
                     </button>
-                    , nouveau portail dédié aux opticiens, qui rassemble un large choix de montures
-                    tendance. Notre division{' '}
+                    , notre nouveau portail dédié aux opticiens, rassemble un large choix de
+                    montures tendance. Notre division Ophtalmic Intelligence System (OIS) enrichit
+                    régulièrement son offre d’équipements et d’accessoires professionnels. Elle
+                    assure également la distribution officielle en France du dispositif{' '}
                     <button
                       type="button"
                       className="pres-inline-link"
-                      onClick={() => onNavigateTo('/instruments')}
+                      onClick={() => onNavigateTo('/instruments#rexon-eye')}
                     >
-                      Ophtalmic Intelligence System (OIS)
-                    </button>{' '}
-                    enrichit régulièrement son offre d’équipements et d’accessoires professionnels
-                    et assure la distribution officielle en France du dispositif{' '}
-                    <strong>Rexon-Eye®</strong>, solution non invasive contre la sécheresse oculaire
-                    basée sur la technologie <strong>QMR (Résonance Moléculaire Quantique)</strong>.
-                    Ce dispositif s’articule avec la gamme <strong>Ophtalmic Hydrofeel</strong> de
-                    la division{' '}
+                      Rexon-Eye®
+                    </button>
+                    , une solution non invasive contre la sécheresse oculaire, fondée sur la
+                    technologie QMR (résonance moléculaire quantique). Ce dispositif complète la
+                    gamme Ophtalmic Hydrofeel de la division{' '}
                     <button
                       type="button"
                       className="pres-inline-link"
@@ -666,7 +730,7 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
                     >
                       Ophtalmic Santé
                     </button>
-                    , visant à soulager les yeux secs et préserver la santé oculaire.
+                    , qui vise à soulager les yeux secs et à préserver la santé oculaire.
                   </>
                 )}
               </p>
@@ -676,8 +740,8 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
               <span className="pres-pullquote-mark" aria-hidden="true">“</span>
               <p>
                 {t(
-                  'À l’ère de l’intelligence artificielle et de l’automatisation, notre engagement reste avant tout humain et sociétal.',
-                  'In the age of artificial intelligence and automation, our commitment remains above all human and societal.'
+                  'À l’ère de l’intelligence artificielle et de l’automatisation, notre engagement reste profondément humain et sociétal.',
+                  'In the age of artificial intelligence and automation, our commitment remains deeply human and societal.'
                 )}
               </p>
             </blockquote>
@@ -687,17 +751,34 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
                 {isEn ? (
                   <>
                     In the age of artificial intelligence and automation, our commitment remains
-                    above all <strong>human and societal</strong>. By joining the{' '}
-                    <strong>Cancer@Work</strong> charter, we affirm our determination to support
-                    employment retention for people affected by cancer or a chronic illness.
+                    deeply <strong>human and societal</strong>. By joining the{' '}
+                    <button
+                      type="button"
+                      className="pres-inline-link"
+                      onClick={() =>
+                        onNavigateTo('/actualites/ophtalmic-compagnie-adhere-a-la-charte-cancer-at-work')
+                      }
+                    >
+                      Cancer@Work charter
+                    </button>
+                    , we affirm our determination to support employment retention for people
+                    affected by cancer or a chronic illness.
                   </>
                 ) : (
                   <>
                     À l’ère de l’intelligence artificielle et de l’automatisation, notre engagement
-                    reste avant tout <strong>humain et sociétal</strong>. En adhérant à la charte{' '}
-                    <strong>Cancer@Work</strong>, nous affirmons notre volonté de favoriser le
-                    maintien dans l’emploi des personnes touchées par un cancer ou une maladie
-                    chronique.
+                    reste profondément <strong>humain et sociétal</strong>. En adhérant à la{' '}
+                    <button
+                      type="button"
+                      className="pres-inline-link"
+                      onClick={() =>
+                        onNavigateTo('/actualites/ophtalmic-compagnie-adhere-a-la-charte-cancer-at-work')
+                      }
+                    >
+                      charte Cancer@Work
+                    </button>
+                    , nous affirmons notre volonté de favoriser le maintien dans l’emploi des
+                    personnes touchées par un cancer ou une maladie chronique.
                   </>
                 )}
               </p>
@@ -707,23 +788,27 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
               <p>
                 {isEn ? (
                   <>
-                    I would like to warmly thank the thousands of eye care professionals who place
-                    their trust in us and contribute every day to this remarkable collective
-                    journey.{' '}
-                    <strong>
-                      Together, let us continue in 2027 to shape the future of visual health!
-                    </strong>
+                    I want to warmly thank all those who have contributed to the history of
+                    Ophtalmic Compagnie, as well as the thousands of professionals who place their
+                    trust in us today. Our success is the fruit of a collective commitment, passed
+                    on and renewed over the years.
                   </>
                 ) : (
                   <>
-                    Je tiens à remercier chaleureusement les milliers de professionnels qui nous
-                    accordent leur confiance et contribuent chaque jour à cette belle aventure
-                    collective.{' '}
-                    <strong>
-                      Ensemble, continuons en 2027 à façonner l’avenir de la santé visuelle !
-                    </strong>
+                    Je veux remercier chaleureusement toutes celles et ceux qui ont contribué à
+                    l’histoire d’Ophtalmic Compagnie, ainsi que les milliers de professionnels qui
+                    nous accordent aujourd’hui leur confiance. Notre réussite est le fruit d’un
+                    engagement collectif, transmis et renouvelé au fil des années.
                   </>
                 )}
+              </p>
+              <p>
+                <strong>
+                  {t(
+                    'Ensemble, continuons en 2027 à faire vivre cette belle aventure et à façonner l’avenir de la santé visuelle.',
+                    'Together, let us continue in 2027 to keep this remarkable adventure alive and shape the future of visual health.'
+                  )}
+                </strong>
               </p>
             </div>
 
@@ -748,7 +833,7 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
               </div>
               <div className="pres-signature-meta">
                 <strong>Charli Tamsot</strong>
-                <span>{t('Président Fondateur · Ophtalmic Compagnie', 'Founding Chairman · Ophtalmic Compagnie')}</span>
+                <span>{t('Président fondateur d’Ophtalmic Compagnie', 'Founding Chairman of Ophtalmic Compagnie')}</span>
               </div>
             </footer>
           </article>
