@@ -65,6 +65,17 @@ const SIGNATURE_PIECES_FR: SignaturePiece[] = [
     imagePosition: '50% 50%',
     imageAlt: 'Hydratation oculaire cristalline Ophtalmic Hydrofeel',
   },
+  {
+    id: 'mind',
+    index: '05',
+    category: 'Verres progressifs · Multi-Design®',
+    name: 'Ophtalmic MIND®',
+    caption: 'Adaptation naturelle et champs de vision dégagés.',
+    href: '/verres-et-montures/mind',
+    image: '/images/master/visual-06-eyewear.webp',
+    imagePosition: '50% 20%',
+    imageAlt: 'Portrait éditorial portant des verres progressifs Ophtalmic MIND',
+  },
 ];
 
 const SIGNATURE_PIECES_EN: SignaturePiece[] = [
@@ -113,6 +124,17 @@ const SIGNATURE_PIECES_EN: SignaturePiece[] = [
     video: '/videos/hydrofeel-vertical.mp4?v=2',
     imagePosition: '50% 50%',
     imageAlt: 'Ophtalmic Hydrofeel crystalline ocular hydration',
+  },
+  {
+    id: 'mind',
+    index: '05',
+    category: 'Progressive lenses · Multi-Design®',
+    name: 'Ophtalmic MIND®',
+    caption: 'Effortless adaptation and wide, unobstructed visual fields.',
+    href: '/verres-et-montures/mind',
+    image: '/images/master/visual-06-eyewear.webp',
+    imagePosition: '50% 20%',
+    imageAlt: 'Editorial portrait wearing Ophtalmic MIND progressive lenses',
   },
 ];
 
