@@ -83,11 +83,6 @@ export function InnovationPage({ onNavigateTo, onOpenOphtalbox }: InnovationPage
     return () => window.removeEventListener('keydown', onKey);
   }, [videoOpen]);
 
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <div className="inno-page">
       {/* ── SECTION 1: CINEMATIC R&D HERO ── */}
@@ -126,18 +121,10 @@ export function InnovationPage({ onNavigateTo, onOpenOphtalbox }: InnovationPage
                 <button
                   type="button"
                   className="cta-luxury"
-                  onClick={() => scrollToSection('inno-mission')}
-                >
-                  <span>{t('Découvrir notre expertise', 'Discover Our Expertise')}</span>
-                  <span className="cta-arrow" aria-hidden="true">↓</span>
-                </button>
-                <button
-                  type="button"
-                  className="news-action-ghost"
                   onClick={() => setVideoOpen(true)}
                 >
                   <span>{t('La R&D en vidéo', 'Watch the R&D Film')}</span>
-                  <span aria-hidden="true">▶</span>
+                  <span className="cta-arrow" aria-hidden="true">▶</span>
                 </button>
               </div>
             </div>
