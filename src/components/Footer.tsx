@@ -43,6 +43,18 @@ export function Footer({ onNavigateTo, onOpenOphtalbox: _onOpenOphtalbox }: Foot
                 {companyInfo.phoneDisplay}
               </a>
             </address>
+
+            <a
+              href="/trouver-ma-solution"
+              className="cta-luxury footer-guide-cta"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateTo('/trouver-ma-solution');
+              }}
+            >
+              <span>{t('Trouver ma solution visuelle', 'Find my visual solution')}</span>
+              <span className="cta-arrow" aria-hidden="true">→</span>
+            </a>
           </div>
 
           {/* Main Navigation */}
@@ -80,17 +92,6 @@ export function Footer({ onNavigateTo, onOpenOphtalbox: _onOpenOphtalbox }: Foot
                   }}
                 >
                   {t('La Compagnie & Historique', 'The Company & Heritage')}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/trouver-ma-solution"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigateTo('/trouver-ma-solution');
-                  }}
-                >
-                  {t('Trouver ma solution', 'Find my solution')}
                 </a>
               </li>
               <li>

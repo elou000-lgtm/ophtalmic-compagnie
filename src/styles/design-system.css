@@ -18350,3 +18350,16 @@ img {
     display: none;
   }
 }
+
+.footer-guide-cta {
+  margin-top: 1.75rem;
+  padding: 0.85rem 1.35rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  border-color: rgba(230, 210, 168, 0.42);
+  color: #f0e1be;
+}
+
+.footer-guide-cta:hover {
+  border-color: var(--white);
+}
