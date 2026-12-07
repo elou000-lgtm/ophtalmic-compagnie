@@ -607,9 +607,7 @@ export function VerresScrollHero() {
           aria-hidden={activeAct !== 2}
         >
           <div className="cartier-hero-stack">
-            <p className="cartier-hero-title cartier-hero-title--sm">
-              ORIGINE <span className="ofg-france-tricolore">FRANCE</span> GARANTIE
-            </p>
+            <p className="cartier-hero-title cartier-hero-title--sm">ORIGINE FRANCE GARANTIE</p>
             <p className="cartier-scroll-label">
               {t(
                 '35 SOLUTIONS · DESIGNS, TRAITEMENTS, MATÉRIAUX & FILTRES',
