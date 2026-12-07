@@ -182,13 +182,13 @@ void main() {
   float act3In = sstep(0.49, 0.57, prog);
   float orbT = sstep(0.50, 0.78, prog);
   float driftUp = sstep(0.88, 1.0, prog) * 0.36;
-  // WebGL uv.y=0.52 matches CSS .lens-scroll-reticle top:48% dead-center
-  vec2 lp = (uv - vec2(0.5, 0.52 + driftUp)) * vec2(aspect, 1.0);
+  // uv.y is top-down (1.0 - vUv.y), so uv=(0.5, 0.48) matches CSS .lens-scroll-reticle (left:50%, top:48%)
+  vec2 lp = (uv - vec2(0.5, 0.48 - driftUp)) * vec2(aspect, 1.0);
   float persp = 1.0 + lp.x * mix(-0.18, 0.18, orbT) * (1.0 - sstep(0.72, 0.82, prog));
   float roll = mix(-0.07, 0.07, orbT) * (1.0 - sstep(0.72, 0.82, prog));
   vec2 lp3d = (mat2(cos(roll), -sin(roll), sin(roll), cos(roll)) * lp) / max(persp, 0.7);
   vec2 uv3Base = lp3d / vec2(aspect, 1.0) + vec2(0.5, 0.5);
-  vec2 uv3 = coverUv(uv3Base, uLensSize, uResolution, mix(0.96, 1.08, orbT), parallax * 0.15);
+  vec2 uv3 = coverUv(uv3Base, uLensSize, uResolution, mix(0.96, 1.08, orbT), vec2(0.0));
   vec3 col3 = texture(uTexLens, clamp(uv3, 0.001, 0.999)).rgb;
 
   float lDist = length(lp);
