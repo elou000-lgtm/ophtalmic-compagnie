@@ -60,9 +60,10 @@ const SIGNATURE_PIECES_FR: SignaturePiece[] = [
     name: 'Ophtalmic Hydrofeel®',
     caption: 'Nourrir de l’intérieur, apaiser en surface.',
     href: '/sante',
-    image: '/images/sante/hydrofeel-gouttes-studio.webp',
+    image: '/images/sante/hydrofeel-vertical-poster.webp',
+    video: '/videos/hydrofeel-vertical.mp4',
     imagePosition: '50% 50%',
-    imageAlt: 'Flacon Ophtalmic Hydrofeel Gouttes sans conservateur',
+    imageAlt: 'Hydratation oculaire cristalline Ophtalmic Hydrofeel',
   },
 ];
 
@@ -108,9 +109,10 @@ const SIGNATURE_PIECES_EN: SignaturePiece[] = [
     name: 'Ophtalmic Hydrofeel®',
     caption: 'Nourish from within, soothe on the surface.',
     href: '/sante',
-    image: '/images/sante/hydrofeel-gouttes-studio.webp',
+    image: '/images/sante/hydrofeel-vertical-poster.webp',
+    video: '/videos/hydrofeel-vertical.mp4',
     imagePosition: '50% 50%',
-    imageAlt: 'Ophtalmic Hydrofeel preservative-free eye drops bottle',
+    imageAlt: 'Ophtalmic Hydrofeel crystalline ocular hydration',
   },
 ];
 
