@@ -7560,6 +7560,10 @@ img {
 }
 
 /* ── PAGE MONTURES / OPHTALMIC EYEWEAR (/montures) ──────────────────────── */
+.mnt-hero-center {
+  padding: 0 var(--gutter);
+}
+
 .mnt-hero-emblem-stack {
   display: flex;
   flex-direction: column;
@@ -17621,7 +17625,10 @@ img {
 .gsearch-results {
   padding: 1.2rem 1.75rem 1.45rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 0.8rem;

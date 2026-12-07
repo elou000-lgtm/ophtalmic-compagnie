@@ -244,6 +244,7 @@ export function GlobalSearchModal({ open, onClose, onNavigateTo }: GlobalSearchM
       role="dialog"
       aria-modal="true"
       aria-label={t('Recherche globale Ophtalmic', 'Ophtalmic global search')}
+      data-lenis-prevent
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -306,7 +307,7 @@ export function GlobalSearchModal({ open, onClose, onNavigateTo }: GlobalSearchM
 
         {hasQuery && (
           <>
-            <div className="gsearch-results">
+            <div className="gsearch-results" data-lenis-prevent>
               <div className="gsearch-section-label">
                 {t(
                   `${results.length} résultat${results.length > 1 ? 's' : ''}`,

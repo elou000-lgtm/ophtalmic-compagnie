@@ -586,7 +586,7 @@ export function MonturesScrollHero() {
 
         <div
           ref={act3Ref}
-          className="hero-layer hero-layer--center"
+          className="hero-layer hero-layer--center mnt-hero-center"
           aria-hidden={activeAct !== 2}
         >
           <div className="mnt-hero-emblem-stack">
@@ -601,7 +601,7 @@ export function MonturesScrollHero() {
         {/* ACT 4 — PURE STUDIO WHITE REVEAL */}
         <div
           ref={act4Ref}
-          className="hero-layer hero-layer--center hero-layer--ink"
+          className="hero-layer hero-layer--center hero-layer--ink mnt-hero-center"
           aria-hidden={activeAct !== 3}
         >
           <div className="mnt-hero-emblem-stack">
