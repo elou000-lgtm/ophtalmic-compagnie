@@ -6,12 +6,14 @@ interface ArticleDetailPageProps {
   article: NewsArticle;
   onNavigateBack: () => void;
   onOpenArticle: (slug: string) => void;
+  onNavigateTo?: (selector: string) => void;
 }
 
 export function ArticleDetailPage({
   article,
   onNavigateBack,
   onOpenArticle,
+  onNavigateTo,
 }: ArticleDetailPageProps) {
   const { locale, t } = useLocale();
   const [readProgress, setReadProgress] = useState(0);
@@ -188,7 +190,22 @@ export function ArticleDetailPage({
               );
             })}
 
-            <div className="article-official-bar">
+            <div className="article-official-bar" style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+              {currentArticle.slug.includes('dynami') && (
+                <a
+                  href="/verres-et-montures/dynami-osm"
+                  className="cta-luxury cta-luxury--dark"
+                  onClick={(e) => {
+                    if (onNavigateTo) {
+                      e.preventDefault();
+                      onNavigateTo('/verres-et-montures/dynami-osm');
+                    }
+                  }}
+                >
+                  <span>{t('Découvrir Ophtalmic Dynami OSM', 'Discover Ophtalmic Dynami OSM')}</span>
+                  <span className="cta-arrow" aria-hidden="true">→</span>
+                </a>
+              )}
               <a
                 href="https://www.ophtalmic-espace.fr/EspaceClient/"
                 target="_blank"

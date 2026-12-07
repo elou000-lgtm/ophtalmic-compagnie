@@ -6,19 +6,6 @@ import type {
   VerifiedMilestone,
 } from '../ophtalmic';
 
-const SITE_BASE =
-  (import.meta.env.VITE_OPHTALMIC_BASE_URL as string | undefined) ??
-  'https://www.ophtalmic-compagnie.fr';
-
-const siteUrl = (path: string): string => {
-  if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('#')) {
-    return path;
-  }
-  const normalizedBase = SITE_BASE.replace(/\/$/, '');
-  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-  return `${normalizedBase}${normalizedPath}`;
-};
-
 export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
   metiers: {
     id: 'metiers',
@@ -394,9 +381,9 @@ export const PROFESSIONAL_ECOSYSTEM_EN: ProfessionalGroup[] = [
     index: '03',
     role: 'Pharmacists',
     tag: 'Pharmacies & Eye Health',
-    image: '/images/master/visual-07-contactology.webp',
-    imagePosition: '50% 52%',
-    imageAlt: 'Crystalline contact lens resting on a black mirror surface',
+    image: '/images/master/ecosystem-pharmaciens.webp',
+    imagePosition: '50% 50%',
+    imageAlt: 'Frosted glass apothecary bottle, crystal pipette and omega-3 capsules on travertine',
     summary: 'Direct access to lens care, ocular hydration, and micronutrition ranges.',
     portals: [
       {
@@ -408,8 +395,8 @@ export const PROFESSIONAL_ECOSYSTEM_EN: ProfessionalGroup[] = [
       {
         name: 'Eye Health & Hydration Ranges',
         description: 'Preservative-free Hydrofeel drops, Jazz solutions, and Kelior DHA micronutrition.',
-        href: siteUrl('/Nos-produits/Gouttes-et-complements-alimentaires/'),
-        external: true,
+        href: '/sante',
+        external: false,
       },
     ],
   },

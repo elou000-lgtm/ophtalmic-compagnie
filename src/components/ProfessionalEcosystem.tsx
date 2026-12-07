@@ -3,9 +3,10 @@ import { useLocale } from '../i18n/LocaleContext';
 
 interface ProfessionalEcosystemProps {
   onOpenOphtalbox: () => void;
+  onNavigateTo?: (selector: string) => void;
 }
 
-export function ProfessionalEcosystem({ onOpenOphtalbox }: ProfessionalEcosystemProps) {
+export function ProfessionalEcosystem({ onOpenOphtalbox, onNavigateTo }: ProfessionalEcosystemProps) {
   const { locale, t } = useLocale();
   const professionalEcosystem = getProfessionalEcosystem(locale);
 
@@ -93,6 +94,24 @@ export function ProfessionalEcosystem({ onOpenOphtalbox }: ProfessionalEcosystem
                         </span>
                         <span className="portal-desc">{portal.description}</span>
                       </button>
+                    ) : portal.href.startsWith('/') ? (
+                      <a
+                        key={portal.name}
+                        href={portal.href}
+                        className="portal-row"
+                        onClick={(e) => {
+                          if (onNavigateTo) {
+                            e.preventDefault();
+                            onNavigateTo(portal.href);
+                          }
+                        }}
+                      >
+                        <span className="portal-row-top">
+                          <span className="portal-name">{portal.name}</span>
+                          <span className="portal-arrow-pill" aria-hidden="true">→</span>
+                        </span>
+                        <span className="portal-desc">{portal.description}</span>
+                      </a>
                     ) : (
                       <a
                         key={portal.name}

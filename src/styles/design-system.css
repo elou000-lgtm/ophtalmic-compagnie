@@ -2269,14 +2269,14 @@ img {
 .savoir-badge-ofg {
   display: inline-flex;
   align-items: center;
-  gap: 1.15rem;
-  padding: 1rem 1.4rem;
+  gap: 1.45rem;
+  padding: 1.15rem 1.6rem;
   border: 1px solid var(--line-dark);
-  max-width: 390px;
+  max-width: 440px;
 }
 
 .savoir-badge-logo {
-  height: 58px;
+  height: 92px;
   width: auto;
   display: block;
   flex-shrink: 0;
@@ -3155,9 +3155,9 @@ img {
 
 .portal-name {
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: clamp(1.12rem, 1.35vw, 1.28rem);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--obsidian);
 }
 

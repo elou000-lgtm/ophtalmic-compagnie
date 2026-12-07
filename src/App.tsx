@@ -513,6 +513,7 @@ export function App() {
             article={activeArticle}
             onNavigateBack={() => navigateRoute({ page: 'actualites' })}
             onOpenArticle={(slug) => navigateRoute({ page: 'article', slug })}
+            onNavigateTo={handleNavigateTo}
           />
         ) : route.page === 'actualites' ? (
           <ActualitesPage
@@ -606,7 +607,10 @@ export function App() {
               onOpenArticle={(slug) => navigateRoute({ page: 'article', slug })}
               onNavigateTo={handleNavigateTo}
             />
-            <ProfessionalEcosystem onOpenOphtalbox={() => setOphtalboxOpen(true)} />
+            <ProfessionalEcosystem
+              onOpenOphtalbox={() => setOphtalboxOpen(true)}
+              onNavigateTo={handleNavigateTo}
+            />
             <FinalStatement onNavigateTo={handleNavigateTo} />
           </>
         )}

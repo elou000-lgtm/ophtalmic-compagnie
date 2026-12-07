@@ -470,9 +470,9 @@ export const PROFESSIONAL_ECOSYSTEM: ProfessionalGroup[] = [
     index: '03',
     role: 'Pharmaciens',
     tag: 'Officines & santé',
-    image: '/images/master/visual-07-contactology.webp',
-    imagePosition: '50% 52%',
-    imageAlt: 'Lentille de contact cristalline posée sur surface miroir noire',
+    image: '/images/master/ecosystem-pharmaciens.webp',
+    imagePosition: '50% 50%',
+    imageAlt: 'Flacon apothicaire en verre givré, pipette cristalline et capsules oméga-3 sur travertin',
     summary: 'Accès direct aux gammes d’entretien, hydratation et micronutrition oculaire.',
     portals: [
       {
@@ -484,8 +484,8 @@ export const PROFESSIONAL_ECOSYSTEM: ProfessionalGroup[] = [
       {
         name: 'Gammes Santé & Hydratation',
         description: 'Gouttes Hydrofeel sans conservateur, solutions Jazz et micronutrition Kelior DHA.',
-        href: siteUrl('/Nos-produits/Gouttes-et-complements-alimentaires/'),
-        external: true,
+        href: '/sante',
+        external: false,
       },
     ],
   },
