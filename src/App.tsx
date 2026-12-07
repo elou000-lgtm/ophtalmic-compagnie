@@ -98,7 +98,7 @@ function readRoute(): AppRoute {
   if (p === '/medias-et-videos') return { page: 'medias' };
   if (p === '/opticiens-partenaires') return { page: 'partenaires' };
   if (p === '/annuaire-ophtalmologistes') return { page: 'annuaire' };
-  if (p === '/trouver-ma-solution') return { page: 'advisor' };
+  if (p === '/trouver-ma-solution' || p === '/trouver-ma-solution-visuelle') return { page: 'advisor' };
   if (p.startsWith('/verres-et-montures/')) {
     const id = p.slice('/verres-et-montures/'.length);
     if (id && getVerreById(id)) {
@@ -156,6 +156,7 @@ export function App() {
   const lenisRef = useRef<Lenis | null>(null);
   const [ophtalboxOpen, setOphtalboxOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [advisorKey, setAdvisorKey] = useState(0);
   const [route, setRoute] = useState<AppRoute>(() => readRoute());
   const [showHomePreloader, setShowHomePreloader] = useState(() => readRoute().page === 'home');
 
@@ -326,13 +327,23 @@ export function App() {
     if (window.location.pathname + window.location.hash !== nextUrl) {
       window.history.pushState({ scrollY: 0 }, '', nextUrl);
     }
-    setRoute(nextRoute);
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo({ top: 0 });
+    if (nextRoute.page === 'advisor') {
+      setAdvisorKey((k) => k + 1);
     }
-    window.setTimeout(() => ScrollTrigger.refresh(), 160);
+    setRoute(nextRoute);
+    const scrollToTop = () => {
+      if (lenisRef.current) {
+        lenisRef.current.resize();
+        lenisRef.current.scrollTo(0, { immediate: true, force: true });
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    scrollToTop();
+    window.requestAnimationFrame(scrollToTop);
+    window.setTimeout(() => {
+      scrollToTop();
+      ScrollTrigger.refresh();
+    }, 120);
     if (hashAfter) {
       window.setTimeout(() => {
         ScrollTrigger.refresh();
@@ -463,7 +474,7 @@ export function App() {
         return;
       }
 
-      if (selector === '/trouver-ma-solution') {
+      if (selector === '/trouver-ma-solution' || selector === '/trouver-ma-solution-visuelle') {
         navigateRoute({ page: 'advisor' }, hashAfter);
         return;
       }
@@ -618,7 +629,7 @@ export function App() {
         ) : route.page === 'annuaire' ? (
           <AnnuaireOphtalmologistesPage onNavigateTo={handleNavigateTo} />
         ) : route.page === 'advisor' ? (
-          <VisualAdvisorSection onNavigateTo={handleNavigateTo} standalone />
+          <VisualAdvisorSection key={advisorKey} onNavigateTo={handleNavigateTo} standalone />
         ) : (
           <>
             <CinematicHero onNavigateTo={handleNavigateTo} />
