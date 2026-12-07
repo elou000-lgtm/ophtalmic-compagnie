@@ -177,11 +177,44 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
               )}
             </p>
 
-            <div className="ois-rexon-tags">
-              <span>{t('Non invasif · Indolore', 'Non-invasive · Painless')}</span>
-              <span>{t('Technologie QMR brevetée', 'Patented QMR Technology')}</span>
-              <span>{t('Synergie Ophtalmic Hydrofeel®', 'Ophtalmic Hydrofeel® Synergy')}</span>
-            </div>
+            <ul className="ois-rexon-features">
+              <li>
+                <span className="ois-rexon-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
+                    <path d="M9.5 12l1.8 1.8L15 10" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>{t('Non invasif & indolore', 'Non-invasive & painless')}</strong>
+                  <span>{t('Prise en charge douce et confortable au cabinet', 'Gentle, comfortable in-office care')}</span>
+                </div>
+              </li>
+              <li>
+                <span className="ois-rexon-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0 2 2 2 0" />
+                    <circle cx="12" cy="12" r="9" strokeOpacity="0.28" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>{t('Technologie QMR brevetée', 'Patented QMR technology')}</strong>
+                  <span>{t('Résonance Moléculaire Quantique de haute précision', 'High-precision Quantum Molecular Resonance')}</span>
+                </div>
+              </li>
+              <li>
+                <span className="ois-rexon-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 3.5C12 3.5 6.5 10 6.5 14.2a5.5 5.5 0 0 0 11 0C17.5 10 12 3.5 12 3.5z" />
+                    <path d="M9.5 14.8a2.6 2.6 0 0 0 2.2 2.2" strokeOpacity="0.55" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>{t('Synergie Ophtalmic Hydrofeel®', 'Ophtalmic Hydrofeel® synergy')}</strong>
+                  <span>{t('Complémentarité clinique avec Ophtalmic Santé', 'Clinical synergy with Ophtalmic Santé')}</span>
+                </div>
+              </li>
+            </ul>
 
             <div className="ois-rexon-actions">
               <a
