@@ -1232,7 +1232,6 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
                     {opt.icon}
                   </span>
                   <strong>{opt.title}</strong>
-                  <span>{opt.desc}</span>
                   <em aria-hidden="true">→</em>
                 </button>
               ))}
@@ -1268,7 +1267,6 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
                     {opt.icon}
                   </span>
                   <strong>{t(opt.title, opt.titleEn)}</strong>
-                  <span>{t(opt.desc, opt.descEn)}</span>
                   <em aria-hidden="true">→</em>
                 </button>
               ))}
@@ -1304,7 +1302,6 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
                     {opt.icon}
                   </span>
                   <strong>{opt.title}</strong>
-                  <span>{opt.desc}</span>
                   <em aria-hidden="true">→</em>
                 </button>
               ))}
