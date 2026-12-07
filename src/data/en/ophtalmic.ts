@@ -440,8 +440,6 @@ export const COMPANY_INFO_EN = {
     { label: 'Legal Notice', href: '/mentions-legales' },
     { label: 'Sunshine Act', href: '/sunshine-act' },
     { label: 'Gender Equality Index', href: '/egalite-professionnelle' },
-    { label: 'Frequently Asked Questions', href: '/questions-frequentes' },
-    { label: 'Careers', href: '/recrutement' },
   ],
   socialLinks: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/ophtalmic-compagnie' },
