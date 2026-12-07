@@ -18352,18 +18352,17 @@ img {
 }
 
 .footer-locator-link--guide {
-  background: #f0e1be;
-  border-color: #f0e1be;
-  color: #0b0c10;
-  font-weight: 500;
+  background: transparent;
+  border-color: rgba(230, 210, 168, 0.58);
+  color: #e6d2a8;
 }
 
 .footer-locator-link--guide .footer-locator-arrow {
-  color: #0b0c10;
+  color: #e6d2a8;
 }
 
 .footer-locator-link--guide:hover {
-  background: var(--white);
-  border-color: var(--white);
-  color: #0b0c10;
+  background: rgba(230, 210, 168, 0.1);
+  border-color: #f0e1be;
+  color: #f0e1be;
 }
