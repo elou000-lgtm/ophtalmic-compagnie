@@ -243,32 +243,6 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox, onOpenSearch }
                   <circle cx="12" cy="10" r="2.2" />
                 </svg>
               </a>
-
-              <a
-                href="/contact"
-                className={`header-locator-btn ${routeKey === '/contact' ? 'is-active' : ''}`}
-                aria-label={t('Contactez-nous', 'Contact us')}
-                data-tooltip={t('Contact', 'Contact')}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleInternalClick('/contact');
-                }}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="17"
-                  height="17"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.55"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <path d="m3.5 7 8.5 6 8.5-6" />
-                </svg>
-              </a>
             </div>
 
             <div className="lang-switch" role="group" aria-label={t('Changer de langue', 'Change language')}>
