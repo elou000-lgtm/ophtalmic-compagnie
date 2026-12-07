@@ -195,7 +195,7 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
                 rel="noopener noreferrer"
                 className="cta-luxury"
               >
-                <span>{t('Découvrir sur ophtalmic-ois.com', 'Explore on ophtalmic-ois.com')}</span>
+                <span>{t('Site ophtalmic-ois.com', 'Visit ophtalmic-ois.com')}</span>
                 <span className="cta-arrow" aria-hidden="true">↗</span>
               </a>
               <button
@@ -203,7 +203,7 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
                 className="btn-lux btn-lux-ghost-light"
                 onClick={() => onNavigateTo('/sante')}
               >
-                {t('Explorer Ophtalmic Santé →', 'Explore Ophtalmic Santé →')}
+                {t('Ophtalmic Santé →', 'Ophtalmic Santé →')}
               </button>
             </div>
           </div>
