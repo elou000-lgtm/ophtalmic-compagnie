@@ -16328,7 +16328,7 @@ img {
 
 .srv-expertise-visual-cap span {
   font-family: var(--font-sans);
-  font-size: 0.66rem;
+  font-size: 0.76rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #e6d2a8;
@@ -16336,10 +16336,10 @@ img {
 
 .srv-expertise-visual-cap strong {
   font-family: var(--font-serif);
-  font-size: 1.48rem;
+  font-size: clamp(1.75rem, 2.25vw, 2.05rem);
   font-weight: 300;
-  line-height: 1.18;
-  max-width: 24ch;
+  line-height: 1.14;
+  max-width: 22ch;
 }
 
 .srv-expertise-visual-cta {
@@ -17169,7 +17169,7 @@ img {
   }
 
   .srv-expertise-visual-cap strong {
-    font-size: 1.18rem;
+    font-size: 1.42rem;
   }
 
   .srv-expertise-visual-cta {
