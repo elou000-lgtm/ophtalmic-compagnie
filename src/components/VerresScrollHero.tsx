@@ -574,8 +574,8 @@ export function VerresScrollHero() {
           <div className="cartier-hero-stack">
             <p className="cartier-serif-statement">
               {t(
-                'Façonnés au micron pour révéler la justesse absolue de chaque vision.',
-                'Crafted to the micron to reveal the absolute clarity of every gaze.'
+                'L’exactitude au cœur de chaque verre.',
+                'Exactitude at the heart of every lens.'
               )}
             </p>
           </div>
