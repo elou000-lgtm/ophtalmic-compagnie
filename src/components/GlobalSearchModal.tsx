@@ -178,22 +178,11 @@ export function GlobalSearchModal({ open, onClose, onNavigateTo }: GlobalSearchM
     return [...pages, ...verres, ...lentilles, ...articles];
   }, [locale, t]);
 
-  const quickQueries = useMemo(
-    () => [
-      { label: t('Trouver ma solution', 'Find my solution'), href: '/trouver-ma-solution' },
-      { label: 'RexonEye®', href: '/instruments#rexon-eye' },
-      { label: 'Ophtalmic MIND®', href: '/verres-et-montures/mind' },
-      { label: 'MyoRelax', href: '/verres-et-montures/ophtalmic-myorelax' },
-      { label: 'Sweet 1 Day', href: '/lentilles-de-contact/sweet-1-day-spheric' },
-      { label: 'Hydrofeel®', href: '/sante#hydrofeel' },
-      { label: t('Opticiens partenaires', 'Partner opticians'), href: '/opticiens-partenaires' },
-    ],
-    [t]
-  );
+  const hasQuery = query.trim().length > 0;
 
   const results = useMemo(() => {
     const q = normalize(query);
-    if (!q) return indexItems.slice(0, 6);
+    if (!q) return [];
     const terms = q.split(/\s+/).filter(Boolean);
     return indexItems
       .filter((item) => {
@@ -260,7 +249,7 @@ export function GlobalSearchModal({ open, onClose, onNavigateTo }: GlobalSearchM
       }}
     >
       <div className="gsearch-panel">
-        <div className="gsearch-input-row">
+        <div className={`gsearch-input-row ${!hasQuery ? 'gsearch-input-row--solo' : ''}`}>
           <svg
             className="gsearch-input-icon"
             viewBox="0 0 24 24"
@@ -315,91 +304,65 @@ export function GlobalSearchModal({ open, onClose, onNavigateTo }: GlobalSearchM
           </button>
         </div>
 
-        {!query && (
-          <div className="gsearch-quick">
-            <span className="gsearch-section-label">
-              {t('Accès rapides', 'Quick links')}
-            </span>
-            <div className="gsearch-pills">
-              {quickQueries.map((chip) => (
-                <button
-                  key={chip.href}
-                  type="button"
-                  className="gsearch-pill"
-                  onClick={() => handleSelect(chip.href)}
-                >
-                  {chip.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <div className="gsearch-results">
-          <div className="gsearch-section-label">
-            {query
-              ? t(
+        {hasQuery && (
+          <>
+            <div className="gsearch-results">
+              <div className="gsearch-section-label">
+                {t(
                   `${results.length} résultat${results.length > 1 ? 's' : ''}`,
                   `${results.length} result${results.length > 1 ? 's' : ''}`
-                )
-              : t('Explorer la Maison', 'Explore the Maison')}
-          </div>
-
-          {results.length === 0 ? (
-            <div className="gsearch-empty">
-              <p>
-                {t(
-                  `Aucun résultat pour « ${query} ». Essayez un nom de gamme (MIND, MyoRelax, Sweet 1 Day, Hydrofeel, RexonEye).`,
-                  `No results for “${query}”. Try a range name (MIND, MyoRelax, Sweet 1 Day, Hydrofeel, RexonEye).`
                 )}
-              </p>
-              <button
-                type="button"
-                className="cta-luxury"
-                onClick={() => handleSelect('/trouver-ma-solution')}
-              >
-                <span>{t('Lancer le guide Trouver ma solution', 'Launch the Visual Solution Guide')}</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          ) : (
-            <ul className="gsearch-list" role="listbox">
-              {results.map((item, idx) => (
-                <li key={item.id} role="option" aria-selected={idx === activeIndex}>
-                  <button
-                    type="button"
-                    className={`gsearch-row ${idx === activeIndex ? 'is-active' : ''}`}
-                    onMouseEnter={() => setActiveIndex(idx)}
-                    onClick={() => handleSelect(item.href)}
-                  >
-                    {item.image ? (
-                      <span className="gsearch-thumb">
-                        <img src={item.image} alt="" loading="lazy" />
-                      </span>
-                    ) : (
-                      <span className="gsearch-thumb gsearch-thumb--mono" aria-hidden="true">
-                        O
-                      </span>
-                    )}
-                    <span className="gsearch-meta">
-                      <span className="gsearch-cat">{item.category}</span>
-                      <strong className="gsearch-title">{item.title}</strong>
-                      <span className="gsearch-sub">{item.subtitle}</span>
-                    </span>
-                    <span className="gsearch-arrow" aria-hidden="true">→</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+              </div>
 
-        <div className="gsearch-footer">
-          <span>
-            {t('Navigation ↑↓ · Entrée pour ouvrir · Échap pour fermer', '↑↓ to navigate · Enter to open · Esc to close')}
-          </span>
-          <span className="gsearch-kbd-hint">⌘K</span>
-        </div>
+              {results.length === 0 ? (
+                <div className="gsearch-empty">
+                  <p>
+                    {t(
+                      `Aucun résultat pour « ${query} ». Essayez un nom de gamme (MIND, MyoRelax, Sweet 1 Day, Hydrofeel, RexonEye).`,
+                      `No results for “${query}”. Try a range name (MIND, MyoRelax, Sweet 1 Day, Hydrofeel, RexonEye).`
+                    )}
+                  </p>
+                </div>
+              ) : (
+                <ul className="gsearch-list" role="listbox">
+                  {results.map((item, idx) => (
+                    <li key={item.id} role="option" aria-selected={idx === activeIndex}>
+                      <button
+                        type="button"
+                        className={`gsearch-row ${idx === activeIndex ? 'is-active' : ''}`}
+                        onMouseEnter={() => setActiveIndex(idx)}
+                        onClick={() => handleSelect(item.href)}
+                      >
+                        {item.image ? (
+                          <span className="gsearch-thumb">
+                            <img src={item.image} alt="" loading="lazy" />
+                          </span>
+                        ) : (
+                          <span className="gsearch-thumb gsearch-thumb--mono" aria-hidden="true">
+                            O
+                          </span>
+                        )}
+                        <span className="gsearch-meta">
+                          <span className="gsearch-cat">{item.category}</span>
+                          <strong className="gsearch-title">{item.title}</strong>
+                          <span className="gsearch-sub">{item.subtitle}</span>
+                        </span>
+                        <span className="gsearch-arrow" aria-hidden="true">→</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div className="gsearch-footer">
+              <span>
+                {t('Navigation ↑↓ · Entrée pour ouvrir · Échap pour fermer', '↑↓ to navigate · Enter to open · Esc to close')}
+              </span>
+              <span className="gsearch-kbd-hint">⌘K</span>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
