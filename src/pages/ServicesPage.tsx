@@ -466,18 +466,18 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
               <p className="eyebrow">
                 <span className="eyebrow-rule" />
                 {t(
-                  '01 · De la prise de commande à la livraison',
-                  '01 · From order intake to delivery'
+                  '01 · Logistique & service client',
+                  '01 · Logistics & client service'
                 )}
               </p>
               <h2 id="srv-p1-heading" className="srv-chapter-title">
                 {isEn ? (
                   <>
-                    The human touch at the heart of <em>every order.</em>
+                    From order to delivery, <em>without compromise.</em>
                   </>
                 ) : (
                   <>
-                    L’humain au cœur de <em>chaque commande.</em>
+                    De la commande à la livraison, <em>sans compromis.</em>
                   </>
                 )}
               </h2>
