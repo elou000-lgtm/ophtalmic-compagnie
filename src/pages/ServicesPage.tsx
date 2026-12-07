@@ -473,11 +473,11 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
               <h2 id="srv-p1-heading" className="srv-chapter-title">
                 {isEn ? (
                   <>
-                    The assurance of <em>direct, responsive</em> human contact.
+                    The human touch at the heart of <em>every order.</em>
                   </>
                 ) : (
                   <>
-                    La garantie d’un contact humain <em>direct et efficace.</em>
+                    L’humain au cœur de <em>chaque commande.</em>
                   </>
                 )}
               </h2>
