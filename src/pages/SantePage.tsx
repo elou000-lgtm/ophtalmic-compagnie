@@ -784,7 +784,6 @@ export function SantePage({ onNavigateTo }: SantePageProps) {
             <div ref={pillarsRef} className="sante-m-grid">
               {SCIENCE_PILLARS.map((item) => (
                 <div key={item.num} className="sante-m-card">
-                  <span className="sante-m-num">{item.num}</span>
                   <h3>{t(item.title, item.titleEn)}</h3>
                   <p>{t(item.desc, item.descEn)}</p>
                 </div>
