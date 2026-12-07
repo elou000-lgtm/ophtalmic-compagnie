@@ -17776,8 +17776,12 @@ img {
 }
 
 .advisor-head {
-  max-width: 680px;
-  margin-bottom: clamp(2.25rem, 4.5vh, 3.25rem);
+  max-width: 780px;
+  margin: 0 auto clamp(2.25rem, 4.5vh, 3.25rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .advisor-title {

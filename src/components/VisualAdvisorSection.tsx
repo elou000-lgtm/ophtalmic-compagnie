@@ -449,17 +449,12 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
           <div className="eyebrow eyebrow--light">
             <span className="eyebrow-rule" />
             {t('Diagnostic visuel · 3 étapes', 'Visual Guidance · 3 Steps')}
+            <span className="eyebrow-rule" />
           </div>
           <h2 id="advisor-heading" className="cartier-serif-editorial advisor-title">
             {t('Trouver ', 'Find ')}
             <em>{t('ma solution visuelle.', 'my visual solution.')}</em>
           </h2>
-          <p className="advisor-lead">
-            {t(
-              'En quelques secondes, identifiez la gamme Ophtalmic la plus adaptée à votre quotidien avant d’en échanger avec un opticien partenaire proche de chez vous.',
-              'In seconds, discover the Ophtalmic range best suited to your daily life before consulting a partner optician near you.'
-            )}
-          </p>
         </div>
 
         <div className="advisor-wizard" data-step={step}>
