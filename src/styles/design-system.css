@@ -14401,7 +14401,7 @@ img {
 .site-preloader-overlay {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 0;
   pointer-events: none;
   background:
     radial-gradient(ellipse 52% 48% at 14% 22%, rgba(56, 128, 224, 0.24) 0%, transparent 64%),
@@ -14413,6 +14413,7 @@ img {
 .site-preloader-video {
   position: relative;
   z-index: 1;
+  mix-blend-mode: screen;
   width: clamp(300px, 40vw, 560px);
   height: auto;
   max-height: 60vh;
