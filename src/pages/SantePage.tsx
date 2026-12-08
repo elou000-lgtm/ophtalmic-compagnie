@@ -218,86 +218,12 @@ const SCIENCE_PILLARS = [
   },
 ];
 
-const VERT_SRC = `#version 300 es
-precision highp float;
-const vec2 POS[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
-out vec2 vUv;
-void main() {
-  vec2 p = POS[gl_VertexID];
-  vUv = p * 0.5 + 0.5;
-  gl_Position = vec4(p, 0.0, 1.0);
-}`;
-
-const FRAG_SRC = `#version 300 es
-precision highp float;
-in vec2 vUv;
-out vec4 fragColor;
-uniform vec2 uRes;
-uniform float uTime;
-uniform float uHover;
-uniform vec2 uMouse;
-uniform vec2 uTrail[6];
-
-float hash(vec2 p) {
-  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
-}
-float noise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(
-    mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
-    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
-    f.y
-  );
-}
-float fbm(vec2 p) {
-  float v = 0.0, a = 0.5;
-  for (int i = 0; i < 4; i++) {
-    v += a * noise(p);
-    p *= 2.05;
-    a *= 0.5;
-  }
-  return v;
-}
-
-void main() {
-  vec2 aspect = vec2(uRes.x / max(uRes.y, 1.0), 1.0);
-  vec2 p = vUv * aspect;
-  float wake = 0.0;
-  for (int i = 0; i < 6; i++) {
-    vec2 m = vec2(uTrail[i].x, 1.0 - uTrail[i].y) * aspect;
-    float d = length(p - m);
-    float r = 0.16 + float(i) * 0.035;
-    wake += exp(-d * d / (r * r)) * (1.0 - float(i) * 0.13);
-  }
-  vec2 m0 = vec2(uMouse.x, 1.0 - uMouse.y) * aspect;
-  float d0 = length(p - m0);
-  float n = fbm(p * 3.2 - vec2(uTime * 0.14, uTime * 0.09));
-  float mist = (wake * 0.24 + exp(-d0 * d0 / 0.045) * 0.32) * (0.65 + 0.55 * n) * uHover;
-  vec3 col = mix(vec3(0.45, 0.78, 0.88), vec3(0.86, 0.78, 0.96), n);
-  fragColor = vec4(col * mist * 0.55, mist * 0.42);
-}`;
-
-function compileShader(gl: WebGL2RenderingContext, type: number, src: string) {
-  const s = gl.createShader(type);
-  if (!s) return null;
-  gl.shaderSource(s, src);
-  gl.compileShader(s);
-  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-    gl.deleteShader(s);
-    return null;
-  }
-  return s;
-}
-
 const SANTE_SEQ_COUNT = 67;
 
 export function SantePage({ onNavigateTo }: SantePageProps) {
   const { t } = useLocale();
   const heroRef = useRef<HTMLElement>(null);
   const seqCanvasRef = useRef<HTMLCanvasElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const pillarsRef = useRef<HTMLDivElement>(null);
 
   const [selectedNeedId, setSelectedNeedId] = useState<string>(DIAGNOSTIC_NEEDS[0].id);
@@ -429,101 +355,6 @@ export function SantePage({ onNavigateTo }: SantePageProps) {
     };
   }, []);
 
-  // Interactive WebGL2 luminous mist over Santé Hero
-  useEffect(() => {
-    const hero = heroRef.current;
-    const canvas = canvasRef.current;
-    if (!hero || !canvas) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: false });
-    if (!gl) return;
-    const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
-    const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
-    if (!vs || !fs) return;
-    const prog = gl.createProgram();
-    if (!prog) return;
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-
-    const vao = gl.createVertexArray();
-    const uRes = gl.getUniformLocation(prog, 'uRes');
-    const uTime = gl.getUniformLocation(prog, 'uTime');
-    const uHover = gl.getUniformLocation(prog, 'uHover');
-    const uMouse = gl.getUniformLocation(prog, 'uMouse');
-    const uTrail = gl.getUniformLocation(prog, 'uTrail');
-
-    let disposed = false;
-    let rafId = 0;
-    let targetHover = 0;
-    let curHover = 0;
-    let tx = 0.5, ty = 0.5, cx = 0.5, cy = 0.5;
-    const trail = new Float32Array(12).fill(0.5);
-    const t0 = performance.now();
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = Math.max(1, Math.floor(hero.clientWidth * dpr));
-      canvas.height = Math.max(1, Math.floor(hero.clientHeight * dpr));
-      gl.viewport(0, 0, canvas.width, canvas.height);
-    };
-    resize();
-
-    const render = () => {
-      if (disposed) return;
-      cx += (tx - cx) * 0.2;
-      cy += (ty - cy) * 0.2;
-      curHover += (targetHover - curHover) * (targetHover > curHover ? 0.14 : 0.04);
-      let lx = cx, ly = cy;
-      for (let i = 0; i < 6; i++) {
-        const f = 0.22 - i * 0.02;
-        trail[i * 2] += (lx - trail[i * 2]) * f;
-        trail[i * 2 + 1] += (ly - trail[i * 2 + 1]) * f;
-        lx = trail[i * 2];
-        ly = trail[i * 2 + 1];
-      }
-      gl.useProgram(prog);
-      gl.bindVertexArray(vao);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, (performance.now() - t0) * 0.001);
-      gl.uniform1f(uHover, curHover);
-      gl.uniform2f(uMouse, cx, cy);
-      gl.uniform2fv(uTrail, trail);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (curHover > 0.004 || targetHover > 0) {
-        rafId = window.requestAnimationFrame(render);
-      } else {
-        rafId = 0;
-      }
-    };
-
-    const onMove = (e: PointerEvent) => {
-      const rect = hero.getBoundingClientRect();
-      if (e.clientY > rect.bottom || e.clientY < rect.top) {
-        targetHover = 0;
-        return;
-      }
-      tx = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(rect.width, 1)));
-      ty = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(rect.height, 1)));
-      targetHover = 1;
-      if (!rafId) rafId = window.requestAnimationFrame(render);
-    };
-
-    window.addEventListener('pointermove', onMove, { passive: true });
-    window.addEventListener('resize', resize, { passive: true });
-    return () => {
-      disposed = true;
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('resize', resize);
-      gl.deleteProgram(prog);
-    };
-  }, []);
-
   // GSAP stagger reveal on scientific pillars
   useEffect(() => {
     const el = pillarsRef.current;
@@ -557,7 +388,6 @@ export function SantePage({ onNavigateTo }: SantePageProps) {
         <div className="sante-hero-media" aria-hidden="true">
           <canvas ref={seqCanvasRef} className="sante-hero-seq-canvas" />
           <div className="sante-hero-scrim" />
-          <canvas ref={canvasRef} className="sante-hero-canvas" />
         </div>
 
         <div className="shell sante-hero-v2-inner">
