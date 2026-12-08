@@ -13976,6 +13976,15 @@ img {
   color: var(--white);
 }
 
+.ois-rexon-reg {
+  font-family: var(--font-body);
+  font-size: 0.34em;
+  font-weight: 400;
+  vertical-align: 1.15em;
+  margin-left: 0.06em;
+  opacity: 0.85;
+}
+
 .ois-rexon-text {
   margin-top: 1.45rem;
   font-size: 1rem;
@@ -17550,10 +17559,10 @@ img {
 .gsearch-panel {
   width: 100%;
   max-width: 880px;
-  background: #0d0e11;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.62);
-  color: var(--white);
+  background: var(--white);
+  border: 1px solid rgba(8, 8, 8, 0.12);
+  box-shadow: 0 36px 96px rgba(8, 8, 12, 0.28);
+  color: var(--obsidian);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -17565,7 +17574,7 @@ img {
   align-items: center;
   gap: 1rem;
   padding: 1.45rem 1.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(8, 8, 8, 0.1);
 }
 
 .gsearch-input-row--solo {
@@ -17576,7 +17585,7 @@ img {
   flex: 0 0 auto;
   width: 22px;
   height: 22px;
-  color: rgba(255, 255, 255, 0.56);
+  color: rgba(8, 8, 8, 0.48);
 }
 
 .gsearch-input {
@@ -17585,14 +17594,14 @@ img {
   background: transparent;
   border: none;
   outline: none;
-  color: var(--white);
+  color: var(--obsidian);
   font-family: var(--font-body);
   font-size: 1.2rem;
   letter-spacing: 0.01em;
 }
 
 .gsearch-input::placeholder {
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(8, 8, 8, 0.42);
 }
 
 .gsearch-input::-webkit-search-cancel-button {
@@ -17603,8 +17612,8 @@ img {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.8);
+  background: rgba(8, 8, 8, 0.08);
+  color: rgba(8, 8, 8, 0.72);
   font-size: 1.05rem;
   line-height: 1;
   display: inline-flex;
@@ -17615,22 +17624,22 @@ img {
 
 .gsearch-esc-btn {
   padding: 0.28rem 0.52rem;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(8, 8, 8, 0.18);
   font-size: 0.62rem;
   letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(8, 8, 8, 0.56);
   cursor: pointer;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .gsearch-esc-btn:hover {
-  color: var(--white);
-  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--obsidian);
+  border-color: rgba(8, 8, 8, 0.48);
 }
 
 .gsearch-quick {
   padding: 1rem 1.35rem 1.05rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(8, 8, 8, 0.08);
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -17640,7 +17649,7 @@ img {
   font-size: 0.64rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.46);
+  color: rgba(8, 8, 8, 0.48);
 }
 
 .gsearch-pills {
@@ -17651,9 +17660,9 @@ img {
 
 .gsearch-pill {
   padding: 0.42rem 0.78rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.03);
-  color: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(8, 8, 8, 0.14);
+  background: var(--ivory);
+  color: var(--obsidian);
   font-size: 0.74rem;
   letter-spacing: 0.04em;
   cursor: pointer;
@@ -17661,8 +17670,8 @@ img {
 }
 
 .gsearch-pill:hover {
-  background: rgba(230, 210, 168, 0.12);
-  border-color: rgba(230, 210, 168, 0.42);
+  background: var(--obsidian);
+  border-color: var(--obsidian);
   color: var(--white);
 }
 
@@ -17677,7 +17686,7 @@ img {
   flex-direction: column;
   gap: 0.8rem;
   scrollbar-width: thin;
-  scrollbar-color: rgba(230, 210, 168, 0.32) transparent;
+  scrollbar-color: rgba(8, 8, 8, 0.22) transparent;
 }
 
 .gsearch-results::-webkit-scrollbar {
@@ -17690,12 +17699,12 @@ img {
 }
 
 .gsearch-results::-webkit-scrollbar-thumb {
-  background: rgba(230, 210, 168, 0.26);
+  background: rgba(8, 8, 8, 0.18);
   border-radius: 999px;
 }
 
 .gsearch-results::-webkit-scrollbar-thumb:hover {
-  background: rgba(230, 210, 168, 0.55);
+  background: rgba(8, 8, 8, 0.36);
 }
 
 .gsearch-list {
@@ -17716,15 +17725,15 @@ img {
   text-align: left;
   border: 1px solid transparent;
   background: transparent;
-  color: var(--white);
+  color: var(--obsidian);
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .gsearch-row.is-active,
 .gsearch-row:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: var(--ivory);
+  border-color: rgba(8, 8, 8, 0.12);
 }
 
 .gsearch-thumb {
@@ -17732,8 +17741,8 @@ img {
   width: 88px;
   height: 64px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--ivory);
+  border: 1px solid rgba(8, 8, 8, 0.08);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -17749,7 +17758,7 @@ img {
 .gsearch-thumb--mono {
   font-family: var(--font-serif);
   font-size: 1.6rem;
-  color: #e6d2a8;
+  color: #8c7244;
 }
 
 .gsearch-meta {
@@ -17764,7 +17773,7 @@ img {
   font-size: 0.68rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #e6d2a8;
+  color: #8c7244;
 }
 
 .gsearch-title {
@@ -17772,7 +17781,7 @@ img {
   font-size: 1.38rem;
   font-weight: 400;
   line-height: 1.2;
-  color: var(--white);
+  color: var(--obsidian);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -17780,14 +17789,14 @@ img {
 
 .gsearch-sub {
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(8, 8, 8, 0.6);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .gsearch-arrow {
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(8, 8, 8, 0.42);
   font-size: 1.15rem;
   transition: transform 0.2s ease, color 0.2s ease;
 }
@@ -17795,7 +17804,7 @@ img {
 .gsearch-row.is-active .gsearch-arrow,
 .gsearch-row:hover .gsearch-arrow {
   transform: translateX(3px);
-  color: var(--white);
+  color: var(--obsidian);
 }
 
 .gsearch-empty {
@@ -17809,26 +17818,26 @@ img {
 
 .gsearch-empty p {
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.64);
+  color: rgba(8, 8, 8, 0.64);
   max-width: 44ch;
   line-height: 1.6;
 }
 
 .gsearch-footer {
-  padding: 0.7rem 1.35rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.7rem 1.75rem;
+  border-top: 1px solid rgba(8, 8, 8, 0.08);
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 0.66rem;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(8, 8, 8, 0.48);
 }
 
 .gsearch-kbd-hint {
   padding: 0.16rem 0.45rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(8, 8, 8, 0.18);
+  color: rgba(8, 8, 8, 0.62);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════

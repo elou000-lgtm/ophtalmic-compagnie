@@ -161,7 +161,8 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
             </div>
 
             <h2 className="cartier-serif-editorial ois-rexon-title">
-              {t('RexonEye®, la ', 'RexonEye®, ')}
+              RexonEye<sup className="ois-rexon-reg">®</sup>
+              {t(', la ', ', ')}
               <em>{t('résonance', 'resonance')}</em>
               {t(' contre la sécheresse oculaire.', ' against dry eye.')}
             </h2>
