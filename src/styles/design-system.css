@@ -2018,21 +2018,33 @@ img {
   background-color: var(--obsidian);
 }
 
-.ink-portal-wrap {
+.ink-portal-wrap,
+.ink-portal-wrap .pin-spacer {
   position: relative;
-  background-color: var(--ivory);
+  background-color: var(--obsidian);
 }
 
 .ink-portal-stage {
   position: relative;
   width: 100%;
   height: 100vh;
-  height: 100svh;
+  height: 100dvh;
+  min-height: 100lvh;
   overflow: hidden;
   background-color: var(--obsidian);
   display: flex;
   align-items: flex-end;
   justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .ink-portal-stage {
+    height: 100lvh;
+  }
+
+  .ink-cinema-bar {
+    padding-bottom: calc(100lvh - 100svh + 2.25rem);
+  }
 }
 
 .ink-portal-canvas {
