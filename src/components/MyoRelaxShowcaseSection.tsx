@@ -127,30 +127,32 @@ export function MyoRelaxShowcaseSection() {
                 )}
               </p>
             </div>
-
-            <div className="sim-controls" role="group" aria-label={t('Comparer le principe optique', 'Compare optical principle')}>
-              <button
-                type="button"
-                className={`sim-mode-btn ${isMyoRelax ? 'is-active' : ''}`}
-                aria-pressed={isMyoRelax}
-                onClick={() => setLensMode('myorelax')}
-              >
-                Ophtalmic MyoRelax
-              </button>
-              <button
-                type="button"
-                className={`sim-mode-btn ${!isMyoRelax ? 'is-active' : ''}`}
-                aria-pressed={!isMyoRelax}
-                onClick={() => setLensMode('classic')}
-              >
-                {t('Verre classique', 'Standard lens')}
-              </button>
-            </div>
           </div>
 
           <div className="myo-mech-grid">
             {/* Left: Interactive Optical Eye & Retina SVG Diagram */}
             <div className="myo-diagram-panel">
+              <div className="mind-panel-switch">
+                <div className="sim-controls" role="group" aria-label={t('Comparer le principe optique', 'Compare optical principle')}>
+                  <button
+                    type="button"
+                    className={`sim-mode-btn ${isMyoRelax ? 'is-active' : ''}`}
+                    aria-pressed={isMyoRelax}
+                    onClick={() => setLensMode('myorelax')}
+                  >
+                    Ophtalmic MyoRelax
+                  </button>
+                  <button
+                    type="button"
+                    className={`sim-mode-btn ${!isMyoRelax ? 'is-active' : ''}`}
+                    aria-pressed={!isMyoRelax}
+                    onClick={() => setLensMode('classic')}
+                  >
+                    {t('Verre classique', 'Standard lens')}
+                  </button>
+                </div>
+              </div>
+
               <svg
                 viewBox="0 0 540 280"
                 className="myo-eye-svg"

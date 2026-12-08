@@ -255,30 +255,32 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
                 )}
               </p>
             </div>
-
-            <div className="sim-controls" role="group" aria-label={t('Comparaison géométrique', 'Geometric comparison')}>
-              <button
-                type="button"
-                className={`sim-mode-btn ${isMind ? 'is-active' : ''}`}
-                aria-pressed={isMind}
-                onClick={() => setViewMode('mind')}
-              >
-                Ophtalmic MIND®
-              </button>
-              <button
-                type="button"
-                className={`sim-mode-btn ${!isMind ? 'is-active' : ''}`}
-                aria-pressed={!isMind}
-                onClick={() => setViewMode('standard')}
-              >
-                {t('Progressif standard', 'Standard progressive')}
-              </button>
-            </div>
           </div>
 
           <div className="mind-arch-grid">
             {/* Left: Interactive Optical Field Lens Map */}
             <div className="mind-map-panel">
+              <div className="mind-panel-switch">
+                <div className="sim-controls" role="group" aria-label={t('Comparaison géométrique', 'Geometric comparison')}>
+                  <button
+                    type="button"
+                    className={`sim-mode-btn ${isMind ? 'is-active' : ''}`}
+                    aria-pressed={isMind}
+                    onClick={() => setViewMode('mind')}
+                  >
+                    Ophtalmic MIND®
+                  </button>
+                  <button
+                    type="button"
+                    className={`sim-mode-btn ${!isMind ? 'is-active' : ''}`}
+                    aria-pressed={!isMind}
+                    onClick={() => setViewMode('standard')}
+                  >
+                    {t('Progressif standard', 'Standard progressive')}
+                  </button>
+                </div>
+              </div>
+
               <div className="mind-map-stage">
                 <svg
                   viewBox="0 0 360 360"
