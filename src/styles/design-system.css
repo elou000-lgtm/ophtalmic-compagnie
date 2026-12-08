@@ -18296,6 +18296,10 @@ img {
   justify-content: center;
 }
 
+.advisor-result-media--light {
+  background: #ffffff;
+}
+
 .advisor-result-media img {
   width: 100%;
   height: auto;

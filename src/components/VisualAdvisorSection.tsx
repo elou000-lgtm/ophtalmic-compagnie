@@ -1320,7 +1320,13 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
         {step === 4 && recommendation && (
           <div key="step-4" className="advisor-stage">
             <div className="advisor-result">
-              <div className="advisor-result-media">
+              <div
+                className={`advisor-result-media ${
+                  recommendation.image === '/images/verres/ophtalmic-myorelax.webp'
+                    ? 'advisor-result-media--light'
+                    : ''
+                }`}
+              >
                 <img src={recommendation.image} alt={recommendation.name} />
               </div>
 
