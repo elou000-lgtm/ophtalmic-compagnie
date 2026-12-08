@@ -155,7 +155,7 @@ export function hasOpticalSimulator(productId: string): productId is SimulatorPr
 export function OpticalLensSimulator({ productId }: OpticalLensSimulatorProps) {
   const { t } = useLocale();
   const stageRef = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<'slider' | 'lens'>('slider');
+  const [mode, setMode] = useState<'slider' | 'lens'>('lens');
   const [split, setSplit] = useState(50);
   const [dragging, setDragging] = useState(false);
   const [lensPos, setLensPos] = useState({ x: 52, y: 50 });
@@ -221,19 +221,19 @@ export function OpticalLensSimulator({ productId }: OpticalLensSimulatorProps) {
           <div className="sim-controls" role="group" aria-label={t('Mode de simulation', 'Simulation mode')}>
             <button
               type="button"
-              className={`sim-mode-btn ${mode === 'slider' ? 'is-active' : ''}`}
-              aria-pressed={mode === 'slider'}
-              onClick={() => setMode('slider')}
-            >
-              {t('Curseur glissant', 'Split slider')}
-            </button>
-            <button
-              type="button"
               className={`sim-mode-btn ${mode === 'lens' ? 'is-active' : ''}`}
               aria-pressed={mode === 'lens'}
               onClick={() => setMode('lens')}
             >
               {t('Verre optique', 'Optical lens')}
+            </button>
+            <button
+              type="button"
+              className={`sim-mode-btn ${mode === 'slider' ? 'is-active' : ''}`}
+              aria-pressed={mode === 'slider'}
+              onClick={() => setMode('slider')}
+            >
+              {t('Curseur glissant', 'Split slider')}
             </button>
           </div>
         </div>
