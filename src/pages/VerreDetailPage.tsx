@@ -6,6 +6,7 @@ import {
   type VerreProduct,
 } from '../data/verres';
 import { getVerreDetail } from '../data/verresDetails';
+import { OpticalLensSimulator } from '../components/OpticalLensSimulator';
 import { useLocale } from '../i18n/LocaleContext';
 
 interface VerreDetailPageProps {
@@ -172,6 +173,9 @@ export function VerreDetailPage({
           </div>
         </div>
       </section>
+
+      {/* ── INTERACTIVE OPTICAL BEFORE / AFTER SIMULATOR ─────────────────── */}
+      <OpticalLensSimulator productId={currentProduct.id} />
 
       {/* ── EDITORIAL PRESENTATION & NUMBERED PLUS PRODUIT CARDS ─────────── */}
       <section className="section-white verre-body-section" data-header-theme="light">
