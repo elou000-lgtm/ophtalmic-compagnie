@@ -267,8 +267,10 @@ export const VERRES_DETAILS_EN: Record<string, VerreProductDetail> = {
     subtitle: 'The Multi-Design® progressive lens',
     category: 'Designs',
     paragraphs: [
-      'Ophtalmic MIND® unites the strengths of the two leading progressive lens design philosophies on the market through its signature MultiDesign® architecture. This ultra-soft design delivers wide, unobstructed vision while keeping peripheral distortion remarkably low. Adaptation is effortless regardless of the progressive design worn previously. Manufactured using two proprietary technologies — Clear Shape Design® and Thin Line Process® — this premium lens maximizes visual comfort and clarity across every viewing zone.',
-      'Available in an extensive range of 22 materials, Ophtalmic MIND® adapts to every prescription, style and visual requirement.',
+      'Ophtalmic MIND® unites the strengths of the two leading progressive lens design philosophies on the market through its signature Multi-Design® architecture. This ultra-soft design delivers wide, unobstructed vision from distance to near while keeping peripheral distortion remarkably low.',
+      'Clear Shape Design®: High-Resolution point-by-point Freeform surfacing that maximizes visual field width across every viewing zone — distance, intermediate and near.',
+      'Thin Line Process®: precision peripheral smoothing that reduces swim effects and ensures effortless adaptation regardless of the progressive design worn previously.',
+      'Crafted at our French laboratory in Villepinte across 22 optical materials, Ophtalmic MIND® adapts seamlessly to every prescription, frame style and lifestyle.',
     ],
     advantages: [
       'High-Resolution lens with point-by-point Freeform technology',

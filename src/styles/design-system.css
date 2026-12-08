@@ -19061,3 +19061,448 @@ img {
     height: 40px;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   OPHTALMIC MIND® — BESPOKE MULTI-DESIGN® ARCHITECTURE & CONFIGURATION SHOWCASE
+   ══════════════════════════════════════════════════════════════════════════════ */
+.mind-arch-section {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mind-arch-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.mind-arch-head-copy {
+  max-width: 640px;
+}
+
+.mind-arch-title {
+  margin: 0.9rem 0 0.85rem;
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  line-height: 1.06;
+  color: #ffffff;
+}
+
+.mind-arch-title em {
+  color: var(--champagne);
+  font-style: italic;
+}
+
+.mind-arch-lead {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.mind-arch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  align-items: stretch;
+}
+
+/* Interactive Lens Field Map Panel */
+.mind-map-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mind-map-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.mind-lens-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  overflow: visible;
+}
+
+.mind-svg-morph {
+  transition: all 0.55s var(--ease-expo);
+}
+
+.mind-svg-marker circle {
+  transition: all 0.3s var(--ease-expo);
+}
+
+.mind-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.mind-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mind-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.mind-legend-swatch--clear {
+  background: rgba(214, 193, 147, 0.75);
+  border: 1px solid var(--champagne);
+}
+
+.mind-legend-swatch--soft {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px dashed rgba(255, 255, 255, 0.4);
+}
+
+.mind-legend-swatch--distort {
+  background: rgba(220, 120, 95, 0.35);
+  border: 1px dashed rgba(235, 148, 120, 0.8);
+}
+
+.mind-zone-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.mind-zone-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.mind-zone-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.72);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.mind-zone-tab:hover {
+  border-color: rgba(214, 193, 147, 0.45);
+  color: #ffffff;
+}
+
+.mind-zone-tab.is-active {
+  background: rgba(214, 193, 147, 0.12);
+  border-color: var(--champagne);
+  color: #ffffff;
+}
+
+.mind-zone-tab-code {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--champagne);
+}
+
+.mind-zone-tab-name {
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.mind-zone-detail {
+  padding: 1.15rem 1.25rem;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mind-zone-detail-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.mind-zone-distance {
+  margin: 0 0 0.2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.mind-zone-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.mind-zone-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.mind-zone-score-val {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--champagne);
+}
+
+.mind-zone-score-lbl {
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
+  margin-top: 0.2rem;
+}
+
+.mind-zone-bar {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  margin-bottom: 0.85rem;
+  overflow: hidden;
+}
+
+.mind-zone-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--champagne);
+  transition: width 0.55s var(--ease-expo);
+}
+
+.mind-zone-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Right Column: Editorial Portrait & 2 Patented Pillars */
+.mind-tech-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mind-editorial-frame {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0d0d10;
+  aspect-ratio: 16 / 10;
+}
+
+.mind-editorial-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  display: block;
+}
+
+.mind-editorial-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(8, 8, 10, 0.82) 100%);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.mind-tech-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+}
+
+.mind-tech-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.1rem;
+  align-items: start;
+  padding: 1.35rem 1.4rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex: 1;
+}
+
+.mind-tech-num {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--champagne);
+  padding-top: 0.15rem;
+}
+
+.mind-tech-name {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.mind-tech-text {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.64;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Band 2: 22 Materials & Coatings Interactive Matrix */
+.mind-config-section {
+  padding-block: clamp(4rem, 7vw, 6rem);
+  border-bottom: 1px solid var(--line-light);
+}
+
+.mind-config-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+.mind-config-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+  line-height: 1.08;
+  color: var(--obsidian);
+}
+
+.mind-config-title em {
+  font-style: italic;
+}
+
+.mind-config-sub {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(8, 8, 8, 0.72);
+}
+
+.mind-config-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.mind-config-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 1.3rem;
+  background: #ffffff;
+  border: 1px solid rgba(8, 8, 8, 0.09);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.35s var(--ease-expo),
+    border-color 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+.mind-config-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(8, 8, 8, 0.3);
+  box-shadow: 0 12px 28px rgba(8, 8, 8, 0.06);
+}
+
+.mind-config-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mind-config-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--champagne-dark, #9e824d);
+}
+
+.mind-config-arrow {
+  font-size: 0.88rem;
+  color: rgba(8, 8, 8, 0.4);
+  transition: transform 0.25s var(--ease-expo), color 0.25s ease;
+}
+
+.mind-config-card:hover .mind-config-arrow {
+  transform: translateX(3px);
+  color: var(--obsidian);
+}
+
+.mind-config-name {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 400;
+  color: var(--obsidian);
+}
+
+.mind-config-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: rgba(8, 8, 8, 0.68);
+}
+
+@media (max-width: 1024px) {
+  .mind-arch-grid,
+  .mind-config-head {
+    grid-template-columns: 1fr;
+  }
+
+  .mind-config-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .mind-zone-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .mind-config-grid {
+    grid-template-columns: 1fr;
+  }
+}

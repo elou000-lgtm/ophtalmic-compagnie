@@ -7,6 +7,7 @@ import {
 } from '../data/verres';
 import { getVerreDetail } from '../data/verresDetails';
 import { OpticalLensSimulator } from '../components/OpticalLensSimulator';
+import { MindShowcaseSection } from '../components/MindShowcaseSection';
 import { useLocale } from '../i18n/LocaleContext';
 
 const CATALOG_LENS_MATCHERS: Array<{ pattern: RegExp; id: string }> = [
@@ -299,6 +300,11 @@ export function VerreDetailPage({
 
       {/* ── INTERACTIVE OPTICAL BEFORE / AFTER SIMULATOR ─────────────────── */}
       <OpticalLensSimulator productId={currentProduct.id} />
+
+      {/* ── BESPOKE MULTI-DESIGN® ARCHITECTURE SHOWCASE (OPHTALMIC MIND) ──── */}
+      {currentProduct.id === 'mind' && (
+        <MindShowcaseSection onOpenVerre={onOpenVerre} />
+      )}
 
       {/* ── EDITORIAL PRESENTATION & NUMBERED PLUS PRODUIT CARDS ─────────── */}
       <section className="section-white verre-body-section" data-header-theme="light">
