@@ -18535,3 +18535,20 @@ img {
   letter-spacing: 0.02em;
   color: rgba(255, 255, 255, 0.44);
 }
+
+/* ── EDITORIAL ROUTE MICRO-FADE TRANSITION (250ms) ───────────────────────── */
+.route-transition-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  background: var(--obsidian);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.route-transition-veil.is-active {
+  opacity: 0.94;
+  transition-duration: 0.13s;
+}

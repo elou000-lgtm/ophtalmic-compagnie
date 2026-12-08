@@ -155,9 +155,11 @@ export function App() {
   const { locale, t } = useLocale();
   const lenisRef = useRef<Lenis | null>(null);
   const isPopNavRef = useRef(false);
+  const transitionTimersRef = useRef<number[]>([]);
   const [ophtalboxOpen, setOphtalboxOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [advisorKey, setAdvisorKey] = useState(0);
+  const [routeVeilActive, setRouteVeilActive] = useState(false);
   const [route, setRoute] = useState<AppRoute>(() => readRoute());
   const [showHomePreloader, setShowHomePreloader] = useState(() => readRoute().page === 'home');
 
@@ -325,55 +327,81 @@ export function App() {
   }, [route]);
 
   const navigateRoute = useCallback((nextRoute: AppRoute, hashAfter?: string) => {
-    // Capture current scroll position BEFORE killing GSAP pin-spacers so Back restores exact spot
-    const currentScrollY = window.scrollY;
-    try {
-      window.history.replaceState(
-        { ...(window.history.state || {}), scrollY: currentScrollY },
-        '',
-        window.location.pathname + window.location.search + window.location.hash
-      );
-    } catch {
-      // ignore history errors
-    }
+    // Clear any in-flight route transition timers
+    transitionTimersRef.current.forEach((id) => window.clearTimeout(id));
+    transitionTimersRef.current = [];
 
-    // Revert GSAP pin-spacers cleanly before React unmounts pinned sections
-    ScrollTrigger.getAll().forEach((st) => st.kill(true));
+    const performSwap = () => {
+      // Capture current scroll position BEFORE killing GSAP pin-spacers so Back restores exact spot
+      const currentScrollY = window.scrollY;
+      try {
+        window.history.replaceState(
+          { ...(window.history.state || {}), scrollY: currentScrollY },
+          '',
+          window.location.pathname + window.location.search + window.location.hash
+        );
+      } catch {
+        // ignore history errors
+      }
 
-    // Reset scroll position BEFORE mounting the next route so GSAP scrub heroes start at progress 0
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true, force: true });
-    }
-    window.scrollTo(0, 0);
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+      // Revert GSAP pin-spacers cleanly before React unmounts pinned sections
+      ScrollTrigger.getAll().forEach((st) => st.kill(true));
 
-    const nextPath = routeToPath(nextRoute);
-    const nextUrl = hashAfter ? `${nextPath}${hashAfter}` : nextPath;
-    if (window.location.pathname + window.location.hash !== nextUrl) {
-      window.history.pushState({ scrollY: 0 }, '', nextUrl);
-    }
-    if (nextRoute.page === 'advisor') {
-      setAdvisorKey((k) => k + 1);
-    }
-    isPopNavRef.current = false;
-    setRoute(nextRoute);
-    window.setTimeout(() => {
-      lenisRef.current?.resize();
-      ScrollTrigger.refresh();
-    }, 160);
-    if (hashAfter) {
-      window.setTimeout(() => {
+      // Reset scroll position BEFORE mounting the next route so GSAP scrub heroes start at progress 0
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true, force: true });
+      }
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+
+      const nextPath = routeToPath(nextRoute);
+      const nextUrl = hashAfter ? `${nextPath}${hashAfter}` : nextPath;
+      if (window.location.pathname + window.location.hash !== nextUrl) {
+        window.history.pushState({ scrollY: 0 }, '', nextUrl);
+      }
+      if (nextRoute.page === 'advisor') {
+        setAdvisorKey((k) => k + 1);
+      }
+      isPopNavRef.current = false;
+      setRoute(nextRoute);
+
+      const tRefresh = window.setTimeout(() => {
+        lenisRef.current?.resize();
         ScrollTrigger.refresh();
-        const el = document.querySelector<HTMLElement>(hashAfter);
-        if (!el) return;
-        if (lenisRef.current) {
-          lenisRef.current.scrollTo(el, { offset: -80, duration: 1.0 });
-        } else {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 280);
+      }, 160);
+      transitionTimersRef.current.push(tRefresh);
+
+      if (hashAfter) {
+        const tHash = window.setTimeout(() => {
+          ScrollTrigger.refresh();
+          const el = document.querySelector<HTMLElement>(hashAfter);
+          if (!el) return;
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(el, { offset: -80, duration: 1.0 });
+          } else {
+            el.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 280);
+        transitionTimersRef.current.push(tHash);
+      }
+    };
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      performSwap();
+      return;
     }
+
+    setRouteVeilActive(true);
+    const tSwap = window.setTimeout(() => {
+      performSwap();
+      const tReveal = window.setTimeout(() => {
+        setRouteVeilActive(false);
+      }, 45);
+      transitionTimersRef.current.push(tReveal);
+    }, 130);
+    transitionTimersRef.current.push(tSwap);
   }, []);
 
   const handleNavigateTo = useCallback(
@@ -680,6 +708,11 @@ export function App() {
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
         onNavigateTo={handleNavigateTo}
+      />
+
+      <div
+        className={`route-transition-veil ${routeVeilActive ? 'is-active' : ''}`}
+        aria-hidden="true"
       />
     </>
   );
