@@ -542,6 +542,27 @@ img {
   opacity: 1;
 }
 
+.mobile-header-actions {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mobile-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: currentColor;
+  opacity: 0.88;
+  transition: opacity 0.25s ease;
+}
+
+.mobile-search-btn:hover {
+  opacity: 1;
+}
+
 .mobile-menu-toggle {
   display: none;
   flex-direction: column;
@@ -3579,6 +3600,10 @@ img {
   .primary-nav,
   .header-pro-btn {
     display: none;
+  }
+
+  .mobile-header-actions {
+    display: flex;
   }
 
   .mobile-menu-toggle {

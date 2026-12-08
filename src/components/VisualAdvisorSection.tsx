@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocale } from '../i18n/LocaleContext';
 
 interface VisualAdvisorSectionProps {
@@ -1111,6 +1111,16 @@ export function VisualAdvisorSection({ onNavigateTo, standalone = false }: Visua
   const [need, setNeed] = useState<NeedId | null>(null);
   const [sub, setSub] = useState<string | null>(null);
   const [priority, setPriority] = useState<PriorityId | null>(null);
+  const isFirstStepRender = useRef(true);
+
+  useEffect(() => {
+    if (isFirstStepRender.current) {
+      isFirstStepRender.current = false;
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.documentElement.scrollTop = 0;
+  }, [step]);
 
   const needs: { id: NeedId; title: string; desc: string; icon: ReactNode }[] = [
     {
