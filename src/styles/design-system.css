@@ -944,7 +944,8 @@ img {
 }
 
 /* ── SECTION 01: CARTIER-INSPIRED CINEMATIC HERO ───────────────────────── */
-.hero-wrapper {
+.hero-wrapper,
+.hero-wrapper .pin-spacer {
   position: relative;
   background: var(--obsidian);
   color: var(--white);
@@ -954,7 +955,8 @@ img {
   position: relative;
   width: 100%;
   height: 100vh;
-  height: 100svh;
+  height: 100dvh;
+  min-height: 100lvh;
   overflow: hidden;
   background-color: var(--obsidian);
   background-image: url('/images/master/hero-v2-portrait.webp');
@@ -964,7 +966,12 @@ img {
 
 @media (max-width: 768px) {
   .hero-stage {
+    height: 100lvh;
     background-image: url('/images/master/hero-v2-portrait-mobile.webp');
+  }
+
+  .hero-layer {
+    padding-bottom: calc(100lvh - 100svh + 2.5rem);
   }
 }
 
