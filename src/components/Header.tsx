@@ -266,47 +266,19 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox, onOpenSearch }
             </div>
           </div>
 
-          <div className="mobile-header-actions">
-            <button
-              type="button"
-              className="mobile-search-btn"
-              aria-label={t('Rechercher sur le site', 'Search the site')}
-              onClick={() => {
-                openMenuTab(null);
-                setMobileOpen(false);
-                onOpenSearch();
-              }}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="19"
-                height="19"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.55"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="11" cy="11" r="6.8" />
-                <path d="m19.5 19.5-3.8-3.8" />
-              </svg>
-            </button>
-
-            <button
-              type="button"
-              className={`mobile-menu-toggle ${mobileOpen ? 'is-open' : ''}`}
-              aria-label={mobileOpen ? t('Fermer le menu', 'Close menu') : t('Ouvrir le menu', 'Open menu')}
-              aria-expanded={mobileOpen}
-              onClick={() => {
-                openMenuTab(null);
-                setMobileOpen((v) => !v);
-              }}
-            >
-              <span />
-              <span />
-            </button>
-          </div>
+          <button
+            type="button"
+            className={`mobile-menu-toggle ${mobileOpen ? 'is-open' : ''}`}
+            aria-label={mobileOpen ? t('Fermer le menu', 'Close menu') : t('Ouvrir le menu', 'Open menu')}
+            aria-expanded={mobileOpen}
+            onClick={() => {
+              openMenuTab(null);
+              setMobileOpen((v) => !v);
+            }}
+          >
+            <span />
+            <span />
+          </button>
         </div>
 
         {/* Full-Width Luxury Editorial 3-Column Mega-Menu with Dynamic Hover Visual Stage */}
@@ -581,6 +553,34 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox, onOpenSearch }
                   ))}
                 </ul>
               )}
+            </li>
+
+            <li>
+              <button
+                type="button"
+                className="mobile-nav-link"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setMobileSection(null);
+                  onOpenSearch();
+                }}
+              >
+                <span>{t('Rechercher', 'Search')}</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.55"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="6.8" />
+                  <path d="m19.5 19.5-3.8-3.8" />
+                </svg>
+              </button>
             </li>
 
             <li>
