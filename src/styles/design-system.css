@@ -10167,18 +10167,17 @@ img {
   object-fit: cover;
   object-position: 62% center;
   opacity: 1;
-  filter: brightness(0.74) contrast(1.06) saturate(0.92);
+  filter: brightness(0.92) contrast(1.06) saturate(0.96);
 }
 
 .inno-hero-scrim {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 56% 52% at 14% 22%, rgba(56, 128, 224, 0.28) 0%, transparent 66%),
-    radial-gradient(ellipse 48% 50% at 32% 84%, rgba(164, 92, 202, 0.24) 0%, transparent 68%),
-    radial-gradient(ellipse 46% 42% at 78% 18%, rgba(232, 193, 122, 0.16) 0%, transparent 66%),
-    linear-gradient(180deg, rgba(6, 8, 12, 0.44) 0%, rgba(6, 8, 12, 0.08) 28%, rgba(6, 8, 12, 0.42) 100%),
-    linear-gradient(90deg, rgba(6, 8, 12, 0.90) 0%, rgba(6, 8, 12, 0.74) 42%, rgba(6, 8, 12, 0.32) 72%, rgba(6, 8, 12, 0.14) 100%);
+    radial-gradient(ellipse 52% 48% at 14% 22%, rgba(56, 128, 224, 0.24) 0%, transparent 64%),
+    radial-gradient(ellipse 44% 46% at 30% 84%, rgba(164, 92, 202, 0.20) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(6, 8, 12, 0.28) 0%, rgba(6, 8, 12, 0) 24%, rgba(6, 8, 12, 0) 76%, rgba(6, 8, 12, 0.24) 100%),
+    linear-gradient(90deg, rgba(6, 8, 12, 0.82) 0%, rgba(6, 8, 12, 0.54) 36%, rgba(6, 8, 12, 0.08) 58%, rgba(6, 8, 12, 0) 76%);
 }
 
 .inno-hero-inner {
