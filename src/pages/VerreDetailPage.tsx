@@ -8,6 +8,7 @@ import {
 import { getVerreDetail } from '../data/verresDetails';
 import { OpticalLensSimulator } from '../components/OpticalLensSimulator';
 import { MindShowcaseSection } from '../components/MindShowcaseSection';
+import { MyoRelaxShowcaseSection } from '../components/MyoRelaxShowcaseSection';
 import { useLocale } from '../i18n/LocaleContext';
 
 const CATALOG_LENS_MATCHERS: Array<{ pattern: RegExp; id: string }> = [
@@ -304,6 +305,11 @@ export function VerreDetailPage({
       {/* ── BESPOKE MULTI-DESIGN® ARCHITECTURE SHOWCASE (OPHTALMIC MIND) ──── */}
       {currentProduct.id === 'mind' && (
         <MindShowcaseSection onOpenVerre={onOpenVerre} />
+      )}
+
+      {/* ── BESPOKE + PAHD DESIGN CLINICAL SHOWCASE (OPHTALMIC MYORELAX) ──── */}
+      {currentProduct.id === 'ophtalmic-myorelax' && (
+        <MyoRelaxShowcaseSection />
       )}
 
       {/* ── EDITORIAL PRESENTATION & NUMBERED PLUS PRODUIT CARDS ─────────── */}

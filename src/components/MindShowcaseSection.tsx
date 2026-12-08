@@ -473,21 +473,8 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
               </div>
             </div>
 
-            {/* Right: Editorial Portrait & 2 Official Patented Technologies */}
+            {/* Right: 2 Official Patented Technologies */}
             <div className="mind-tech-col">
-              <figure className="mind-editorial-frame">
-                <img
-                  src="/images/verres/mind-vertical.webp"
-                  alt={t('Porteur équipé de verres progressifs Ophtalmic MIND®', 'Wearer fitted with Ophtalmic MIND® progressive lenses')}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption className="mind-editorial-caption">
-                  <span>Ophtalmic MIND®</span>
-                  <span>{t('Origine France Garantie', 'Certified French Origin')}</span>
-                </figcaption>
-              </figure>
-
               <div className="mind-tech-cards">
                 <div className="mind-tech-card">
                   <span className="mind-tech-num">01</span>

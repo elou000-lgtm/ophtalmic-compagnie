@@ -19663,3 +19663,236 @@ img {
     gap: 0.85rem;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   OPHTALMIC MYORELAX — + PAHD DESIGN MECHANISM, CLINICAL PROOF & PARENT GUIDE
+   ══════════════════════════════════════════════════════════════════════════════ */
+.myo-mech-section {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.myo-mech-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  align-items: stretch;
+}
+
+.myo-diagram-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.myo-eye-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.myo-pahd-footnote {
+  margin: 0;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 0.85rem;
+}
+
+.mind-tech-card.is-highlighted {
+  border-color: rgba(214, 193, 147, 0.52);
+  background: rgba(214, 193, 147, 0.07);
+}
+
+/* Helmholtz 5-Year Clinical Study KPI Band */
+.myo-study-section {
+  padding-block: clamp(4.5rem, 8vw, 6.5rem);
+  border-bottom: 1px solid var(--line-light);
+}
+
+.myo-study-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.myo-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.myo-kpi-card {
+  padding: clamp(1.75rem, 3vw, 2.4rem);
+  background: var(--obsidian);
+  color: #ffffff;
+  border-top: 2px solid var(--champagne);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.myo-kpi-val {
+  font-family: var(--font-serif);
+  font-size: clamp(2.75rem, 4.8vw, 4rem);
+  font-weight: 300;
+  line-height: 0.96;
+  color: var(--champagne);
+}
+
+.myo-kpi-title {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.myo-kpi-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Parent Guide: Warning Signs & 4 Daily Tips */
+.myo-parents-section {
+  padding-block: clamp(4.5rem, 8vw, 6.5rem);
+  border-bottom: 1px solid var(--line-light);
+}
+
+.myo-parents-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.myo-signs-list {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.myo-sign-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  align-items: baseline;
+  padding: 0.85rem 1.05rem;
+  background: #ffffff;
+  border: 1px solid rgba(8, 8, 8, 0.08);
+}
+
+.myo-sign-num {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--champagne-dark, #9e824d);
+}
+
+.myo-sign-text {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--obsidian);
+}
+
+.myo-alert-callout {
+  padding: 1.2rem 1.35rem;
+  background: #ffffff;
+  border-left: 3px solid var(--champagne-dark, #9e824d);
+  border-top: 1px solid rgba(8, 8, 8, 0.08);
+  border-right: 1px solid rgba(8, 8, 8, 0.08);
+  border-bottom: 1px solid rgba(8, 8, 8, 0.08);
+}
+
+.myo-alert-callout strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--obsidian);
+  margin-bottom: 0.45rem;
+}
+
+.myo-alert-callout p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: rgba(8, 8, 8, 0.74);
+}
+
+.myo-tips-title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+  line-height: 1.1;
+  color: var(--obsidian);
+}
+
+.myo-tips-title em {
+  font-style: italic;
+}
+
+.myo-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.myo-tip-card {
+  padding: 1.35rem 1.4rem;
+  background: #ffffff;
+  border: 1px solid rgba(8, 8, 8, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.myo-tip-num {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--champagne-dark, #9e824d);
+}
+
+.myo-tip-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 400;
+  color: var(--obsidian);
+}
+
+.myo-tip-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: rgba(8, 8, 8, 0.72);
+}
+
+@media (max-width: 1024px) {
+  .myo-mech-grid,
+  .myo-study-head,
+  .myo-parents-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .myo-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .myo-tips-grid {
+    grid-template-columns: 1fr;
+  }
+}
