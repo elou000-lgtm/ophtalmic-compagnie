@@ -235,9 +235,9 @@ export const EXPERTISE_AREAS_EN: ExpertiseArea[] = [
     description:
       'Ophthalmic diagnostic equipment, corneal topography, automated refraction, and Ophtalbox connected cabinets tailored for medical practices and specialist opticians.',
     href: '/instruments',
-    image: '/images/specimens/specimen-05-ois.webp',
-    specimenImage: '/images/specimens/specimen-05-ois.webp',
-    specimenPosition: '50% 42%',
+    image: '/images/specimens/specimen-05-ois.webp?v=2',
+    specimenImage: '/images/specimens/specimen-05-ois.webp?v=2',
+    specimenPosition: '50% 50%',
     imageAlt: 'OIS high-precision ophthalmic measurement and diagnostic instrument',
     layout: 'cinematic-full',
   },

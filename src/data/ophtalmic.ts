@@ -287,9 +287,9 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     description:
       'Équipements de diagnostic ophtalmologique, topographie, réfraction automatisée et mobilier connecté Ophtalbox dédiés aux cabinets médicaux et opticiens experts.',
     href: '/instruments',
-    image: '/images/specimens/specimen-05-ois.webp',
-    specimenImage: '/images/specimens/specimen-05-ois.webp',
-    specimenPosition: '50% 42%',
+    image: '/images/specimens/specimen-05-ois.webp?v=2',
+    specimenImage: '/images/specimens/specimen-05-ois.webp?v=2',
+    specimenPosition: '50% 50%',
     imageAlt: 'Instrument de mesure et diagnostic ophtalmologique haute précision OIS',
     layout: 'cinematic-full',
   },
