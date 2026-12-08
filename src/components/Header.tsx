@@ -623,38 +623,47 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox, onOpenSearch }
         <div>
           <p className="eyebrow eyebrow--light" style={{ marginBottom: '1.25rem' }}>
             <span className="eyebrow-rule" />
-            {t('Accès directs professionnels', 'Direct Professional Access')}
+            {t('Conseil & réseau optique', 'Guidance & Eye Care Network')}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
             <a
-              href="https://www.ophtalmic-espace.fr"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/trouver-ma-solution"
               className="cta-luxury cta-luxury--dark"
               style={{ padding: '0.8rem 1.3rem' }}
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileSection(null);
+                handleInternalClick('/trouver-ma-solution');
+              }}
             >
-              <span>E-SPACE</span>
-              <span aria-hidden="true">↗</span>
+              <span>{t('Ma solution visuelle', 'My visual solution')}</span>
+              <span aria-hidden="true">→</span>
             </a>
             <a
-              href="https://www.ophtalweb.fr"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/opticiens-partenaires"
               className="cta-luxury cta-luxury--dark"
               style={{ padding: '0.8rem 1.3rem' }}
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileSection(null);
+                handleInternalClick('/opticiens-partenaires');
+              }}
             >
-              <span>OPHTALWEB</span>
-              <span aria-hidden="true">↗</span>
+              <span>{t('Opticiens partenaires', 'Partner opticians')}</span>
+              <span aria-hidden="true">→</span>
             </a>
             <a
-              href="https://epharma.ophtalmic.fr"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/annuaire-ophtalmologistes"
               className="cta-luxury cta-luxury--dark"
               style={{ padding: '0.8rem 1.3rem' }}
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileSection(null);
+                handleInternalClick('/annuaire-ophtalmologistes');
+              }}
             >
-              <span>E-PHARMA</span>
-              <span aria-hidden="true">↗</span>
+              <span>{t('Annuaire ophtalmologistes', 'Ophthalmologists directory')}</span>
+              <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
