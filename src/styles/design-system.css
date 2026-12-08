@@ -18251,8 +18251,8 @@ img {
 .advisor-result-media {
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -18261,8 +18261,8 @@ img {
 .advisor-result-media img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  padding: 0.85rem;
+  object-fit: cover;
+  padding: 0;
   display: block;
 }
 
