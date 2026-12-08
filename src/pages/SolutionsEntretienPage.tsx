@@ -305,10 +305,15 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
 
             <figure className="sol-diptych-card">
               <div className="sol-diptych-frame">
-                <img
-                  src="/images/solutions/water-effervescent-editorial.webp"
-                  alt={t('Micro-bulles purifiantes en eau pure', 'Purifying micro-bubbles in pure water')}
-                  loading="lazy"
+                <video
+                  src="/videos/solutions-purete.mp4"
+                  poster="/images/solutions/water-effervescent-editorial.webp"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={t('Micro-bulles purifiantes en eau pure', 'Purifying micro-bubbles in pure water')}
                 />
               </div>
               <figcaption>
