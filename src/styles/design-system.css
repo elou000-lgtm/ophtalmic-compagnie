@@ -12686,8 +12686,10 @@ img {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(8, 8, 8, 0.22) 0%, rgba(8, 8, 8, 0) 32%, rgba(8, 8, 8, 0.32) 100%),
-    linear-gradient(90deg, rgba(8, 8, 8, 0.42) 0%, rgba(8, 8, 8, 0.14) 44%, rgba(8, 8, 8, 0) 75%);
+    radial-gradient(ellipse 52% 48% at 14% 22%, rgba(56, 128, 224, 0.24) 0%, transparent 64%),
+    radial-gradient(ellipse 44% 46% at 30% 84%, rgba(164, 92, 202, 0.20) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(6, 8, 12, 0.28) 0%, rgba(6, 8, 12, 0) 24%, rgba(6, 8, 12, 0) 76%, rgba(6, 8, 12, 0.24) 100%),
+    linear-gradient(90deg, rgba(6, 8, 12, 0.82) 0%, rgba(6, 8, 12, 0.54) 36%, rgba(6, 8, 12, 0.08) 58%, rgba(6, 8, 12, 0) 76%);
 }
 
 .sante-hero-inner {
