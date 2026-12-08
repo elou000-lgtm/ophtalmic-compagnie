@@ -455,7 +455,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
             onClick={onOpenOphtalbox}
           >
             <span className="eyebrow">{t('03 · Écosystème connecté', '03 · Connected Ecosystem')}</span>
-            <h3 className="lens-pro-title">Ophtalbox</h3>
+            <h3 className="lens-pro-title">OPHTALBOX</h3>
             <p className="lens-pro-desc">
               {t(
                 'Découvrez l’ensemble des outils connectés Ophtalmic au service de votre magasin.',

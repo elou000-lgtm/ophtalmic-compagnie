@@ -663,7 +663,7 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
             onClick={onOpenOphtalbox}
           >
             <span className="eyebrow">{t('03 · Réassort connecté', '03 · Connected restocking')}</span>
-            <h3 className="lens-pro-title">Ophtalbox</h3>
+            <h3 className="lens-pro-title">OPHTALBOX</h3>
             <p className="lens-pro-desc">
               {t(
                 'Découvrez notre solution connectée de gestion des lentilles d’essai avec réassort automatisé.',
