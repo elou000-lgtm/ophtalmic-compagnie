@@ -9,6 +9,127 @@ import { getVerreDetail } from '../data/verresDetails';
 import { OpticalLensSimulator } from '../components/OpticalLensSimulator';
 import { useLocale } from '../i18n/LocaleContext';
 
+const CATALOG_LENS_MATCHERS: Array<{ pattern: RegExp; id: string }> = [
+  { pattern: /\bdynami\b/i, id: 'dynami-osm' },
+  { pattern: /\bmind\b/i, id: 'mind' },
+  { pattern: /\bb-?fit\b/i, id: 'b-fit' },
+  { pattern: /\beyes\s*3\b/i, id: 'eyes-3' },
+  { pattern: /\bkinetic\b/i, id: 'kinetic-hr-plus' },
+  { pattern: /\bspacio\b/i, id: 'ophtalmic-spacio' },
+  { pattern: /\bpremid\b/i, id: 'premid' },
+  { pattern: /\bepsy\b/i, id: 'epsy' },
+  { pattern: /\bmaxview\b/i, id: 'maxview' },
+  { pattern: /\binsight\b/i, id: 'insight' },
+  { pattern: /\bosv\s+d[eé]finition\b/i, id: 'osv-definition' },
+  { pattern: /\bosv\s+[eé]nergie\b/i, id: 'osv-energie-20' },
+  { pattern: /\btransitions\b/i, id: 'transitions-gen-s' },
+  { pattern: /\bpolarplus\b/i, id: 'polarplus' },
+  { pattern: /\bdrivewear\b/i, id: 'drivewear' },
+  { pattern: /\btrilogy\b/i, id: 'trilogy' },
+  { pattern: /\bcozylens\b/i, id: 'cozylens' },
+  { pattern: /\bmyorelax\b/i, id: 'ophtalmic-myorelax' },
+];
+
+function matchCatalogLensId(label: string, currentId: string): string | null {
+  // Only auto-link concise lens names, not long multi-product sentences
+  if (label.length > 68) return null;
+  for (const { pattern, id } of CATALOG_LENS_MATCHERS) {
+    if (pattern.test(label) && id !== currentId) {
+      return id;
+    }
+  }
+  return null;
+}
+
+type NarrativeBlock =
+  | { type: 'paragraph'; text: string; isLead?: boolean }
+  | { type: 'spec'; label: string; text: string }
+  | { type: 'footnote'; text: string }
+  | { type: 'list'; title?: string; items: string[] };
+
+function isShortListItem(line: string): boolean {
+  const trimmed = line.trim();
+  if (!trimmed || trimmed.startsWith('*') || trimmed.endsWith(':')) return false;
+  // Multi-sentence prose is not a list item
+  const sentenceBreaks = (trimmed.match(/[.!?]\s+[A-ZÉÈÊÀÎÔÛ]/g) ?? []).length;
+  if (sentenceBreaks > 0) return false;
+  return trimmed.length <= 108;
+}
+
+function parseNarrativeBlocks(paragraphs: string[]): NarrativeBlock[] {
+  const blocks: NarrativeBlock[] = [];
+  let i = 0;
+
+  while (i < paragraphs.length) {
+    const raw = paragraphs[i].trim();
+    if (!raw) {
+      i += 1;
+      continue;
+    }
+
+    if (raw.startsWith('*')) {
+      blocks.push({ type: 'footnote', text: raw });
+      i += 1;
+      continue;
+    }
+
+    // Heading ending with ":" followed by 2+ short list items
+    if (raw.endsWith(':')) {
+      const items: string[] = [];
+      let j = i + 1;
+      while (j < paragraphs.length && isShortListItem(paragraphs[j])) {
+        items.push(paragraphs[j].trim());
+        j += 1;
+      }
+      if (items.length >= 2) {
+        blocks.push({
+          type: 'list',
+          title: raw.replace(/:$/, '').trim(),
+          items,
+        });
+        i = j;
+        continue;
+      }
+    }
+
+    // Consecutive standalone short bullet items (3+ in a row after lead)
+    if (i > 0 && isShortListItem(raw) && !raw.endsWith('.')) {
+      const items: string[] = [];
+      let j = i;
+      while (
+        j < paragraphs.length &&
+        isShortListItem(paragraphs[j]) &&
+        !paragraphs[j].trim().endsWith('.')
+      ) {
+        items.push(paragraphs[j].trim());
+        j += 1;
+      }
+      if (items.length >= 3) {
+        blocks.push({ type: 'list', items });
+        i = j;
+        continue;
+      }
+    }
+
+    // "Label : description" specification line
+    const specMatch = raw.match(/^([^:]{2,30})\s*:\s+(.+)$/);
+    if (i > 0 && specMatch) {
+      blocks.push({
+        type: 'spec',
+        label: specMatch[1].trim(),
+        text: specMatch[2].trim(),
+      });
+      i += 1;
+      continue;
+    }
+
+    blocks.push({ type: 'paragraph', text: raw, isLead: i === 0 });
+    i += 1;
+  }
+
+  return blocks;
+}
+
 interface VerreDetailPageProps {
   product: VerreProduct;
   family: VerreFamily;
@@ -47,6 +168,8 @@ export function VerreDetailPage({
   const paragraphs = detail?.paragraphs ?? [];
   const advantages = detail?.advantages ?? [];
   const guarantees = detail?.guarantees ?? [];
+  const compatibilities = detail?.compatibilities;
+  const narrativeBlocks = useMemo(() => parseNarrativeBlocks(paragraphs), [paragraphs]);
 
   const siblings = currentFamily.products
     .filter((p) => p.id !== currentProduct.id)
@@ -199,12 +322,105 @@ export function VerreDetailPage({
               </h2>
 
               <div className="verre-narrative-paragraphs">
-                {paragraphs.map((p, idx) => (
-                  <p key={idx} className={idx === 0 ? 'verre-para-lead' : undefined}>
-                    {p}
-                  </p>
-                ))}
+                {narrativeBlocks.map((block, idx) => {
+                  if (block.type === 'footnote') {
+                    return (
+                      <p key={idx} className="verre-para-footnote">
+                        {block.text}
+                      </p>
+                    );
+                  }
+                  if (block.type === 'spec') {
+                    return (
+                      <div key={idx} className="verre-para-spec">
+                        <span className="verre-para-spec-label">{block.label}</span>
+                        <span className="verre-para-spec-text">{block.text}</span>
+                      </div>
+                    );
+                  }
+                  if (block.type === 'list') {
+                    return (
+                      <div key={idx} className="verre-compat-block">
+                        <div className="verre-compat-head">
+                          <span className="verre-compat-title">
+                            {block.title ?? t('Points clés & compatibilités', 'Key specs & compatibilities')}
+                          </span>
+                          <span className="verre-compat-count">
+                            {String(block.items.length).padStart(2, '0')}
+                          </span>
+                        </div>
+                        <ul className="verre-compat-grid">
+                          {block.items.map((item, itemIdx) => {
+                            const matchedId = matchCatalogLensId(item, currentProduct.id);
+                            return (
+                              <li key={itemIdx}>
+                                {matchedId ? (
+                                  <button
+                                    type="button"
+                                    className="verre-compat-item verre-compat-item--link"
+                                    onClick={() => onOpenVerre(matchedId)}
+                                  >
+                                    <span>{item}</span>
+                                    <span className="verre-compat-arrow" aria-hidden="true">→</span>
+                                  </button>
+                                ) : (
+                                  <span className="verre-compat-item">
+                                    <span className="verre-compat-dot" aria-hidden="true" />
+                                    <span>{item}</span>
+                                  </span>
+                                )}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    );
+                  }
+                  return (
+                    <p key={idx} className={block.isLead ? 'verre-para-lead' : undefined}>
+                      {block.text}
+                    </p>
+                  );
+                })}
               </div>
+
+              {compatibilities && compatibilities.items.length > 0 && (
+                <div className="verre-compat-block verre-compat-block--standalone">
+                  <div className="verre-compat-head">
+                    <span className="verre-compat-title">
+                      {compatibilities.title ?? t('Disponible sur les verres suivants', 'Available on the following lenses')}
+                    </span>
+                    <span className="verre-compat-count">
+                      {String(compatibilities.items.length).padStart(2, '0')}{' '}
+                      {t('gammes', 'ranges')}
+                    </span>
+                  </div>
+                  <ul className="verre-compat-grid">
+                    {compatibilities.items.map((item, itemIdx) => {
+                      const matchedId = matchCatalogLensId(item, currentProduct.id);
+                      return (
+                        <li key={itemIdx}>
+                          {matchedId ? (
+                            <button
+                              type="button"
+                              className="verre-compat-item verre-compat-item--link"
+                              onClick={() => onOpenVerre(matchedId)}
+                            >
+                              <span>{item}</span>
+                              <span className="verre-compat-arrow" aria-hidden="true">→</span>
+                            </button>
+                          ) : (
+                            <span className="verre-compat-item">
+                              <span className="verre-compat-dot" aria-hidden="true" />
+                              <span>{item}</span>
+                            </span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
 

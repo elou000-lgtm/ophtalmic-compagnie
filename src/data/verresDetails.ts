@@ -10,6 +10,10 @@ export interface VerreProductDetail {
   paragraphs: string[];
   advantages: string[];
   guarantees: string[];
+  compatibilities?: {
+    title?: string;
+    items: string[];
+  };
   image: string;
 }
 
@@ -492,21 +496,30 @@ export const VERRES_DETAILS: Record<string, VerreProductDetail> = {
     "subtitle": "Filtre intelligent contre la lumière bleue",
     "category": "Traitements",
     "paragraphs": [
-      "Blufence UV est un nouveau traitement antireflet complet adapté au monde d'aujourd'hui. En plus de des ses propriétés antireflets performantes, Blufence UV intègre un filtre intelligent permettant de bloquer une partie des rayons bleus indésirables émis par les nouvelles sources lumineuses tels que les écrans et éclairages artificiels. Pour en savoir plus, connectez-vous au site http://www.ophtalmic-blufence.fr",
-      "Le traitement Blufence UV contre la lumière bleue est disponible sur les verres suivants :",
-      "Ophtalmic Mind",
-      "Ophtalmic B-FIT",
-      "Ophtalmic Eyes 3",
-      "Ophtalmic Kinetic HR+",
-      "Ophtalmic Spacio",
-      "Prog E HR",
-      "OSV Définition",
-      "OSV Energie",
-      "Unifocaux",
-      "Verres à teinte variable Transitions",
-      "Son traitement UV appliqué en face interne permet d'absorber les UV évitant ainsi leur réflexion dans l'oeil et garantissant une protection toale. Avec Blufence UV, la vision est adoucie, instantanément plus claire et ainsi plus confortable !"
+      "Blufence UV est un traitement antireflet complet adapté au monde d'aujourd'hui. En plus de ses propriétés antireflets performantes, Blufence UV intègre un filtre intelligent permettant de bloquer une partie des rayons bleus indésirables émis par les nouvelles sources lumineuses tels que les écrans et éclairages artificiels.",
+      "Son traitement UV appliqué en face interne permet d'absorber les UV, évitant ainsi leur réflexion dans l'œil et garantissant une protection totale. Avec Blufence UV, la vision est adoucie, instantanément plus claire et ainsi plus confortable."
     ],
-    "advantages": [],
+    "advantages": [
+      "Filtre intelligent atténuant sélectivement les rayons bleus indésirables des écrans et éclairages LED",
+      "Traitement antireflet haute performance pour une vision instantanément plus claire",
+      "Traitement UV face interne absorbant les UV pour éviter leur réflexion dans l’œil",
+      "Vision adoucie et confort visuel prolongé tout au long de la journée"
+    ],
+    "compatibilities": {
+      "title": "Disponible sur les verres suivants",
+      "items": [
+        "Ophtalmic Mind",
+        "Ophtalmic B-FIT",
+        "Ophtalmic Eyes 3",
+        "Ophtalmic Kinetic HR+",
+        "Ophtalmic Spacio",
+        "Prog E HR",
+        "OSV Définition",
+        "OSV Energie",
+        "Unifocaux",
+        "Verres à teinte variable Transitions"
+      ]
+    },
     "guarantees": [
       "Carte Porteur digitale (ou physique sur les verres Origine France Garantie) certifiant leur origine, indiquant les paramètres de l’équipement et coordonnées de l'opticien",
       "Garantie 2 ans (voir conditions en magasin)"
