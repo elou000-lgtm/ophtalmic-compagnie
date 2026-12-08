@@ -32,7 +32,18 @@ export function GlobalSearchModal({ open, onClose, onNavigateTo }: GlobalSearchM
   const { locale, t } = useLocale();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 640 : false
+  );
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 640px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const indexItems = useMemo<SearchItem[]>(() => {
     const verres = getVerresData(locale).allProducts.map((v) => ({
@@ -273,10 +284,14 @@ export function GlobalSearchModal({ open, onClose, onNavigateTo }: GlobalSearchM
             className="gsearch-input"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={t(
-              'Rechercher un verre, une lentille, RexonEye®…',
-              'Search a lens, contact lens, RexonEye®…'
-            )}
+            placeholder={
+              isMobile
+                ? t('Rechercher', 'Search')
+                : t(
+                    'Rechercher un verre, une lentille, RexonEye®…',
+                    'Search a lens, contact lens, RexonEye®…'
+                  )
+            }
             autoComplete="off"
             spellCheck={false}
           />

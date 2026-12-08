@@ -18441,6 +18441,7 @@ img {
     padding: 1.25rem 0.75rem;
   }
 
+  .gsearch-esc-btn,
   .gsearch-footer {
     display: none;
   }
