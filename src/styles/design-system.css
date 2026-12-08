@@ -14398,7 +14398,21 @@ img {
     radial-gradient(ellipse 38% 36% at 50% 52%, rgba(61, 148, 235, 0.05) 0%, transparent 70%);
 }
 
+.site-preloader-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 48% at 14% 22%, rgba(56, 128, 224, 0.24) 0%, transparent 64%),
+    radial-gradient(ellipse 44% 46% at 30% 84%, rgba(164, 92, 202, 0.20) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(6, 8, 12, 0.28) 0%, rgba(6, 8, 12, 0) 24%, rgba(6, 8, 12, 0) 76%, rgba(6, 8, 12, 0.24) 100%),
+    linear-gradient(90deg, rgba(6, 8, 12, 0.82) 0%, rgba(6, 8, 12, 0.54) 36%, rgba(6, 8, 12, 0.08) 58%, rgba(6, 8, 12, 0) 76%);
+}
+
 .site-preloader-video {
+  position: relative;
+  z-index: 1;
   width: clamp(300px, 40vw, 560px);
   height: auto;
   max-height: 60vh;

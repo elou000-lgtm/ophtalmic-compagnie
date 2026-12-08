@@ -81,6 +81,7 @@ export function SitePreloader({ onDone }: SitePreloaderProps) {
         onEnded={fadeOut}
         onError={fadeOut}
       />
+      <div className="site-preloader-overlay" aria-hidden="true" />
     </div>
   );
 }
