@@ -18,6 +18,10 @@ interface ZoneSpec {
   descEn: string;
   standardPct: number;
   mindPct: number;
+  mindDisplayFr: string;
+  mindDisplayEn: string;
+  metricLblFr: string;
+  metricLblEn: string;
 }
 
 const ZONES: ZoneSpec[] = [
@@ -29,25 +33,33 @@ const ZONES: ZoneSpec[] = [
     distanceFr: 'Route, paysage, architecture',
     distanceEn: 'Driving, horizon, architecture',
     descFr:
-      'Champ panoramique dégagé et stable jusqu’aux bords du verre, éliminant l’effet de tangage lors des mouvements de tête.',
+      'Clear Shape Design® repousse les aberrations latérales le plus loin possible à l’extérieur du verre, libérant un confort panoramique jugé bon à très bon dans 92,5 % des cas*.',
     descEn:
-      'Wide, unobstructed panoramic clarity reaching the lens periphery, eliminating swim effects during head movement.',
+      'Clear Shape Design® pushes lateral aberrations as far as possible toward the outer lens edge, delivering distance comfort rated good to very good in 92.5% of cases*.',
     standardPct: 64,
-    mindPct: 94,
+    mindPct: 92.5,
+    mindDisplayFr: '92,5%',
+    mindDisplayEn: '92.5%',
+    metricLblFr: 'Confort VL (étude ICO*)',
+    metricLblEn: 'Distance comfort (ICO*)',
   },
   {
     id: 'vi',
     code: 'VI',
-    labelFr: 'Vision intermédiaire',
-    labelEn: 'Intermediate vision',
-    distanceFr: 'Écrans, tableau de bord, bureau',
-    distanceEn: 'Screens, dashboard, workspace',
+    labelFr: 'Passage entre les zones',
+    labelEn: 'Zone-to-zone transition',
+    distanceFr: 'Écrans, bureau, mobilité',
+    distanceEn: 'Screens, workspace, mobility',
     descFr:
-      'Couloir de progression fluide et élargi par Clear Shape Design® pour passer naturellement du poste de travail à l’horizon.',
+      'La conception Multi-Design® assure un passage fluide entre vision de loin, intermédiaire et vision de près, jugé bon à très bon dans 87,5 % des cas*.',
     descEn:
-      'Smooth, widened progression corridor powered by Clear Shape Design® for effortless transitions from screen to horizon.',
-    standardPct: 52,
-    mindPct: 89,
+      'The Multi-Design® architecture ensures effortless transitions between distance, intermediate and near zones, rated good to very good in 87.5% of cases*.',
+    standardPct: 54,
+    mindPct: 87.5,
+    mindDisplayFr: '87,5%',
+    mindDisplayEn: '87.5%',
+    metricLblFr: 'Fluidité passage (ICO*)',
+    metricLblEn: 'Transition fluidity (ICO*)',
   },
   {
     id: 'vp',
@@ -57,11 +69,73 @@ const ZONES: ZoneSpec[] = [
     distanceFr: 'Lecture, smartphone, précision',
     distanceEn: 'Reading, smartphone, fine detail',
     descFr:
-      'Zone de lecture maximisée et immédiatement accessible, offrant une posture naturelle sans effort cervical.',
+      'Zone de lecture maximisée et modélisée au plus près de la forme réelle de votre monture par Thin Line Process® : confort jugé bon à très bon dans 91,2 % des cas*.',
     descEn:
-      'Maximized, immediately accessible reading zone delivering an effortless, natural head and neck posture.',
+      'Maximized reading zone tailored closely to the real shape of your frame via Thin Line Process®: near comfort rated good to very good in 91.2% of cases*.',
     standardPct: 58,
-    mindPct: 92,
+    mindPct: 91.2,
+    mindDisplayFr: '91,2%',
+    mindDisplayEn: '91.2%',
+    metricLblFr: 'Confort VP (étude ICO*)',
+    metricLblEn: 'Near comfort (ICO*)',
+  },
+];
+
+interface StudyMetric {
+  labelFr: string;
+  labelEn: string;
+  qualFr: string;
+  qualEn: string;
+  value: number;
+  displayFr: string;
+  displayEn: string;
+}
+
+const ICO_STUDY_METRICS: StudyMetric[] = [
+  {
+    labelFr: 'Confort en vision de loin',
+    labelEn: 'Distance vision comfort',
+    qualFr: 'Bon voire très bon',
+    qualEn: 'Good to very good',
+    value: 92.5,
+    displayFr: '92,5%',
+    displayEn: '92.5%',
+  },
+  {
+    labelFr: 'Confort en vision de près',
+    labelEn: 'Near vision comfort',
+    qualFr: 'Bon voire très bon',
+    qualEn: 'Good to very good',
+    value: 91.2,
+    displayFr: '91,2%',
+    displayEn: '91.2%',
+  },
+  {
+    labelFr: 'Rapidité d’adaptation',
+    labelEn: 'Speed of adaptation',
+    qualFr: 'Bonne à très bonne',
+    qualEn: 'Good to very good',
+    value: 90,
+    displayFr: '90%',
+    displayEn: '90%',
+  },
+  {
+    labelFr: 'Passage entre les zones de vision',
+    labelEn: 'Transition between viewing zones',
+    qualFr: 'Bon voire très bon',
+    qualEn: 'Good to very good',
+    value: 87.5,
+    displayFr: '87,5%',
+    displayEn: '87.5%',
+  },
+  {
+    labelFr: 'Confort de la vision en mouvement',
+    labelEn: 'Comfort of vision in motion',
+    qualFr: 'Bon voire très bon',
+    qualEn: 'Good to very good',
+    value: 85,
+    displayFr: '85%',
+    displayEn: '85%',
   },
 ];
 
@@ -75,6 +149,14 @@ interface ConfigOption {
 }
 
 const MATERIALS_AND_COATINGS: ConfigOption[] = [
+  {
+    id: 'cozylens',
+    tagFr: 'Conseil Maison',
+    tagEn: 'Maison Pairing',
+    name: 'Cozylens®',
+    descFr: 'Protection UV & lumière bleue intégrée dans la matière',
+    descEn: 'In-mass UV & blue-light absorption without tint',
+  },
   {
     id: '174',
     tagFr: 'Matériau',
@@ -120,8 +202,8 @@ const MATERIALS_AND_COATINGS: ConfigOption[] = [
     tagFr: 'Traitement',
     tagEn: 'Coating',
     name: 'Blufence UV',
-    descFr: 'Filtre intelligent lumière bleue & UV',
-    descEn: 'Intelligent blue-light & UV filter',
+    descFr: 'Filtre intelligent lumière bleue & UV400',
+    descEn: 'Intelligent blue-light & UV400 filter',
   },
   {
     id: 'seaclear',
@@ -131,27 +213,19 @@ const MATERIALS_AND_COATINGS: ConfigOption[] = [
     descFr: 'Transparence 99,4 % ultra-discrète',
     descEn: 'Ultra-discreet 99.4% light transmission',
   },
-  {
-    id: 'cozylens',
-    tagFr: 'Matériau',
-    tagEn: 'Material',
-    name: 'Cozylens',
-    descFr: 'Protection UV & lumière bleue dans la masse',
-    descEn: 'In-mass UV & blue-light absorption',
-  },
 ];
 
 export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
   const { t } = useLocale();
   const [viewMode, setViewMode] = useState<'mind' | 'standard'>('mind');
-  const [activeZone, setActiveZone] = useState<ZoneId>('vi');
+  const [activeZone, setActiveZone] = useState<ZoneId>('vl');
 
-  const zone = ZONES.find((z) => z.id === activeZone) ?? ZONES[1];
+  const zone = ZONES.find((z) => z.id === activeZone) ?? ZONES[0];
   const isMind = viewMode === 'mind';
 
   return (
     <>
-      {/* ── INTERACTIVE MULTI-DESIGN® ARCHITECTURE & TECHNOLOGIES ─────────── */}
+      {/* ── INTERACTIVE MULTI-DESIGN® ARCHITECTURE & 2 TECHNOLOGIES ───────── */}
       <section
         className="section-dark mind-arch-section"
         data-header-theme="dark"
@@ -162,7 +236,7 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
             <div className="mind-arch-head-copy">
               <p className="eyebrow">
                 <span className="eyebrow-rule" />
-                {t('Architecture brevetée · Multi-Design®', 'Patented architecture · Multi-Design®')}
+                {t('Sublimez votre vision · Conception Multi-Design®', 'Elevate your vision · Multi-Design® Architecture')}
               </p>
               <h2 id="mind-arch-heading" className="cartier-serif-editorial mind-arch-title">
                 {t(
@@ -176,8 +250,8 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
               </h2>
               <p className="mind-arch-lead">
                 {t(
-                  'Explorez la cartographie optique d’Ophtalmic MIND® : comparez son champ de vision Multi-Design® face à un progressif conventionnel sur chaque distance du quotidien.',
-                  'Explore the optical mapping of Ophtalmic MIND®: compare its Multi-Design® visual fields against a conventional progressive across every daily viewing distance.'
+                  'Ophtalmic MIND® réunit les atouts des deux grandes géométries progressives du marché. Comparez son architecture Multi-Design® face à un verre progressif standard sur chaque zone de regard.',
+                  'Ophtalmic MIND® unites the strengths of the two leading progressive lens geometries on the market. Compare its Multi-Design® architecture against a standard progressive across every viewing zone.'
                 )}
               </p>
             </div>
@@ -242,7 +316,7 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
 
                   {/* Clipped internal optical fields */}
                   <g clipPath="url(#mindLensClip)">
-                    {/* Peripheral aberration zones (shrink dramatically in MIND mode) */}
+                    {/* Peripheral aberration zones (pushed outward by Clear Shape Design®) */}
                     <path
                       className="mind-svg-morph"
                       d={
@@ -266,7 +340,7 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
                       strokeDasharray="4 4"
                     />
 
-                    {/* Clear Vision Corridor (widens dramatically in MIND mode) */}
+                    {/* Clear Vision Corridor */}
                     <path
                       className="mind-svg-morph"
                       d={
@@ -345,7 +419,7 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
                   <span className="mind-legend-item">
                     <span className={`mind-legend-swatch ${isMind ? 'mind-legend-swatch--soft' : 'mind-legend-swatch--distort'}`} />
                     {isMind
-                      ? t('Périphérie ultra-douce (Thin Line Process®)', 'Ultra-soft periphery (Thin Line Process®)')
+                      ? t('Aberrations repoussées (Clear Shape Design®)', 'Pushed-out aberrations (Clear Shape Design®)')
                       : t('Zones de tangage périphérique', 'Peripheral swim zones')}
                   </span>
                 </div>
@@ -377,10 +451,12 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
                     </div>
                     <div className="mind-zone-score">
                       <span className="mind-zone-score-val">
-                        {isMind ? zone.mindPct : zone.standardPct}%
+                        {isMind ? t(zone.mindDisplayFr, zone.mindDisplayEn) : `${zone.standardPct}%`}
                       </span>
                       <span className="mind-zone-score-lbl">
-                        {t('Champ utile', 'Usable field')}
+                        {isMind
+                          ? t(zone.metricLblFr, zone.metricLblEn)
+                          : t('Référence standard', 'Standard baseline')}
                       </span>
                     </div>
                   </div>
@@ -397,7 +473,7 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
               </div>
             </div>
 
-            {/* Right: Editorial Portrait & 2 Patented Technologies */}
+            {/* Right: Editorial Portrait & 2 Official Patented Technologies */}
             <div className="mind-tech-col">
               <figure className="mind-editorial-frame">
                 <img
@@ -419,8 +495,8 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
                     <h3 className="mind-tech-name">Clear Shape Design®</h3>
                     <p className="mind-tech-text">
                       {t(
-                        'Optimise la géométrie point par point sur toute la surface du verre pour libérer des champs visuels amples, de la vision de loin jusqu’à la lecture rapprochée.',
-                        'Optimizes point-by-point surface geometry across the entire lens to unlock expansive visual fields from distance through close-up reading.'
+                        'Repousse les aberrations le plus loin possible à l’extérieur du verre afin d’offrir une vision dégagée de la vision de loin à la vision de près, avec un niveau de déformations périphériques minimal.',
+                        'Pushes aberrations as far as possible toward the outer periphery of the lens, delivering unobstructed clarity from distance to near with minimal peripheral distortion.'
                       )}
                     </p>
                   </div>
@@ -432,8 +508,8 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
                     <h3 className="mind-tech-name">Thin Line Process®</h3>
                     <p className="mind-tech-text">
                       {t(
-                        'Adoucit les transitions périphériques et réduit drastiquement l’effet de tangage, garantissant une adaptation intuitive quel que soit le progressif porté auparavant.',
-                        'Softens peripheral transitions and dramatically reduces swim effects, ensuring intuitive adaptation regardless of the progressive lens worn previously.'
+                        'Modélise le design au plus près de la forme réelle de la monture choisie, garantissant finesse esthétique, stabilité en mouvement et adaptation facilitée quel que soit le design porté précédemment.',
+                        'Models the optical design closely to the actual shape and dimensions of the chosen frame, ensuring refined thinness, dynamic stability and effortless adaptation from any previous progressive.'
                       )}
                     </p>
                   </div>
@@ -444,7 +520,88 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
         </div>
       </section>
 
-      {/* ── 22 MATERIALS & HIGH-PERFORMANCE COATINGS MATRIX ───────────────── */}
+      {/* ── OFFICIAL ICO CLINICAL WEARER STUDY (88% APPROVAL) ─────────────── */}
+      <section
+        className="section-white mind-study-section"
+        data-header-theme="light"
+        aria-labelledby="mind-study-heading"
+      >
+        <div className="shell">
+          <div className="mind-study-grid">
+            {/* Left Monument: 88% Hero Callout */}
+            <div className="mind-study-hero">
+              <p className="eyebrow eyebrow--light" style={{ marginBottom: '1rem' }}>
+                <span className="eyebrow-rule" />
+                {t('Étude au porté · Institut & Centre d’Optométrie (ICO)', 'Wearer trial · Institut & Centre d’Optométrie (ICO)')}
+              </p>
+              <h2 id="mind-study-heading" className="cartier-serif-editorial mind-study-title">
+                {t(
+                  <>
+                    Une meilleure ergonomie <em>au quotidien.</em>
+                  </>,
+                  <>
+                    Superior visual ergonomics <em>every day.</em>
+                  </>
+                )}
+              </h2>
+              <p className="mind-study-copy">
+                {t(
+                  'Afin d’expertiser au mieux les attentes des porteurs de verres progressifs et d’analyser les éventuelles gênes ressenties avec leurs équipements actuels, Ophtalmic Compagnie a mené une étude clinique au porté auprès de 80 porteurs.',
+                  'To thoroughly assess the real-world expectations of progressive lens wearers and address the visual discomfort reported with conventional lenses, Ophtalmic Compagnie conducted an independent wearer study with 80 participants.'
+                )}
+              </p>
+
+              <div className="mind-study-stat-box">
+                <span className="mind-study-big-num">88%</span>
+                <div className="mind-study-big-copy">
+                  <strong>
+                    {t('des porteurs approuvent Ophtalmic MIND®*', 'of wearers approve Ophtalmic MIND®*')}
+                  </strong>
+                  <span>
+                    {t(
+                      'Validation clinique de l’aisance visuelle en conditions réelles.',
+                      'Clinical validation of visual ease in everyday conditions.'
+                    )}
+                  </span>
+                </div>
+              </div>
+
+              <p className="mind-study-footnote">
+                {t(
+                  '*Étude de satisfaction Ophtalmic réalisée en 2019 par l’ICO, sur un échantillon de 80 porteurs.',
+                  '*Ophtalmic wearer satisfaction study conducted in 2019 by the ICO on a sample of 80 wearers.'
+                )}
+              </p>
+            </div>
+
+            {/* Right: 5 Measured ICO Satisfaction Criteria */}
+            <div className="mind-study-bars">
+              {ICO_STUDY_METRICS.map((metric, idx) => (
+                <div key={idx} className="mind-study-row">
+                  <div className="mind-study-row-head">
+                    <div>
+                      <span className="mind-study-row-label">
+                        {t(metric.labelFr, metric.labelEn)}
+                      </span>
+                      <span className="mind-study-row-qual">
+                        {t(metric.qualFr, metric.qualEn)}
+                      </span>
+                    </div>
+                    <span className="mind-study-row-val">
+                      {t(metric.displayFr, metric.displayEn)}
+                    </span>
+                  </div>
+                  <div className="mind-study-track" aria-hidden="true">
+                    <span className="mind-study-fill" style={{ width: `${metric.value}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 22 MATERIALS, MAISON PAIRINGS & CE NOTICE ─────────────────────── */}
       <section
         className="section-ivory mind-config-section"
         data-header-theme="light"
@@ -455,7 +612,7 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
             <div>
               <p className="eyebrow eyebrow--light" style={{ marginBottom: '0.9rem' }}>
                 <span className="eyebrow-rule" />
-                {t('Personnalisation sur-mesure · 22 matériaux', 'Tailored configuration · 22 materials')}
+                {t('Nos astuces en plus · 22 matériaux', 'Maison pairings · 22 materials')}
               </p>
               <h2 id="mind-config-heading" className="cartier-serif-editorial mind-config-title">
                 {t(
@@ -471,8 +628,8 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
 
             <p className="mind-config-sub">
               {t(
-                'Disponible dans 22 matériaux et compatible avec l’ensemble de nos traitements haute transparence, filtres lumière bleue et solutions solaires.',
-                'Available across 22 optical materials and compatible with our full suite of high-transparency coatings, blue-light filters and sun solutions.'
+                'Pour encore plus de protection et d’esthétisme, associez Ophtalmic MIND® aux matériaux Cozylens® ou UV400® et à nos traitements antireflet haute transparence (Achrome, Seaclear, Blufence UV).',
+                'For heightened protection and refined aesthetics, pair Ophtalmic MIND® with Cozylens® or UV400® materials and our high-transparency anti-reflective coatings (Achrome, Seaclear, Blufence UV).'
               )}
             </p>
           </div>
@@ -494,6 +651,13 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
               </button>
             ))}
           </div>
+
+          <p className="mind-ce-notice">
+            {t(
+              'Les verres Ophtalmic MIND® sont des dispositifs médicaux destinés à corriger certaines amétropies et la presbytie. Ces produits de santé réglementés portent, au titre de cette réglementation, le marquage CE. Fabricant : Ophtalmic Compagnie. Consultez votre ophtalmologiste ou votre opticien pour plus d’information.',
+              'Ophtalmic MIND® lenses are CE-marked regulated medical devices intended to correct refractive errors and presbyopia. Manufacturer: Ophtalmic Compagnie. Consult your ophthalmologist or optician for further information.'
+            )}
+          </p>
         </div>
       </section>
     </>

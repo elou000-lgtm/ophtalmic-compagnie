@@ -285,8 +285,8 @@ export const VERRES_DETAILS: Record<string, VerreProductDetail> = {
     "category": "Designs",
     "paragraphs": [
       "Ophtalmic MIND® réunit les atouts des deux grandes philosophies de verres progressifs du marché grâce à son architecture exclusive Multi-Design®. Ce design ultra-doux libère une vision dégagée de loin comme de près tout en maintenant les déformations périphériques à un niveau remarquablement bas.",
-      "Clear Shape Design® : surfaçage Haute Résolution point par point qui maximise la largeur des champs visuels sur chaque zone de regard — vision de loin, intermédiaire et rapprochée.",
-      "Thin Line Process® : lissage précis des zones périphériques réduisant l’effet de tangage et facilitant une adaptation immédiate, quel que soit le design progressif porté précédemment.",
+      "Clear Shape Design® : repousse les aberrations le plus loin possible à l’extérieur du verre pour maximiser la largeur des champs de vision nette (de la vision de loin à la vision de près).",
+      "Thin Line Process® : modélise le design au plus près de la forme réelle de la monture, offrant finesse esthétique, stabilité en mouvement et adaptation facilitée quel que soit le design porté précédemment.",
       "Façonné au laboratoire français de Villepinte dans une large gamme de 22 matériaux, Ophtalmic MIND® s’adapte à toutes les montures, toutes les prescriptions et tous les styles de vie."
     ],
     "advantages": [

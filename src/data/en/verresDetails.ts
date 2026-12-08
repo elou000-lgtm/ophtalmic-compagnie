@@ -268,8 +268,8 @@ export const VERRES_DETAILS_EN: Record<string, VerreProductDetail> = {
     category: 'Designs',
     paragraphs: [
       'Ophtalmic MIND® unites the strengths of the two leading progressive lens design philosophies on the market through its signature Multi-Design® architecture. This ultra-soft design delivers wide, unobstructed vision from distance to near while keeping peripheral distortion remarkably low.',
-      'Clear Shape Design®: High-Resolution point-by-point Freeform surfacing that maximizes visual field width across every viewing zone — distance, intermediate and near.',
-      'Thin Line Process®: precision peripheral smoothing that reduces swim effects and ensures effortless adaptation regardless of the progressive design worn previously.',
+      'Clear Shape Design®: pushes lateral aberrations as far as possible toward the outer lens edge to maximize unobstructed visual fields from distance to near.',
+      'Thin Line Process®: models the optical design closely to the actual shape of the chosen frame, delivering refined thinness, dynamic stability and effortless adaptation regardless of the previous lens design.',
       'Crafted at our French laboratory in Villepinte across 22 optical materials, Ophtalmic MIND® adapts seamlessly to every prescription, frame style and lifestyle.',
     ],
     advantages: [

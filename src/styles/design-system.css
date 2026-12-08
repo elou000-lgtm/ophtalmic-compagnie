@@ -19506,3 +19506,160 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* ICO Clinical Wearer Study Monument (88% approval) */
+.mind-study-section {
+  padding-block: clamp(4.5rem, 8vw, 6.75rem);
+  border-bottom: 1px solid var(--line-light);
+}
+
+.mind-study-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+  align-items: center;
+}
+
+.mind-study-title {
+  margin: 0 0 1.1rem;
+  font-size: clamp(2rem, 3.3vw, 3rem);
+  line-height: 1.08;
+  color: var(--obsidian);
+}
+
+.mind-study-title em {
+  font-style: italic;
+}
+
+.mind-study-copy {
+  margin: 0 0 1.75rem;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: rgba(8, 8, 8, 0.76);
+}
+
+.mind-study-stat-box {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.4rem 1.65rem;
+  background: var(--obsidian);
+  color: #ffffff;
+  border-left: 3px solid var(--champagne);
+}
+
+.mind-study-big-num {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 5vw, 4.25rem);
+  font-weight: 300;
+  line-height: 0.92;
+  color: var(--champagne);
+  flex-shrink: 0;
+}
+
+.mind-study-big-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.mind-study-big-copy strong {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.mind-study-big-copy span {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.mind-study-footnote {
+  margin: 1rem 0 0;
+  font-size: 0.76rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: rgba(8, 8, 8, 0.52);
+}
+
+.mind-study-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.mind-study-row {
+  padding: 1.15rem 1.35rem;
+  background: var(--ivory);
+  border: 1px solid rgba(8, 8, 8, 0.08);
+}
+
+.mind-study-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.mind-study-row-label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--obsidian);
+}
+
+.mind-study-row-qual {
+  display: block;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: rgba(8, 8, 8, 0.54);
+  margin-top: 0.15rem;
+}
+
+.mind-study-row-val {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  line-height: 1;
+  color: var(--obsidian);
+  flex-shrink: 0;
+}
+
+.mind-study-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(8, 8, 8, 0.1);
+  overflow: hidden;
+}
+
+.mind-study-fill {
+  display: block;
+  height: 100%;
+  background: var(--champagne-dark, #9e824d);
+}
+
+.mind-ce-notice {
+  margin: 2.25rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(8, 8, 8, 0.1);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: rgba(8, 8, 8, 0.54);
+}
+
+@media (max-width: 1024px) {
+  .mind-study-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .mind-study-stat-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+}
