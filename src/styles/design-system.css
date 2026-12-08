@@ -9496,7 +9496,10 @@ img {
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
+  transform: scale(1.06);
+  transform-origin: center center;
   opacity: 1;
+  display: block;
 }
 
 .dynami-p-hero-scrim {
@@ -17536,7 +17539,7 @@ img {
     inset: auto;
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #f3f4f6;
+    background: #ffffff;
     overflow: hidden;
   }
 
@@ -17545,6 +17548,9 @@ img {
     height: 100%;
     object-fit: cover;
     object-position: center center;
+    transform: scale(1.06);
+    transform-origin: center center;
+    display: block;
   }
 
   .dynami-p-hero-scrim {
