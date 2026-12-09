@@ -58,7 +58,6 @@ const VERRE_FILMS: Record<
     titleEmFr: 'à chaque instant.',
     titleEn: 'Elevate your vision ',
     titleEmEn: 'at every moment.',
-    wide: true,
   },
 };
 
