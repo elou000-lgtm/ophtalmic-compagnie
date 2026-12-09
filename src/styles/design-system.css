@@ -6536,12 +6536,12 @@ img {
 .verre-benefit-card {
   background: var(--ivory);
   border: 1px solid rgba(8, 8, 8, 0.08);
-  padding: clamp(1.35rem, 2.2vw, 1.75rem);
+  padding: clamp(1.6rem, 2.5vw, 2.15rem);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1.15rem;
+  gap: 1.35rem;
   transition:
     transform 0.4s var(--ease-expo),
     border-color 0.3s ease,
@@ -6593,8 +6593,10 @@ img {
 
 .verre-benefit-text {
   margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.6;
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 1.45vw, 1.38rem);
+  font-weight: 400;
+  line-height: 1.38;
   color: var(--obsidian);
 }
 
