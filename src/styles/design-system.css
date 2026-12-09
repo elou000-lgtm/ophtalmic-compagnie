@@ -20484,3 +20484,179 @@ footer {
   object-fit: cover;
   display: block;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   OPHTALMIC MIND® — SCROLL-DRIVEN CINEMA HERO (85-FRAME CANVAS SCRUB)
+   ══════════════════════════════════════════════════════════════════════════════ */
+.mind-scroll-hero {
+  position: relative;
+  width: 100%;
+  height: 100lvh;
+  min-height: 100svh;
+  background: #000000;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.mind-scroll-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+.mind-scroll-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+.mind-scroll-hud {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(5.5rem, 10vh, 7.25rem);
+  padding-bottom: clamp(1.75rem, 3.5vh, 2.75rem);
+  pointer-events: none;
+}
+
+.mind-scroll-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: auto;
+}
+
+.mind-scroll-chapter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  background: rgba(8, 8, 10, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(214, 193, 147, 0.28);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.mind-scroll-chapter-num {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--champagne);
+}
+
+.mind-scroll-chapter-sep {
+  color: rgba(255, 255, 255, 0.36);
+}
+
+.mind-scroll-chapter-label {
+  margin-left: 0.25rem;
+  color: #ffffff;
+}
+
+.mind-scroll-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mind-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.mind-scroll-cue.is-hidden {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.mind-scroll-cue-line {
+  width: 28px;
+  height: 1px;
+  background: var(--champagne);
+  position: relative;
+  overflow: hidden;
+}
+
+.mind-scroll-cue-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  animation: mindScrollPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes mindScrollPulse {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.mind-scroll-cue-label {
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.mind-scroll-cta {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s var(--ease-expo), transform 0.5s var(--ease-expo);
+}
+
+.mind-scroll-cta.is-visible {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mind-scroll-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 3;
+}
+
+.mind-scroll-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--champagne);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+@media (max-width: 640px) {
+  .mind-scroll-topbar {
+    flex-wrap: wrap;
+  }
+
+  .mind-scroll-chapter-label {
+    display: none;
+  }
+
+  .mind-scroll-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -8,6 +8,7 @@ import {
 import { getVerreDetail } from '../data/verresDetails';
 import { OpticalLensSimulator } from '../components/OpticalLensSimulator';
 import { MindShowcaseSection } from '../components/MindShowcaseSection';
+import { MindScrollHero } from '../components/MindScrollHero';
 import { MyoRelaxShowcaseSection } from '../components/MyoRelaxShowcaseSection';
 import { useLocale } from '../i18n/LocaleContext';
 
@@ -236,7 +237,10 @@ export function VerreDetailPage({
 
   return (
     <article className="verre-detail-page" aria-labelledby="verre-detail-title">
-      {/* ── CINEMATIC DARK ARCHITECTURAL HERO WITH AMBIENT BACKDROP ───────── */}
+      {/* ── SCROLL-DRIVEN CINEMA HERO FOR OPHTALMIC MIND® OR STANDARD HERO ── */}
+      {currentProduct.id === 'mind' ? (
+        <MindScrollHero onNavigateBack={onNavigateBack} />
+      ) : (
       <header className="section-dark verre-hero" data-header-theme="dark">
         <div className="verre-hero-backdrop" aria-hidden="true">
           <img
@@ -324,6 +328,7 @@ export function VerreDetailPage({
           </div>
         </div>
       </header>
+      )}
 
       {/* ── ARCHITECTURAL KEY SPECS RIBBON ────────────────────────────────── */}
       <section
