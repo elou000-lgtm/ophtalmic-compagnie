@@ -17,6 +17,7 @@ import { Footer } from './components/Footer';
 import { OphtalboxModal } from './components/OphtalboxModal';
 import { GlobalSearchModal } from './components/GlobalSearchModal';
 import { VisualAdvisorSection } from './components/VisualAdvisorSection';
+import { CookieConsent } from './components/CookieConsent';
 import { SitePreloader } from './components/SitePreloader';
 import { ActualitesPage } from './pages/ActualitesPage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
@@ -170,6 +171,7 @@ export function App() {
   }, []);
   const [ophtalboxOpen, setOphtalboxOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [cookiePrefsSignal, setCookiePrefsSignal] = useState(0);
   const [advisorKey, setAdvisorKey] = useState(0);
   const [routeVeilActive, setRouteVeilActive] = useState(false);
   const [route, setRoute] = useState<AppRoute>(() => readRoute());
@@ -736,12 +738,18 @@ export function App() {
         key={routeToPath(route)}
         onNavigateTo={handleNavigateTo}
         onOpenOphtalbox={() => setOphtalboxOpen(true)}
+        onOpenCookies={() => setCookiePrefsSignal((n) => n + 1)}
       />
 
       <OphtalboxModal open={ophtalboxOpen} onClose={() => setOphtalboxOpen(false)} />
       <GlobalSearchModal
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
+        onNavigateTo={handleNavigateTo}
+      />
+      <CookieConsent
+        blocked={showHomePreloader && route.page === 'home'}
+        openPrefsSignal={cookiePrefsSignal}
         onNavigateTo={handleNavigateTo}
       />
 

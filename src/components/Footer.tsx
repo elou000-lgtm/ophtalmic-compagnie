@@ -4,9 +4,14 @@ import { useLocale } from '../i18n/LocaleContext';
 interface FooterProps {
   onNavigateTo: (selector: string) => void;
   onOpenOphtalbox: () => void;
+  onOpenCookies?: () => void;
 }
 
-export function Footer({ onNavigateTo, onOpenOphtalbox: _onOpenOphtalbox }: FooterProps) {
+export function Footer({
+  onNavigateTo,
+  onOpenOphtalbox: _onOpenOphtalbox,
+  onOpenCookies,
+}: FooterProps) {
   const { locale, t } = useLocale();
   const companyInfo = getCompanyInfo(locale);
   const expertiseAreas = getExpertiseAreas(locale);
@@ -283,6 +288,17 @@ export function Footer({ onNavigateTo, onOpenOphtalbox: _onOpenOphtalbox }: Foot
                 )}
               </li>
             ))}
+            {onOpenCookies && (
+              <li>
+                <button
+                  type="button"
+                  className="footer-cookie-btn"
+                  onClick={onOpenCookies}
+                >
+                  {t('Gestion des cookies', 'Cookie settings')}
+                </button>
+              </li>
+            )}
           </ul>
 
           <ul className="footer-social-list" aria-label={t('Réseaux sociaux', 'Social media')}>
