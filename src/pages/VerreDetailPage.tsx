@@ -639,6 +639,42 @@ export function VerreDetailPage({
         </section>
       )}
 
+      {/* ── BESPOKE CINEMA FILM BAND (PENULTIMATE SECTION: OPHTALMIC MIND®) ─ */}
+      {VERRE_FILMS[currentProduct.id] && VERRE_FILMS[currentProduct.id].placement === 'bottom' && (() => {
+        const film = VERRE_FILMS[currentProduct.id];
+        return (
+          <section
+            className={`section-dark verre-film-section ${film.wide ? 'verre-film-section--wide' : ''}`}
+            data-header-theme="dark"
+            aria-label={t(film.ariaFr, film.ariaEn)}
+          >
+            <div className="shell verre-film-shell">
+              <div className="verre-film-head">
+                <p className="eyebrow">
+                  <span className="eyebrow-rule" />
+                  {t(film.eyebrowFr, film.eyebrowEn)}
+                </p>
+                <h2 className="cartier-serif-editorial verre-film-title">
+                  {t(film.titleFr, film.titleEn)}
+                  <em>{t(film.titleEmFr, film.titleEmEn)}</em>
+                </h2>
+              </div>
+
+              <div className="verre-film-frame">
+                <video
+                  src={film.src}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                />
+              </div>
+            </div>
+          </section>
+        );
+      })()}
+
       {/* ── RELATED PRODUCTS IN SAME UNIVERSE ─────────────────────────────── */}
       {related.length > 0 && (
         <section className="section-ivory lens-related-section" data-header-theme="light">
@@ -678,42 +714,6 @@ export function VerreDetailPage({
           </div>
         </section>
       )}
-
-      {/* ── BESPOKE CINEMA FILM BAND (BOTTOM PLACEMENT: OPHTALMIC MIND®) ── */}
-      {VERRE_FILMS[currentProduct.id] && VERRE_FILMS[currentProduct.id].placement === 'bottom' && (() => {
-        const film = VERRE_FILMS[currentProduct.id];
-        return (
-          <section
-            className={`section-dark verre-film-section ${film.wide ? 'verre-film-section--wide' : ''}`}
-            data-header-theme="dark"
-            aria-label={t(film.ariaFr, film.ariaEn)}
-          >
-            <div className="shell verre-film-shell">
-              <div className="verre-film-head">
-                <p className="eyebrow">
-                  <span className="eyebrow-rule" />
-                  {t(film.eyebrowFr, film.eyebrowEn)}
-                </p>
-                <h2 className="cartier-serif-editorial verre-film-title">
-                  {t(film.titleFr, film.titleEn)}
-                  <em>{t(film.titleEmFr, film.titleEmEn)}</em>
-                </h2>
-              </div>
-
-              <div className="verre-film-frame">
-                <video
-                  src={film.src}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                />
-              </div>
-            </div>
-          </section>
-        );
-      })()}
     </article>
   );
 }
