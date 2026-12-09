@@ -234,9 +234,9 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
       scrollTrigger: {
         trigger: section,
         start: 'top top',
-        end: isMobileViewport ? '+=185%' : '+=280%',
+        end: isMobileViewport ? '+=360%' : '+=520%',
         pin: true,
-        scrub: 0.45,
+        scrub: 0.85,
         anticipatePin: 1,
         onUpdate: (self) => {
           const p = self.progress;
