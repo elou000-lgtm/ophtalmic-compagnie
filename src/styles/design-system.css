@@ -20660,3 +20660,81 @@ footer {
     align-items: flex-start;
   }
 }
+
+/* Choreographed Large Scroll-Driven Titles for Ophtalmic MIND® */
+.mind-scroll-vignette.has-act-copy {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0.14) 58%, rgba(0, 0, 0, 0.78) 100%),
+    radial-gradient(ellipse 68% 58% at 18% 82%, rgba(0, 0, 0, 0.62) 0%, transparent 72%);
+}
+
+.mind-scroll-stage-copy {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: clamp(1.5rem, 4vh, 3.25rem);
+  pointer-events: none;
+}
+
+.mind-scroll-act {
+  position: absolute;
+  left: 0;
+  bottom: clamp(1.5rem, 4vh, 3.25rem);
+  max-width: 720px;
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.55s var(--ease-expo),
+    transform 0.65s var(--ease-expo);
+}
+
+.mind-scroll-act.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mind-scroll-act-eyebrow {
+  margin: 0 0 0.9rem;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
+.mind-scroll-act-title {
+  margin: 0 0 0.85rem;
+  font-size: clamp(2.65rem, 5.8vw, 5.1rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 6px 32px rgba(0, 0, 0, 0.62);
+}
+
+.mind-scroll-act-title em {
+  font-style: italic;
+  color: var(--champagne);
+}
+
+.mind-scroll-act-sub {
+  margin: 0;
+  max-width: 540px;
+  font-size: clamp(0.96rem, 1.35vw, 1.15rem);
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 640px) {
+  .mind-scroll-act {
+    right: 0;
+    bottom: 1.25rem;
+  }
+
+  .mind-scroll-act-title {
+    font-size: clamp(2.1rem, 9vw, 2.85rem);
+  }
+
+  .mind-scroll-act-sub {
+    font-size: 0.9rem;
+  }
+}

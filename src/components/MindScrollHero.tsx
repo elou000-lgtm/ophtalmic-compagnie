@@ -5,18 +5,89 @@ import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const MIND_START_FRAME = 7; // frame-008.jpg: bright gold OPHTALMIC MIND® + glowing rim
-const MIND_SEQ_COUNT = 85;
+const MIND_SEQ_COUNT = 105;
 
 interface MindScrollHeroProps {
   onNavigateBack: () => void;
 }
 
-const CHAPTERS = [
-  { num: '01', fr: 'Multi-Design®', en: 'Multi-Design®' },
-  { num: '02', fr: 'Amplitude & Douceur', en: 'Width & Softness' },
-  { num: '03', fr: 'Freeform France', en: 'French Freeform' },
-  { num: '04', fr: 'Ophtalmic MIND®', en: 'Ophtalmic MIND®' },
+interface StoryAct {
+  num: string;
+  chapterFr: string;
+  chapterEn: string;
+  eyebrowFr: string;
+  eyebrowEn: string;
+  titleFr: string;
+  titleEmFr: string;
+  titleEn: string;
+  titleEmEn: string;
+  subFr: string;
+  subEn: string;
+  start: number;
+  end: number;
+}
+
+const STORY_ACTS: StoryAct[] = [
+  {
+    num: '01',
+    chapterFr: 'Multi-Design®',
+    chapterEn: 'Multi-Design®',
+    eyebrowFr: 'Ophtalmic Vision · Origine France Garantie',
+    eyebrowEn: 'Ophtalmic Vision · Certified French Origin',
+    titleFr: 'Ophtalmic ',
+    titleEmFr: 'MIND®',
+    titleEn: 'Ophtalmic ',
+    titleEmEn: 'MIND®',
+    subFr: 'Le progressif Multi-Design® qui réunit amplitude et douceur.',
+    subEn: 'The Multi-Design® progressive uniting width and softness.',
+    start: 0,
+    end: 0.16,
+  },
+  {
+    num: '02',
+    chapterFr: 'Clear Shape Design®',
+    chapterEn: 'Clear Shape Design®',
+    eyebrowFr: '01 · Clear Shape Design®',
+    eyebrowEn: '01 · Clear Shape Design®',
+    titleFr: 'Des champs ',
+    titleEmFr: 'dégagés.',
+    titleEn: 'Unobstructed ',
+    titleEmEn: 'clarity.',
+    subFr: 'Les aberrations repoussées le plus loin possible à l’extérieur du verre.',
+    subEn: 'Aberrations pushed as far as possible toward the outer lens edge.',
+    start: 0.18,
+    end: 0.34,
+  },
+  {
+    num: '03',
+    chapterFr: 'Thin Line Process®',
+    chapterEn: 'Thin Line Process®',
+    eyebrowFr: '02 · Thin Line Process®',
+    eyebrowEn: '02 · Thin Line Process®',
+    titleFr: 'Modélisé pour ',
+    titleEmFr: 'votre monture.',
+    titleEn: 'Tailored to ',
+    titleEmEn: 'your frame.',
+    subFr: 'Façonné en France · Surfaçage Freeform Haute Résolution · 22 matériaux.',
+    subEn: 'Crafted in France · High-Resolution Freeform · 22 materials.',
+    start: 0.36,
+    end: 0.57,
+  },
+  {
+    num: '04',
+    chapterFr: 'Confort absolu',
+    chapterEn: 'Absolute comfort',
+    eyebrowFr: 'Étude clinique ICO · 88 % d’approbation',
+    eyebrowEn: 'ICO Clinical Study · 88% wearer approval',
+    titleFr: 'Une adaptation ',
+    titleEmFr: 'immédiate.',
+    titleEn: 'Effortless ',
+    titleEmEn: 'adaptation.',
+    subFr: 'Une vision naturelle de loin comme de près, dès le premier regard.',
+    subEn: 'Natural clarity from distance to near, from the very first glance.',
+    start: 0.59,
+    end: 0.77,
+  },
 ];
 
 export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
@@ -25,7 +96,8 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const progressBarRef = useRef<HTMLSpanElement>(null);
 
-  const [chapterIdx, setChapterIdx] = useState(0);
+  const [activeActIdx, setActiveActIdx] = useState<number>(0);
+  const [chapterIdx, setChapterIdx] = useState<number>(0);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [showFinalCta, setShowFinalCta] = useState(false);
 
@@ -39,7 +111,7 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let disposed = false;
     const frames: Array<HTMLImageElement | null> = new Array(MIND_SEQ_COUNT).fill(null);
-    let currentFrameIdx = reduced ? MIND_SEQ_COUNT - 1 : MIND_START_FRAME;
+    let currentFrameIdx = reduced ? MIND_SEQ_COUNT - 1 : 0;
 
     const drawFrame = (idx: number) => {
       let img = frames[idx];
@@ -65,9 +137,7 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
       ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, cw, ch);
 
-      // Cover on landscape desktop; contain on portrait mobile so baked-in text is never clipped
-      const isPortrait = cw / Math.max(ch, 1) < 1.1;
-      const scale = isPortrait ? Math.min(cw / iw, ch / ih) : Math.max(cw / iw, ch / ih);
+      const scale = Math.max(cw / iw, ch / ih);
       const dw = iw * scale;
       const dh = ih * scale;
       const dx = (cw - dw) * 0.5;
@@ -104,7 +174,8 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
 
     if (reduced) {
       void loadOne(MIND_SEQ_COUNT - 1);
-      setChapterIdx(3);
+      setActiveActIdx(-1);
+      setChapterIdx(4);
       setShowFinalCta(true);
       setHasScrolled(true);
       return () => {
@@ -113,13 +184,13 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
       };
     }
 
-    // 2-pass progressive loader: start frame immediately -> keyframes -> all remaining frames
-    void loadOne(MIND_START_FRAME).then(async () => {
+    // 2-pass progressive loader: frame 1 immediately -> keyframes -> all remaining frames
+    void loadOne(0).then(async () => {
       if (disposed) return;
       const order: number[] = [];
-      for (let i = MIND_START_FRAME + 1; i < MIND_SEQ_COUNT; i += 4) order.push(i);
-      for (let i = MIND_START_FRAME + 1; i < MIND_SEQ_COUNT; i++) {
-        if ((i - MIND_START_FRAME) % 4 !== 1) order.push(i);
+      for (let i = 1; i < MIND_SEQ_COUNT; i += 4) order.push(i);
+      for (let i = 1; i < MIND_SEQ_COUNT; i++) {
+        if (i % 4 !== 1) order.push(i);
       }
       let cursor = 0;
       const worker = async () => {
@@ -130,7 +201,8 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
       await Promise.all(Array.from({ length: 6 }, () => worker()));
     });
 
-    const scrollState = { frame: MIND_START_FRAME };
+    const scrollState = { frame: 0 };
+    let lastAct = 0;
     let lastChapter = 0;
     let lastScrolled = false;
     let lastFinalCta = false;
@@ -141,16 +213,13 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
       scrollTrigger: {
         trigger: section,
         start: 'top top',
-        end: '+=220%',
+        end: '+=280%',
         pin: true,
-        scrub: 0.45,
+        scrub: 0.5,
         anticipatePin: 1,
         onUpdate: (self) => {
           const p = self.progress;
-          const idx = Math.max(
-            MIND_START_FRAME,
-            Math.min(MIND_SEQ_COUNT - 1, Math.round(scrollState.frame))
-          );
+          const idx = Math.max(0, Math.min(MIND_SEQ_COUNT - 1, Math.round(scrollState.frame)));
           if (idx !== currentFrameIdx) {
             currentFrameIdx = idx;
             drawFrame(idx);
@@ -160,13 +229,26 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
             progressBarRef.current.style.transform = `scaleX(${p})`;
           }
 
-          const nextChapter = p < 0.28 ? 0 : p < 0.56 ? 1 : p < 0.84 ? 2 : 3;
+          let nextAct = -1;
+          for (let i = 0; i < STORY_ACTS.length; i++) {
+            if (p >= STORY_ACTS[i].start && p <= STORY_ACTS[i].end) {
+              nextAct = i;
+              break;
+            }
+          }
+          if (nextAct !== lastAct) {
+            lastAct = nextAct;
+            setActiveActIdx(nextAct);
+          }
+
+          const nextChapter =
+            p < 0.18 ? 0 : p < 0.36 ? 1 : p < 0.59 ? 2 : p < 0.8 ? 3 : 4;
           if (nextChapter !== lastChapter) {
             lastChapter = nextChapter;
             setChapterIdx(nextChapter);
           }
 
-          const nextScrolled = p > 0.05;
+          const nextScrolled = p > 0.04;
           if (nextScrolled !== lastScrolled) {
             lastScrolled = nextScrolled;
             setHasScrolled(nextScrolled);
@@ -190,7 +272,11 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
     };
   }, []);
 
-  const activeChapter = CHAPTERS[chapterIdx] ?? CHAPTERS[0];
+  const chapterNum = String(chapterIdx + 1).padStart(2, '0');
+  const chapterLabel =
+    chapterIdx < STORY_ACTS.length
+      ? t(STORY_ACTS[chapterIdx].chapterFr, STORY_ACTS[chapterIdx].chapterEn)
+      : 'Ophtalmic MIND®';
 
   return (
     <header
@@ -205,10 +291,13 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
 
       <canvas ref={canvasRef} className="mind-scroll-canvas" aria-hidden="true" />
 
-      {/* Subtle top & bottom vignettes so the HUD stays legible over any frame */}
-      <div className="mind-scroll-vignette" aria-hidden="true" />
+      {/* Editorial readability scrim — deepens gently on bottom-left while acts 1-4 display */}
+      <div
+        className={`mind-scroll-vignette ${activeActIdx >= 0 ? 'has-act-copy' : ''}`}
+        aria-hidden="true"
+      />
 
-      {/* Minimal Luxury HUD */}
+      {/* Minimal Luxury HUD + Choreographed Large Titles */}
       <div className="shell mind-scroll-hud">
         <div className="mind-scroll-topbar">
           <button
@@ -221,12 +310,34 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
           </button>
 
           <span className="mind-scroll-chapter" aria-live="polite">
-            <span className="mind-scroll-chapter-num">{activeChapter.num}</span>
-            <span className="mind-scroll-chapter-sep" aria-hidden="true">/ 04</span>
-            <span className="mind-scroll-chapter-label">
-              {t(activeChapter.fr, activeChapter.en)}
-            </span>
+            <span className="mind-scroll-chapter-num">{chapterNum}</span>
+            <span className="mind-scroll-chapter-sep" aria-hidden="true">/ 05</span>
+            <span className="mind-scroll-chapter-label">{chapterLabel}</span>
           </span>
+        </div>
+
+        {/* Synchronized Large Editorial Titles (Acts 1–4; Act 5 reveals pure golden MIND® logo) */}
+        <div className="mind-scroll-stage-copy">
+          {STORY_ACTS.map((act, idx) => {
+            const isActive = activeActIdx === idx;
+            return (
+              <div
+                key={act.num}
+                className={`mind-scroll-act ${isActive ? 'is-active' : ''}`}
+                aria-hidden={!isActive}
+              >
+                <p className="eyebrow mind-scroll-act-eyebrow">
+                  <span className="eyebrow-rule" />
+                  {t(act.eyebrowFr, act.eyebrowEn)}
+                </p>
+                <p className="cartier-serif-editorial mind-scroll-act-title">
+                  {t(act.titleFr, act.titleEn)}
+                  <em>{t(act.titleEmFr, act.titleEmEn)}</em>
+                </p>
+                <p className="mind-scroll-act-sub">{t(act.subFr, act.subEn)}</p>
+              </div>
+            );
+          })}
         </div>
 
         <div className="mind-scroll-footer">
