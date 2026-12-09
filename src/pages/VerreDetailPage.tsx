@@ -299,6 +299,45 @@ export function VerreDetailPage({
         </div>
       </section>
 
+      {/* ── BESPOKE CINEMA FILM BAND (BLUFENCE UV) ───────────────────────── */}
+      {currentProduct.id === 'blufence-uv' && (
+        <section
+          className="section-dark verre-film-section"
+          data-header-theme="dark"
+          aria-label={t('Film de présentation Blufence UV', 'Blufence UV showcase film')}
+        >
+          <div className="shell verre-film-shell">
+            <div className="verre-film-head">
+              <p className="eyebrow">
+                <span className="eyebrow-rule" />
+                {t('Technologie Blufence UV · En mouvement', 'Blufence UV Technology · In motion')}
+              </p>
+              <h2 className="cartier-serif-editorial verre-film-title">
+                {t(
+                  <>
+                    La lumière bleue maîtrisée, <em>le regard apaisé.</em>
+                  </>,
+                  <>
+                    Blue light mastered, <em>vision at ease.</em>
+                  </>
+                )}
+              </h2>
+            </div>
+
+            <div className="verre-film-frame">
+              <video
+                src="/videos/blufence-uv.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+              />
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ── INTERACTIVE OPTICAL BEFORE / AFTER SIMULATOR ─────────────────── */}
       <OpticalLensSimulator productId={currentProduct.id} />
 

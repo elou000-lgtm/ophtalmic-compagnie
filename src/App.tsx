@@ -748,7 +748,7 @@ export function App() {
         onNavigateTo={handleNavigateTo}
       />
       <CookieConsent
-        blocked={showHomePreloader && route.page === 'home'}
+        blocked
         openPrefsSignal={cookiePrefsSignal}
         onNavigateTo={handleNavigateTo}
       />
