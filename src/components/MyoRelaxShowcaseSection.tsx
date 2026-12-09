@@ -294,8 +294,13 @@ export function MyoRelaxShowcaseSection() {
             <div className="mind-tech-col">
               <div className="mind-tech-cards">
                 <div className={`mind-tech-card ${!isMyoRelax ? 'is-highlighted' : ''}`}>
-                  <span className="mind-tech-num">01</span>
-                  <div>
+                  <div className="mind-tech-card-head">
+                    <span className="mind-tech-num">01</span>
+                    <span className="mind-tech-tag">
+                      {t('Référence standard', 'Standard baseline')}
+                    </span>
+                  </div>
+                  <div className="mind-tech-card-body">
                     <h3 className="mind-tech-name">
                       {t('Avec un verre classique', 'With a standard lens')}
                     </h3>
@@ -309,8 +314,13 @@ export function MyoRelaxShowcaseSection() {
                 </div>
 
                 <div className={`mind-tech-card ${isMyoRelax ? 'is-highlighted' : ''}`}>
-                  <span className="mind-tech-num">02</span>
-                  <div>
+                  <div className="mind-tech-card-head">
+                    <span className="mind-tech-num">02</span>
+                    <span className="mind-tech-tag">
+                      {t('Technologie brevetée', 'Patented technology')}
+                    </span>
+                  </div>
+                  <div className="mind-tech-card-body">
                     <h3 className="mind-tech-name">
                       {t('Avec Ophtalmic MyoRelax', 'With Ophtalmic MyoRelax')}
                     </h3>

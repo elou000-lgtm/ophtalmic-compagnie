@@ -475,12 +475,17 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
               </div>
             </div>
 
-            {/* Right: 2 Official Patented Technologies */}
+            {/* Right: 2 Official Patented Technologies + Maison Commitments */}
             <div className="mind-tech-col">
               <div className="mind-tech-cards">
                 <div className="mind-tech-card">
-                  <span className="mind-tech-num">01</span>
-                  <div>
+                  <div className="mind-tech-card-head">
+                    <span className="mind-tech-num">01</span>
+                    <span className="mind-tech-tag">
+                      {t('Géométrie optique', 'Optical geometry')}
+                    </span>
+                  </div>
+                  <div className="mind-tech-card-body">
                     <h3 className="mind-tech-name">Clear Shape Design®</h3>
                     <p className="mind-tech-text">
                       {t(
@@ -489,11 +494,20 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
                       )}
                     </p>
                   </div>
+                  <div className="mind-tech-card-foot">
+                    <span>{t('Confort VL : 92,5 %*', 'Distance comfort: 92.5%*')}</span>
+                    <span>{t('Confort VP : 91,2 %*', 'Near comfort: 91.2%*')}</span>
+                  </div>
                 </div>
 
                 <div className="mind-tech-card">
-                  <span className="mind-tech-num">02</span>
-                  <div>
+                  <div className="mind-tech-card-head">
+                    <span className="mind-tech-num">02</span>
+                    <span className="mind-tech-tag">
+                      {t('Intégration monture', 'Frame tailoring')}
+                    </span>
+                  </div>
+                  <div className="mind-tech-card-body">
                     <h3 className="mind-tech-name">Thin Line Process®</h3>
                     <p className="mind-tech-text">
                       {t(
@@ -501,6 +515,31 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
                         'Models the optical design closely to the actual shape and dimensions of the chosen frame, ensuring refined thinness, dynamic stability and effortless adaptation from any previous progressive.'
                       )}
                     </p>
+                  </div>
+                  <div className="mind-tech-card-foot">
+                    <span>{t('Adaptation rapide : 90 %*', 'Fast adaptation: 90%*')}</span>
+                    <span>{t('En mouvement : 85 %*', 'In motion: 85%*')}</span>
+                  </div>
+                </div>
+
+                <div className="mind-tech-summary">
+                  <div className="mind-tech-summary-item">
+                    <span className="mind-tech-summary-val">OFG</span>
+                    <span className="mind-tech-summary-lbl">
+                      {t('Origine France Garantie', 'Certified French Origin')}
+                    </span>
+                  </div>
+                  <div className="mind-tech-summary-item">
+                    <span className="mind-tech-summary-val">6 {t('mois', 'mo')}</span>
+                    <span className="mind-tech-summary-lbl">
+                      {t('Garantie d’adaptation', 'Adaptation guarantee')}
+                    </span>
+                  </div>
+                  <div className="mind-tech-summary-item">
+                    <span className="mind-tech-summary-val">22</span>
+                    <span className="mind-tech-summary-lbl">
+                      {t('Matériaux disponibles', 'Available materials')}
+                    </span>
                   </div>
                 </div>
               </div>

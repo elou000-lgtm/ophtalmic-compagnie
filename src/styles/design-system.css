@@ -19371,42 +19371,103 @@ img {
 .mind-tech-cards {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  flex: 1;
+  justify-content: center;
+  gap: 1.15rem;
+  height: 100%;
 }
 
 .mind-tech-card {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1.1rem;
-  align-items: start;
-  padding: 1.35rem 1.4rem;
-  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.55rem 1.7rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  flex: 1;
+  border-top: 1px solid rgba(214, 193, 147, 0.36);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.mind-tech-card:hover {
+  border-color: rgba(214, 193, 147, 0.42);
+}
+
+.mind-tech-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .mind-tech-num {
   font-family: var(--font-serif);
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   line-height: 1;
   color: var(--champagne);
-  padding-top: 0.15rem;
+}
+
+.mind-tech-tag {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(214, 193, 147, 0.82);
 }
 
 .mind-tech-name {
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.5rem;
   font-family: var(--font-serif);
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   font-weight: 400;
   color: #ffffff;
 }
 
 .mind-tech-text {
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.64;
-  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.9rem;
+  line-height: 1.66;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.mind-tech-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding-top: 0.85rem;
+  margin-top: 0.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(214, 193, 147, 0.88);
+}
+
+.mind-tech-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1.25rem 1.4rem;
+  background: rgba(214, 193, 147, 0.05);
+  border: 1px solid rgba(214, 193, 147, 0.22);
+}
+
+.mind-tech-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mind-tech-summary-val {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--champagne);
+}
+
+.mind-tech-summary-lbl {
+  font-size: 0.68rem;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.68);
 }
 
 /* Band 2: 22 Materials & Coatings Interactive Matrix */
