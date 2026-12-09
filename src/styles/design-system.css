@@ -6503,6 +6503,11 @@ img {
   }
 }
 
+.verre-benefits-col {
+  display: flex;
+  flex-direction: column;
+}
+
 .verre-benefits-head {
   display: flex;
   align-items: center;
@@ -6521,8 +6526,10 @@ img {
 }
 
 .verre-benefits-grid {
+  flex: 1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 1rem;
 }
 
