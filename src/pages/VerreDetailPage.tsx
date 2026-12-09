@@ -25,6 +25,7 @@ const VERRE_FILMS: Record<
     titleEn: string;
     titleEmEn: string;
     wide?: boolean;
+    placement?: 'top' | 'bottom';
   }
 > = {
   'blufence-uv': {
@@ -59,6 +60,7 @@ const VERRE_FILMS: Record<
     titleEmFr: 'à chaque instant.',
     titleEn: 'Elevate your vision ',
     titleEmEn: 'at every moment.',
+    placement: 'bottom',
   },
 };
 
@@ -354,8 +356,8 @@ export function VerreDetailPage({
         </div>
       </section>
 
-      {/* ── BESPOKE CINEMA FILM BAND (BLUFENCE UV, INSIGHT, MIND) ────────── */}
-      {VERRE_FILMS[currentProduct.id] && (() => {
+      {/* ── BESPOKE CINEMA FILM BAND (TOP PLACEMENT: BLUFENCE UV, INSIGHT) ─ */}
+      {VERRE_FILMS[currentProduct.id] && VERRE_FILMS[currentProduct.id].placement !== 'bottom' && (() => {
         const film = VERRE_FILMS[currentProduct.id];
         return (
           <section
@@ -676,6 +678,42 @@ export function VerreDetailPage({
           </div>
         </section>
       )}
+
+      {/* ── BESPOKE CINEMA FILM BAND (BOTTOM PLACEMENT: OPHTALMIC MIND®) ── */}
+      {VERRE_FILMS[currentProduct.id] && VERRE_FILMS[currentProduct.id].placement === 'bottom' && (() => {
+        const film = VERRE_FILMS[currentProduct.id];
+        return (
+          <section
+            className={`section-dark verre-film-section ${film.wide ? 'verre-film-section--wide' : ''}`}
+            data-header-theme="dark"
+            aria-label={t(film.ariaFr, film.ariaEn)}
+          >
+            <div className="shell verre-film-shell">
+              <div className="verre-film-head">
+                <p className="eyebrow">
+                  <span className="eyebrow-rule" />
+                  {t(film.eyebrowFr, film.eyebrowEn)}
+                </p>
+                <h2 className="cartier-serif-editorial verre-film-title">
+                  {t(film.titleFr, film.titleEn)}
+                  <em>{t(film.titleEmFr, film.titleEmEn)}</em>
+                </h2>
+              </div>
+
+              <div className="verre-film-frame">
+                <video
+                  src={film.src}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                />
+              </div>
+            </div>
+          </section>
+        );
+      })()}
     </article>
   );
 }
