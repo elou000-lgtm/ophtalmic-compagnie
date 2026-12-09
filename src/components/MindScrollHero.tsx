@@ -150,23 +150,12 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
       ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, cw, ch);
 
-      const isPortrait = cw / Math.max(ch, 1) < 1.05;
-      if (isPortrait) {
-        // Fit full 16:9 frame cleanly in the upper-center optical stage so nothing is ever cropped
-        const scale = Math.min(cw / iw, (ch * 0.56) / ih);
-        const dw = iw * scale;
-        const dh = ih * scale;
-        const dx = (cw - dw) * 0.5;
-        const dy = ch * 0.15 + (ch * 0.48 - dh) * 0.5;
-        ctx.drawImage(img, dx, dy, dw, dh);
-      } else {
-        const scale = Math.max(cw / iw, ch / ih);
-        const dw = iw * scale;
-        const dh = ih * scale;
-        const dx = (cw - dw) * 0.5;
-        const dy = (ch - dh) * 0.5;
-        ctx.drawImage(img, dx, dy, dw, dh);
-      }
+      const scale = Math.max(cw / iw, ch / ih);
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const dx = (cw - dw) * 0.5;
+      const dy = (ch - dh) * 0.5;
+      ctx.drawImage(img, dx, dy, dw, dh);
     };
 
     const resize = () => {
