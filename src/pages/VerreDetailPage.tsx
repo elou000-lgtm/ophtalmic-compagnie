@@ -208,11 +208,11 @@ function getBenefitIcon(text: string, idx: number) {
   const s = text.toLowerCase();
   const props = {
     viewBox: '0 0 24 24',
-    width: 20,
-    height: 20,
+    width: 30,
+    height: 30,
     fill: 'none',
     stroke: 'currentColor',
-    strokeWidth: 1.35,
+    strokeWidth: 1.25,
     strokeLinecap: 'round' as const,
     strokeLinejoin: 'round' as const,
     'aria-hidden': true as const,
@@ -551,10 +551,28 @@ export function VerreDetailPage({
                     );
                   }
                   if (block.type === 'spec') {
+                    const specImg =
+                      /\bburo\b/i.test(block.label)
+                        ? '/images/verres/spacio-buro.jpg'
+                        : /\bm[eé]dio\b/i.test(block.label)
+                          ? '/images/verres/spacio-medio.jpg'
+                          : /\bint[eé]rio\b/i.test(block.label)
+                            ? '/images/verres/spacio-interio.jpg'
+                            : null;
                     return (
-                      <div key={idx} className="verre-para-spec">
-                        <span className="verre-para-spec-label">{block.label}</span>
-                        <span className="verre-para-spec-text">{block.text}</span>
+                      <div
+                        key={idx}
+                        className={`verre-para-spec ${specImg ? 'verre-para-spec--illustrated' : ''}`}
+                      >
+                        {specImg && (
+                          <div className="verre-para-spec-thumb">
+                            <img src={specImg} alt={block.label} loading="lazy" decoding="async" />
+                          </div>
+                        )}
+                        <div className="verre-para-spec-body">
+                          <span className="verre-para-spec-label">{block.label}</span>
+                          <span className="verre-para-spec-text">{block.text}</span>
+                        </div>
                       </div>
                     );
                   }
@@ -663,14 +681,9 @@ export function VerreDetailPage({
               <div className="verre-benefits-grid">
                 {advantages.map((adv, idx) => (
                   <div key={idx} className="verre-benefit-card">
-                    <div className="verre-benefit-card-top">
-                      <span className="verre-benefit-num">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span className="verre-benefit-icon">
-                        {getBenefitIcon(adv, idx)}
-                      </span>
-                    </div>
+                    <span className="verre-benefit-icon">
+                      {getBenefitIcon(adv, idx)}
+                    </span>
                     <p className="verre-benefit-text">{adv}</p>
                   </div>
                 ))}
