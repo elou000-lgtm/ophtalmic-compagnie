@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 const MIND_SEQ_COUNT = 99;
 
 interface MindScrollHeroProps {
-  onNavigateBack: () => void;
+  onNavigateBack?: () => void;
 }
 
 interface StoryAct {
@@ -105,14 +105,13 @@ const STORY_ACTS: StoryAct[] = [
   },
 ];
 
-export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
+export function MindScrollHero(_props: MindScrollHeroProps) {
   const { t } = useLocale();
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const progressBarRef = useRef<HTMLSpanElement>(null);
 
   const [activeActIdx, setActiveActIdx] = useState<number>(0);
-  const [chapterIdx, setChapterIdx] = useState<number>(0);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [showFinalCta, setShowFinalCta] = useState(false);
 
@@ -190,7 +189,6 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
     if (reduced) {
       void loadOne(MIND_SEQ_COUNT - 1);
       setActiveActIdx(-1);
-      setChapterIdx(5);
       setShowFinalCta(true);
       setHasScrolled(true);
       return () => {
@@ -218,7 +216,6 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
 
     const scrollState = { frame: 0 };
     let lastAct = 0;
-    let lastChapter = 0;
     let lastScrolled = false;
     let lastFinalCta = false;
 
@@ -256,13 +253,6 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
             setActiveActIdx(nextAct);
           }
 
-          const nextChapter =
-            p < 0.11 ? 0 : p < 0.41 ? 1 : p < 0.63 ? 2 : p < 0.78 ? 3 : p < 0.9 ? 4 : 5;
-          if (nextChapter !== lastChapter) {
-            lastChapter = nextChapter;
-            setChapterIdx(nextChapter);
-          }
-
           const nextScrolled = p > 0.04;
           if (nextScrolled !== lastScrolled) {
             lastScrolled = nextScrolled;
@@ -287,12 +277,6 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
     };
   }, []);
 
-  const chapterNum = String(chapterIdx + 1).padStart(2, '0');
-  const chapterLabel =
-    chapterIdx < STORY_ACTS.length
-      ? t(STORY_ACTS[chapterIdx].chapterFr, STORY_ACTS[chapterIdx].chapterEn)
-      : 'Ophtalmic MIND®';
-
   return (
     <header
       ref={sectionRef}
@@ -306,7 +290,7 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
 
       <canvas ref={canvasRef} className="mind-scroll-canvas" aria-hidden="true" />
 
-      {/* Editorial readability scrim — deepens gently on bottom-left while acts 1-4 display */}
+      {/* Editorial readability scrim — deepens gently on bottom-left while acts 1-5 display */}
       <div
         className={`mind-scroll-vignette ${activeActIdx >= 0 ? 'has-act-copy' : ''}`}
         aria-hidden="true"
@@ -314,24 +298,7 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
 
       {/* Minimal Luxury HUD + Choreographed Large Titles */}
       <div className="shell mind-scroll-hud">
-        <div className="mind-scroll-topbar">
-          <button
-            type="button"
-            className="article-back-btn"
-            onClick={onNavigateBack}
-          >
-            <span aria-hidden="true">←</span>
-            <span>{t('Tous les verres et montures', 'All lenses & frames')}</span>
-          </button>
-
-          <span className="mind-scroll-chapter" aria-live="polite">
-            <span className="mind-scroll-chapter-num">{chapterNum}</span>
-            <span className="mind-scroll-chapter-sep" aria-hidden="true">/ 06</span>
-            <span className="mind-scroll-chapter-label">{chapterLabel}</span>
-          </span>
-        </div>
-
-        {/* Synchronized Large Editorial Titles (Acts 1–4; Act 5 reveals pure golden MIND® logo) */}
+        {/* Synchronized Large Editorial Titles (Acts 1–5; Act 6 reveals pure golden MIND® logo) */}
         <div className="mind-scroll-stage-copy">
           {STORY_ACTS.map((act, idx) => {
             const isActive = activeActIdx === idx;
