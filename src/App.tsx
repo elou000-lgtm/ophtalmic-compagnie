@@ -318,20 +318,23 @@ export function App() {
       return;
     }
     const forceTop = () => {
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(0, { immediate: true, force: true });
-        lenisRef.current.resize();
-      }
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
+      if (lenisRef.current) {
+        lenisRef.current.resize();
+        lenisRef.current.scrollTo(0, { immediate: true, force: true });
+      }
     };
     forceTop();
-    const raf1 = window.requestAnimationFrame(() => {
-      forceTop();
-      window.requestAnimationFrame(forceTop);
-    });
-    return () => window.cancelAnimationFrame(raf1);
+    const raf1 = window.requestAnimationFrame(forceTop);
+    const t50 = window.setTimeout(forceTop, 50);
+    const t200 = window.setTimeout(forceTop, 200);
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.clearTimeout(t50);
+      window.clearTimeout(t200);
+    };
   }, [route, advisorKey]);
 
   const navigateRoute = useCallback((nextRoute: AppRoute, hashAfter?: string) => {
@@ -361,13 +364,12 @@ export function App() {
       ScrollTrigger.getAll().forEach((st) => st.kill(true));
 
       // Reset scroll position BEFORE mounting the next route so GSAP scrub heroes start at progress 0
-      if (lenisRef.current) {
-        lenisRef.current.stop();
-        lenisRef.current.scrollTo(0, { immediate: true, force: true });
-      }
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true, force: true });
+      }
 
       const nextPath = routeToPath(nextRoute);
       const nextUrl = hashAfter ? `${nextPath}${hashAfter}` : nextPath;
@@ -381,17 +383,16 @@ export function App() {
       setRoute(nextRoute);
 
       const tRefresh = window.setTimeout(() => {
+        if (!hashAfter) {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+        }
         if (lenisRef.current) {
-          lenisRef.current.start();
+          lenisRef.current.resize();
           if (!hashAfter) {
             lenisRef.current.scrollTo(0, { immediate: true, force: true });
           }
-          lenisRef.current.resize();
-        }
-        if (!hashAfter) {
-          window.scrollTo(0, 0);
-          document.documentElement.scrollTop = 0;
-          document.body.scrollTop = 0;
         }
         ScrollTrigger.refresh();
       }, 160);
@@ -724,6 +725,7 @@ export function App() {
       </main>
 
       <Footer
+        key={routeToPath(route)}
         onNavigateTo={handleNavigateTo}
         onOpenOphtalbox={() => setOphtalboxOpen(true)}
       />

@@ -18704,6 +18704,15 @@ img {
 }
 
 /* ── EDITORIAL ROUTE MICRO-FADE TRANSITION (250ms) ───────────────────────── */
+html,
+body {
+  overflow-anchor: none;
+}
+
+footer {
+  overflow-anchor: none;
+}
+
 .route-transition-veil {
   position: fixed;
   inset: 0;
