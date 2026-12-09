@@ -150,13 +150,23 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
       ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, cw, ch);
 
-      const scale = Math.max(cw / iw, ch / ih);
-      const dw = iw * scale;
-      const dh = ih * scale;
-      const dx = (cw - dw) * 0.5;
-      const dy = (ch - dh) * 0.5;
-
-      ctx.drawImage(img, dx, dy, dw, dh);
+      const isPortrait = cw / Math.max(ch, 1) < 1.05;
+      if (isPortrait) {
+        // Fit full 16:9 frame cleanly in the upper-center optical stage so nothing is ever cropped
+        const scale = Math.min(cw / iw, (ch * 0.56) / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        const dx = (cw - dw) * 0.5;
+        const dy = ch * 0.15 + (ch * 0.48 - dh) * 0.5;
+        ctx.drawImage(img, dx, dy, dw, dh);
+      } else {
+        const scale = Math.max(cw / iw, ch / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        const dx = (cw - dw) * 0.5;
+        const dy = (ch - dh) * 0.5;
+        ctx.drawImage(img, dx, dy, dw, dh);
+      }
     };
 
     const resize = () => {
@@ -216,15 +226,17 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
     let lastAct = -1;
     let lastScrolled = false;
 
+    const isMobileViewport = window.innerWidth <= 760;
+
     const tween = gsap.to(scrollState, {
       frame: MIND_SEQ_COUNT - 1,
       ease: 'none',
       scrollTrigger: {
         trigger: section,
         start: 'top top',
-        end: '+=280%',
+        end: isMobileViewport ? '+=185%' : '+=280%',
         pin: true,
-        scrub: 0.5,
+        scrub: 0.45,
         anticipatePin: 1,
         onUpdate: (self) => {
           const p = self.progress;
