@@ -299,34 +299,49 @@ export function VerreDetailPage({
         </div>
       </section>
 
-      {/* ── BESPOKE CINEMA FILM BAND (BLUFENCE UV) ───────────────────────── */}
-      {currentProduct.id === 'blufence-uv' && (
+      {/* ── BESPOKE CINEMA FILM BAND (BLUFENCE UV & INSIGHT) ─────────────── */}
+      {(currentProduct.id === 'blufence-uv' || currentProduct.id === 'insight') && (
         <section
           className="section-dark verre-film-section"
           data-header-theme="dark"
-          aria-label={t('Film de présentation Blufence UV', 'Blufence UV showcase film')}
+          aria-label={
+            currentProduct.id === 'insight'
+              ? t('Film de présentation Ophtalmic Insight', 'Ophtalmic Insight showcase film')
+              : t('Film de présentation Blufence UV', 'Blufence UV showcase film')
+          }
         >
           <div className="shell verre-film-shell">
             <div className="verre-film-head">
               <p className="eyebrow">
                 <span className="eyebrow-rule" />
-                {t('Technologie Blufence UV · En mouvement', 'Blufence UV Technology · In motion')}
+                {currentProduct.id === 'insight'
+                  ? t('Intellect Insight Technologie · En mouvement', 'Intellect Insight Technology · In motion')
+                  : t('Technologie Blufence UV · En mouvement', 'Blufence UV Technology · In motion')}
               </p>
               <h2 className="cartier-serif-editorial verre-film-title">
-                {t(
-                  <>
-                    La lumière bleue maîtrisée, <em>le regard apaisé.</em>
-                  </>,
-                  <>
-                    Blue light mastered, <em>vision at ease.</em>
-                  </>
-                )}
+                {currentProduct.id === 'insight'
+                  ? t(
+                      <>
+                        Pensé pour un regard <em>connecté et fluide.</em>
+                      </>,
+                      <>
+                        Crafted for a <em>connected, fluid gaze.</em>
+                      </>
+                    )
+                  : t(
+                      <>
+                        La lumière bleue maîtrisée, <em>le regard apaisé.</em>
+                      </>,
+                      <>
+                        Blue light mastered, <em>vision at ease.</em>
+                      </>
+                    )}
               </h2>
             </div>
 
             <div className="verre-film-frame">
               <video
-                src="/videos/blufence-uv.mp4"
+                src={currentProduct.id === 'insight' ? '/videos/insight.mp4' : '/videos/blufence-uv.mp4'}
                 autoPlay
                 muted
                 loop
