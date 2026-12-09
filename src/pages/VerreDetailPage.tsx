@@ -11,6 +11,55 @@ import { MindShowcaseSection } from '../components/MindShowcaseSection';
 import { MyoRelaxShowcaseSection } from '../components/MyoRelaxShowcaseSection';
 import { useLocale } from '../i18n/LocaleContext';
 
+const VERRE_FILMS: Record<
+  string,
+  {
+    src: string;
+    ariaFr: string;
+    ariaEn: string;
+    eyebrowFr: string;
+    eyebrowEn: string;
+    titleFr: string;
+    titleEmFr: string;
+    titleEn: string;
+    titleEmEn: string;
+  }
+> = {
+  'blufence-uv': {
+    src: '/videos/blufence-uv.mp4',
+    ariaFr: 'Film de présentation Blufence UV',
+    ariaEn: 'Blufence UV showcase film',
+    eyebrowFr: 'Technologie Blufence UV · En mouvement',
+    eyebrowEn: 'Blufence UV Technology · In motion',
+    titleFr: 'La lumière bleue maîtrisée, ',
+    titleEmFr: 'le regard apaisé.',
+    titleEn: 'Blue light mastered, ',
+    titleEmEn: 'vision at ease.',
+  },
+  insight: {
+    src: '/videos/insight.mp4',
+    ariaFr: 'Film de présentation Ophtalmic Insight',
+    ariaEn: 'Ophtalmic Insight showcase film',
+    eyebrowFr: 'Intellect Insight Technologie · En mouvement',
+    eyebrowEn: 'Intellect Insight Technology · In motion',
+    titleFr: 'Pensé pour un regard ',
+    titleEmFr: 'connecté et fluide.',
+    titleEn: 'Crafted for a ',
+    titleEmEn: 'connected, fluid gaze.',
+  },
+  mind: {
+    src: '/videos/mind.mp4',
+    ariaFr: 'Film de présentation Ophtalmic MIND®',
+    ariaEn: 'Ophtalmic MIND® showcase film',
+    eyebrowFr: 'Ophtalmic MIND® · Conception Multi-Design®',
+    eyebrowEn: 'Ophtalmic MIND® · Multi-Design® Architecture',
+    titleFr: 'Sublimez votre vision ',
+    titleEmFr: 'à chaque instant.',
+    titleEn: 'Elevate your vision ',
+    titleEmEn: 'at every moment.',
+  },
+};
+
 const CATALOG_LENS_MATCHERS: Array<{ pattern: RegExp; id: string }> = [
   { pattern: /\bdynami\b/i, id: 'dynami-osm' },
   { pattern: /\bmind\b/i, id: 'mind' },
@@ -299,59 +348,41 @@ export function VerreDetailPage({
         </div>
       </section>
 
-      {/* ── BESPOKE CINEMA FILM BAND (BLUFENCE UV & INSIGHT) ─────────────── */}
-      {(currentProduct.id === 'blufence-uv' || currentProduct.id === 'insight') && (
-        <section
-          className="section-dark verre-film-section"
-          data-header-theme="dark"
-          aria-label={
-            currentProduct.id === 'insight'
-              ? t('Film de présentation Ophtalmic Insight', 'Ophtalmic Insight showcase film')
-              : t('Film de présentation Blufence UV', 'Blufence UV showcase film')
-          }
-        >
-          <div className="shell verre-film-shell">
-            <div className="verre-film-head">
-              <p className="eyebrow">
-                <span className="eyebrow-rule" />
-                {currentProduct.id === 'insight'
-                  ? t('Intellect Insight Technologie · En mouvement', 'Intellect Insight Technology · In motion')
-                  : t('Technologie Blufence UV · En mouvement', 'Blufence UV Technology · In motion')}
-              </p>
-              <h2 className="cartier-serif-editorial verre-film-title">
-                {currentProduct.id === 'insight'
-                  ? t(
-                      <>
-                        Pensé pour un regard <em>connecté et fluide.</em>
-                      </>,
-                      <>
-                        Crafted for a <em>connected, fluid gaze.</em>
-                      </>
-                    )
-                  : t(
-                      <>
-                        La lumière bleue maîtrisée, <em>le regard apaisé.</em>
-                      </>,
-                      <>
-                        Blue light mastered, <em>vision at ease.</em>
-                      </>
-                    )}
-              </h2>
-            </div>
+      {/* ── BESPOKE CINEMA FILM BAND (BLUFENCE UV, INSIGHT, MIND) ────────── */}
+      {VERRE_FILMS[currentProduct.id] && (() => {
+        const film = VERRE_FILMS[currentProduct.id];
+        return (
+          <section
+            className="section-dark verre-film-section"
+            data-header-theme="dark"
+            aria-label={t(film.ariaFr, film.ariaEn)}
+          >
+            <div className="shell verre-film-shell">
+              <div className="verre-film-head">
+                <p className="eyebrow">
+                  <span className="eyebrow-rule" />
+                  {t(film.eyebrowFr, film.eyebrowEn)}
+                </p>
+                <h2 className="cartier-serif-editorial verre-film-title">
+                  {t(film.titleFr, film.titleEn)}
+                  <em>{t(film.titleEmFr, film.titleEmEn)}</em>
+                </h2>
+              </div>
 
-            <div className="verre-film-frame">
-              <video
-                src={currentProduct.id === 'insight' ? '/videos/insight.mp4' : '/videos/blufence-uv.mp4'}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-              />
+              <div className="verre-film-frame">
+                <video
+                  src={film.src}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                />
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        );
+      })()}
 
       {/* ── INTERACTIVE OPTICAL BEFORE / AFTER SIMULATOR ─────────────────── */}
       <OpticalLensSimulator productId={currentProduct.id} />
