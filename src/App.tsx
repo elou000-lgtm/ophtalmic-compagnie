@@ -317,14 +317,22 @@ export function App() {
       isPopNavRef.current = false;
       return;
     }
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true, force: true });
-      lenisRef.current.resize();
-    }
-    window.scrollTo(0, 0);
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-  }, [route]);
+    const forceTop = () => {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true, force: true });
+        lenisRef.current.resize();
+      }
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+    forceTop();
+    const raf1 = window.requestAnimationFrame(() => {
+      forceTop();
+      window.requestAnimationFrame(forceTop);
+    });
+    return () => window.cancelAnimationFrame(raf1);
+  }, [route, advisorKey]);
 
   const navigateRoute = useCallback((nextRoute: AppRoute, hashAfter?: string) => {
     // Clear any in-flight route transition timers
@@ -344,11 +352,17 @@ export function App() {
         // ignore history errors
       }
 
+      // Blur focused footer/header trigger so browser never scrolls back to keep it in view
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+
       // Revert GSAP pin-spacers cleanly before React unmounts pinned sections
       ScrollTrigger.getAll().forEach((st) => st.kill(true));
 
       // Reset scroll position BEFORE mounting the next route so GSAP scrub heroes start at progress 0
       if (lenisRef.current) {
+        lenisRef.current.stop();
         lenisRef.current.scrollTo(0, { immediate: true, force: true });
       }
       window.scrollTo(0, 0);
@@ -367,7 +381,18 @@ export function App() {
       setRoute(nextRoute);
 
       const tRefresh = window.setTimeout(() => {
-        lenisRef.current?.resize();
+        if (lenisRef.current) {
+          lenisRef.current.start();
+          if (!hashAfter) {
+            lenisRef.current.scrollTo(0, { immediate: true, force: true });
+          }
+          lenisRef.current.resize();
+        }
+        if (!hashAfter) {
+          window.scrollTo(0, 0);
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+        }
         ScrollTrigger.refresh();
       }, 160);
       transitionTimersRef.current.push(tRefresh);
