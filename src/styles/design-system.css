@@ -19412,13 +19412,13 @@ footer {
 
 .mind-tech-num {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: 1.65rem;
   line-height: 1;
   color: var(--champagne);
 }
 
 .mind-tech-tag {
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -19426,10 +19426,11 @@ footer {
 }
 
 .mind-tech-name {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.65rem;
   font-family: var(--font-serif);
-  font-size: 1.4rem;
-  font-weight: 400;
+  font-size: clamp(1.85rem, 2.5vw, 2.35rem);
+  font-weight: 300;
+  line-height: 1.1;
   color: #ffffff;
 }
 
