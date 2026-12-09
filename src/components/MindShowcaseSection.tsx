@@ -631,14 +631,15 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
 
       {/* ── 22 MATERIALS, MAISON PAIRINGS & CE NOTICE ─────────────────────── */}
       <section
-        className="section-ivory mind-config-section"
-        data-header-theme="light"
+        className="section-dark mind-config-section"
+        data-header-theme="dark"
         aria-labelledby="mind-config-heading"
       >
-        <div className="shell">
+        <div className="mind-config-bg" aria-hidden="true" />
+        <div className="shell mind-config-shell">
           <div className="mind-config-head">
             <div>
-              <p className="eyebrow eyebrow--light" style={{ marginBottom: '0.9rem' }}>
+              <p className="eyebrow" style={{ marginBottom: '0.9rem' }}>
                 <span className="eyebrow-rule" />
                 {t('Nos astuces en plus · 22 matériaux', 'Maison pairings · 22 materials')}
               </p>
