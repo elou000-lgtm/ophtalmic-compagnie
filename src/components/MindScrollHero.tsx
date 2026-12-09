@@ -40,8 +40,8 @@ const STORY_ACTS: StoryAct[] = [
     titleEmEn: 'MIND®',
     subFr: 'Le progressif Multi-Design® qui sublime chaque regard.',
     subEn: 'The Multi-Design® progressive that elevates every gaze.',
-    start: 0,
-    end: 0.1,
+    start: 4 / (MIND_SEQ_COUNT - 1),
+    end: 0.12,
   },
   {
     num: '02',
@@ -55,7 +55,7 @@ const STORY_ACTS: StoryAct[] = [
     titleEmEn: 'effortless freedom.',
     subFr: 'Confort naturel à chaque distance, sans effet de tangage.',
     subEn: 'Natural clarity at every distance, without swim effect.',
-    start: 0.12,
+    start: 0.13,
     end: 0.4,
   },
   {
@@ -111,7 +111,7 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const progressBarRef = useRef<HTMLSpanElement>(null);
 
-  const [activeActIdx, setActiveActIdx] = useState<number>(0);
+  const [activeActIdx, setActiveActIdx] = useState<number>(-1);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [showFinalCta, setShowFinalCta] = useState(false);
 
@@ -215,7 +215,7 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
     });
 
     const scrollState = { frame: 0 };
-    let lastAct = 0;
+    let lastAct = -1;
     let lastScrolled = false;
     let lastFinalCta = false;
 
