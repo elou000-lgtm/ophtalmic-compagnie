@@ -19381,16 +19381,18 @@ footer {
 .mind-tech-cards {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   gap: 1.15rem;
   height: 100%;
 }
 
 .mind-tech-card {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
-  padding: 1.55rem 1.7rem;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.65rem 1.75rem;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-top: 1px solid rgba(214, 193, 147, 0.36);
