@@ -113,7 +113,6 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
 
   const [activeActIdx, setActiveActIdx] = useState<number>(-1);
   const [hasScrolled, setHasScrolled] = useState(false);
-  const [showFinalCta, setShowFinalCta] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -189,7 +188,6 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
     if (reduced) {
       void loadOne(MIND_SEQ_COUNT - 1);
       setActiveActIdx(-1);
-      setShowFinalCta(true);
       setHasScrolled(true);
       return () => {
         disposed = true;
@@ -217,7 +215,6 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
     const scrollState = { frame: 0 };
     let lastAct = -1;
     let lastScrolled = false;
-    let lastFinalCta = false;
 
     const tween = gsap.to(scrollState, {
       frame: MIND_SEQ_COUNT - 1,
@@ -257,12 +254,6 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
           if (nextScrolled !== lastScrolled) {
             lastScrolled = nextScrolled;
             setHasScrolled(nextScrolled);
-          }
-
-          const nextFinal = p > 0.9;
-          if (nextFinal !== lastFinalCta) {
-            lastFinalCta = nextFinal;
-            setShowFinalCta(nextFinal);
           }
         },
       },
@@ -329,16 +320,6 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
               {t('Défiler pour explorer', 'Scroll to explore')}
             </span>
           </div>
-
-          <a
-            href="https://www.ophtalmic-espace.fr/EspaceClient/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`cta-luxury mind-scroll-cta ${showFinalCta ? 'is-visible' : ''}`}
-          >
-            <span>{t('Commander sur E-SPACE', 'Order on E-SPACE')}</span>
-            <span className="cta-arrow" aria-hidden="true">↗</span>
-          </a>
         </div>
       </div>
 
