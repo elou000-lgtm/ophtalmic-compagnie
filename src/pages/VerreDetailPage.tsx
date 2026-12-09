@@ -23,6 +23,7 @@ const VERRE_FILMS: Record<
     titleEmFr: string;
     titleEn: string;
     titleEmEn: string;
+    wide?: boolean;
   }
 > = {
   'blufence-uv': {
@@ -48,7 +49,7 @@ const VERRE_FILMS: Record<
     titleEmEn: 'connected, fluid gaze.',
   },
   mind: {
-    src: '/videos/mind.mp4',
+    src: '/videos/mind.mp4?v=2',
     ariaFr: 'Film de présentation Ophtalmic MIND®',
     ariaEn: 'Ophtalmic MIND® showcase film',
     eyebrowFr: 'Ophtalmic MIND® · Conception Multi-Design®',
@@ -57,6 +58,7 @@ const VERRE_FILMS: Record<
     titleEmFr: 'à chaque instant.',
     titleEn: 'Elevate your vision ',
     titleEmEn: 'at every moment.',
+    wide: true,
   },
 };
 
@@ -353,7 +355,7 @@ export function VerreDetailPage({
         const film = VERRE_FILMS[currentProduct.id];
         return (
           <section
-            className="section-dark verre-film-section"
+            className={`section-dark verre-film-section ${film.wide ? 'verre-film-section--wide' : ''}`}
             data-header-theme="dark"
             aria-label={t(film.ariaFr, film.ariaEn)}
           >
@@ -369,7 +371,22 @@ export function VerreDetailPage({
                 </h2>
               </div>
 
-              <div className="verre-film-frame">
+              {!film.wide && (
+                <div className="verre-film-frame">
+                  <video
+                    src={film.src}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                  />
+                </div>
+              )}
+            </div>
+
+            {film.wide && (
+              <div className="verre-film-wide-stage">
                 <video
                   src={film.src}
                   autoPlay
@@ -379,7 +396,7 @@ export function VerreDetailPage({
                   preload="auto"
                 />
               </div>
-            </div>
+            )}
           </section>
         );
       })()}

@@ -20460,3 +20460,26 @@ footer {
   object-fit: cover;
   display: block;
 }
+
+.verre-film-section--wide .verre-film-shell {
+  max-width: var(--max-width);
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.verre-film-wide-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 82svh;
+  overflow: hidden;
+  background: #000000;
+  border-top: 1px solid rgba(214, 193, 147, 0.24);
+  border-bottom: 1px solid rgba(214, 193, 147, 0.24);
+}
+
+.verre-film-wide-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
