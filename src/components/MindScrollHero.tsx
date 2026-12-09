@@ -150,7 +150,10 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
       ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, cw, ch);
 
-      const scale = Math.max(cw / iw, ch / ih);
+      const isPortrait = cw / Math.max(ch, 1) < 1.05;
+      const scale = isPortrait
+        ? Math.max(cw / iw, (ch * 0.84) / ih)
+        : Math.max(cw / iw, ch / ih);
       const dw = iw * scale;
       const dh = ih * scale;
       const dx = (cw - dw) * 0.5;
