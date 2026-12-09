@@ -154,8 +154,20 @@ function routeToPath(r: AppRoute): string {
 export function App() {
   const { locale, t } = useLocale();
   const lenisRef = useRef<Lenis | null>(null);
+  const lenisTickRef = useRef<((time: number) => void) | null>(null);
   const isPopNavRef = useRef(false);
   const transitionTimersRef = useRef<number[]>([]);
+
+  const destroyLenis = useCallback(() => {
+    if (lenisTickRef.current) {
+      gsap.ticker.remove(lenisTickRef.current);
+      lenisTickRef.current = null;
+    }
+    if (lenisRef.current) {
+      lenisRef.current.destroy();
+      lenisRef.current = null;
+    }
+  }, []);
   const [ophtalboxOpen, setOphtalboxOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [advisorKey, setAdvisorKey] = useState(0);
@@ -208,16 +220,20 @@ export function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  // Initialize buttery-smooth Lenis scrolling synchronized with GSAP ScrollTrigger
+  // Initialize a fresh Lenis instance per route (after useLayoutEffect has snapped scrollY to 0)
+  // so wheel inertia or scroll offsets from the previous page can NEVER bleed into the new page.
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
+
+    destroyLenis();
 
     const lenis = new Lenis({
       duration: 1.25,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.4,
+      stopInertiaOnNavigate: true,
     });
     lenisRef.current = lenis;
 
@@ -226,15 +242,14 @@ export function App() {
     const onTick = (time: number) => {
       lenis.raf(time * 1000);
     };
+    lenisTickRef.current = onTick;
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
     return () => {
-      gsap.ticker.remove(onTick);
-      lenis.destroy();
-      lenisRef.current = null;
+      destroyLenis();
     };
-  }, []);
+  }, [route, advisorKey, destroyLenis]);
 
   // Restrained, intentional editorial scroll reveals for sections after Hero
   useEffect(() => {
@@ -342,6 +357,12 @@ export function App() {
     transitionTimersRef.current.forEach((id) => window.clearTimeout(id));
     transitionTimersRef.current = [];
 
+    // Immediately kill any active Lenis inertia / scroll tween and blur focused link
+    destroyLenis();
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+
     const performSwap = () => {
       // Capture current scroll position BEFORE killing GSAP pin-spacers so Back restores exact spot
       const currentScrollY = window.scrollY;
@@ -355,11 +376,6 @@ export function App() {
         // ignore history errors
       }
 
-      // Blur focused footer/header trigger so browser never scrolls back to keep it in view
-      if (document.activeElement instanceof HTMLElement) {
-        document.activeElement.blur();
-      }
-
       // Revert GSAP pin-spacers cleanly before React unmounts pinned sections
       ScrollTrigger.getAll().forEach((st) => st.kill(true));
 
@@ -367,9 +383,6 @@ export function App() {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(0, { immediate: true, force: true });
-      }
 
       const nextPath = routeToPath(nextRoute);
       const nextUrl = hashAfter ? `${nextPath}${hashAfter}` : nextPath;
@@ -388,12 +401,7 @@ export function App() {
           document.documentElement.scrollTop = 0;
           document.body.scrollTop = 0;
         }
-        if (lenisRef.current) {
-          lenisRef.current.resize();
-          if (!hashAfter) {
-            lenisRef.current.scrollTo(0, { immediate: true, force: true });
-          }
-        }
+        lenisRef.current?.resize();
         ScrollTrigger.refresh();
       }, 160);
       transitionTimersRef.current.push(tRefresh);
@@ -428,7 +436,7 @@ export function App() {
       transitionTimersRef.current.push(tReveal);
     }, 130);
     transitionTimersRef.current.push(tSwap);
-  }, []);
+  }, [destroyLenis]);
 
   const handleNavigateTo = useCallback(
     (rawSelector: string) => {
