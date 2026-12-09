@@ -5,6 +5,7 @@ import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const MIND_START_FRAME = 7; // frame-008.jpg: bright gold OPHTALMIC MIND® + glowing rim
 const MIND_SEQ_COUNT = 85;
 
 interface MindScrollHeroProps {
@@ -38,7 +39,7 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let disposed = false;
     const frames: Array<HTMLImageElement | null> = new Array(MIND_SEQ_COUNT).fill(null);
-    let currentFrameIdx = reduced ? MIND_SEQ_COUNT - 1 : 0;
+    let currentFrameIdx = reduced ? MIND_SEQ_COUNT - 1 : MIND_START_FRAME;
 
     const drawFrame = (idx: number) => {
       let img = frames[idx];
@@ -112,13 +113,13 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
       };
     }
 
-    // 2-pass progressive loader: frame 1 immediately -> keyframes -> all remaining frames
-    void loadOne(0).then(async () => {
+    // 2-pass progressive loader: start frame immediately -> keyframes -> all remaining frames
+    void loadOne(MIND_START_FRAME).then(async () => {
       if (disposed) return;
       const order: number[] = [];
-      for (let i = 1; i < MIND_SEQ_COUNT; i += 4) order.push(i);
-      for (let i = 1; i < MIND_SEQ_COUNT; i++) {
-        if (i % 4 !== 1) order.push(i);
+      for (let i = MIND_START_FRAME + 1; i < MIND_SEQ_COUNT; i += 4) order.push(i);
+      for (let i = MIND_START_FRAME + 1; i < MIND_SEQ_COUNT; i++) {
+        if ((i - MIND_START_FRAME) % 4 !== 1) order.push(i);
       }
       let cursor = 0;
       const worker = async () => {
@@ -129,7 +130,7 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
       await Promise.all(Array.from({ length: 6 }, () => worker()));
     });
 
-    const scrollState = { frame: 0 };
+    const scrollState = { frame: MIND_START_FRAME };
     let lastChapter = 0;
     let lastScrolled = false;
     let lastFinalCta = false;
@@ -146,7 +147,10 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
         anticipatePin: 1,
         onUpdate: (self) => {
           const p = self.progress;
-          const idx = Math.max(0, Math.min(MIND_SEQ_COUNT - 1, Math.round(scrollState.frame)));
+          const idx = Math.max(
+            MIND_START_FRAME,
+            Math.min(MIND_SEQ_COUNT - 1, Math.round(scrollState.frame))
+          );
           if (idx !== currentFrameIdx) {
             currentFrameIdx = idx;
             drawFrame(idx);
