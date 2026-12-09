@@ -6505,6 +6505,36 @@ img {
   background: var(--white);
 }
 
+.verre-benefit-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.verre-benefit-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid rgba(158, 130, 77, 0.28);
+  color: var(--champagne-dark, #9e824d);
+  flex-shrink: 0;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.verre-benefit-card:hover .verre-benefit-icon {
+  border-color: var(--champagne-dark, #9e824d);
+  background: rgba(158, 130, 77, 0.08);
+  color: var(--obsidian);
+}
+
 .verre-benefit-num {
   font-family: var(--font-serif);
   font-style: italic;

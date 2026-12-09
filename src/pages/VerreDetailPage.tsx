@@ -204,6 +204,95 @@ interface VerreDetailPageProps {
   onOpenOphtalbox: () => void;
 }
 
+function getBenefitIcon(text: string, idx: number) {
+  const s = text.toLowerCase();
+  const props = {
+    viewBox: '0 0 24 24',
+    width: 20,
+    height: 20,
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.35,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    'aria-hidden': true as const,
+  };
+
+  if (/écran|screen|bureau|desk|workstation|connect/i.test(s)) {
+    return (
+      <svg {...props}>
+        <rect x="3" y="4" width="18" height="12" rx="1.5" />
+        <path d="M8 20h8M12 16v4" />
+      </svg>
+    );
+  }
+  if (/posture|tête|cervical|ergonom|mouvement|motion|tangage|swim/i.test(s)) {
+    return (
+      <svg {...props}>
+        <circle cx="12" cy="6" r="2.5" />
+        <path d="M12 11v9M7 14h10M8.5 20h7" />
+      </svg>
+    );
+  }
+  if (/freeform|haute résolution|high-resolution|micron|surfaç|surfacing|point par point|précis/i.test(s)) {
+    return (
+      <svg {...props}>
+        <circle cx="12" cy="12" r="7.5" />
+        <circle cx="12" cy="12" r="2.2" />
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+      </svg>
+    );
+  }
+  if (/3 designs|buro|médio|intério|design|profil|gamme|monture|frame/i.test(s)) {
+    return (
+      <svg {...props}>
+        <path d="M12 3L3 7.5 12 12l9-4.5L12 3z" />
+        <path d="M3 12l9 4.5 9-4.5" />
+        <path d="M3 16.5L12 21l9-4.5" />
+      </svg>
+    );
+  }
+  if (/matériau|material|photochrom|solaire|sun|uv|bleue|blue|lumière|light/i.test(s)) {
+    return (
+      <svg {...props}>
+        <circle cx="12" cy="12" r="4.2" />
+        <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+      </svg>
+    );
+  }
+  if (/champ|field|vision|regard|net|clear|contraste|acuit/i.test(s)) {
+    return (
+      <svg {...props}>
+        <path d="M2.5 12s3.8-6 9.5-6 9.5 6 9.5 6-3.8 6-9.5 6-9.5-6-9.5-6z" />
+        <circle cx="12" cy="12" r="2.75" />
+      </svg>
+    );
+  }
+  if (/protection|antireflet|anti-reflective|filtre|filter|rayure|scratch/i.test(s)) {
+    return (
+      <svg {...props}>
+        <path d="M12 3l7 3v5.5c0 4.6-3 8.1-7 9.5-4-1.4-7-4.9-7-9.5V6l7-3z" />
+        <path d="M9 12l2 2 4-4" />
+      </svg>
+    );
+  }
+
+  // Fallback cycle for general strengths / adaptation
+  if (idx % 2 === 0) {
+    return (
+      <svg {...props}>
+        <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...props}>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M9 12l2 2 4-4" />
+    </svg>
+  );
+}
+
 export function VerreDetailPage({
   product,
   family,
@@ -574,9 +663,14 @@ export function VerreDetailPage({
               <div className="verre-benefits-grid">
                 {advantages.map((adv, idx) => (
                   <div key={idx} className="verre-benefit-card">
-                    <span className="verre-benefit-num">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
+                    <div className="verre-benefit-card-top">
+                      <span className="verre-benefit-num">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="verre-benefit-icon">
+                        {getBenefitIcon(adv, idx)}
+                      </span>
+                    </div>
                     <p className="verre-benefit-text">{adv}</p>
                   </div>
                 ))}
