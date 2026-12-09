@@ -5,7 +5,7 @@ import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const MIND_SEQ_COUNT = 105;
+const MIND_SEQ_COUNT = 99;
 
 interface MindScrollHeroProps {
   onNavigateBack: () => void;
@@ -38,28 +38,43 @@ const STORY_ACTS: StoryAct[] = [
     titleEmFr: 'MIND®',
     titleEn: 'Ophtalmic ',
     titleEmEn: 'MIND®',
-    subFr: 'Le progressif Multi-Design® qui réunit amplitude et douceur.',
-    subEn: 'The Multi-Design® progressive uniting width and softness.',
+    subFr: 'Le progressif Multi-Design® qui sublime chaque regard.',
+    subEn: 'The Multi-Design® progressive that elevates every gaze.',
     start: 0,
-    end: 0.16,
+    end: 0.1,
   },
   {
     num: '02',
+    chapterFr: 'Vision dégagée',
+    chapterEn: 'Unobstructed vision',
+    eyebrowFr: 'Vision de loin · Intermédiaire · Près',
+    eyebrowEn: 'Distance · Intermediate · Near',
+    titleFr: 'Une vision dégagée ',
+    titleEmFr: 'en toute liberté.',
+    titleEn: 'Unobstructed vision, ',
+    titleEmEn: 'effortless freedom.',
+    subFr: 'Confort naturel à chaque distance, sans effet de tangage.',
+    subEn: 'Natural clarity at every distance, without swim effect.',
+    start: 0.12,
+    end: 0.4,
+  },
+  {
+    num: '03',
     chapterFr: 'Clear Shape Design®',
     chapterEn: 'Clear Shape Design®',
     eyebrowFr: '01 · Clear Shape Design®',
     eyebrowEn: '01 · Clear Shape Design®',
-    titleFr: 'Des champs ',
-    titleEmFr: 'dégagés.',
-    titleEn: 'Unobstructed ',
-    titleEmEn: 'clarity.',
+    titleFr: 'L’équilibre entre ',
+    titleEmFr: 'amplitude et douceur.',
+    titleEn: 'The balance of ',
+    titleEmEn: 'width and softness.',
     subFr: 'Les aberrations repoussées le plus loin possible à l’extérieur du verre.',
     subEn: 'Aberrations pushed as far as possible toward the outer lens edge.',
-    start: 0.18,
-    end: 0.34,
+    start: 0.42,
+    end: 0.62,
   },
   {
-    num: '03',
+    num: '04',
     chapterFr: 'Thin Line Process®',
     chapterEn: 'Thin Line Process®',
     eyebrowFr: '02 · Thin Line Process®',
@@ -70,23 +85,23 @@ const STORY_ACTS: StoryAct[] = [
     titleEmEn: 'your frame.',
     subFr: 'Façonné en France · Surfaçage Freeform Haute Résolution · 22 matériaux.',
     subEn: 'Crafted in France · High-Resolution Freeform · 22 materials.',
-    start: 0.36,
-    end: 0.57,
+    start: 0.64,
+    end: 0.77,
   },
   {
-    num: '04',
-    chapterFr: 'Confort absolu',
-    chapterEn: 'Absolute comfort',
+    num: '05',
+    chapterFr: 'Adaptation immédiate',
+    chapterEn: 'Immediate adaptation',
     eyebrowFr: 'Étude clinique ICO · 88 % d’approbation',
     eyebrowEn: 'ICO Clinical Study · 88% wearer approval',
     titleFr: 'Une adaptation ',
     titleEmFr: 'immédiate.',
     titleEn: 'Effortless ',
     titleEmEn: 'adaptation.',
-    subFr: 'Une vision naturelle de loin comme de près, dès le premier regard.',
-    subEn: 'Natural clarity from distance to near, from the very first glance.',
-    start: 0.59,
-    end: 0.77,
+    subFr: '90 % d’adaptation rapide, quel que soit le progressif porté auparavant.',
+    subEn: '90% fast adaptation, regardless of the progressive worn previously.',
+    start: 0.79,
+    end: 0.89,
   },
 ];
 
@@ -175,7 +190,7 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
     if (reduced) {
       void loadOne(MIND_SEQ_COUNT - 1);
       setActiveActIdx(-1);
-      setChapterIdx(4);
+      setChapterIdx(5);
       setShowFinalCta(true);
       setHasScrolled(true);
       return () => {
@@ -242,7 +257,7 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
           }
 
           const nextChapter =
-            p < 0.18 ? 0 : p < 0.36 ? 1 : p < 0.59 ? 2 : p < 0.8 ? 3 : 4;
+            p < 0.11 ? 0 : p < 0.41 ? 1 : p < 0.63 ? 2 : p < 0.78 ? 3 : p < 0.9 ? 4 : 5;
           if (nextChapter !== lastChapter) {
             lastChapter = nextChapter;
             setChapterIdx(nextChapter);
@@ -254,7 +269,7 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
             setHasScrolled(nextScrolled);
           }
 
-          const nextFinal = p > 0.82;
+          const nextFinal = p > 0.9;
           if (nextFinal !== lastFinalCta) {
             lastFinalCta = nextFinal;
             setShowFinalCta(nextFinal);
@@ -311,7 +326,7 @@ export function MindScrollHero({ onNavigateBack }: MindScrollHeroProps) {
 
           <span className="mind-scroll-chapter" aria-live="polite">
             <span className="mind-scroll-chapter-num">{chapterNum}</span>
-            <span className="mind-scroll-chapter-sep" aria-hidden="true">/ 05</span>
+            <span className="mind-scroll-chapter-sep" aria-hidden="true">/ 06</span>
             <span className="mind-scroll-chapter-label">{chapterLabel}</span>
           </span>
         </div>
