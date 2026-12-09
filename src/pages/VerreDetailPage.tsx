@@ -50,6 +50,17 @@ const VERRE_FILMS: Record<
     titleEn: 'Crafted for a ',
     titleEmEn: 'connected, fluid gaze.',
   },
+  'ophtalmic-spacio': {
+    src: '/videos/spacio.mp4',
+    ariaFr: 'Film de présentation Ophtalmic Spacio',
+    ariaEn: 'Ophtalmic Spacio showcase film',
+    eyebrowFr: 'Ophtalmic Spacio · Progressif d’intérieur',
+    eyebrowEn: 'Ophtalmic Spacio · Indoor progressive',
+    titleFr: 'Confort visuel et postural ',
+    titleEmFr: 'au quotidien.',
+    titleEn: 'Visual and postural comfort ',
+    titleEmEn: 'every day.',
+  },
   mind: {
     src: '/videos/mind.mp4?v=2',
     ariaFr: 'Film de présentation Ophtalmic MIND®',
@@ -624,6 +635,33 @@ export function VerreDetailPage({
                 <span className="arrow-icon" aria-hidden="true">↗</span>
               </a>
             </div>
+
+            {currentProduct.id === 'blufence-uv' && (
+              <div className="verre-warranty-feature">
+                <div className="verre-warranty-feature-copy">
+                  <span className="verre-warranty-pill">
+                    {t('Garantie Ophtalmic Vision', 'Ophtalmic Vision Warranty')}
+                  </span>
+                  <h3 className="cartier-serif-editorial verre-warranty-heading">
+                    {t('Garanti 3 ans', '3-Year Warranty')}
+                  </h3>
+                  <p className="verre-warranty-desc">
+                    {t(
+                      'Livrés avec une microfibre ainsi qu’une carte porteur indiquant les paramètres de l’équipement, les verres traités Blufence UV bénéficient d’une garantie Ophtalmic Vision de 3 ans.',
+                      'Delivered with a microfibre cloth and a wearer card detailing the equipment parameters, Blufence UV coated lenses are backed by a 3-year Ophtalmic Vision warranty.'
+                    )}
+                  </p>
+                </div>
+                <div className="verre-warranty-feature-media">
+                  <img
+                    src="/images/verres/blufence-carte-porteur.png"
+                    alt={t('Carte porteur Certificat Blufence UV Ophtalmic Vision', 'Blufence UV Ophtalmic Vision Wearer Card')}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            )}
 
             <div className="verre-guarantees-grid">
               {guarantees.map((g, idx) => (

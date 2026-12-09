@@ -523,8 +523,8 @@ export const VERRES_DETAILS: Record<string, VerreProductDetail> = {
       ]
     },
     "guarantees": [
-      "Carte Porteur digitale (ou physique sur les verres Origine France Garantie) certifiant leur origine, indiquant les paramètres de l’équipement et coordonnées de l'opticien",
-      "Garantie 2 ans (voir conditions en magasin)"
+      "Livrés avec une microfibre ainsi qu’une carte porteur indiquant les paramètres de l’équipement et coordonnées de l'opticien",
+      "Garantie Ophtalmic Vision de 3 ans (voir conditions en magasin)"
     ],
     "image": "/images/verres/blufence-uv.webp"
   },

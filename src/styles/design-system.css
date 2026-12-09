@@ -20763,3 +20763,66 @@ footer {
     line-height: 1.48;
   }
 }
+
+/* ── BLUFENCE UV 3-YEAR WARRANTY & WEARER CARD FEATURE ───────────────────── */
+.verre-warranty-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, rgba(214, 193, 147, 0.06) 100%);
+  border: 1px solid rgba(214, 193, 147, 0.28);
+}
+
+.verre-warranty-pill {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 0.75rem;
+}
+
+.verre-warranty-heading {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 300;
+  line-height: 1.06;
+  color: #ffffff;
+}
+
+.verre-warranty-desc {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 54ch;
+}
+
+.verre-warranty-feature-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.verre-warranty-feature-media img {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.55));
+}
+
+@media (max-width: 860px) {
+  .verre-warranty-feature {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .verre-warranty-feature-media img {
+    max-width: 280px;
+  }
+}

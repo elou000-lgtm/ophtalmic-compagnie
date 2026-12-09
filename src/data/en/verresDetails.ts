@@ -506,8 +506,8 @@ export const VERRES_DETAILS_EN: Record<string, VerreProductDetail> = {
       ],
     },
     guarantees: [
-      'Digital Wearer Card (or physical card for Origine France Garantie lenses) certifying lens origin and listing equipment parameters and optician details',
-      '2-year warranty (see in-store terms and conditions)',
+      'Delivered with a microfibre cloth and a wearer card listing equipment parameters and optician details',
+      '3-year Ophtalmic Vision warranty (see in-store terms and conditions)',
     ],
     image: '/images/verres/blufence-uv.webp',
   },
