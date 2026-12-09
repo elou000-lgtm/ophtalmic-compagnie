@@ -406,16 +406,21 @@ export const VERRES_DETAILS: Record<string, VerreProductDetail> = {
     "subtitle": "Verre progressif d'intérieur pour presbytes",
     "category": "Designs",
     "paragraphs": [
-      "Ophtalmic Spacio est un verre progressif d'intérieur, conçu pour offrir aux presbytes une vision optimale pour toutes les activités d'intérieur, aussi bien au travail qu'à la maison.",
-      "Ophtalmic Spacio, c’est aussi un verre Freeform individualisé qui optimise largeur et profondeur de champs afin d’offrir à chaque presbyte un confort visuel et postural inédit dans un environnement intérieur.",
-      "En proposant 3 différents choix de design (Buro, Médio et Intério), la vision est optimisée en fonction des activités de chaque porteur.",
-      "La gamme Ophtalmic Spacio est disponible en 7 matériaux blancs et photochromiques.",
-      "Champs de vision nets et larges de près comme à une distance intermédiaire",
-      "Vision plus naturelle au bureau",
-      "Posture confortable de la tête et du corps",
-      "Idéal pour toutes les activités en intérieur : loisir ou travail"
+      "Ophtalmic Spacio est un verre progressif d’intérieur Freeform individualisé, conçu pour offrir aux presbytes une vision optimale et une posture naturelle pour toutes les activités en intérieur, au travail comme à la maison.",
+      "En optimisant à la fois la largeur et la profondeur de champ selon trois géométries dédiées, Ophtalmic Spacio s’adapte avec précision aux distances de travail et de loisir de chaque porteur.",
+      "Design Buro : dédié au poste de travail, à la lecture et au confort prolongé devant les écrans.",
+      "Design Médio : équilibre fluide entre vision rapprochée, poste informatique et échanges en réunion.",
+      "Design Intério : profondeur de champ étendue pour évoluer librement dans toute la pièce, au travail comme dans les loisirs.",
+      "La gamme Ophtalmic Spacio est disponible en 7 matériaux blancs et photochromiques."
     ],
-    "advantages": [],
+    "advantages": [
+      "Champs de vision nets et larges de près comme à distance intermédiaire",
+      "Vision plus naturelle au bureau et face aux écrans",
+      "Posture confortable de la tête et du corps sans tension cervicale",
+      "Surfaçage Freeform individualisé optimisant largeur et profondeur de champ",
+      "3 designs sur-mesure (Buro, Médio et Intério) adaptés à chaque activité",
+      "Disponible en 7 matériaux blancs et photochromiques"
+    ],
     "guarantees": [
       "Disponible en Origine France Garantie",
       "Carte Porteur digitale (ou physique sur les verres Origine France Garantie) certifiant leur origine, indiquant les paramètres de l’équipement et coordonnées de l'opticien",
