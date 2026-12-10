@@ -21044,15 +21044,17 @@ footer {
 
 .rexon-hero-title {
   margin-top: 1.2rem;
-  font-size: clamp(2.85rem, 4.9vw, 4.65rem);
-  line-height: 1.03;
+  font-size: clamp(3.6rem, 6.2vw, 5.75rem);
+  line-height: 1.02;
   color: var(--white);
 }
 
-.rexon-hero-title span {
+.rexon-hero-subtitle {
   display: block;
-  margin-top: 0.55rem;
-  font-size: clamp(1.65rem, 2.5vw, 2.35rem);
+  margin-top: 0.65rem;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 2.6vw, 2.45rem);
   line-height: 1.2;
   color: rgba(255, 255, 255, 0.86);
 }
@@ -21484,32 +21486,71 @@ footer {
   max-width: 780px;
 }
 
+.rexon-bio-split {
+  margin-top: 2.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
 .rexon-bio-diagram {
-  margin-top: 2.5rem;
-  padding: clamp(1rem, 2.5vw, 2rem);
-  background: #ffffff;
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--line-light);
+  background: #e9f4f8;
+  min-height: 100%;
 }
 
 .rexon-bio-diagram img {
   width: 100%;
-  max-width: 1080px;
-  margin: 0 auto;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 
-.rexon-bio-stages {
-  margin-top: 1.75rem;
+.rexon-bio-markers {
+  position: absolute;
+  inset: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.4rem;
+  grid-template-rows: repeat(3, 1fr);
+  pointer-events: none;
+}
+
+.rexon-bio-marker {
+  align-self: center;
+  justify-self: start;
+  margin-left: 1.15rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(8, 8, 8, 0.72);
+  border: 1px solid rgba(214, 193, 147, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: #f3e4c0;
+}
+
+.rexon-bio-stages {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1rem;
 }
 
 .rexon-bio-card {
-  padding: 2rem 1.75rem;
-  background: var(--ivory);
+  padding: 1.5rem 1.6rem;
+  background: var(--ivory, #f7f6f2);
   border: 1px solid var(--line-light);
+  border-left: 2px solid rgba(180, 150, 92, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .rexon-bio-card-top {
@@ -21636,8 +21677,13 @@ footer {
   .rexon-hero-grid,
   .rexon-why-grid,
   .rexon-how-grid,
+  .rexon-bio-split,
   .rexon-specs-layout {
     grid-template-columns: 1fr;
+  }
+
+  .rexon-bio-diagram img {
+    height: auto;
   }
 
   .rexon-why-left {

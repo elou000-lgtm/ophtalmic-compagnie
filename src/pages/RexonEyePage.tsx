@@ -267,7 +267,7 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
 
               <h1 className="cartier-serif-hero rexon-hero-title">
                 <RexonWordmark />
-                <span>
+                <span className="rexon-hero-subtitle">
                   {t('Traitement ', 'Regenerative ')}
                   <em>{t('régénératif', 'treatment')}</em>
                   {t(' de la sécheresse oculaire.', ' for dry eye disease.')}
@@ -557,29 +557,36 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
             </h2>
           </div>
 
-          <div className="rexon-bio-diagram">
-            <img
-              src="/images/rexon/rexon-regeneration.jpg"
-              alt={t(
-                'Schéma des trois étapes de régénération cellulaire par technologie QMR® : modulation anti-inflammatoire, activation des cellules souches mésenchymateuses et restauration de la surface oculaire',
-                'Three-stage cellular regeneration diagram with QMR® technology: anti-inflammatory modulation, mesenchymal stem cell activation, and ocular surface restoration'
-              )}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+          <div className="rexon-bio-split">
+            <div className="rexon-bio-diagram">
+              <img
+                src="/images/rexon/rexon-regeneration.jpg"
+                alt={t(
+                  'Schéma des trois étapes de régénération cellulaire par technologie QMR® : modulation anti-inflammatoire, activation des cellules souches mésenchymateuses et restauration de la surface oculaire',
+                  'Three-stage cellular regeneration diagram with QMR® technology: anti-inflammatory modulation, mesenchymal stem cell activation, and ocular surface restoration'
+                )}
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="rexon-bio-markers" aria-hidden="true">
+                <span className="rexon-bio-marker">01</span>
+                <span className="rexon-bio-marker">02</span>
+                <span className="rexon-bio-marker">03</span>
+              </div>
+            </div>
 
-          <div className="rexon-bio-stages">
-            {bioStages.map((stage) => (
-              <article key={stage.num} className="rexon-bio-card">
-                <div className="rexon-bio-card-top">
-                  <span className="rexon-bio-num">{stage.num}</span>
-                  <span className="rexon-bio-kicker">{stage.kicker}</span>
-                </div>
-                <h3>{stage.title}</h3>
-                <p>{stage.desc}</p>
-              </article>
-            ))}
+            <div className="rexon-bio-stages">
+              {bioStages.map((stage) => (
+                <article key={stage.num} className="rexon-bio-card">
+                  <div className="rexon-bio-card-top">
+                    <span className="rexon-bio-num">{stage.num}</span>
+                    <span className="rexon-bio-kicker">{stage.kicker}</span>
+                  </div>
+                  <h3>{stage.title}</h3>
+                  <p>{stage.desc}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
