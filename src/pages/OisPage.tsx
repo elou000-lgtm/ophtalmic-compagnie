@@ -155,17 +155,9 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
       <section id="rexon-eye" className="section-dark ois-rexon-band" data-header-theme="dark">
         <div className="shell ois-rexon-grid">
           <div className="ois-rexon-copy">
-            <div className="ois-rexon-seal-wrap">
-              <img
-                src="/images/ois/rexon-official-badge.png"
-                alt={t(
-                  'Distribution officielle France · Technologie QMR brevetée',
-                  'Official Distributor in France · Patented QMR Technology'
-                )}
-                className="ois-rexon-seal-img"
-                loading="lazy"
-                decoding="async"
-              />
+            <div className="eyebrow eyebrow--dark">
+              <span className="eyebrow-rule" />
+              {t('Distribution officielle France · Technologie QMR', 'Official Distributor in France · QMR Technology')}
             </div>
 
             <h2 className="cartier-serif-editorial ois-rexon-title">
@@ -234,6 +226,16 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
           </div>
 
           <div className="ois-rexon-visual">
+            <img
+              src="/images/ois/rexon-official-badge.png"
+              alt={t(
+                'Distribution officielle France · Technologie QMR brevetée',
+                'Official Distributor in France · Patented QMR Technology'
+              )}
+              className="ois-rexon-video-stamp"
+              loading="lazy"
+              decoding="async"
+            />
             <div className="ois-rexon-frame">
               <video
                 src="/videos/rexon-eye.mp4"

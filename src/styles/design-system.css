@@ -20908,17 +20908,30 @@ footer {
   }
 }
 
-/* ── REXON-EYE® OFFICIAL DISTRIBUTION GOLD STAMP BADGE ───────────────────── */
-.ois-rexon-seal-wrap {
-  display: inline-flex;
-  align-items: center;
-  margin-bottom: 1.5rem;
+/* ── REXON-EYE® GOLD STAMP OVERLAY ON VIDEO CORNER ───────────────────────── */
+.ois-rexon-visual {
+  position: relative;
 }
 
-.ois-rexon-seal-img {
-  width: clamp(98px, 9.5vw, 126px);
+.ois-rexon-video-stamp {
+  position: absolute;
+  top: -32px;
+  right: -24px;
+  z-index: 4;
+  width: clamp(106px, 10.5vw, 142px);
   height: auto;
   display: block;
-  transform: rotate(-6deg);
-  filter: drop-shadow(0 8px 22px rgba(214, 193, 147, 0.22));
+  pointer-events: none;
+  transform: rotate(10deg);
+  filter:
+    drop-shadow(0 0 14px rgba(6, 7, 10, 0.85))
+    drop-shadow(0 10px 24px rgba(0, 0, 0, 0.6));
+}
+
+@media (max-width: 760px) {
+  .ois-rexon-video-stamp {
+    top: -18px;
+    right: -6px;
+    width: 92px;
+  }
 }
