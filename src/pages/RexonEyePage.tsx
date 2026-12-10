@@ -72,7 +72,7 @@ function WhyIcon({ kind }: { kind: string }) {
 }
 
 export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
 
   const whyChoose = [
     {
@@ -504,49 +504,16 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
                 <span>{t('Protocole standard recommandé', 'Standard Treatment Protocol')}</span>
               </div>
 
-              <div className="rexon-protocol-stats">
-                <div className="rexon-protocol-stat">
-                  <span className="rexon-protocol-icon" aria-hidden="true">
-                    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="3" y="8" width="22" height="12" rx="6" />
-                      <circle cx="9.5" cy="14" r="2.6" />
-                      <circle cx="18.5" cy="14" r="2.6" />
-                      <path d="M12.1 14h3.8" />
-                    </svg>
-                  </span>
-                  <div className="rexon-protocol-value">04</div>
-                  <div className="rexon-protocol-label">
-                    {t('Séances de traitement', 'Treatment Sessions')}
-                  </div>
-                </div>
-
-                <div className="rexon-protocol-stat">
-                  <span className="rexon-protocol-icon" aria-hidden="true">
-                    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="14" cy="15" r="9" />
-                      <path d="M14 10v5l3.2 2" />
-                      <path d="M11 3.5h6M14 3.5V6" />
-                    </svg>
-                  </span>
-                  <div className="rexon-protocol-value">20<small>min</small></div>
-                  <div className="rexon-protocol-label">
-                    {t('Par séance', 'Minutes Each')}
-                  </div>
-                </div>
-
-                <div className="rexon-protocol-stat">
-                  <span className="rexon-protocol-icon" aria-hidden="true">
-                    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="4" y="6" width="20" height="18" rx="2" />
-                      <path d="M9 3.5V7M19 3.5V7M4 11h20" />
-                      <path d="M10 16.5l2.5 2.5L18 14" />
-                    </svg>
-                  </span>
-                  <div className="rexon-protocol-value">01<small>{t('sem.', 'wk')}</small></div>
-                  <div className="rexon-protocol-label">
-                    {t('D’intervalle', 'Week Interval')}
-                  </div>
-                </div>
+              <div className="rexon-protocol-visual-plate">
+                <img
+                  src={locale === 'en' ? '/images/rexon/rexon-protocol-en.png' : '/images/rexon/rexon-protocol-fr.png'}
+                  alt={t(
+                    'Protocole Rexon-Eye® : 4 séances de traitement, 20 minutes chacune, 1 semaine d’intervalle',
+                    'Rexon-Eye® Protocol: 4 treatment sessions, 20 minutes each, 1 week interval'
+                  )}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </div>
           </div>

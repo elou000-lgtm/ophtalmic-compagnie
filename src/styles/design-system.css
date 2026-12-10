@@ -21351,12 +21351,24 @@ footer {
 
 .rexon-protocol-panel-head {
   padding-bottom: 1rem;
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.4rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 0.68rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #e6d1a3;
+}
+
+.rexon-protocol-visual-plate {
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: clamp(1.35rem, 2.8vw, 2.25rem) clamp(1.1rem, 2.4vw, 1.85rem);
+}
+
+.rexon-protocol-visual-plate img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .rexon-protocol-stats {
