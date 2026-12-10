@@ -6,6 +6,14 @@ interface RexonEyePageProps {
 
 const OIS_URL = 'https://www.ophtalmic-ois.com/';
 
+function RexonWordmark({ inline = false }: { inline?: boolean }) {
+  return (
+    <span className={inline ? 'rexon-wordmark rexon-wordmark--inline' : 'rexon-wordmark'}>
+      Rexon&#8209;Eye<sup>®</sup>
+    </span>
+  );
+}
+
 function WhyIcon({ kind }: { kind: string }) {
   const props = {
     viewBox: '0 0 24 24',
@@ -79,7 +87,7 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
       icon: 'tfos',
       title: t('Inclus dans le rapport TFOS DEWS III', 'Included in the TFOS DEWS III Report'),
       desc: t(
-        'Référencé dans le rapport international Management & Therapy pour la prise en charge de la sécheresse oculaire.',
+        'Référencé dans le rapport international de prise en charge et de traitement de la sécheresse oculaire.',
         'Referenced in the international Management & Therapy Report for Dry Eye Disease.'
       ),
     },
@@ -258,7 +266,7 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
               </div>
 
               <h1 className="cartier-serif-hero rexon-hero-title">
-                Rexon-Eye<sup className="rexon-reg">®</sup>
+                <RexonWordmark />
                 <span>
                   {t('Traitement ', 'Regenerative ')}
                   <em>{t('régénératif', 'treatment')}</em>
@@ -268,8 +276,13 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
 
               <p className="rexon-hero-lead">
                 {t(
-                  'Un traitement non invasif et indolore propulsé par la Résonance Moléculaire Quantique (QMR®) brevetée. Rexon-Eye® réduit l’inflammation chronique et stimule la régénération naturelle de la surface oculaire pour un soulagement durable.',
-                  'A non-invasive, painless regenerative treatment powered by patented Quantum Molecular Resonance (QMR®). Rexon-Eye® reduces chronic inflammation and supports natural regeneration of the ocular surface for long-lasting symptom relief.'
+                  'Un traitement non invasif et indolore propulsé par la Résonance Moléculaire Quantique (QMR®) brevetée. ',
+                  'A non-invasive, painless regenerative treatment powered by patented Quantum Molecular Resonance (QMR®). '
+                )}
+                <RexonWordmark inline />
+                {t(
+                  ' réduit l’inflammation chronique et stimule la régénération naturelle de la surface oculaire pour un soulagement durable.',
+                  ' reduces chronic inflammation and supports natural regeneration of the ocular surface for long-lasting symptom relief.'
                 )}
               </p>
 
@@ -352,7 +365,7 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
           <div className="rexon-ribbon-item">
             <span className="rexon-ribbon-kicker">{t('02 · Référence internationale', '02 · Clinical Recognition')}</span>
             <strong>TFOS DEWS III</strong>
-            <p>{t('Inclus dans le rapport international Management & Therapy de référence sur la sécheresse oculaire.', 'Included in the international Management & Therapy Report for Dry Eye Disease.')}</p>
+            <p>{t('Inclus dans le rapport international de référence sur la prise en charge et le traitement de la sécheresse oculaire.', 'Included in the international Management & Therapy Report for Dry Eye Disease.')}</p>
           </div>
           <div className="rexon-ribbon-item">
             <span className="rexon-ribbon-kicker">{t('03 · Protocole mains libres', '03 · Hands-Free Protocol')}</span>
@@ -372,21 +385,27 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
             </div>
 
             <h2 className="cartier-serif-editorial rexon-section-title">
-              {t('Pourquoi choisir ', 'Why choose ')}
-              <em>Rexon-Eye®</em> ?
+              {t('Pourquoi choisir', 'Why choose')}
+              <br />
+              <RexonWordmark /> ?
             </h2>
 
             <p className="rexon-body-lead">
               {t(
-                'Conçu pour répondre aux défis cliniques de la sécheresse oculaire chronique, Rexon-Eye® agit à la source biologique du dysfonctionnement plutôt que sur un simple soulagement transitoire.',
-                'Engineered to address the biological root causes of chronic Dry Eye Disease, Rexon-Eye® goes beyond transient symptom relief to support durable tissue recovery.'
+                'Conçu pour répondre aux défis cliniques de la sécheresse oculaire chronique, ',
+                'Engineered to address the biological root causes of chronic Dry Eye Disease, '
+              )}
+              <RexonWordmark inline />
+              {t(
+                ' agit à la source biologique du dysfonctionnement plutôt que sur un simple soulagement transitoire.',
+                ' goes beyond transient symptom relief to support durable tissue recovery.'
               )}
             </p>
 
             <p className="rexon-body-text">
               {t(
-                'Inclus dans le rapport TFOS DEWS III Management & Therapy, le dispositif convient à l’ensemble des types de sécheresse oculaire et s’intègre également dans l’optimisation pré- et post-opératoire de la surface oculaire ainsi que dans d’autres applications régénératives.',
-                'Included in the TFOS DEWS III Management & Therapy Report, Rexon-Eye® is suitable for all types of Dry Eye Disease and supports pre- and postoperative ocular surface optimization as well as additional regenerative applications.'
+                'Inclus dans le rapport international TFOS DEWS III sur la prise en charge et le traitement de la sécheresse oculaire, le dispositif convient à l’ensemble des types de sécheresse oculaire et s’intègre également dans l’optimisation pré- et post-opératoire de la surface oculaire ainsi que dans d’autres applications régénératives.',
+                'Included in the TFOS DEWS III Management & Therapy Report, the device is suitable for all types of Dry Eye Disease and supports pre- and postoperative ocular surface optimization as well as additional regenerative applications.'
               )}
             </p>
 
@@ -406,9 +425,11 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
                 <span>{t('Expérience patient', 'Patient Experience')}</span>
                 <strong>
                   {t(
-                    'Une fois la séance lancée, le patient se détend confortablement avec le masque Rexon-Eye®.',
-                    'Once started, the patient relaxes comfortably wearing the dedicated Rexon-Eye® mask.'
+                    'Une fois la séance lancée, le patient se détend confortablement avec le masque ',
+                    'Once started, the patient relaxes comfortably wearing the dedicated '
                   )}
+                  <RexonWordmark />
+                  {t('.', ' mask.')}
                 </strong>
               </figcaption>
             </figure>
@@ -470,14 +491,16 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
               </div>
 
               <h2 className="cartier-serif-editorial rexon-dark-title">
-                {t('Comment fonctionne ', 'How does ')}
-                <em>Rexon-Eye®</em> ?
+                {t('Comment fonctionne', 'How does')}
+                <br />
+                <RexonWordmark /> ?
               </h2>
 
               <p className="rexon-dark-text">
+                <RexonWordmark inline />
                 {t(
-                  'Rexon-Eye® délivre un signal électrique de faible intensité et de haute fréquence (4–64 MHz) à travers un masque de traitement spécifiquement conçu pour la zone péri-oculaire.',
-                  'Rexon-Eye® delivers a low-intensity, high-frequency electrical signal (4–64 MHz) through a specially designed ocular treatment mask.'
+                  ' délivre un signal électrique de faible intensité et de haute fréquence (4–64 MHz) à travers un masque de traitement spécifiquement conçu pour la zone péri-oculaire.',
+                  ' delivers a low-intensity, high-frequency electrical signal (4–64 MHz) through a specially designed ocular treatment mask.'
                 )}
               </p>
 
@@ -577,9 +600,10 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
               </h2>
 
               <p className="rexon-body-text">
+                <RexonWordmark inline />
                 {t(
-                  'Rexon-Eye® s’appuie sur un corpus croissant de publications cliniques démontrant une amélioration significative tant des symptômes rapportés par les patients que des paramètres objectifs de la surface oculaire.',
-                  'Rexon-Eye® is supported by a growing body of published clinical evidence demonstrating significant improvements in both patient-reported symptoms and objective ocular surface parameters.'
+                  ' s’appuie sur un corpus croissant de publications cliniques démontrant une amélioration significative tant des symptômes rapportés par les patients que des paramètres objectifs de la surface oculaire.',
+                  ' is supported by a growing body of published clinical evidence demonstrating significant improvements in both patient-reported symptoms and objective ocular surface parameters.'
                 )}
               </p>
 
@@ -605,7 +629,10 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
 
             <div className="rexon-specs-col">
               <div className="rexon-specs-head">
-                <span>{t('Spécifications techniques · Rexon-Eye®', 'Technical Specifications · Rexon-Eye®')}</span>
+                <span>
+                  {t('Spécifications techniques · ', 'Technical Specifications · ')}
+                  <RexonWordmark inline />
+                </span>
               </div>
 
               <div className="rexon-specs-grid">
@@ -621,9 +648,10 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
           </div>
 
           <p className="rexon-legal-note">
+            <RexonWordmark inline />
             {t(
-              'Rexon-Eye® est un dispositif médical de classe IIa marqué CE (règlement UE MDR), fabriqué par Telea Electronic Engineering S.r.l. et distribué officiellement en France par Ophtalmic Intelligence System (OIS). Dispositif réservé aux professionnels de santé. Lire attentivement la notice d’utilisation avant toute mise en service.',
-              'Rexon-Eye® is a CE-marked Class IIa medical device (EU MDR), manufactured by Telea Electronic Engineering S.r.l. and officially distributed in France by Ophtalmic Intelligence System (OIS). Intended for healthcare professionals. Please read the instructions for use carefully before operation.'
+              ' est un dispositif médical de classe IIa marqué CE (règlement UE MDR), fabriqué par Telea Electronic Engineering S.r.l. et distribué officiellement en France par Ophtalmic Intelligence System (OIS). Dispositif réservé aux professionnels de santé. Lire attentivement la notice d’utilisation avant toute mise en service.',
+              ' is a CE-marked Class IIa medical device (EU MDR), manufactured by Telea Electronic Engineering S.r.l. and officially distributed in France by Ophtalmic Intelligence System (OIS). Intended for healthcare professionals. Please read the instructions for use carefully before operation.'
             )}
           </p>
         </div>

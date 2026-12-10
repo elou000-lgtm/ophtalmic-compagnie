@@ -161,7 +161,7 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
             </div>
 
             <h2 className="cartier-serif-editorial ois-rexon-title">
-              RexonEye<sup className="ois-rexon-reg">®</sup>
+              <span className="rexon-wordmark">Rexon&#8209;Eye<sup>®</sup></span>
               {t(', la ', ', ')}
               <em>{t('résonance', 'resonance')}</em>
               {t(' contre la sécheresse oculaire.', ' against dry eye.')}
@@ -171,7 +171,7 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
               {t('Distribué officiellement en France par ', 'Officially distributed in France by ')}
               <strong>Ophtalmic Intelligence System</strong>
               {t(', le dispositif ', ', ')}
-              <strong>RexonEye®</strong>
+              <span className="rexon-wordmark rexon-wordmark--inline">Rexon&#8209;Eye<sup>®</sup></span>
               {t(
                 ' propose une prise en charge non invasive et indolore de la sécheresse oculaire.',
                 ' offers a non-invasive, painless treatment for dry eye syndrome.'
