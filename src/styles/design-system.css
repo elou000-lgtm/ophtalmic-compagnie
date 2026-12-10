@@ -20963,3 +20963,634 @@ footer {
     padding-left: 0.85rem;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   REXON-EYE® FLAGSHIP PAGE (/instruments/rexon-eye)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.rexon-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(7.2rem, 11vh, 9.5rem) 0 clamp(4.5rem, 8vh, 6.5rem);
+  background: radial-gradient(circle at 78% 22%, rgba(214, 193, 147, 0.12), transparent 52%), #080808;
+}
+
+.rexon-hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 18% 82%, rgba(255, 255, 255, 0.04), transparent 48%);
+  pointer-events: none;
+}
+
+.rexon-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.rexon-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2.2rem, 4vh, 3.2rem);
+}
+
+.rexon-hero-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(214, 193, 147, 0.34);
+  background: rgba(214, 193, 147, 0.07);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f3e4c0;
+}
+
+.rexon-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2.25rem, 4.5vw, 4.5rem);
+  align-items: center;
+}
+
+.rexon-hero-title {
+  margin-top: 1.2rem;
+  font-size: clamp(2.85rem, 4.9vw, 4.65rem);
+  line-height: 1.03;
+  color: var(--white);
+}
+
+.rexon-hero-title span {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: clamp(1.65rem, 2.5vw, 2.35rem);
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.rexon-reg {
+  font-size: 0.42em;
+  vertical-align: super;
+  margin-left: 0.08em;
+  color: #e6d1a3;
+}
+
+.rexon-hero-lead {
+  margin-top: 1.65rem;
+  max-width: 56ch;
+  font-size: 1.02rem;
+  line-height: 1.78;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.rexon-hero-actions {
+  margin-top: 2.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.rexon-video-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #000000;
+  aspect-ratio: 16 / 10;
+}
+
+.rexon-video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Key Specs Ribbon */
+.rexon-ribbon {
+  padding: clamp(2.8rem, 5vh, 3.8rem) 0;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.rexon-ribbon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.8rem);
+}
+
+.rexon-ribbon-item {
+  padding-left: 1.25rem;
+  border-left: 1px solid rgba(180, 150, 92, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.rexon-ribbon-kicker {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mineral-dark);
+}
+
+.rexon-ribbon-item strong {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  font-weight: 400;
+  color: var(--obsidian);
+}
+
+.rexon-ribbon-item p {
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: rgba(8, 8, 8, 0.68);
+}
+
+/* Why Choose Section */
+.rexon-why-section {
+  padding: clamp(5rem, 9vh, 8rem) 0;
+}
+
+.rexon-why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.rexon-section-title {
+  margin-top: 1.15rem;
+  font-size: clamp(2.15rem, 3.6vw, 3.25rem);
+  line-height: 1.08;
+  color: var(--obsidian);
+}
+
+.rexon-body-lead {
+  margin-top: 1.45rem;
+  font-size: 1.08rem;
+  line-height: 1.72;
+  color: var(--obsidian);
+}
+
+.rexon-body-text {
+  margin-top: 1rem;
+  font-size: 0.96rem;
+  line-height: 1.78;
+  color: rgba(8, 8, 8, 0.72);
+}
+
+.rexon-treatment-figure {
+  margin: 2.25rem 0 0;
+  background: var(--ivory);
+  border: 1px solid var(--line-light);
+  overflow: hidden;
+}
+
+.rexon-treatment-frame {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #eceae4;
+}
+
+.rexon-treatment-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rexon-treatment-figure figcaption {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.rexon-treatment-figure figcaption span {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mineral-dark);
+}
+
+.rexon-treatment-figure figcaption strong {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--obsidian);
+}
+
+.rexon-why-list-head {
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line-light);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mineral-dark);
+}
+
+.rexon-why-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.rexon-why-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.15rem;
+  padding: 1.2rem 1.35rem;
+  background: var(--ivory);
+  border: 1px solid rgba(8, 8, 8, 0.08);
+  transition: border-color 0.3s ease, transform 0.3s var(--ease-expo);
+}
+
+.rexon-why-card:hover {
+  border-color: rgba(180, 150, 92, 0.55);
+  transform: translateY(-2px);
+}
+
+.rexon-why-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(180, 150, 92, 0.42);
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9a7d46;
+}
+
+.rexon-why-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.rexon-why-card-copy h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--obsidian);
+}
+
+.rexon-why-card-copy p {
+  margin-top: 0.35rem;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: rgba(8, 8, 8, 0.7);
+}
+
+/* Dark Band: Ideal Patients + How It Works + Protocol */
+.rexon-protocol-section {
+  padding: clamp(5.5rem, 10vh, 8.5rem) 0;
+  background: radial-gradient(circle at 82% 72%, rgba(214, 193, 147, 0.08), transparent 52%), #080808;
+}
+
+.rexon-patients-head {
+  max-width: 780px;
+}
+
+.rexon-dark-title {
+  margin-top: 1.15rem;
+  font-size: clamp(2.15rem, 3.5vw, 3.25rem);
+  line-height: 1.08;
+  color: var(--white);
+}
+
+.rexon-patients-grid {
+  margin-top: 2.75rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.rexon-patient-card {
+  padding: 1.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.rexon-patient-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #e6d1a3;
+}
+
+.rexon-patient-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 400;
+  line-height: 1.26;
+  color: var(--white);
+}
+
+.rexon-patient-card p {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.rexon-how-divider {
+  margin: clamp(3.5rem, 6vh, 5rem) 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.rexon-how-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.rexon-dark-text {
+  margin-top: 1.2rem;
+  font-size: 0.98rem;
+  line-height: 1.78;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.rexon-handsfree-note {
+  margin-top: 1.75rem;
+  padding: 1.25rem 1.4rem;
+  border-left: 2px solid #d6c193;
+  background: rgba(214, 193, 147, 0.06);
+}
+
+.rexon-handsfree-note strong {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f3e4c0;
+}
+
+.rexon-handsfree-note p {
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.rexon-protocol-panel {
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(214, 193, 147, 0.25);
+}
+
+.rexon-protocol-panel-head {
+  padding-bottom: 1rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e6d1a3;
+}
+
+.rexon-protocol-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.rexon-protocol-stat {
+  padding: 1.5rem 1rem;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.rexon-protocol-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 193, 147, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e6d1a3;
+}
+
+.rexon-protocol-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.rexon-protocol-value {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 3.6vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--white);
+}
+
+.rexon-protocol-value small {
+  font-size: 0.45em;
+  margin-left: 0.14em;
+  color: #e6d1a3;
+}
+
+.rexon-protocol-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+/* Biological Effects Section */
+.rexon-bio-section {
+  padding: clamp(5rem, 9vh, 8rem) 0;
+}
+
+.rexon-bio-head {
+  max-width: 780px;
+}
+
+.rexon-bio-diagram {
+  margin-top: 2.5rem;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  background: #ffffff;
+  border: 1px solid var(--line-light);
+}
+
+.rexon-bio-diagram img {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  height: auto;
+  display: block;
+}
+
+.rexon-bio-stages {
+  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.rexon-bio-card {
+  padding: 2rem 1.75rem;
+  background: var(--ivory);
+  border: 1px solid var(--line-light);
+}
+
+.rexon-bio-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.rexon-bio-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: #9a7d46;
+}
+
+.rexon-bio-kicker {
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mineral-dark);
+}
+
+.rexon-bio-card h3 {
+  margin-top: 1.15rem;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--obsidian);
+}
+
+.rexon-bio-card p {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: rgba(8, 8, 8, 0.72);
+}
+
+/* Scientific Evidence & Technical Specs */
+.rexon-specs-section {
+  padding: clamp(5rem, 9vh, 8rem) 0;
+  border-top: 1px solid var(--line-light);
+}
+
+.rexon-specs-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.rexon-evidence-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.rexon-specs-col {
+  background: var(--white);
+  border: 1px solid var(--line-light);
+  padding: clamp(1.6rem, 3vw, 2.35rem);
+}
+
+.rexon-specs-head {
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line-light);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mineral-dark);
+}
+
+.rexon-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.rexon-spec-cell {
+  padding: 1.15rem 1.2rem;
+  background: var(--ivory);
+  border: 1px solid rgba(8, 8, 8, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.rexon-spec-label {
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mineral-dark);
+}
+
+.rexon-spec-value {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--obsidian);
+}
+
+.rexon-spec-sub {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: rgba(8, 8, 8, 0.66);
+}
+
+.rexon-legal-note {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-light);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--mineral-dark);
+}
+
+@media (max-width: 1080px) {
+  .rexon-hero-grid,
+  .rexon-why-grid,
+  .rexon-how-grid,
+  .rexon-specs-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .rexon-patients-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rexon-bio-stages,
+  .rexon-ribbon-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .rexon-patients-grid,
+  .rexon-protocol-stats,
+  .rexon-specs-grid {
+    grid-template-columns: 1fr;
+  }
+}

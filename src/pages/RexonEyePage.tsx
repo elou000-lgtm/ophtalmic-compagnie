@@ -1,0 +1,666 @@
+import { useLocale } from '../i18n/LocaleContext';
+
+interface RexonEyePageProps {
+  onNavigateTo: (href: string) => void;
+}
+
+const OIS_URL = 'https://www.ophtalmic-ois.com/';
+
+function WhyIcon({ kind }: { kind: string }) {
+  const props = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.25,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    'aria-hidden': true,
+  };
+
+  switch (kind) {
+    case 'tfos':
+      return (
+        <svg {...props}>
+          <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4z" />
+          <path d="M9 9h6M9 13h6" />
+        </svg>
+      );
+    case 'eye':
+      return (
+        <svg {...props}>
+          <path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6z" />
+          <circle cx="12" cy="12" r="2.8" />
+        </svg>
+      );
+    case 'shield':
+      return (
+        <svg {...props}>
+          <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
+          <path d="M9.5 12l1.8 1.8L15 10" />
+        </svg>
+      );
+    case 'regen':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="3" />
+          <circle cx="12" cy="12" r="8.5" strokeDasharray="3 3" />
+          <path d="M12 3.5V1.8M12 22.2v-1.7M3.5 12H1.8M22.2 12h-1.7" />
+        </svg>
+      );
+    case 'calm':
+      return (
+        <svg {...props}>
+          <path d="M12 3.5c-3.5 4.2-6 7.4-6 10.5a6 6 0 0 0 12 0c0-3.1-2.5-6.3-6-10.5z" />
+          <path d="M9.5 14.5a2.8 2.8 0 0 0 2.5 2.5" />
+        </svg>
+      );
+    case 'duration':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 7.5V12l3 2" />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...props}>
+          <path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0 2 2 2 0" />
+          <circle cx="12" cy="12" r="9" strokeOpacity="0.3" />
+        </svg>
+      );
+  }
+}
+
+export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
+  const { t } = useLocale();
+
+  const whyChoose = [
+    {
+      icon: 'tfos',
+      title: t('Inclus dans le rapport TFOS DEWS III', 'Included in the TFOS DEWS III Report'),
+      desc: t(
+        'Référencé dans le rapport international Management & Therapy pour la prise en charge de la sécheresse oculaire.',
+        'Referenced in the international Management & Therapy Report for Dry Eye Disease.'
+      ),
+    },
+    {
+      icon: 'eye',
+      title: t('Adapté à tous les types de sécheresse oculaire', 'Suitable for all types of Dry Eye'),
+      desc: t(
+        'Efficace sur les formes évaporatives, hyposécrétives et mixtes de sécheresse oculaire.',
+        'Effective across evaporative, aqueous-deficient, and mixed Dry Eye Disease.'
+      ),
+    },
+    {
+      icon: 'shield',
+      title: t('Traitement non invasif & indolore', 'Non-invasive & painless treatment'),
+      desc: t(
+        'Prise en charge douce et sans contact invasif, offrant un confort remarquable en cabinet.',
+        'Gentle in-office care designed for high patient comfort with zero invasive contact.'
+      ),
+    },
+    {
+      icon: 'regen',
+      title: t('Stimule la régénération tissulaire', 'Stimulates tissue regeneration'),
+      desc: t(
+        'Réactive les mécanismes biologiques naturels de réparation de la surface oculaire.',
+        'Reactivates the eye’s natural biological repair mechanisms across the ocular surface.'
+      ),
+    },
+    {
+      icon: 'calm',
+      title: t('Effet anti-inflammatoire ciblé', 'Anti-inflammatory effect'),
+      desc: t(
+        'Réduit l’inflammation chronique en modulant l’activité des macrophages vers un profil apaisant.',
+        'Reduces chronic inflammation by shifting macrophage activity toward an anti-inflammatory response.'
+      ),
+    },
+    {
+      icon: 'duration',
+      title: t('Rémission prolongée des symptômes', 'Long-lasting symptoms remission'),
+      desc: t(
+        'Amélioration durable du confort oculaire et des paramètres objectifs du film lacrymal.',
+        'Sustained improvement in both patient-reported symptoms and objective tear film parameters.'
+      ),
+    },
+    {
+      icon: 'qmr',
+      title: t('Technologie QMR® brevetée', 'Patented QMR® Technology'),
+      desc: t(
+        'Résonance Moléculaire Quantique (4–64 MHz) non thermique développée par Telea Medical.',
+        'Non-thermal Quantum Molecular Resonance (4–64 MHz) developed by Telea Medical.'
+      ),
+    },
+  ];
+
+  const idealPatients = [
+    {
+      num: '01',
+      title: t('Tous les types de sécheresse oculaire', 'All types of Dry Eye Disease'),
+      desc: t(
+        'Formes mixtes, hyposécrétives et évaporatives — une solution transversale pour l’ensemble des profils patients.',
+        'Mixed, aqueous-deficient (hyposecretive), and evaporative — a versatile solution across patient profiles.'
+      ),
+    },
+    {
+      num: '02',
+      title: t('Douleur cornéenne neuropathique & régénération nerveuse', 'Neuropathic Corneal Pain & Nerve Regeneration'),
+      desc: t(
+        'Soutient les mécanismes neuro-régénératifs et contribue à l’apaisement des douleurs cornéennes neuropathiques.',
+        'Supports neuro-regenerative pathways and helps alleviate neuropathic corneal pain.'
+      ),
+    },
+    {
+      num: '03',
+      title: t('Optimisation pré- et post-opératoire', 'Pre- & postoperative ocular surface optimization'),
+      desc: t(
+        'Prépare et restaure la qualité de la surface oculaire avant et après chirurgie réfractive ou de la cataracte.',
+        'Prepares and restores ocular surface quality before and after refractive or cataract surgery.'
+      ),
+    },
+    {
+      num: '04',
+      title: t('Compatible avec tous les phototypes', 'Compatible with all skin phototypes'),
+      desc: t(
+        'Technologie électrique non thermique indépendante de la pigmentation cutanée, sans restriction de phototype.',
+        'Non-thermal electrical resonance independent of skin pigmentation, safe across all phototypes.'
+      ),
+    },
+  ];
+
+  const bioStages = [
+    {
+      num: '01',
+      kicker: t('Modulation immunitaire', 'Immune Modulation'),
+      title: t('Libération de cytokines anti-inflammatoires', 'Anti-inflammatory cytokine release'),
+      desc: t(
+        'Le signal QMR® réoriente l’activité des macrophages vers un phénotype anti-inflammatoire, brisant le cercle vicieux de l’inflammation chronique.',
+        'The QMR® signal shifts macrophage activity toward an anti-inflammatory phenotype, breaking the cycle of chronic inflammation.'
+      ),
+    },
+    {
+      num: '02',
+      kicker: t('Régénération cellulaire', 'Cellular Regeneration'),
+      title: t('Activation des cellules souches mésenchymateuses (CSM)', 'Activation of mesenchymal stem cells (MSCs)'),
+      desc: t(
+        'La stimulation par résonance active les cellules souches mésenchymateuses pour soutenir la régénération des tissus altérés et des glandes de Meibomius.',
+        'Resonance stimulation activates mesenchymal stem cells (MSCs) to regenerate damaged ocular tissues and support gland function.'
+      ),
+    },
+    {
+      num: '03',
+      kicker: t('Équilibre durable', 'Lasting Balance'),
+      title: t('Restauration du film lacrymal et de la surface oculaire', 'Restoration of the tear film and ocular surface'),
+      desc: t(
+        'L’épithélium retrouve son intégrité et le film lacrymal se stabilise durablement, procurant un soulagement prolongé des symptômes.',
+        'Epithelial integrity is restored and the tear film stabilizes over time, delivering long-lasting symptom relief.'
+      ),
+    },
+  ];
+
+  const techSpecs = [
+    {
+      label: t('Plage de fréquences QMR® brevetée', 'Patented QMR® frequency range'),
+      value: '4–64 MHz',
+      sub: t('Résonance Moléculaire Quantique non thermique', 'Non-thermal Quantum Molecular Resonance'),
+    },
+    {
+      label: t('Alimentation électrique', 'Power supply'),
+      value: '100–230 V | 50/60 Hz',
+      sub: t('Compatible avec les installations cliniques standards', 'Standard clinical electrical compatibility'),
+    },
+    {
+      label: t('Puissance de sortie maximale', 'Maximum output'),
+      value: '20 W | 200 Ω',
+      sub: t('Double canal synchronisé', 'Dual channel output'),
+    },
+    {
+      label: t('Classification médicale', 'Medical device classification'),
+      value: t('Classe IIa', 'Class IIa'),
+      sub: t('Règlement Européen MDR (UE)', 'European MDR (EU) Regulation'),
+    },
+    {
+      label: t('Poids du dispositif', 'Weight'),
+      value: '9 kg',
+      sub: t('Portable et facile à déplacer entre salles d’examen', 'Portable and easy to transport'),
+    },
+    {
+      label: t('Dimensions', 'Dimensions'),
+      value: '41 × 17 × 40 cm',
+      sub: t('Format compact pour cabinet ophtalmologique', 'Compact footprint for clinical practices'),
+    },
+  ];
+
+  return (
+    <div className="rexon-page">
+      {/* ── 1. DARK ARCHITECTURAL CINEMA HERO ── */}
+      <section className="rexon-hero section-dark" data-header-theme="dark">
+        <div className="rexon-hero-glow" aria-hidden="true" />
+        <div className="shell rexon-hero-inner">
+          <div className="rexon-hero-top">
+            <button
+              type="button"
+              className="btn-back-lux"
+              onClick={() => onNavigateTo('/instruments')}
+            >
+              <span aria-hidden="true">←</span> {t('Ophtalmic Intelligence System', 'Ophtalmic Intelligence System')}
+            </button>
+            <span className="rexon-hero-badge-pill">
+              {t('TFOS DEWS III · Classe IIa MDR', 'TFOS DEWS III · Class IIa MDR')}
+            </span>
+          </div>
+
+          <div className="rexon-hero-grid">
+            <div className="rexon-hero-copy">
+              <div className="eyebrow eyebrow--dark">
+                <span className="eyebrow-rule" />
+                {t('Technologie QMR® brevetée · Telea Medical', 'Patented QMR® Technology · Telea Medical')}
+              </div>
+
+              <h1 className="cartier-serif-hero rexon-hero-title">
+                Rexon-Eye<sup className="rexon-reg">®</sup>
+                <span>
+                  {t('Traitement ', 'Regenerative ')}
+                  <em>{t('régénératif', 'treatment')}</em>
+                  {t(' de la sécheresse oculaire.', ' for dry eye disease.')}
+                </span>
+              </h1>
+
+              <p className="rexon-hero-lead">
+                {t(
+                  'Un traitement non invasif et indolore propulsé par la Résonance Moléculaire Quantique (QMR®) brevetée. Rexon-Eye® réduit l’inflammation chronique et stimule la régénération naturelle de la surface oculaire pour un soulagement durable.',
+                  'A non-invasive, painless regenerative treatment powered by patented Quantum Molecular Resonance (QMR®). Rexon-Eye® reduces chronic inflammation and supports natural regeneration of the ocular surface for long-lasting symptom relief.'
+                )}
+              </p>
+
+              <div className="rexon-hero-actions">
+                <button
+                  type="button"
+                  className="cta-luxury"
+                  onClick={() => onNavigateTo('/contact')}
+                >
+                  <span>{t('Demander une démonstration', 'Request a Demonstration')}</span>
+                  <span className="cta-arrow" aria-hidden="true">→</span>
+                </button>
+                <a
+                  href={OIS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-lux btn-lux-ghost-light"
+                >
+                  {t('Site ophtalmic-ois.com ↗', 'Visit ophtalmic-ois.com ↗')}
+                </a>
+              </div>
+            </div>
+
+            <div className="rexon-hero-media">
+              <div className="rexon-video-frame">
+                <video
+                  src="/videos/rexon-eye.mp4"
+                  poster="/images/ois/rexon-eye-poster.webp"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={t(
+                    'Présentation vidéo du dispositif Rexon-Eye®',
+                    'Video presentation of the Rexon-Eye® device'
+                  )}
+                />
+              </div>
+
+              <div className="ois-rexon-cert-bar">
+                <img
+                  src="/images/ois/rexon-official-badge.png"
+                  alt={t(
+                    'Distribution officielle France · Technologie QMR brevetée',
+                    'Official Distributor in France · Patented QMR Technology'
+                  )}
+                  className="ois-rexon-cert-seal"
+                  loading="eager"
+                  decoding="async"
+                />
+                <div className="ois-rexon-cert-copy">
+                  <strong>
+                    {t(
+                      'Distribution officielle France · Ophtalmic Intelligence System',
+                      'Official Distributor in France · Ophtalmic Intelligence System'
+                    )}
+                  </strong>
+                  <span>
+                    {t(
+                      'Technologie QMR® brevetée · Accompagnement, formation et service après-vente par OIS.',
+                      'Patented QMR® technology · Clinical onboarding, training, and dedicated support by OIS.'
+                    )}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 2. KEY SPECS RIBBON ── */}
+      <section className="section-ivory rexon-ribbon" data-header-theme="light">
+        <div className="shell rexon-ribbon-grid">
+          <div className="rexon-ribbon-item">
+            <span className="rexon-ribbon-kicker">{t('01 · Technologie QMR®', '01 · QMR® Technology')}</span>
+            <strong>4–64 MHz · {t('Non thermique', 'Non-thermal')}</strong>
+            <p>{t('Signal électrique haute fréquence, basse intensité, respectueux de l’intégrité tissulaire.', 'Low-intensity, high-frequency signal that preserves biological tissue integrity.')}</p>
+          </div>
+          <div className="rexon-ribbon-item">
+            <span className="rexon-ribbon-kicker">{t('02 · Référence internationale', '02 · Clinical Recognition')}</span>
+            <strong>TFOS DEWS III</strong>
+            <p>{t('Inclus dans le rapport international Management & Therapy de référence sur la sécheresse oculaire.', 'Included in the international Management & Therapy Report for Dry Eye Disease.')}</p>
+          </div>
+          <div className="rexon-ribbon-item">
+            <span className="rexon-ribbon-kicker">{t('03 · Protocole mains libres', '03 · Hands-Free Protocol')}</span>
+            <strong>{t('4 séances · 20 min', '4 sessions · 20 min')}</strong>
+            <p>{t('Un cycle confortable espacé d’une semaine, sans présence continue de l’opérateur médical.', 'A comfortable weekly cycle requiring no continuous presence of the medical operator.')}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 3. POWERED BY QMR® & WHY CHOOSE REXON-EYE® ── */}
+      <section className="section-light rexon-why-section" data-header-theme="light">
+        <div className="shell rexon-why-grid">
+          <div className="rexon-why-left">
+            <div className="eyebrow eyebrow--light">
+              <span className="eyebrow-rule" />
+              {t('Propulsé par la technologie QMR®', 'Powered by QMR® Technology')}
+            </div>
+
+            <h2 className="cartier-serif-editorial rexon-section-title">
+              {t('Pourquoi choisir ', 'Why choose ')}
+              <em>Rexon-Eye®</em> ?
+            </h2>
+
+            <p className="rexon-body-lead">
+              {t(
+                'Conçu pour répondre aux défis cliniques de la sécheresse oculaire chronique, Rexon-Eye® agit à la source biologique du dysfonctionnement plutôt que sur un simple soulagement transitoire.',
+                'Engineered to address the biological root causes of chronic Dry Eye Disease, Rexon-Eye® goes beyond transient symptom relief to support durable tissue recovery.'
+              )}
+            </p>
+
+            <p className="rexon-body-text">
+              {t(
+                'Inclus dans le rapport TFOS DEWS III Management & Therapy, le dispositif convient à l’ensemble des types de sécheresse oculaire et s’intègre également dans l’optimisation pré- et post-opératoire de la surface oculaire ainsi que dans d’autres applications régénératives.',
+                'Included in the TFOS DEWS III Management & Therapy Report, Rexon-Eye® is suitable for all types of Dry Eye Disease and supports pre- and postoperative ocular surface optimization as well as additional regenerative applications.'
+              )}
+            </p>
+
+            <figure className="rexon-treatment-figure">
+              <div className="rexon-treatment-frame">
+                <img
+                  src="/images/rexon/rexon-treatment.jpg"
+                  alt={t(
+                    'Patient recevant une séance de traitement Rexon-Eye® au cabinet ophtalmologique',
+                    'Patient comfortably receiving a Rexon-Eye® treatment session in clinic'
+                  )}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>
+                <span>{t('Expérience patient', 'Patient Experience')}</span>
+                <strong>
+                  {t(
+                    'Une fois la séance lancée, le patient se détend confortablement avec le masque Rexon-Eye®.',
+                    'Once started, the patient relaxes comfortably wearing the dedicated Rexon-Eye® mask.'
+                  )}
+                </strong>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="rexon-why-right">
+            <div className="rexon-why-list-head">
+              <span>{t('07 bénéfices cliniques majeurs', '07 Key Clinical Pillars')}</span>
+            </div>
+
+            <div className="rexon-why-cards">
+              {whyChoose.map((item) => (
+                <article key={item.title} className="rexon-why-card">
+                  <span className="rexon-why-icon">
+                    <WhyIcon kind={item.icon} />
+                  </span>
+                  <div className="rexon-why-card-copy">
+                    <h3>{item.title}</h3>
+                    <p>{item.desc}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 4. IDEAL PATIENTS + HOW IT WORKS + HANDS-FREE PROTOCOL ── */}
+      <section className="section-dark rexon-protocol-section" data-header-theme="dark">
+        <div className="shell">
+          <div className="rexon-patients-head">
+            <div className="eyebrow eyebrow--dark">
+              <span className="eyebrow-rule" />
+              {t('Indications cliniques · Patients idéaux', 'Clinical Indications · Ideal Patients')}
+            </div>
+            <h2 className="cartier-serif-editorial rexon-dark-title">
+              {t('Une réponse transversale pour ', 'A versatile solution for ')}
+              <em>{t('chaque profil patient.', 'every clinical profile.')}</em>
+            </h2>
+          </div>
+
+          <div className="rexon-patients-grid">
+            {idealPatients.map((item) => (
+              <article key={item.num} className="rexon-patient-card">
+                <span className="rexon-patient-num">{item.num}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="rexon-how-divider" />
+
+          <div className="rexon-how-grid">
+            <div className="rexon-how-copy">
+              <div className="eyebrow eyebrow--dark">
+                <span className="eyebrow-rule" />
+                {t('Principe de fonctionnement · Traitement mains libres', 'How It Works · Hands-Free Treatment')}
+              </div>
+
+              <h2 className="cartier-serif-editorial rexon-dark-title">
+                {t('Comment fonctionne ', 'How does ')}
+                <em>Rexon-Eye®</em> ?
+              </h2>
+
+              <p className="rexon-dark-text">
+                {t(
+                  'Rexon-Eye® délivre un signal électrique de faible intensité et de haute fréquence (4–64 MHz) à travers un masque de traitement spécifiquement conçu pour la zone péri-oculaire.',
+                  'Rexon-Eye® delivers a low-intensity, high-frequency electrical signal (4–64 MHz) through a specially designed ocular treatment mask.'
+                )}
+              </p>
+
+              <p className="rexon-dark-text">
+                {t(
+                  'Ce signal interagit avec les tissus biologiques sans générer de chaleur (action non thermique), activant les mécanismes naturels de régénération tout en préservant parfaitement l’intégrité tissulaire.',
+                  'This signal interacts with biological tissues without generating heat (non-thermal), supporting the eye’s natural regenerative mechanisms while maintaining tissue integrity.'
+                )}
+              </p>
+
+              <div className="rexon-handsfree-note">
+                <strong>{t('Protocole mains libres', 'Hands-Free Workflow')}</strong>
+                <p>
+                  {t(
+                    'Une fois la séance démarrée, le patient se détend sereinement sans nécessiter la présence continue de l’opérateur médical — optimisant le flux clinique du cabinet.',
+                    'Once started, the patient relaxes comfortably without requiring the continuous presence of the medical operator — optimizing clinical workflow.'
+                  )}
+                </p>
+              </div>
+            </div>
+
+            <div className="rexon-protocol-panel">
+              <div className="rexon-protocol-panel-head">
+                <span>{t('Protocole standard recommandé', 'Standard Treatment Protocol')}</span>
+              </div>
+
+              <div className="rexon-protocol-stats">
+                <div className="rexon-protocol-stat">
+                  <span className="rexon-protocol-icon" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="3" y="8" width="22" height="12" rx="6" />
+                      <circle cx="9.5" cy="14" r="2.6" />
+                      <circle cx="18.5" cy="14" r="2.6" />
+                      <path d="M12.1 14h3.8" />
+                    </svg>
+                  </span>
+                  <div className="rexon-protocol-value">04</div>
+                  <div className="rexon-protocol-label">
+                    {t('Séances de traitement', 'Treatment Sessions')}
+                  </div>
+                </div>
+
+                <div className="rexon-protocol-stat">
+                  <span className="rexon-protocol-icon" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="14" cy="15" r="9" />
+                      <path d="M14 10v5l3.2 2" />
+                      <path d="M11 3.5h6M14 3.5V6" />
+                    </svg>
+                  </span>
+                  <div className="rexon-protocol-value">20<small>min</small></div>
+                  <div className="rexon-protocol-label">
+                    {t('Par séance', 'Minutes Each')}
+                  </div>
+                </div>
+
+                <div className="rexon-protocol-stat">
+                  <span className="rexon-protocol-icon" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="4" y="6" width="20" height="18" rx="2" />
+                      <path d="M9 3.5V7M19 3.5V7M4 11h20" />
+                      <path d="M10 16.5l2.5 2.5L18 14" />
+                    </svg>
+                  </span>
+                  <div className="rexon-protocol-value">01<small>{t('sem.', 'wk')}</small></div>
+                  <div className="rexon-protocol-label">
+                    {t('D’intervalle', 'Week Interval')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 5. BIOLOGICAL EFFECTS OF QMR® TECHNOLOGY ── */}
+      <section className="section-light rexon-bio-section" data-header-theme="light">
+        <div className="shell">
+          <div className="rexon-bio-head">
+            <div className="eyebrow eyebrow--light">
+              <span className="eyebrow-rule" />
+              {t('Mécanisme biologique · Technologie QMR®', 'Biological Mechanism · QMR® Technology')}
+            </div>
+            <h2 className="cartier-serif-editorial rexon-section-title">
+              {t('Effets biologiques de la ', 'Biological effects of ')}
+              <em>{t('Résonance Moléculaire Quantique.', 'QMR® Technology.')}</em>
+            </h2>
+          </div>
+
+          <div className="rexon-bio-diagram">
+            <img
+              src="/images/rexon/rexon-regeneration.jpg"
+              alt={t(
+                'Schéma des trois étapes de régénération cellulaire par technologie QMR® : modulation anti-inflammatoire, activation des cellules souches mésenchymateuses et restauration de la surface oculaire',
+                'Three-stage cellular regeneration diagram with QMR® technology: anti-inflammatory modulation, mesenchymal stem cell activation, and ocular surface restoration'
+              )}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div className="rexon-bio-stages">
+            {bioStages.map((stage) => (
+              <article key={stage.num} className="rexon-bio-card">
+                <div className="rexon-bio-card-top">
+                  <span className="rexon-bio-num">{stage.num}</span>
+                  <span className="rexon-bio-kicker">{stage.kicker}</span>
+                </div>
+                <h3>{stage.title}</h3>
+                <p>{stage.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 6. SCIENTIFIC EVIDENCE & TECHNICAL SPECIFICATIONS ── */}
+      <section className="section-ivory rexon-specs-section" data-header-theme="light">
+        <div className="shell">
+          <div className="rexon-specs-layout">
+            <div className="rexon-evidence-col">
+              <div className="eyebrow eyebrow--light">
+                <span className="eyebrow-rule" />
+                {t('Preuves scientifiques', 'Scientific Evidence')}
+              </div>
+
+              <h2 className="cartier-serif-editorial rexon-section-title">
+                {t('Validé par la ', 'Supported by ')}
+                <em>{t('recherche clinique.', 'clinical evidence.')}</em>
+              </h2>
+
+              <p className="rexon-body-text">
+                {t(
+                  'Rexon-Eye® s’appuie sur un corpus croissant de publications cliniques démontrant une amélioration significative tant des symptômes rapportés par les patients que des paramètres objectifs de la surface oculaire.',
+                  'Rexon-Eye® is supported by a growing body of published clinical evidence demonstrating significant improvements in both patient-reported symptoms and objective ocular surface parameters.'
+                )}
+              </p>
+
+              <div className="rexon-evidence-actions">
+                <button
+                  type="button"
+                  className="cta-luxury cta-luxury--dark"
+                  onClick={() => onNavigateTo('/contact')}
+                >
+                  <span>{t('Recevoir le dossier scientifique', 'Request Scientific Publications')}</span>
+                  <span className="cta-arrow" aria-hidden="true">→</span>
+                </button>
+                <a
+                  href={OIS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-lux btn-lux-outline-dark"
+                >
+                  {t('Catalogue OIS ↗', 'OIS Catalogue ↗')}
+                </a>
+              </div>
+            </div>
+
+            <div className="rexon-specs-col">
+              <div className="rexon-specs-head">
+                <span>{t('Spécifications techniques · Rexon-Eye®', 'Technical Specifications · Rexon-Eye®')}</span>
+              </div>
+
+              <div className="rexon-specs-grid">
+                {techSpecs.map((spec) => (
+                  <div key={spec.label} className="rexon-spec-cell">
+                    <span className="rexon-spec-label">{spec.label}</span>
+                    <strong className="rexon-spec-value">{spec.value}</strong>
+                    <span className="rexon-spec-sub">{spec.sub}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <p className="rexon-legal-note">
+            {t(
+              'Rexon-Eye® est un dispositif médical de classe IIa marqué CE (règlement UE MDR), fabriqué par Telea Electronic Engineering S.r.l. et distribué officiellement en France par Ophtalmic Intelligence System (OIS). Dispositif réservé aux professionnels de santé. Lire attentivement la notice d’utilisation avant toute mise en service.',
+              'Rexon-Eye® is a CE-marked Class IIa medical device (EU MDR), manufactured by Telea Electronic Engineering S.r.l. and officially distributed in France by Ophtalmic Intelligence System (OIS). Intended for healthcare professionals. Please read the instructions for use carefully before operation.'
+            )}
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}

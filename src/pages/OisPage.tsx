@@ -206,22 +206,22 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
             </ul>
 
             <div className="ois-rexon-actions">
+              <button
+                type="button"
+                className="cta-luxury"
+                onClick={() => onNavigateTo('/instruments/rexon-eye')}
+              >
+                <span>{t('Découvrir Rexon-Eye®', 'Discover Rexon-Eye®')}</span>
+                <span className="cta-arrow" aria-hidden="true">→</span>
+              </button>
               <a
                 href={OIS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cta-luxury"
-              >
-                <span>{t('Site ophtalmic-ois.com', 'Visit ophtalmic-ois.com')}</span>
-                <span className="cta-arrow" aria-hidden="true">↗</span>
-              </a>
-              <button
-                type="button"
                 className="btn-lux btn-lux-ghost-light"
-                onClick={() => onNavigateTo('/sante')}
               >
-                {t('Ophtalmic Santé →', 'Ophtalmic Santé →')}
-              </button>
+                {t('Site ophtalmic-ois.com ↗', 'Visit ophtalmic-ois.com ↗')}
+              </a>
             </div>
           </div>
 

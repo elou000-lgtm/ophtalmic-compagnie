@@ -89,11 +89,11 @@ export function GlobalSearchModal({ open, onClose, onNavigateTo }: GlobalSearchM
       },
       {
         id: 'page-rexon',
-        title: 'RexonEye® — Technologie QMR',
-        subtitle: t('Traitement non invasif de la sécheresse oculaire · Division OIS', 'Non-invasive dry eye treatment · OIS Division'),
+        title: 'Rexon-Eye® — Technologie QMR®',
+        subtitle: t('Traitement régénératif non invasif de la sécheresse oculaire · TFOS DEWS III · OIS', 'Non-invasive regenerative dry eye treatment · TFOS DEWS III · OIS'),
         category: t('Instruments & Matériels', 'Instruments & Equipment'),
-        href: '/instruments#rexon-eye',
-        keywords: 'rexoneye rexon eye qmr secheresse oculaire ois instrument materiel',
+        href: '/instruments/rexon-eye',
+        keywords: 'rexoneye rexon-eye rexon eye qmr tfos dews secheresse oculaire regeneration telea ois instrument materiel',
         image: '/images/ois/rexon-eye-poster.webp',
       },
       {

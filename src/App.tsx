@@ -40,6 +40,7 @@ import { ContactPage } from './pages/ContactPage';
 import { SantePage } from './pages/SantePage';
 import { MotDuPresidentPage } from './pages/MotDuPresidentPage';
 import { OisPage } from './pages/OisPage';
+import { RexonEyePage } from './pages/RexonEyePage';
 import { MediasVideosPage } from './pages/MediasVideosPage';
 import { OpticiensPartenairesPage } from './pages/OpticiensPartenairesPage';
 import { AnnuaireOphtalmologistesPage } from './pages/AnnuaireOphtalmologistesPage';
@@ -72,6 +73,7 @@ type AppRoute =
   | { page: 'sante' }
   | { page: 'president' }
   | { page: 'ois' }
+  | { page: 'rexon-eye' }
   | { page: 'medias' }
   | { page: 'partenaires' }
   | { page: 'annuaire' }
@@ -96,6 +98,7 @@ function readRoute(): AppRoute {
   if (p === '/sante') return { page: 'sante' };
   if (p === '/le-mot-du-president') return { page: 'president' };
   if (p === '/instruments') return { page: 'ois' };
+  if (p === '/instruments/rexon-eye' || p === '/rexon-eye') return { page: 'rexon-eye' };
   if (p === '/medias-et-videos') return { page: 'medias' };
   if (p === '/opticiens-partenaires') return { page: 'partenaires' };
   if (p === '/annuaire-ophtalmologistes') return { page: 'annuaire' };
@@ -144,6 +147,7 @@ function routeToPath(r: AppRoute): string {
   if (r.page === 'sante') return '/sante';
   if (r.page === 'president') return '/le-mot-du-president';
   if (r.page === 'ois') return '/instruments';
+  if (r.page === 'rexon-eye') return '/instruments/rexon-eye';
   if (r.page === 'medias') return '/medias-et-videos';
   if (r.page === 'partenaires') return '/opticiens-partenaires';
   if (r.page === 'annuaire') return '/annuaire-ophtalmologistes';
@@ -541,6 +545,11 @@ export function App() {
         return;
       }
 
+      if (selector === '/instruments/rexon-eye' || selector === '/rexon-eye') {
+        navigateRoute({ page: 'rexon-eye' }, hashAfter);
+        return;
+      }
+
       if (selector === '/medias-et-videos') {
         navigateRoute({ page: 'medias' }, hashAfter);
         return;
@@ -704,6 +713,8 @@ export function App() {
           <MotDuPresidentPage onNavigateTo={handleNavigateTo} />
         ) : route.page === 'ois' ? (
           <OisPage onNavigateTo={handleNavigateTo} />
+        ) : route.page === 'rexon-eye' ? (
+          <RexonEyePage onNavigateTo={handleNavigateTo} />
         ) : route.page === 'medias' ? (
           <MediasVideosPage onNavigateTo={handleNavigateTo} />
         ) : route.page === 'partenaires' ? (
