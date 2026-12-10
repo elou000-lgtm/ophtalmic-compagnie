@@ -155,42 +155,14 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
       <section id="rexon-eye" className="section-dark ois-rexon-band" data-header-theme="dark">
         <div className="shell ois-rexon-grid">
           <div className="ois-rexon-copy">
-            <div className="ois-rexon-stamp-row">
-              <div
-                className="ois-rexon-stamp"
-                aria-label={t('Distribution officielle France · Technologie QMR', 'Official Distributor in France · QMR Technology')}
-              >
-                <svg viewBox="0 0 120 120" className="ois-rexon-stamp-svg" aria-hidden="true">
-                  <defs>
-                    <path
-                      id="ois-rexon-stamp-ring"
-                      d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
-                    />
-                  </defs>
-                  <circle cx="60" cy="60" r="56" fill="rgba(214, 193, 147, 0.06)" stroke="rgba(214, 193, 147, 0.72)" strokeWidth="1.2" />
-                  <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(214, 193, 147, 0.32)" strokeWidth="0.7" strokeDasharray="2 3" />
-                  <circle cx="60" cy="60" r="33" fill="none" stroke="rgba(214, 193, 147, 0.45)" strokeWidth="0.9" />
-                  <text className="ois-rexon-stamp-arc">
-                    <textPath href="#ois-rexon-stamp-ring" startOffset="50%" textAnchor="middle">
-                      {t('DISTRIBUTION OFFICIELLE • FRANCE • ', 'OFFICIAL DISTRIBUTOR • FRANCE • ')}
-                    </textPath>
-                  </text>
-                  <text x="60" y="59" textAnchor="middle" className="ois-rexon-stamp-center">
-                    OIS
-                  </text>
-                  <text x="60" y="72" textAnchor="middle" className="ois-rexon-stamp-sub">
-                    QMR
-                  </text>
-                </svg>
-              </div>
-              <div className="ois-rexon-stamp-meta">
-                <span className="ois-rexon-stamp-kicker">
-                  {t('Distribution officielle France', 'Official Distributor in France')}
-                </span>
-                <span className="ois-rexon-stamp-tech">
-                  {t('Technologie QMR brevetée', 'Patented QMR Technology')}
-                </span>
-              </div>
+            <div className="ois-rexon-badges">
+              <span className="ois-rexon-badge ois-rexon-badge--official">
+                <span className="ois-rexon-badge-dot" aria-hidden="true" />
+                {t('Distribution officielle France', 'Official Distributor in France')}
+              </span>
+              <span className="ois-rexon-badge ois-rexon-badge--tech">
+                {t('Technologie QMR', 'QMR Technology')}
+              </span>
             </div>
 
             <h2 className="cartier-serif-editorial ois-rexon-title">
