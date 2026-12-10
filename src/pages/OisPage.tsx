@@ -155,9 +155,14 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
       <section id="rexon-eye" className="section-dark ois-rexon-band" data-header-theme="dark">
         <div className="shell ois-rexon-grid">
           <div className="ois-rexon-copy">
-            <div className="eyebrow eyebrow--dark">
-              <span className="eyebrow-rule" />
-              {t('Distribution officielle France · Technologie QMR', 'Official Distributor in France · QMR Technology')}
+            <div className="ois-rexon-badges">
+              <span className="ois-rexon-badge ois-rexon-badge--official">
+                <span className="ois-rexon-badge-dot" aria-hidden="true" />
+                {t('Distribution officielle France', 'Official Distributor in France')}
+              </span>
+              <span className="ois-rexon-badge ois-rexon-badge--tech">
+                {t('Technologie QMR', 'QMR Technology')}
+              </span>
             </div>
 
             <h2 className="cartier-serif-editorial ois-rexon-title">
