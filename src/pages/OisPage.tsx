@@ -226,16 +226,6 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
           </div>
 
           <div className="ois-rexon-visual">
-            <img
-              src="/images/ois/rexon-official-badge.png"
-              alt={t(
-                'Distribution officielle France · Technologie QMR brevetée',
-                'Official Distributor in France · Patented QMR Technology'
-              )}
-              className="ois-rexon-video-stamp"
-              loading="lazy"
-              decoding="async"
-            />
             <div className="ois-rexon-frame">
               <video
                 src="/videos/rexon-eye.mp4"
@@ -251,12 +241,32 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
                 )}
               />
             </div>
-            <p className="ois-rexon-caption">
-              {t(
-                'Dispositif médical CE · Traitement de la sécheresse oculaire par Résonance Moléculaire Quantique',
-                'CE Medical Device · Dry eye treatment powered by Quantum Molecular Resonance'
-              )}
-            </p>
+            <div className="ois-rexon-cert-bar">
+              <img
+                src="/images/ois/rexon-official-badge.png"
+                alt={t(
+                  'Distribution officielle France · Technologie QMR brevetée',
+                  'Official Distributor in France · Patented QMR Technology'
+                )}
+                className="ois-rexon-cert-seal"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="ois-rexon-cert-copy">
+                <strong>
+                  {t(
+                    'Distribution officielle France · Ophtalmic Intelligence System',
+                    'Official Distributor in France · Ophtalmic Intelligence System'
+                  )}
+                </strong>
+                <span>
+                  {t(
+                    'Dispositif médical CE · Traitement de la sécheresse oculaire par Résonance Moléculaire Quantique',
+                    'CE Medical Device · Dry eye treatment powered by Quantum Molecular Resonance'
+                  )}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

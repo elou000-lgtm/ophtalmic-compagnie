@@ -20908,30 +20908,58 @@ footer {
   }
 }
 
-/* ── REXON-EYE® GOLD STAMP OVERLAY ON VIDEO CORNER ───────────────────────── */
-.ois-rexon-visual {
-  position: relative;
+/* ── REXON-EYE® ARCHITECTURAL CERTIFICATION PLAQUE BELOW VIDEO ───────────── */
+.ois-rexon-cert-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.15rem;
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(214, 193, 147, 0.24);
 }
 
-.ois-rexon-video-stamp {
-  position: absolute;
-  top: -32px;
-  right: -24px;
-  z-index: 4;
-  width: clamp(106px, 10.5vw, 142px);
-  height: auto;
+.ois-rexon-cert-seal {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
   display: block;
-  pointer-events: none;
-  transform: rotate(10deg);
-  filter:
-    drop-shadow(0 0 14px rgba(6, 7, 10, 0.85))
-    drop-shadow(0 10px 24px rgba(0, 0, 0, 0.6));
 }
 
-@media (max-width: 760px) {
-  .ois-rexon-video-stamp {
-    top: -18px;
-    right: -6px;
-    width: 92px;
+.ois-rexon-cert-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-left: 1.15rem;
+  border-left: 1px solid rgba(214, 193, 147, 0.28);
+}
+
+.ois-rexon-cert-copy strong {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f3e4c0;
+}
+
+.ois-rexon-cert-copy span {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+@media (max-width: 640px) {
+  .ois-rexon-cert-bar {
+    gap: 0.9rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .ois-rexon-cert-seal {
+    width: 56px;
+    height: 56px;
+  }
+
+  .ois-rexon-cert-copy {
+    padding-left: 0.85rem;
   }
 }
