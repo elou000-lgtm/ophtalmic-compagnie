@@ -4709,25 +4709,48 @@ img {
 .article-aside-actions {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.9rem;
+  align-items: stretch;
+  gap: 0.65rem;
   padding-top: 0.35rem;
 }
 
 .article-share-btn {
-  padding: 0.65rem 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.05rem;
   border: 1px solid rgba(8, 8, 8, 0.22);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--obsidian);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  text-decoration: none;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 .article-share-btn:hover {
   background: var(--obsidian);
+  border-color: var(--obsidian);
   color: var(--white);
+}
+
+.article-share-btn--whatsapp {
+  border-color: rgba(18, 140, 126, 0.42);
+  color: #0e6f63;
+}
+
+.article-share-btn--whatsapp:hover {
+  background: #128c7e;
+  border-color: #128c7e;
+  color: var(--white);
+}
+
+.article-share-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
 }
 
 .article-source-link {
@@ -21711,5 +21734,77 @@ footer {
   .rexon-why-card:first-child {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* ── PRINT / PDF EXPORT (CLEAN FULL-BLEED DESKTOP WITHOUT SITE HEADER) ─── */
+@media print {
+  @page {
+    size: 1440px 6920px;
+    margin: 0;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    overflow: visible !important;
+    height: auto !important;
+    width: 1440px !important;
+  }
+
+  header.site-header,
+  .site-preloader,
+  .route-transition-veil,
+  .cookie-banner,
+  .rexon-hero-top {
+    display: none !important;
+  }
+
+  .rexon-hero {
+    padding: 3.5rem 0 4.5rem !important;
+  }
+
+  .rexon-hero-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+  }
+
+  .rexon-ribbon-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .rexon-why-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr) !important;
+  }
+
+  .rexon-why-left {
+    position: static !important;
+  }
+
+  .rexon-why-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .rexon-patients-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .rexon-how-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) !important;
+  }
+
+  .rexon-bio-split {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr) !important;
+  }
+
+  .rexon-bio-diagram img {
+    height: 100% !important;
+  }
+
+  .rexon-specs-layout {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr) !important;
   }
 }

@@ -55,6 +55,14 @@ export function ArticleDetailPage({
     }
   };
 
+  const shareUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `https://www.ophtalmic-compagnie.fr/actualites/${currentArticle.slug}`;
+  const whatsappShareHref = `https://wa.me/?text=${encodeURIComponent(
+    `${currentArticle.title} — Ophtalmic Compagnie\n${shareUrl}`
+  )}`;
+
   return (
     <article className="article-page" aria-labelledby="article-page-title">
       {/* Ultra-fine 2px reading progress bar */}
@@ -151,12 +159,38 @@ export function ArticleDetailPage({
               </div>
 
               <div className="article-aside-actions">
+                <a
+                  href={whatsappShareHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="article-share-btn article-share-btn--whatsapp"
+                  aria-label={t(
+                    'Partager cet article sur WhatsApp',
+                    'Share this article on WhatsApp'
+                  )}
+                >
+                  <svg
+                    className="article-share-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.4-4.2A8.5 8.5 0 1 1 20.5 11.8z" />
+                    <path d="M9.4 8.9c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2.7 1.1 3.2.9 3.8.8.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4l-1.8-.9c-.2-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.4.2-.7.1-.3-.1-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-.8-1.9z" />
+                  </svg>
+                  <span>{t('Partager sur WhatsApp', 'Share on WhatsApp')}</span>
+                </a>
+
                 <button
                   type="button"
                   className="article-share-btn"
                   onClick={handleCopyLink}
                 >
-                  {copied ? t('Lien copié ✓', 'Link copied ✓') : t('Partager l’article', 'Share article')}
+                  {copied ? t('Lien copié ✓', 'Link copied ✓') : t('Copier le lien', 'Copy link')}
                 </button>
               </div>
             </div>
