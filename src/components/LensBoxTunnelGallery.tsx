@@ -10,28 +10,24 @@ interface LensBoxTunnelGalleryProps {
   onOpenLens: (id: string) => void;
 }
 
-// Deterministic, museum-balanced gallery corridor offsets (left / right / gentle height)
-// so boxes never collide and always frame a clean central vanishing corridor.
+// Subtle alternating far-horizon offsets that converge smoothly to dead-center full-screen
 const LANE_PATTERN: Array<{ x: number; y: number; rotY: number }> = [
-  { x: -25, y: -5, rotY: 7 },
-  { x: 25, y: 5, rotY: -7 },
-  { x: -19, y: 9, rotY: 5 },
-  { x: 21, y: -8, rotY: -5 },
-  { x: -27, y: 2, rotY: 8 },
-  { x: 26, y: 7, rotY: -8 },
-  { x: -17, y: -9, rotY: 4 },
-  { x: 19, y: 2, rotY: -4 },
+  { x: -16, y: -4, rotY: 7 },
+  { x: 16, y: 4, rotY: -7 },
+  { x: -12, y: 6, rotY: 5 },
+  { x: 14, y: -6, rotY: -5 },
+  { x: -18, y: 2, rotY: 8 },
+  { x: 17, y: 5, rotY: -8 },
 ];
 
-const Z_SPACING = 380; // tight, continuous gallery cadence along the Z corridor
-const FAR_CLIP = -2550; // emerge far in the distance
-const NEAR_CLIP = 580; // glide past the viewer cleanly
+const Z_SPACING = 620; // generous spacing so each box owns a clean full-screen moment
+const FAR_CLIP = -2900; // emerges softly from far away
+const NEAR_CLIP = 520; // glides past the camera smoothly
 
 export function LensBoxTunnelGallery({ onOpenLens }: LensBoxTunnelGalleryProps) {
   const { locale, t } = useLocale();
   const { allProducts } = getLentillesData(locale);
 
-  // All 28 lens products have dedicated white-background packshots at /images/lentilles/<id>.webp
   const items = useMemo(
     () =>
       allProducts.map((product, idx) => {
@@ -61,10 +57,9 @@ export function LensBoxTunnelGallery({ onOpenLens }: LensBoxTunnelGalleryProps) 
     const totalTravel = (items.length - 1) * Z_SPACING;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.innerWidth < 768;
-    const laneScaleX = isMobile ? 0.5 : 1;
-    const laneScaleY = isMobile ? 0.68 : 1;
+    const laneScaleX = isMobile ? 0.45 : 1;
+    const laneScaleY = isMobile ? 0.55 : 1;
 
-    // Track per-card visibility & pointer-events state to avoid redundant DOM writes
     const wasHidden = new Uint8Array(items.length).fill(1);
     const wasInteractive = new Uint8Array(items.length);
 
@@ -114,27 +109,27 @@ export function LensBoxTunnelGallery({ onOpenLens }: LensBoxTunnelGalleryProps) 
           wasHidden[i] = 0;
         }
 
-        // Smoothstep opacity envelope (pure GPU-composited, zero blur repaints)
+        // Smoothstep opacity: emerges gently from afar, full crystal clarity at center, fades past viewer
         let opacity = 1;
-        if (relZ < -1350) {
-          const tFar = Math.max(0, Math.min(1, (relZ - FAR_CLIP) / (-1350 - FAR_CLIP)));
+        if (relZ < -1200) {
+          const tFar = Math.max(0, Math.min(1, (relZ - FAR_CLIP) / (-1200 - FAR_CLIP)));
           opacity = tFar * tFar * (3 - 2 * tFar);
-        } else if (relZ > 150) {
-          const tNear = Math.max(0, Math.min(1, (relZ - 150) / (NEAR_CLIP - 150)));
+        } else if (relZ > 140) {
+          const tNear = Math.max(0, Math.min(1, (relZ - 140) / (NEAR_CLIP - 140)));
           opacity = 1 - tNear * tNear * (3 - 2 * tNear);
         }
 
-        // Graceful gallery path: emerges in distance, glides toward center, fans past viewer
-        const focusProximity = Math.max(0, 1 - absZ / 680);
-        const spreadFactor = relZ > 0 ? 1 + (relZ / NEAR_CLIP) * 0.72 : 1 - focusProximity * 0.36;
-        const xVw = items[i].lane.x * laneScaleX * spreadFactor;
-        const yVh = items[i].lane.y * laneScaleY * (1 - focusProximity * 0.45);
-        const rotY = items[i].lane.rotY * (1 - focusProximity * 0.8);
+        // Converge cleanly to dead center (0, 0) as the box reaches the full-screen focal plane (relZ ≈ 0)
+        const distRatio = Math.min(1, absZ / 1350);
+        const converge = distRatio * distRatio; // 0 at focal center, 1 far away
+        const xVw = items[i].lane.x * laneScaleX * converge;
+        const yVh = items[i].lane.y * laneScaleY * converge;
+        const rotY = items[i].lane.rotY * converge;
 
         el.style.opacity = opacity.toFixed(3);
         el.style.transform = `translate3d(-50%, -50%, 0) translate3d(${xVw.toFixed(2)}vw, ${yVh.toFixed(2)}vh, ${relZ.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg)`;
 
-        const interactive = opacity > 0.35 && relZ > -950 && relZ < 260 ? 1 : 0;
+        const interactive = opacity > 0.35 && relZ > -900 && relZ < 240 ? 1 : 0;
         if (interactive !== wasInteractive[i]) {
           el.style.pointerEvents = interactive ? 'auto' : 'none';
           wasInteractive[i] = interactive;
@@ -149,14 +144,13 @@ export function LensBoxTunnelGallery({ onOpenLens }: LensBoxTunnelGalleryProps) 
 
     const tick = () => {
       const diff = targetProgress - currentProgress;
-      if (Math.abs(diff) < 0.00015) {
+      if (Math.abs(diff) < 0.00012) {
         currentProgress = targetProgress;
         renderAt(currentProgress);
         isTicking = false;
         rafId = 0;
         return;
       }
-      // Crisp, silky 120Hz-friendly exponential damping that harmonizes with Lenis
       currentProgress += diff * 0.16;
       renderAt(currentProgress);
       rafId = window.requestAnimationFrame(tick);
@@ -169,12 +163,11 @@ export function LensBoxTunnelGallery({ onOpenLens }: LensBoxTunnelGalleryProps) 
       }
     };
 
-    // Initial render at progress 0
     renderAt(0);
 
     if (prefersReduced) return;
 
-    const scrollDistance = isMobile ? '+=560%' : '+=760%';
+    const scrollDistance = isMobile ? '+=640%' : '+=860%';
 
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
@@ -198,8 +191,6 @@ export function LensBoxTunnelGallery({ onOpenLens }: LensBoxTunnelGalleryProps) 
     };
   }, [items]);
 
-  const activeItem = items[activeIdx] ?? items[0];
-
   return (
     <section
       ref={sectionRef}
@@ -211,29 +202,25 @@ export function LensBoxTunnelGallery({ onOpenLens }: LensBoxTunnelGalleryProps) 
       )}
     >
       <div ref={pinRef} className="lens-tunnel-pin">
-        {/* Top Editorial Gallery Header */}
+        {/* Minimal Top Header */}
         <div className="lens-tunnel-header shell">
           <div className="lens-tunnel-header-left">
             <div className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
               {t(
-                `Galerie Contactologie · ${items.length} références`,
-                `Contactology Gallery · ${items.length} references`
+                `Galerie Contactologie · ${String(activeIdx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`,
+                `Contactology Gallery · ${String(activeIdx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`
               )}
             </div>
-            <h2 className="cartier-serif-editorial lens-tunnel-title">
-              {t('Toute la collection, ', 'The complete collection, ')}
-              <em>{t('en perspective.', 'in perspective.')}</em>
-            </h2>
           </div>
 
           <div className="lens-tunnel-scroll-cue">
-            <span>{t('Faites défiler pour avancer', 'Scroll to glide forward')}</span>
+            <span>{t('Faites défiler · Survolez une boîte', 'Scroll · Hover any box')}</span>
             <span className="lens-tunnel-scroll-arrow" aria-hidden="true">↓</span>
           </div>
         </div>
 
-        {/* 3D Z-Depth Gallery Stage */}
+        {/* Full-Screen 3D Z-Depth Gallery Stage */}
         <div className="lens-tunnel-stage">
           {items.map((item, idx) => (
             <button
@@ -245,7 +232,7 @@ export function LensBoxTunnelGallery({ onOpenLens }: LensBoxTunnelGalleryProps) 
               className={`lens-tunnel-box ${idx === activeIdx ? 'is-front' : ''}`}
               style={{ zIndex: items.length - idx }}
               onClick={() => onOpenLens(item.product.id)}
-              aria-label={`${item.product.name} — ${item.product.correction}`}
+              aria-label={`${item.product.name} — ${t('Voir la fiche produit', 'View product sheet')}`}
             >
               <div className="lens-tunnel-box-media">
                 <img
@@ -255,46 +242,27 @@ export function LensBoxTunnelGallery({ onOpenLens }: LensBoxTunnelGalleryProps) 
                   decoding="async"
                 />
               </div>
+
+              {/* Luxury Hover Overlay Pill to access product page */}
+              <div className="lens-tunnel-hover-pill">
+                <div className="lens-tunnel-hover-copy">
+                  <span className="lens-tunnel-hover-family">{item.product.familyName}</span>
+                  <strong className="lens-tunnel-hover-name">{item.product.name}</strong>
+                </div>
+                <span className="lens-tunnel-hover-cta">
+                  {t('Voir la fiche', 'View sheet')} <span aria-hidden="true">→</span>
+                </span>
+              </div>
             </button>
           ))}
         </div>
 
-        {/* Bottom Spotlight Bar synced with the advancing front box */}
-        {activeItem && (
-          <div className="lens-tunnel-hud shell">
-            <div className="lens-tunnel-hud-inner">
-              <div className="lens-tunnel-counter">
-                <strong>{String(activeIdx + 1).padStart(2, '0')}</strong>
-                <span>/ {String(items.length).padStart(2, '0')}</span>
-              </div>
-
-              <div className="lens-tunnel-active-info">
-                <span className="lens-tunnel-active-family">
-                  {activeItem.product.familyName} · {activeItem.product.material}
-                </span>
-                <strong className="lens-tunnel-active-name">
-                  {activeItem.product.name}
-                </strong>
-                <span className="lens-tunnel-active-corr">
-                  {activeItem.product.correction} · {activeItem.product.renewal}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                className="lens-tunnel-cta"
-                onClick={() => onOpenLens(activeItem.product.id)}
-              >
-                <span>{t('Voir la fiche', 'View details')}</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-
-            <div className="lens-tunnel-progress-track" aria-hidden="true">
-              <span ref={progressFillRef} className="lens-tunnel-progress-fill" />
-            </div>
+        {/* Whisper-thin bottom progress hairline */}
+        <div className="lens-tunnel-bottom-line shell" aria-hidden="true">
+          <div className="lens-tunnel-progress-track">
+            <span ref={progressFillRef} className="lens-tunnel-progress-fill" />
           </div>
-        )}
+        </div>
       </div>
     </section>
   );
