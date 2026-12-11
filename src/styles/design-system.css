@@ -21826,7 +21826,7 @@ footer {
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #fcfbf9 68%, #f5f3ee 100%);
+  background: #ffffff;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -21922,7 +21922,7 @@ footer {
   position: absolute;
   left: 50%;
   top: 49%;
-  width: clamp(230px, 28vw, 410px);
+  width: clamp(260px, 31vw, 460px);
   padding: 0;
   margin: 0;
   border: none;
