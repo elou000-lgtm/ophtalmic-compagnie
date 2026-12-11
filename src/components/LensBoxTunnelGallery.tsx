@@ -61,13 +61,24 @@ export function LensBoxTunnelGallery({ onOpenLens }: LensBoxTunnelGalleryProps) 
     const totalTravel = (items.length - 1) * Z_SPACING;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.innerWidth < 768;
+    const laneScaleX = isMobile ? 0.5 : 1;
+    const laneScaleY = isMobile ? 0.68 : 1;
 
-    const applyProgress = (p: number) => {
+    // Track per-card visibility & pointer-events state to avoid redundant DOM writes
+    const wasHidden = new Uint8Array(items.length).fill(1);
+    const wasInteractive = new Uint8Array(items.length);
+
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let rafId = 0;
+    let isTicking = false;
+
+    const renderAt = (p: number) => {
       const clamped = Math.max(0, Math.min(1, p));
       const cameraZ = clamped * totalTravel;
 
       if (progressFillRef.current) {
-        progressFillRef.current.style.transform = `scaleX(${clamped})`;
+        progressFillRef.current.style.transform = `scale3d(${clamped}, 1, 1)`;
       }
 
       let closestIdx = 0;
@@ -77,25 +88,33 @@ export function LensBoxTunnelGallery({ onOpenLens }: LensBoxTunnelGalleryProps) 
         const el = cardRefs.current[i];
         if (!el) continue;
 
-        // Relative Z from camera: 0 = hero focal plane, negative = far away, positive = passing camera
         const relZ = items[i].baseZ + cameraZ;
+        const absZ = Math.abs(relZ);
 
-        const distFromFocus = Math.abs(relZ);
-        if (distFromFocus < closestDist) {
-          closestDist = distFromFocus;
+        if (absZ < closestDist) {
+          closestDist = absZ;
           closestIdx = i;
         }
 
         if (relZ < FAR_CLIP || relZ > NEAR_CLIP) {
-          el.style.visibility = 'hidden';
-          el.style.pointerEvents = 'none';
+          if (!wasHidden[i]) {
+            el.style.visibility = 'hidden';
+            el.style.opacity = '0';
+            if (wasInteractive[i]) {
+              el.style.pointerEvents = 'none';
+              wasInteractive[i] = 0;
+            }
+            wasHidden[i] = 1;
+          }
           continue;
         }
 
-        // Smooth S-curve opacity envelope:
-        // - Emerges imperceptibly from pure white horizon [FAR_CLIP -> -1350]
-        // - Crystal clear through approach & focal zone [-1350 -> +150]
-        // - Glides softly out as it passes the viewer [+150 -> NEAR_CLIP]
+        if (wasHidden[i]) {
+          el.style.visibility = 'visible';
+          wasHidden[i] = 0;
+        }
+
+        // Smoothstep opacity envelope (pure GPU-composited, zero blur repaints)
         let opacity = 1;
         if (relZ < -1350) {
           const tFar = Math.max(0, Math.min(1, (relZ - FAR_CLIP) / (-1350 - FAR_CLIP)));
@@ -105,32 +124,21 @@ export function LensBoxTunnelGallery({ onOpenLens }: LensBoxTunnelGalleryProps) 
           opacity = 1 - tNear * tNear * (3 - 2 * tNear);
         }
 
-        // Subtle atmospheric depth-of-field blur only in the far distance
-        let blur = 0;
-        if (relZ < -1200) {
-          const farT = Math.min(1, (-1200 - relZ) / (Math.abs(FAR_CLIP) - 1200));
-          blur = farT * 3.8;
-        } else if (relZ > 260) {
-          const nearT = Math.min(1, (relZ - 260) / (NEAR_CLIP - 260));
-          blur = nearT * 3.0;
-        }
-
-        // Pull the box gracefully closer to center as it reaches the hero focal plane (relZ ≈ 0),
-        // then fan outward gently as it passes the viewer.
-        const focusProximity = Math.max(0, 1 - Math.abs(relZ) / 680);
-        const laneScaleX = isMobile ? 0.5 : 1;
-        const laneScaleY = isMobile ? 0.68 : 1;
+        // Graceful gallery path: emerges in distance, glides toward center, fans past viewer
+        const focusProximity = Math.max(0, 1 - absZ / 680);
         const spreadFactor = relZ > 0 ? 1 + (relZ / NEAR_CLIP) * 0.72 : 1 - focusProximity * 0.36;
         const xVw = items[i].lane.x * laneScaleX * spreadFactor;
         const yVh = items[i].lane.y * laneScaleY * (1 - focusProximity * 0.45);
         const rotY = items[i].lane.rotY * (1 - focusProximity * 0.8);
 
-        el.style.visibility = 'visible';
         el.style.opacity = opacity.toFixed(3);
-        el.style.zIndex = String(Math.round(3000 + relZ));
-        el.style.pointerEvents = opacity > 0.35 && relZ > -950 && relZ < 260 ? 'auto' : 'none';
-        el.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : 'none';
         el.style.transform = `translate3d(-50%, -50%, 0) translate3d(${xVw.toFixed(2)}vw, ${yVh.toFixed(2)}vh, ${relZ.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg)`;
+
+        const interactive = opacity > 0.35 && relZ > -950 && relZ < 260 ? 1 : 0;
+        if (interactive !== wasInteractive[i]) {
+          el.style.pointerEvents = interactive ? 'auto' : 'none';
+          wasInteractive[i] = interactive;
+        }
       }
 
       if (closestIdx !== activeIdxRef.current) {
@@ -139,12 +147,34 @@ export function LensBoxTunnelGallery({ onOpenLens }: LensBoxTunnelGalleryProps) 
       }
     };
 
+    const tick = () => {
+      const diff = targetProgress - currentProgress;
+      if (Math.abs(diff) < 0.00015) {
+        currentProgress = targetProgress;
+        renderAt(currentProgress);
+        isTicking = false;
+        rafId = 0;
+        return;
+      }
+      // Crisp, silky 120Hz-friendly exponential damping that harmonizes with Lenis
+      currentProgress += diff * 0.16;
+      renderAt(currentProgress);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const kick = () => {
+      if (!isTicking) {
+        isTicking = true;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
     // Initial render at progress 0
-    applyProgress(0);
+    renderAt(0);
 
     if (prefersReduced) return;
 
-    const scrollDistance = isMobile ? '+=560%' : '+=780%';
+    const scrollDistance = isMobile ? '+=560%' : '+=760%';
 
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
@@ -152,16 +182,18 @@ export function LensBoxTunnelGallery({ onOpenLens }: LensBoxTunnelGalleryProps) 
         start: 'top top',
         end: scrollDistance,
         pin: pin,
-        scrub: 1.15,
+        scrub: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
-          applyProgress(self.progress);
+          targetProgress = self.progress;
+          kick();
         },
       });
     }, section);
 
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       ctx.revert();
     };
   }, [items]);
@@ -211,6 +243,7 @@ export function LensBoxTunnelGallery({ onOpenLens }: LensBoxTunnelGalleryProps) 
               }}
               type="button"
               className={`lens-tunnel-box ${idx === activeIdx ? 'is-front' : ''}`}
+              style={{ zIndex: items.length - idx }}
               onClick={() => onOpenLens(item.product.id)}
               aria-label={`${item.product.name} — ${item.product.correction}`}
             >
