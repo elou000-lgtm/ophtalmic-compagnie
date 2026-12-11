@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { getLentillesData, type CorrectionFilter } from '../data/lentilles';
 import { LentillesScrollHero } from '../components/LentillesScrollHero';
+import { LensBoxTunnelGallery } from '../components/LensBoxTunnelGallery';
 import { useLocale } from '../i18n/LocaleContext';
 
 interface LentillesPageProps {
@@ -32,6 +33,9 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
     <div className="lens-page">
       {/* ── SPECTACULAR 4-ACT SCROLL-DRIVEN WEBGL2 CONTACTOLOGY HERO ──────── */}
       <LentillesScrollHero />
+
+      {/* ── 3D Z-DEPTH SCROLL-DRIVEN WHITE GALLERY OF ALL 28 LENS BOXES ───── */}
+      <LensBoxTunnelGallery onOpenLens={onOpenLens} />
 
       {/* ── INTERACTIVE CORRECTION SELECTOR & QUICK-JUMP RIBBON ───────────── */}
       <section
