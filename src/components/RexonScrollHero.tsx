@@ -5,7 +5,8 @@ import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const REXON_SEQ_COUNT = 102;
+const REXON_START_FRAME = 11; // skip first 10 frames
+const REXON_SEQ_COUNT = 92; // frames 011..102
 
 interface RexonStoryAct {
   num: string;
@@ -152,7 +153,7 @@ export function RexonScrollHero() {
           resolve();
         };
         im.onerror = () => resolve();
-        im.src = `/images/rexon-seq/frame-${String(i + 1).padStart(3, '0')}.jpg`;
+        im.src = `/images/rexon-seq/frame-${String(i + REXON_START_FRAME).padStart(3, '0')}.jpg`;
       });
 
     if (reduced) {
