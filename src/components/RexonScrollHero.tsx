@@ -45,8 +45,8 @@ const REXON_STORY_ACTS: RexonStoryAct[] = [
     titleEmEn: 'Resonance.',
     subFr: 'Un signal haute fréquence non thermique qui réduit l’inflammation chronique.',
     subEn: 'A non-thermal high-frequency signal that reduces chronic inflammation.',
-    start: 0.26,
-    end: 0.50,
+    start: 0.25,
+    end: 0.49,
   },
   {
     num: '03',
@@ -58,7 +58,7 @@ const REXON_STORY_ACTS: RexonStoryAct[] = [
     titleEmEn: 'Soothing.',
     subFr: '4 séances de 20 minutes espacées d’une semaine au cabinet.',
     subEn: '4 sessions of 20 minutes spaced one week apart in clinic.',
-    start: 0.52,
+    start: 0.50,
     end: 0.74,
   },
   {
@@ -71,8 +71,8 @@ const REXON_STORY_ACTS: RexonStoryAct[] = [
     titleEmEn: 'relief.',
     subFr: 'Stimulation cellulaire naturelle et restauration du film lacrymal.',
     subEn: 'Natural cellular stimulation and tear film restoration.',
-    start: 0.76,
-    end: 0.98,
+    start: 0.75,
+    end: 1.0,
   },
 ];
 
@@ -209,9 +209,9 @@ export function RexonScrollHero() {
             progressBarRef.current.style.transform = `scaleX(${p})`;
           }
 
-          let nextAct = -1;
+          let nextAct = REXON_STORY_ACTS.length - 1;
           for (let i = 0; i < REXON_STORY_ACTS.length; i++) {
-            if (p >= REXON_STORY_ACTS[i].start && p <= REXON_STORY_ACTS[i].end) {
+            if (p <= REXON_STORY_ACTS[i].end) {
               nextAct = i;
               break;
             }
