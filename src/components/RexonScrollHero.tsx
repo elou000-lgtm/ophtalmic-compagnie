@@ -5,8 +5,8 @@ import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const REXON_START_FRAME = 11; // skip first 10 frames
-const REXON_SEQ_COUNT = 92; // frames 011..102
+const REXON_START_FRAME = 35; // start directly on the luminous QMR wave frame
+const REXON_SEQ_COUNT = 68; // frames 035..102
 
 interface RexonStoryAct {
   num: string;
@@ -194,7 +194,7 @@ export function RexonScrollHero() {
       scrollTrigger: {
         trigger: section,
         start: 'top top',
-        end: isMobileViewport ? '+=340%' : '+=480%',
+        end: isMobileViewport ? '+=280%' : '+=380%',
         pin: true,
         scrub: 0.85,
         anticipatePin: 1,
