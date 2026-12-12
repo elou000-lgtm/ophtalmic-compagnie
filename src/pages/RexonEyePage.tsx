@@ -271,17 +271,21 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
 
   return (
     <div className="rexon-page">
-      {/* ── 0. FULL-BLEED OPENING VISUAL BANNER ── */}
+      {/* ── 0. FULL-BLEED OPENING LOOPING HERO VIDEO (FIXED ON SCROLL) ── */}
       <header className="rexon-banner-hero section-dark" data-header-theme="dark">
-        <img
-          src="/images/rexon/rexon-hero-bust.jpg"
-          alt={t(
+        <video
+          src="/videos/rexon-hero-loop.mp4"
+          poster="/images/rexon/rexon-hero-bust.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="rexon-banner-hero-img"
+          aria-label={t(
             'Dispositif Rexon-Eye® — Technologie QMR® de Résonance Moléculaire Quantique',
             'Rexon-Eye® device — Quantum Molecular Resonance QMR® Technology'
           )}
-          className="rexon-banner-hero-img"
-          loading="eager"
-          decoding="async"
         />
         <div className="rexon-banner-hero-scrim" aria-hidden="true" />
       </header>
