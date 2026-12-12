@@ -82,7 +82,7 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
         label: 'Frames',
         href: '/montures',
         description: 'Ophtalmic Eyewear portal, Binôme Collection & La Ptite Collection',
-        previewImage: '/images/master/montures-act2.webp',
+        previewImage: '/images/mega/mega-montures.jpg',
         previewCaption: 'Ophtalmic Eyewear — Exclusive optical & sun collections',
       },
       {
