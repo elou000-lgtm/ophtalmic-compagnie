@@ -1,4 +1,5 @@
 import { useLocale } from '../i18n/LocaleContext';
+import { RexonScrollHero } from '../components/RexonScrollHero';
 
 interface RexonEyePageProps {
   onNavigateTo: (href: string) => void;
@@ -241,7 +242,10 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
 
   return (
     <div className="rexon-page">
-      {/* ── 1. DARK ARCHITECTURAL CINEMA HERO ── */}
+      {/* ── 0. SCROLL-DRIVEN 102-FRAME CINEMA HERO ── */}
+      <RexonScrollHero />
+
+      {/* ── 1. DARK ARCHITECTURAL PRESENTATION & VIDEO ── */}
       <section className="rexon-hero section-dark" data-header-theme="dark">
         <div className="rexon-hero-glow" aria-hidden="true" />
         <div className="shell rexon-hero-inner">
