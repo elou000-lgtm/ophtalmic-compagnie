@@ -294,19 +294,6 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
       <section className="rexon-hero section-dark" data-header-theme="dark">
         <div className="rexon-hero-glow" aria-hidden="true" />
         <div className="shell rexon-hero-inner">
-          <div className="rexon-hero-top">
-            <button
-              type="button"
-              className="btn-back-lux"
-              onClick={() => onNavigateTo('/instruments')}
-            >
-              <span aria-hidden="true">←</span> {t('Ophtalmic Intelligence System', 'Ophtalmic Intelligence System')}
-            </button>
-            <span className="rexon-hero-badge-pill">
-              {t('TFOS DEWS III · Classe IIa MDR', 'TFOS DEWS III · Class IIa MDR')}
-            </span>
-          </div>
-
           <div className="rexon-hero-grid">
             <div className="rexon-hero-copy">
               <div className="eyebrow eyebrow--dark">
