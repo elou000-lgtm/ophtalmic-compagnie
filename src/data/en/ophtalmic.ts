@@ -28,7 +28,7 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
         label: 'Ophtalmic Vision',
         href: '/verres-et-montures',
         description: 'Origine France Garantie Freeform ophthalmic lenses and frames',
-        previewImage: '/images/mega/mega-verres.jpg',
+        previewImage: '/images/mega/mega-vision.jpg',
         previewCaption: 'Ophtalmic Vision — Lenses surfaced in Villepinte & eyewear',
       },
       {

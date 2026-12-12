@@ -66,7 +66,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         label: 'Ophtalmic Vision',
         href: '/verres-et-montures',
         description: 'Verres ophtalmiques Freeform Origine France Garantie et montures',
-        previewImage: '/images/mega/mega-verres.jpg',
+        previewImage: '/images/mega/mega-vision.jpg',
         previewCaption: 'Ophtalmic Vision — Verres surfacés à Villepinte & montures',
       },
       {
