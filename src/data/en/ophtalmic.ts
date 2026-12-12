@@ -28,7 +28,7 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
         label: 'Ophtalmic Vision',
         href: '/verres-et-montures',
         description: 'Origine France Garantie Freeform ophthalmic lenses and frames',
-        previewImage: '/images/mega/mega-vision.webp?v=3',
+        previewImage: '/images/mega/mega-verres.jpg',
         previewCaption: 'Ophtalmic Vision — Lenses surfaced in Villepinte & eyewear',
       },
       {
@@ -75,14 +75,14 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
         label: 'Ophthalmic Lenses',
         href: '/verres-et-montures',
         description: 'Ophtalmic Dynami OSM progressives, single-vision, and myopia control',
-        previewImage: '/images/mega/mega-vision.webp?v=3',
+        previewImage: '/images/mega/mega-verres.jpg',
         previewCaption: 'Ophthalmic Lenses — Point-by-point surfacing & ultra-clear coatings',
       },
       {
         label: 'Frames',
         href: '/montures',
         description: 'Ophtalmic Eyewear portal, Binôme Collection & La Ptite Collection',
-        previewImage: '/images/mega/mega-montures.jpg',
+        previewImage: '/images/mega/mega-montures.jpg?v=2',
         previewCaption: 'Ophtalmic Eyewear — Exclusive optical & sun collections',
       },
       {

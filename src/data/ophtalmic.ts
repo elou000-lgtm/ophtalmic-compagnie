@@ -66,7 +66,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         label: 'Ophtalmic Vision',
         href: '/verres-et-montures',
         description: 'Verres ophtalmiques Freeform Origine France Garantie et montures',
-        previewImage: '/images/mega/mega-vision.webp?v=3',
+        previewImage: '/images/mega/mega-verres.jpg',
         previewCaption: 'Ophtalmic Vision — Verres surfacés à Villepinte & montures',
       },
       {
@@ -113,14 +113,14 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         label: 'Verres',
         href: '/verres-et-montures',
         description: 'Progressifs Ophtalmic Dynami OSM, unifocaux, freination de la myopie',
-        previewImage: '/images/mega/mega-vision.webp?v=3',
+        previewImage: '/images/mega/mega-verres.jpg',
         previewCaption: 'Verres — Surfaçage point par point & traitements haute transparence',
       },
       {
         label: 'Montures',
         href: '/montures',
         description: 'Portail Ophtalmic Eyewear, Collection Binôme & La Ptite Collection',
-        previewImage: '/images/mega/mega-montures.jpg',
+        previewImage: '/images/mega/mega-montures.jpg?v=2',
         previewCaption: 'Ophtalmic Eyewear — Collections optiques & solaires exclusives',
       },
       {
