@@ -94,7 +94,7 @@ export function GlobalSearchModal({ open, onClose, onNavigateTo }: GlobalSearchM
         category: t('Instruments & Matériels', 'Instruments & Equipment'),
         href: '/instruments/rexon-eye',
         keywords: 'rexoneye rexon-eye rexon eye qmr tfos dews secheresse oculaire regeneration telea ois instrument materiel',
-        image: '/images/ois/rexon-eye-poster.webp',
+        image: '/images/ois/rexon-eye-poster.jpg',
       },
       {
         id: 'page-partenaires',
