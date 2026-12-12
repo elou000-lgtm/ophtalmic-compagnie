@@ -5,8 +5,8 @@ import { useLocale } from '../i18n/LocaleContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const REXON_START_FRAME = 35; // start directly on the luminous QMR wave frame
-const REXON_SEQ_COUNT = 68; // frames 035..102
+const REXON_START_FRAME = 1;
+const REXON_SEQ_COUNT = 140; // frames 001..140 from scrollrexon.mp4
 
 interface RexonStoryAct {
   num: string;
@@ -27,9 +27,9 @@ const REXON_STORY_ACTS: RexonStoryAct[] = [
     num: '01',
     eyebrowFr: 'Ophtalmic Intelligence System · Distribution officielle France',
     eyebrowEn: 'Ophtalmic Intelligence System · Official Distributor in France',
-    titleFr: 'La régénération ',
+    titleFr: 'La résonance ',
     titleEmFr: 'au cœur du regard.',
-    titleEn: 'Regeneration ',
+    titleEn: 'Resonance ',
     titleEmEn: 'at the heart of the gaze.',
     subFr: 'Traitement régénératif non invasif de la sécheresse oculaire.',
     subEn: 'Non-invasive regenerative treatment for dry eye disease.',
@@ -47,20 +47,20 @@ const REXON_STORY_ACTS: RexonStoryAct[] = [
     subFr: 'Un signal haute fréquence non thermique qui réduit l’inflammation chronique.',
     subEn: 'A non-thermal high-frequency signal that reduces chronic inflammation.',
     start: 0.25,
-    end: 0.49,
+    end: 0.52,
   },
   {
     num: '03',
-    eyebrowFr: '02 · Protocole clinique mains libres',
-    eyebrowEn: '02 · Hands-Free Clinical Protocol',
+    eyebrowFr: '02 · Régénération tissulaire & protocole mains libres',
+    eyebrowEn: '02 · Tissue Regeneration & Hands-Free Protocol',
     titleFr: 'Non invasif. Indolore. ',
-    titleEmFr: 'Apaisant.',
+    titleEmFr: 'Régénératif.',
     titleEn: 'Non-invasive. Painless. ',
-    titleEmEn: 'Soothing.',
-    subFr: '4 séances de 20 minutes espacées d’une semaine au cabinet.',
-    subEn: '4 sessions of 20 minutes spaced one week apart in clinic.',
-    start: 0.50,
-    end: 0.74,
+    titleEmEn: 'Regenerative.',
+    subFr: '4 séances de 20 minutes espacées d’une semaine — activation naturelle des CSM.',
+    subEn: '4 sessions of 20 minutes spaced one week apart — natural MSC activation.',
+    start: 0.53,
+    end: 0.76,
   },
   {
     num: '04',
@@ -70,9 +70,9 @@ const REXON_STORY_ACTS: RexonStoryAct[] = [
     titleEmFr: 'durable.',
     titleEn: 'Long-lasting ',
     titleEmEn: 'relief.',
-    subFr: 'Stimulation cellulaire naturelle et restauration du film lacrymal.',
-    subEn: 'Natural cellular stimulation and tear film restoration.',
-    start: 0.75,
+    subFr: 'Restauration du film lacrymal et de la surface oculaire.',
+    subEn: 'Restoration of the tear film and ocular surface.',
+    start: 0.77,
     end: 1.0,
   },
 ];
@@ -153,7 +153,7 @@ export function RexonScrollHero() {
           resolve();
         };
         im.onerror = () => resolve();
-        im.src = `/images/rexon-seq/frame-${String(i + REXON_START_FRAME).padStart(3, '0')}.jpg`;
+        im.src = `/images/rexon-seq/frame-${String(i + REXON_START_FRAME).padStart(3, '0')}.jpg?v=2`;
       });
 
     if (reduced) {
@@ -194,7 +194,7 @@ export function RexonScrollHero() {
       scrollTrigger: {
         trigger: section,
         start: 'top top',
-        end: isMobileViewport ? '+=280%' : '+=380%',
+        end: isMobileViewport ? '+=360%' : '+=500%',
         pin: true,
         scrub: 0.85,
         anticipatePin: 1,
