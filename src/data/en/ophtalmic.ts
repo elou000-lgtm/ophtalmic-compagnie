@@ -134,6 +134,14 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
         previewCaption: "Ophtalmic Dynami OSM — 2026 Silmo d'Or Nominee, Vision Category",
       },
       {
+        label: 'Rexon-Eye® — QMR® Technology',
+        href: '/instruments/rexon-eye',
+        description: 'Non-invasive regenerative dry eye treatment · TFOS DEWS III',
+        previewImage: '/images/rexon/rexon-hero-bust.jpg',
+        previewVideo: '/videos/rexon-eye.mp4?v=2',
+        previewCaption: 'Rexon-Eye® — Quantum Molecular Resonance · Official OIS Distributor',
+      },
+      {
         label: 'Villepinte Laboratory',
         href: '',
         description: 'Freeform surfacing facility certified Origine France Garantie',

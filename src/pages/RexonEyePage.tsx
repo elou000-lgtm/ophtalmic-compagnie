@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { useLocale } from '../i18n/LocaleContext';
 
 interface RexonEyePageProps {
@@ -81,6 +82,35 @@ function WhyIcon({ kind }: { kind: string }) {
 
 export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
   const { locale, t } = useLocale();
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    let hasStarted = false;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const isVisible = entries.some((entry) => entry.isIntersecting);
+        if (isVisible) {
+          if (!hasStarted) {
+            video.currentTime = 0;
+            hasStarted = true;
+          }
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    io.observe(video);
+    return () => {
+      io.disconnect();
+      video.pause();
+    };
+  }, []);
 
   const whyChoose = [
     {
@@ -324,9 +354,9 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
             <div className="rexon-hero-media">
               <div className="rexon-video-frame">
                 <video
+                  ref={videoRef}
                   src="/videos/rexon-eye.mp4?v=2"
                   poster="/images/ois/rexon-eye-poster.jpg"
-                  autoPlay
                   muted
                   loop
                   playsInline
