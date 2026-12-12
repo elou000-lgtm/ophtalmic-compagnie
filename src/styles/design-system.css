@@ -6929,7 +6929,7 @@ img {
 }
 
 .hist-figure-card--minor {
-  grid-column: span 3;
+  grid-column: span 4;
   min-height: 185px;
 }
 
@@ -21361,9 +21361,9 @@ footer {
 
 .rexon-patient-card h3 {
   font-family: var(--font-serif);
-  font-size: 1.38rem;
+  font-size: clamp(1.65rem, 2.05vw, 1.95rem);
   font-weight: 400;
-  line-height: 1.26;
+  line-height: 1.18;
   color: var(--white);
 }
 

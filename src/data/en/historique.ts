@@ -5,10 +5,6 @@ import type {
 
 export const HISTORIQUE_FIGURES_EN: HistoriqueFigure[] = [
   {
-    value: '€74M',
-    label: 'Annual revenue in 2025',
-  },
-  {
     value: '1 / 5',
     label: 'Contact lenses distributed in France by Ophtalmic',
   },

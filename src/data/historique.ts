@@ -26,10 +26,6 @@ export interface HistoriqueFigure {
 
 export const HISTORIQUE_FIGURES: HistoriqueFigure[] = [
   {
-    "value": "74 M€",
-    "label": "Chiffre d’affaires annuel en 2025"
-  },
-  {
     "value": "1 / 5",
     "label": "Lentille distribuée en France par Ophtalmic"
   },

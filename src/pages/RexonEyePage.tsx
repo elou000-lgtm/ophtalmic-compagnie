@@ -615,21 +615,14 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
               </p>
 
               <div className="rexon-evidence-actions">
-                <button
-                  type="button"
-                  className="cta-luxury cta-luxury--dark"
-                  onClick={() => onNavigateTo('/contact')}
-                >
-                  <span>{t('Recevoir le dossier scientifique', 'Request Scientific Publications')}</span>
-                  <span className="cta-arrow" aria-hidden="true">→</span>
-                </button>
                 <a
                   href={OIS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-lux btn-lux-outline-dark"
+                  className="cta-luxury cta-luxury--dark"
                 >
-                  {t('Catalogue OIS ↗', 'OIS Catalogue ↗')}
+                  <span>{t('Catalogue OIS', 'OIS Catalogue')}</span>
+                  <span className="cta-arrow" aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
