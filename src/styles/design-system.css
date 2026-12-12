@@ -21018,22 +21018,34 @@ footer {
   color: var(--obsidian);
 }
 
-.rexon-scroll-brand {
-  display: block;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.25em;
-  line-height: 1.02;
-  margin-bottom: 0.18em;
-  color: #f3e4c0;
-  white-space: nowrap;
+.rexon-banner-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(62vh, 86vh, 920px);
+  overflow: hidden;
+  background: #080808;
 }
 
-.rexon-scroll-brand sup {
-  font-size: 0.45em;
-  vertical-align: super;
-  margin-left: 0.04em;
+.rexon-banner-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+
+.rexon-banner-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8, 8, 8, 0.35) 0%, rgba(8, 8, 8, 0) 26%, rgba(8, 8, 8, 0) 70%, #080808 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .rexon-banner-hero {
+    height: 62svh;
+  }
 }
 
 .rexon-hero {
@@ -21778,7 +21790,7 @@ footer {
   .site-preloader,
   .route-transition-veil,
   .cookie-banner,
-  .rexon-scroll-hero,
+  .rexon-banner-hero,
   .rexon-hero-top {
     display: none !important;
   }

@@ -1,5 +1,4 @@
 import { useLocale } from '../i18n/LocaleContext';
-import { RexonScrollHero } from '../components/RexonScrollHero';
 
 interface RexonEyePageProps {
   onNavigateTo: (href: string) => void;
@@ -242,8 +241,20 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
 
   return (
     <div className="rexon-page">
-      {/* ── 0. SCROLL-DRIVEN 102-FRAME CINEMA HERO ── */}
-      <RexonScrollHero />
+      {/* ── 0. FULL-BLEED OPENING VISUAL BANNER ── */}
+      <header className="rexon-banner-hero section-dark" data-header-theme="dark">
+        <img
+          src="/images/rexon/rexon-hero-bust.jpg"
+          alt={t(
+            'Dispositif Rexon-Eye® — Technologie QMR® de Résonance Moléculaire Quantique',
+            'Rexon-Eye® device — Quantum Molecular Resonance QMR® Technology'
+          )}
+          className="rexon-banner-hero-img"
+          loading="eager"
+          decoding="async"
+        />
+        <div className="rexon-banner-hero-scrim" aria-hidden="true" />
+      </header>
 
       {/* ── 1. DARK ARCHITECTURAL PRESENTATION & VIDEO ── */}
       <section className="rexon-hero section-dark" data-header-theme="dark">
