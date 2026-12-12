@@ -560,7 +560,7 @@ export function MonturesScrollHero() {
         >
           <div className="cartier-hero-stack">
             <p className="cartier-serif-statement">
-              {t('L’élégance pour chaque regard.', 'Elegance for every gaze.')}
+              {t('L’élégance pour chaque visage.', 'Elegance for every face.')}
             </p>
           </div>
         </div>
