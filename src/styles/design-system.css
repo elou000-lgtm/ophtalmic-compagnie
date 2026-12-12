@@ -21035,6 +21035,8 @@ footer {
   object-fit: cover;
   object-position: center center;
   display: block;
+  transform-origin: center center;
+  will-change: transform, opacity;
 }
 
 .rexon-banner-hero-scrim {

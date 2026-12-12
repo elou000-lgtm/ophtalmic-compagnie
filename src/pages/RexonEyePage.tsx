@@ -82,7 +82,39 @@ function WhyIcon({ kind }: { kind: string }) {
 
 export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
   const { locale, t } = useLocale();
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Silky GPU zoom-out on the fixed opening hero video as the user scrolls
+  useEffect(() => {
+    const heroVideo = heroVideoRef.current;
+    if (!heroVideo) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const vh = Math.max(window.innerHeight, 1);
+      const p = Math.max(0, Math.min(1, window.scrollY / vh));
+      const scale = 1.14 - p * 0.14; // 1.14 -> 1.00 zoom-out without ever exposing edges
+      const opacity = 1 - p * 0.25;
+      heroVideo.style.transform = `scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
+      heroVideo.style.opacity = opacity.toFixed(3);
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -274,6 +306,7 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
       {/* ── 0. FULL-BLEED OPENING LOOPING HERO VIDEO (FIXED ON SCROLL) ── */}
       <header className="rexon-banner-hero section-dark" data-header-theme="dark">
         <video
+          ref={heroVideoRef}
           src="/videos/rexon-hero-loop.mp4"
           poster="/images/rexon/rexon-hero-bust.jpg"
           autoPlay
