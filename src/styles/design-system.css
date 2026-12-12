@@ -21023,7 +21023,8 @@ footer {
   top: 0;
   z-index: 1;
   width: 100%;
-  height: clamp(68vh, 88vh, 920px);
+  height: 100vh;
+  height: 100svh;
   overflow: hidden;
   background: #080808;
 }
@@ -21032,7 +21033,7 @@ footer {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center center;
   display: block;
 }
 
@@ -21042,11 +21043,10 @@ footer {
   background:
     linear-gradient(
       180deg,
-      rgba(5, 11, 16, 0.42) 0%,
-      rgba(5, 11, 16, 0) 20%,
-      rgba(8, 8, 8, 0) 52%,
-      rgba(8, 8, 8, 0.55) 76%,
-      rgba(8, 8, 8, 0.92) 92%,
+      rgba(5, 11, 16, 0.32) 0%,
+      rgba(5, 11, 16, 0) 16%,
+      rgba(8, 8, 8, 0) 80%,
+      rgba(8, 8, 8, 0.65) 93%,
       #080808 100%
     );
   pointer-events: none;
@@ -21054,7 +21054,7 @@ footer {
 
 @media (max-width: 768px) {
   .rexon-banner-hero {
-    height: 62svh;
+    height: 70svh;
   }
 }
 
@@ -21073,8 +21073,8 @@ footer {
   left: 0;
   right: 0;
   bottom: 100%;
-  height: 140px;
-  background: linear-gradient(180deg, rgba(8, 8, 8, 0) 0%, rgba(8, 8, 8, 0.72) 60%, #080808 100%);
+  height: 72px;
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0) 0%, rgba(8, 8, 8, 0.72) 65%, #080808 100%);
   pointer-events: none;
 }
 
