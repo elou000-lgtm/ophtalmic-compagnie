@@ -21291,7 +21291,7 @@ footer {
   gap: 0.3rem;
 }
 
-.rexon-treatment-figure figcaption span {
+.rexon-treatment-figure figcaption > span {
   font-size: 0.65rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;

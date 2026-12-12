@@ -359,8 +359,8 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
               <div className="rexon-video-frame">
                 <video
                   ref={videoRef}
-                  src="/videos/rexon-eye.mp4?v=2"
-                  poster="/images/ois/rexon-eye-poster.jpg"
+                  src="/videos/rexon-eye.mp4?v=3"
+                  poster="/images/ois/rexon-eye-poster.webp"
                   muted
                   loop
                   playsInline

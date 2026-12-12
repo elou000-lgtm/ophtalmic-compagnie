@@ -228,8 +228,8 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
           <div className="ois-rexon-visual">
             <div className="ois-rexon-frame">
               <video
-                src="/videos/rexon-eye.mp4?v=2"
-                poster="/images/ois/rexon-eye-poster.jpg"
+                src="/videos/rexon-eye.mp4?v=3"
+                poster="/images/ois/rexon-eye-poster.webp"
                 autoPlay
                 muted
                 loop
