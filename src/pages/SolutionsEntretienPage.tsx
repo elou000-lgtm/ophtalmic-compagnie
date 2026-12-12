@@ -258,7 +258,6 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
                   <img src={sol.studioImage} alt={sol.shortName} />
                 </div>
                 <div className="sol-hb-meta">
-                  <span className="sol-hb-num">{sol.num}</span>
                   <strong>{sol.shortName}</strong>
                 </div>
               </button>
