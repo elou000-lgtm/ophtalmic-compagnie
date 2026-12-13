@@ -86,7 +86,7 @@ const STORY_ACTS: StoryAct[] = [
     subFr: 'Façonné en France · Surfaçage Freeform Haute Résolution · 22 matériaux.',
     subEn: 'Crafted in France · High-Resolution Freeform · 22 materials.',
     start: 0.64,
-    end: 0.77,
+    end: 83 / (MIND_SEQ_COUNT - 1),
   },
   {
     num: '05',
@@ -100,8 +100,8 @@ const STORY_ACTS: StoryAct[] = [
     titleEmEn: 'adaptation.',
     subFr: '90 % d’adaptation rapide, quel que soit le progressif porté auparavant.',
     subEn: '90% fast adaptation, regardless of the progressive worn previously.',
-    start: 0.79,
-    end: 0.89,
+    start: 84 / (MIND_SEQ_COUNT - 1),
+    end: 90 / (MIND_SEQ_COUNT - 1),
   },
 ];
 
