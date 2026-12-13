@@ -268,8 +268,8 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
           <div className="cartier-hero-stack">
             <p className="cartier-serif-statement">
               {t(
-                'Dompter chaque rayon pour révéler l’essentiel.',
-                'Mastering every ray to reveal the essential.'
+                'Sublimer chaque nuance.',
+                'Elevating every nuance.'
               )}
             </p>
           </div>
