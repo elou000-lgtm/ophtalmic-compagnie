@@ -25,6 +25,7 @@ import { LentillesPage } from './pages/LentillesPage';
 import { LensDetailPage } from './pages/LensDetailPage';
 import { VerresPage } from './pages/VerresPage';
 import { VerreDetailPage } from './pages/VerreDetailPage';
+import { ColorationsPage } from './pages/ColorationsPage';
 import { DynamiOsmPage } from './pages/DynamiOsmPage';
 import { HistoriquePage } from './pages/HistoriquePage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -661,6 +662,11 @@ export function App() {
           <DynamiOsmPage
             onNavigateBack={() => navigateRoute({ page: 'verres' })}
             onOpenOphtalbox={() => setOphtalboxOpen(true)}
+          />
+        ) : route.page === 'verre' && route.id === 'colorations' ? (
+          <ColorationsPage
+            onNavigateBack={() => navigateRoute({ page: 'verres' })}
+            onOpenVerre={(id) => navigateRoute({ page: 'verre', id })}
           />
         ) : route.page === 'verre' && activeVerre ? (
           <VerreDetailPage
