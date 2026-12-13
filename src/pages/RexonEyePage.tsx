@@ -724,10 +724,6 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
             </div>
 
             <div className="rexon-protocol-panel">
-              <div className="rexon-protocol-panel-head">
-                <span>{t('Protocole standard recommandé', 'Standard Treatment Protocol')}</span>
-              </div>
-
               <div className="rexon-protocol-visual-plate">
                 <video
                   ref={protocolVideoRef}

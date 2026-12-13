@@ -21700,24 +21700,14 @@ footer {
 }
 
 .rexon-protocol-panel {
-  padding: clamp(1.75rem, 3vw, 2.5rem);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(214, 193, 147, 0.25);
-}
-
-.rexon-protocol-panel-head {
-  padding-bottom: 1rem;
-  margin-bottom: 1.4rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 0.68rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #e6d1a3;
+  padding: 0;
+  background: transparent;
+  border: none;
 }
 
 .rexon-protocol-visual-plate {
-  background: #14130f;
-  border: 1px solid rgba(214, 193, 147, 0.24);
+  background: transparent;
+  border: none;
   overflow: hidden;
   aspect-ratio: 16 / 9;
 }
@@ -21728,6 +21718,7 @@ footer {
   height: 100%;
   object-fit: cover;
   display: block;
+  mix-blend-mode: lighten;
 }
 
 .rexon-protocol-stats {
