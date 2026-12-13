@@ -298,7 +298,7 @@ export function RecrutementPage({ onNavigateTo }: RecrutementPageProps) {
       <header ref={heroRef} className="section-dark hist-hero" data-header-theme="dark">
         <div className="hist-hero-media" aria-hidden="true">
           <img
-            src="/images/master/recrutement-hero.webp"
+            src="/images/master/recrutement-hero.jpg"
             alt={t(
               'Échange collaboratif au sein des équipes Ophtalmic Compagnie',
               'Collaborative exchange among Ophtalmic Compagnie teams'
