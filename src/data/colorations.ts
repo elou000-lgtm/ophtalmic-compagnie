@@ -41,6 +41,9 @@ export interface ColorCollectionMeta {
   count: number;
   previewImage: string;
   accentHex: string;
+  heroImage: string;
+  heroVideo?: string;
+  secondaryImage?: string;
 }
 
 export const COLOR_COLLECTIONS_META: ColorCollectionMeta[] = [
@@ -58,6 +61,8 @@ export const COLOR_COLLECTIONS_META: ColorCollectionMeta[] = [
     count: 39,
     previewImage: '/images/colorations/les-classiques/brun-3-.png',
     accentHex: '#9c6b43',
+    heroImage: '/images/colorations/editorial/classiques-hero.jpg',
+    heroVideo: '/videos/colorations/classiques.mp4',
   },
   {
     id: 'degrades',
@@ -73,6 +78,8 @@ export const COLOR_COLLECTIONS_META: ColorCollectionMeta[] = [
     count: 32,
     previewImage: '/images/colorations/les-degrades/cobalt-degrade-3.png',
     accentHex: '#4a7bb5',
+    heroImage: '/images/colorations/editorial/degrades-hero.jpg',
+    heroVideo: '/videos/colorations/degrades.mp4',
   },
   {
     id: 'bi-degrades',
@@ -88,6 +95,7 @@ export const COLOR_COLLECTIONS_META: ColorCollectionMeta[] = [
     count: 7,
     previewImage: '/images/colorations/bi-degrades/bi-deg-graphite-hortensia-768x768.png',
     accentHex: '#9b6ca6',
+    heroImage: '/images/colorations/editorial/bidegrades-hero.jpg',
   },
   {
     id: 'cocktails',
@@ -103,6 +111,8 @@ export const COLOR_COLLECTIONS_META: ColorCollectionMeta[] = [
     count: 24,
     previewImage: '/images/colorations/les-cocktails/corail-768x768.png',
     accentHex: '#e07a5f',
+    heroImage: '/images/colorations/editorial/cocktails-hero.jpg',
+    heroVideo: '/videos/colorations/cocktails.mp4',
   },
   {
     id: 'styles',
@@ -118,6 +128,8 @@ export const COLOR_COLLECTIONS_META: ColorCollectionMeta[] = [
     count: 59,
     previewImage: '/images/colorations/les-styles/emeraude-degrade-2.png',
     accentHex: '#3d9a8b',
+    heroImage: '/images/colorations/editorial/styles-hero.jpg',
+    heroVideo: '/videos/colorations/styles.mp4',
   },
   {
     id: 'flashs',
@@ -133,6 +145,9 @@ export const COLOR_COLLECTIONS_META: ColorCollectionMeta[] = [
     count: 12,
     previewImage: '/images/colorations/les-flashs/flash-fire-3-2.png',
     accentHex: '#d96b38',
+    heroImage: '/images/colorations/editorial/flashs-hero.jpg',
+    heroVideo: '/videos/colorations/xtractive-flash.mp4',
+    secondaryImage: '/images/colorations/editorial/flashs-poolside.jpg',
   },
   {
     id: 'photochromiques',
@@ -148,6 +163,9 @@ export const COLOR_COLLECTIONS_META: ColorCollectionMeta[] = [
     count: 20,
     previewImage: '/images/colorations/plano-sunshine/palm-spring.png',
     accentHex: '#7aa899',
+    heroImage: '/images/colorations/editorial/plano-hero.jpg',
+    heroVideo: '/videos/colorations/plano-sunshine.mp4',
+    secondaryImage: '/images/colorations/editorial/plano-panama.jpg',
   },
 ];
 

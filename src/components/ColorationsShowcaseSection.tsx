@@ -23,6 +23,62 @@ interface FlatShowItem {
   noteFr?: string;
 }
 
+function ViewportCollectionVideo({
+  src,
+  poster,
+  className,
+}: {
+  src: string;
+  poster?: string;
+  className?: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.pause();
+    video.currentTime = 0;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      video.play().catch(() => {});
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.pause();
+    };
+  }, [src]);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      poster={poster}
+      className={className}
+      muted
+      loop
+      playsInline
+      preload="auto"
+    />
+  );
+}
+
 function getCategoryTransmission(groupTitleFr: string): {
   labelFr: string;
   labelEn: string;
@@ -31,24 +87,59 @@ function getCategoryTransmission(groupTitleFr: string): {
 } {
   const lower = groupTitleFr.toLowerCase();
   if (lower.includes('catégorie 0')) {
-    return { labelFr: 'Confort & esthétique', labelEn: 'Comfort & aesthetic', percent: 90, range: '80 – 100 %' };
+    return {
+      labelFr: 'Confort & esthétique',
+      labelEn: 'Comfort & aesthetic',
+      percent: 90,
+      range: '80 – 100 %',
+    };
   }
   if (lower.includes('catégorie 1') || lower.includes('cocktails')) {
-    return { labelFr: 'Luminosité douce', labelEn: 'Soft daylight', percent: 62, range: '43 – 80 %' };
+    return {
+      labelFr: 'Luminosité douce',
+      labelEn: 'Soft daylight',
+      percent: 62,
+      range: '43 – 80 %',
+    };
   }
   if (lower.includes('catégorie 2-3') || lower.includes('bi-dégradé')) {
-    return { labelFr: 'Ensoleillement moyen à fort', labelEn: 'Medium to bright sun', percent: 26, range: '8 – 43 %' };
+    return {
+      labelFr: 'Ensoleillement moyen à fort',
+      labelEn: 'Medium to bright sun',
+      percent: 26,
+      range: '8 – 43 %',
+    };
   }
   if (lower.includes('catégorie 2')) {
-    return { labelFr: 'Ensoleillement modéré', labelEn: 'Moderate sunlight', percent: 32, range: '18 – 43 %' };
+    return {
+      labelFr: 'Ensoleillement modéré',
+      labelEn: 'Moderate sunlight',
+      percent: 32,
+      range: '18 – 43 %',
+    };
   }
   if (lower.includes('catégorie 4')) {
-    return { labelFr: 'Haute montagne & mer extrême', labelEn: 'Extreme sun & glacier', percent: 6, range: '3 – 8 %' };
+    return {
+      labelFr: 'Haute montagne & mer extrême',
+      labelEn: 'Extreme sun & glacier',
+      percent: 6,
+      range: '3 – 8 %',
+    };
   }
   if (lower.includes('catégorie 3')) {
-    return { labelFr: 'Forte luminosité solaire', labelEn: 'Strong sunlight', percent: 14, range: '8 – 18 %' };
+    return {
+      labelFr: 'Forte luminosité solaire',
+      labelEn: 'Strong sunlight',
+      percent: 14,
+      range: '8 – 18 %',
+    };
   }
-  return { labelFr: 'Filtration solaire sur mesure', labelEn: 'Bespoke sun filtration', percent: 30, range: 'NF EN ISO 8980-3' };
+  return {
+    labelFr: 'Filtration solaire sur mesure',
+    labelEn: 'Bespoke sun filtration',
+    percent: 30,
+    range: 'NF EN ISO 8980-3',
+  };
 }
 
 export function ColorationsShowcaseSection({
@@ -113,7 +204,6 @@ export function ColorationsShowcaseSection({
   const planoItems =
     planoMode === 'gris' ? PLANO_SUNSHINE_GRIS : PLANO_SUNSHINE_BLEU_ROSE;
 
-  // Clamp indices when switching collections or filters
   useEffect(() => {
     setSpotIndex(0);
   }, [activeCollection, activeSubGroup]);
@@ -122,7 +212,6 @@ export function ColorationsShowcaseSection({
     setActivePlanoIdx(planoMode === 'gris' ? 5 : 0);
   }, [planoMode]);
 
-  // Auto-playing Chromatic Show timer
   useEffect(() => {
     if (!isShowPlaying) return;
     const id = window.setInterval(() => {
@@ -205,7 +294,10 @@ export function ColorationsShowcaseSection({
     >
       {/* Dynamic Atmospheric Chromatic Aura */}
       <div className="colors-show-aura" aria-hidden="true" />
-      <div className="colors-show-aura colors-show-aura--secondary" aria-hidden="true" />
+      <div
+        className="colors-show-aura colors-show-aura--secondary"
+        aria-hidden="true"
+      />
 
       <div className="shell colors-show-shell">
         {/* ── EDITORIAL OPENING ────────────────────────────────────────── */}
@@ -288,100 +380,101 @@ export function ColorationsShowcaseSection({
           })}
         </div>
 
-        {/* ── SPOTLIGHT THEATER STAGE ─────────────────────────────────── */}
-        <div ref={stageRef} className="colors-theater">
-          {/* Top Theater Controls Bar */}
-          <div className="colors-theater-topbar">
-            <div className="colors-theater-meta">
-              <span className="colors-theater-badge">
-                {activeMeta.index} · {t(activeMeta.labelFr, activeMeta.labelEn)}
-              </span>
-              <span className="colors-theater-tagline">
-                {t(activeMeta.taglineFr, activeMeta.taglineEn)}
+        {/* ── OFFICIAL COLLECTION EDITORIAL FILM & VISUAL SHOWCASE ─────── */}
+        <div
+          className={`colors-media-reel ${
+            activeMeta.heroVideo ? 'colors-media-reel--duo' : 'colors-media-reel--single'
+          }`}
+        >
+          {activeMeta.heroVideo && (
+            <div className="colors-media-card colors-media-card--video">
+              <ViewportCollectionVideo
+                src={activeMeta.heroVideo}
+                poster={activeMeta.heroImage}
+                className="colors-media-el"
+              />
+              <span className="colors-media-tag">
+                {t('Film officiel', 'Official film')} ·{' '}
+                {t(activeMeta.labelFr, activeMeta.labelEn)}
               </span>
             </div>
+          )}
 
-            <div className="colors-theater-controls">
-              <button
-                type="button"
-                className={`colors-play-btn ${isShowPlaying ? 'is-playing' : ''}`}
-                onClick={() => setIsShowPlaying((p) => !p)}
-              >
-                <span className="colors-play-dot" aria-hidden="true" />
-                <span>
-                  {isShowPlaying
-                    ? t('Show en cours · Pause', 'Show playing · Pause')
-                    : t('Lancer le Show', 'Play Show')}
+          <div className="colors-media-card colors-media-card--photo">
+            <img
+              src={activeMeta.heroImage}
+              alt={t(activeMeta.labelFr, activeMeta.labelEn)}
+              className="colors-media-el"
+              loading="lazy"
+            />
+            <div className="colors-media-overlay">
+              <span>
+                {activeMeta.index} · {t(activeMeta.taglineFr, activeMeta.taglineEn)}
+              </span>
+              <strong>{t(activeMeta.labelFr, activeMeta.labelEn)}</strong>
+            </div>
+          </div>
+        </div>
+
+        {/* ── SPOTLIGHT THEATER STAGE (COLLECTIONS 01–05) ──────────────── */}
+        {isSwatchCollection && activeSpot && (
+          <div ref={stageRef} className="colors-theater">
+            <div className="colors-theater-topbar">
+              <div className="colors-theater-meta">
+                <span className="colors-theater-badge">
+                  {activeMeta.index} · {t(activeMeta.labelFr, activeMeta.labelEn)}
                 </span>
-              </button>
+                <span className="colors-theater-tagline">
+                  {t(activeMeta.taglineFr, activeMeta.taglineEn)}
+                </span>
+              </div>
 
-              <div className="colors-nav-arrows">
+              <div className="colors-theater-controls">
                 <button
                   type="button"
-                  aria-label={t('Teinte précédente', 'Previous tint')}
-                  onClick={() => {
-                    setIsShowPlaying(false);
-                    if (isSwatchCollection && flatShowItems.length > 0) {
+                  className={`colors-play-btn ${isShowPlaying ? 'is-playing' : ''}`}
+                  onClick={() => setIsShowPlaying((p) => !p)}
+                >
+                  <span className="colors-play-dot" aria-hidden="true" />
+                  <span>
+                    {isShowPlaying
+                      ? t('Show en cours · Pause', 'Show playing · Pause')
+                      : t('Lancer le Show', 'Play Show')}
+                  </span>
+                </button>
+
+                <div className="colors-nav-arrows">
+                  <button
+                    type="button"
+                    aria-label={t('Teinte précédente', 'Previous tint')}
+                    onClick={() => {
+                      setIsShowPlaying(false);
                       setSpotIndex(
                         (prev) =>
                           (prev - 1 + flatShowItems.length) % flatShowItems.length
                       );
-                    } else if (activeCollection === 'flashs') {
-                      setActiveFlashIdx(
-                        (prev) =>
-                          (prev - 1 + FLASH_MIROIR_ITEMS.length) %
-                          FLASH_MIROIR_ITEMS.length
-                      );
-                    } else if (activeCollection === 'photochromiques') {
-                      setActivePlanoIdx(
-                        (prev) => (prev - 1 + planoItems.length) % planoItems.length
-                      );
-                    }
-                  }}
-                >
-                  ‹
-                </button>
-                <span className="colors-counter">
-                  {String(
-                    (isSwatchCollection
-                      ? spotIndex
-                      : activeCollection === 'flashs'
-                        ? activeFlashIdx
-                        : activePlanoIdx) + 1
-                  ).padStart(2, '0')}{' '}
-                  /{' '}
-                  {String(
-                    isSwatchCollection
-                      ? flatShowItems.length
-                      : activeCollection === 'flashs'
-                        ? FLASH_MIROIR_ITEMS.length
-                        : planoItems.length
-                  ).padStart(2, '0')}
-                </span>
-                <button
-                  type="button"
-                  aria-label={t('Teinte suivante', 'Next tint')}
-                  onClick={() => {
-                    setIsShowPlaying(false);
-                    if (isSwatchCollection && flatShowItems.length > 0) {
+                    }}
+                  >
+                    ‹
+                  </button>
+                  <span className="colors-counter">
+                    {String(spotIndex + 1).padStart(2, '0')} /{' '}
+                    {String(flatShowItems.length).padStart(2, '0')}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={t('Teinte suivante', 'Next tint')}
+                    onClick={() => {
+                      setIsShowPlaying(false);
                       setSpotIndex((prev) => (prev + 1) % flatShowItems.length);
-                    } else if (activeCollection === 'flashs') {
-                      setActiveFlashIdx(
-                        (prev) => (prev + 1) % FLASH_MIROIR_ITEMS.length
-                      );
-                    } else if (activeCollection === 'photochromiques') {
-                      setActivePlanoIdx((prev) => (prev + 1) % planoItems.length);
-                    }
-                  }}
-                >
-                  ›
-                </button>
+                    }}
+                  >
+                    ›
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* ── SPOTLIGHT FOR COLLECTIONS 01–05 (FLOATING OPTICAL JEWEL) ─ */}
-          {isSwatchCollection && activeSpot && (
             <div className="colors-spotlight-grid">
               <div
                 className="colors-pedestal"
@@ -394,7 +487,10 @@ export function ColorationsShowcaseSection({
                 onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
               >
                 <div className="colors-pedestal-ring" aria-hidden="true" />
-                <div className="colors-pedestal-ring colors-pedestal-ring--outer" aria-hidden="true" />
+                <div
+                  className="colors-pedestal-ring colors-pedestal-ring--outer"
+                  aria-hidden="true"
+                />
                 <div
                   className="colors-pedestal-lens-wrap"
                   style={{
@@ -439,7 +535,8 @@ export function ColorationsShowcaseSection({
                       />
                     </div>
                     <p className="colors-transmission-caption">
-                      {t(transmission.labelFr, transmission.labelEn)} · NF EN ISO 8980-3 · 100 % UV Care
+                      {t(transmission.labelFr, transmission.labelEn)} · NF EN ISO
+                      8980-3 · 100 % UV Care
                     </p>
                   </div>
                 )}
@@ -453,7 +550,6 @@ export function ColorationsShowcaseSection({
                   </div>
                 )}
 
-                {/* Progress hairline for active show */}
                 {isShowPlaying && (
                   <div
                     key={`prog-${activeCollection}-${spotIndex}`}
@@ -463,158 +559,400 @@ export function ColorationsShowcaseSection({
                 )}
               </div>
             </div>
-          )}
+          </div>
+        )}
 
-          {/* ── SPOTLIGHT FOR COLLECTION 06: FLASH MIROIR FRAME RUNWAY ── */}
-          {activeCollection === 'flashs' && (
-            <div className="colors-spotlight-grid colors-spotlight-grid--frame">
-              <div className="colors-pedestal colors-pedestal--frame">
-                <div className="colors-pedestal-ring" aria-hidden="true" />
+        {/* ── COLLECTION 06: ICONIC FLASH MIROIR PRESENTATION (ophtalmic-colors.fr/les-flashs/) ── */}
+        {activeCollection === 'flashs' && (
+          <>
+            <div ref={stageRef} className="colors-iconic-frame-stage">
+              <div className="colors-iconic-head">
+                <div>
+                  <p className="colors-iconic-eyebrow">
+                    {t('Ophtalmic Colors · 12 effets miroités', 'Ophtalmic Colors · 12 mirror finishes')}
+                  </p>
+                  <h3 className="colors-iconic-title">
+                    FLASH <em>MIROIR</em>
+                  </h3>
+                </div>
+
+                <div className="colors-iconic-actions">
+                  <span className="colors-iconic-active-pill">
+                    Flash {activeFlash.name} ·{' '}
+                    {t('Base', 'Base')} {activeFlash.recommendedBase ?? 'Gris 3'}
+                  </span>
+                  <button
+                    type="button"
+                    className={`colors-iconic-play ${isShowPlaying ? 'is-playing' : ''}`}
+                    onClick={() => setIsShowPlaying((p) => !p)}
+                  >
+                    <span className="colors-play-dot" aria-hidden="true" />
+                    <span>
+                      {isShowPlaying
+                        ? t('Show · Pause', 'Show · Pause')
+                        : t('Lancer le Show', 'Play Show')}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Giant Centered Sunglasses Frame */}
+              <div className="colors-iconic-frame-wrap">
                 <img
                   key={activeFlash.frameImage}
                   src={activeFlash.frameImage}
                   alt={`Flash Miroir ${activeFlash.name}`}
-                  className="colors-pedestal-frame"
+                  className="colors-iconic-frame-img"
                 />
-                <div className="colors-pedestal-floor" aria-hidden="true" />
               </div>
 
-              <div className="colors-dossier">
-                <span className="colors-dossier-cat">
-                  {t('Flash Miroir · 12 effets miroités', 'Flash Mirror · 12 mirror finishes')}
-                </span>
-                <h3
-                  key={activeFlash.name}
-                  className="cartier-serif-editorial colors-dossier-name"
-                >
-                  Flash <em>{activeFlash.name}</em>
-                </h3>
+              {/* Single Clean Horizontal Row of All 12 Mirror Orbs */}
+              <div
+                className="colors-iconic-orbs-row"
+                role="listbox"
+                aria-label={t('Choisir une teinte Flash Miroir', 'Choose a Flash Mirror shade')}
+              >
+                {FLASH_MIROIR_ITEMS.map((item, idx) => (
+                  <button
+                    key={item.name}
+                    type="button"
+                    role="option"
+                    aria-selected={idx === activeFlashIdx}
+                    className={`colors-iconic-orb-btn ${
+                      idx === activeFlashIdx ? 'is-active' : ''
+                    }`}
+                    style={{ ['--orb-accent' as string]: item.hex }}
+                    onMouseEnter={() => {
+                      setIsShowPlaying(false);
+                      setActiveFlashIdx(idx);
+                    }}
+                    onClick={() => {
+                      setIsShowPlaying(false);
+                      setActiveFlashIdx(idx);
+                    }}
+                  >
+                    <span className="colors-iconic-orb-circle">
+                      <img src={item.swatchImage} alt={item.name} loading="lazy" />
+                    </span>
+                    <span className="colors-iconic-orb-name">{item.name}</span>
+                  </button>
+                ))}
+              </div>
+
+              {/* Centered Official Italic Technical Note */}
+              <p className="colors-iconic-footnote">
+                {t(
+                  'Association possible avec toutes les colorations. Il est conseillé d’associer une coloration Gris 3 à tous les Flashs sauf pour les Flash Gold, Pink et Bronze, pour lesquels le Brun 3 est plus adapté. Traitement Antireflet Verso face arrière systématique (disponible en Verso UV également pour une meilleure protection).',
+                  'Compatible with all Ophtalmic tints. A Grey 3 base is recommended for all Flash mirrors except Flash Gold, Pink, and Bronze, for which Brown 3 is better suited. Standard backside Verso anti-reflective coating (also available in Verso UV for enhanced protection).'
+                )}
+              </p>
+            </div>
+
+            {/* Transitions XTRActive Flash + Official Editorial Visuals */}
+            <div className="colors-xtractive-panel">
+              <div>
+                <p className="eyebrow">
+                  <span className="eyebrow-rule" />
+                  {t(
+                    '12 teintes tendances · Intérieur & Extérieur',
+                    '12 trending hues · Indoors & Outdoors'
+                  )}
+                </p>
+                <h4 className="cartier-serif-editorial colors-xtractive-heading">
+                  {t(
+                    <>
+                      Les verres <em>XTRActive® Flash.</em>
+                    </>,
+                    <>
+                      <em>XTRActive® Flash</em> lenses.
+                    </>
+                  )}
+                </h4>
                 <p className="colors-dossier-desc">
                   {t(
-                    'Association possible avec toutes les colorations. Il est conseillé d’associer une coloration Gris 3 à tous les Flashs, sauf pour les Flash Gold, Pink et Bronze pour lesquels le Brun 3 est plus adapté. Traitement Antireflet Verso face arrière systématique (disponible en Verso UV).',
-                    'Compatible with all Ophtalmic tints. A Grey 3 base is recommended for all Flash mirrors except Flash Gold, Pink, and Bronze, which pair best with Brown 3. Standard backside Verso anti-reflective coating (also available in Verso UV).'
+                    'Sophistiquez votre look avec nos verres XTRActive® Flash. Que vous soyez en intérieur ou en extérieur, combinez le supplément Flash minéral avec les verres Transitions® XTRActive® : totalement miroités sous l’effet des UV en extérieur, ils redeviennent clairs avec un subtil effet Flash en intérieur.',
+                    'Elevate your look with XTRActive® Flash. Indoors or outdoors, combine the mineral Flash mirror finish with Transitions® XTRActive® lenses: fully mirrored under UV outdoors, returning to clear with a subtle Flash sheen indoors.'
+                  )}
+                </p>
+                <p className="colors-xtractive-subnote">
+                  {t(
+                    'Disponible sur tous les verres Ophtalmic de fabrication (Transitions® XTRActive® Gris et Brun + supplément Flash Verso).',
+                    'Available on all manufactured Ophtalmic lenses (Transitions® XTRActive® Grey & Brown + Flash Verso supplement).'
                   )}
                 </p>
 
-                <div className="colors-flash-meta-row">
-                  <div className="colors-flash-meta-chip">
-                    <span>{t('Base conseillée', 'Recommended base')}</span>
-                    <strong>{activeFlash.recommendedBase ?? 'Gris 3'}</strong>
-                  </div>
-                  <div className="colors-flash-meta-chip">
-                    <span>{t('Face arrière', 'Backside')}</span>
-                    <strong>Antireflet Verso / UV</strong>
-                  </div>
-                </div>
-
-                {/* Live 12 Flash Mirror Discs */}
-                <div className="colors-mini-runway">
-                  {FLASH_MIROIR_ITEMS.map((item, idx) => (
-                    <button
-                      key={item.name}
-                      type="button"
-                      className={`colors-mini-orb ${
-                        idx === activeFlashIdx ? 'is-active' : ''
-                      }`}
-                      style={{ ['--orb-accent' as string]: item.hex }}
-                      onClick={() => {
-                        setIsShowPlaying(false);
-                        setActiveFlashIdx(idx);
-                      }}
-                    >
-                      <img src={item.swatchImage} alt={item.name} loading="lazy" />
-                      <span>{item.name}</span>
-                    </button>
-                  ))}
-                </div>
-
-                {isShowPlaying && (
-                  <div
-                    key={`prog-flash-${activeFlashIdx}`}
-                    className="colors-show-progress"
-                    aria-hidden="true"
+                <div className="colors-xtractive-visuals">
+                  <img
+                    src="/images/colorations/editorial/xtractive-banner.jpg"
+                    alt="Transitions XTRActive Flash"
+                    loading="lazy"
                   />
-                )}
+                  <img
+                    src="/images/colorations/editorial/xtractive-lens.jpg"
+                    alt="Effet XTRActive Flash"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+
+              <div className="colors-xtractive-orbs">
+                {FLASH_MIROIR_ITEMS.map((item, idx) => (
+                  <button
+                    key={`xtr-${item.name}`}
+                    type="button"
+                    className={`colors-disc-card ${
+                      idx === activeFlashIdx ? 'is-selected' : ''
+                    }`}
+                    style={{ ['--disc-accent' as string]: item.hex }}
+                    onClick={() => {
+                      setIsShowPlaying(false);
+                      setActiveFlashIdx(idx);
+                      scrollToTheater();
+                    }}
+                  >
+                    <span className="colors-disc-glow" aria-hidden="true" />
+                    <div className="colors-disc-img-wrap">
+                      <img src={item.swatchImage} alt={item.name} loading="lazy" />
+                    </div>
+                    <span className="colors-disc-name">{item.name}</span>
+                  </button>
+                ))}
               </div>
             </div>
-          )}
+          </>
+        )}
 
-          {/* ── SPOTLIGHT FOR COLLECTION 07: PLANO SUNSHINE RUNWAY ───── */}
-          {activeCollection === 'photochromiques' && (
-            <div className="colors-spotlight-grid colors-spotlight-grid--frame">
-              <div className="colors-pedestal colors-pedestal--frame">
-                <div className="colors-pedestal-ring" aria-hidden="true" />
+        {/* ── COLLECTION 07: ICONIC PLANO SUNSHINE + COMPARATOR + GEN S ── */}
+        {activeCollection === 'photochromiques' && (
+          <>
+            <div ref={stageRef} className="colors-iconic-frame-stage">
+              <div className="colors-iconic-head">
+                <div>
+                  <p className="colors-iconic-eyebrow">
+                    {planoMode === 'gris'
+                      ? t('Plano Sunshine · Photochromique Gris', 'Plano Sunshine · Photochromic Grey')
+                      : t('Plano Sunshine · Photochromique Bleu & Rose', 'Plano Sunshine · Photochromic Blue & Rose')}
+                  </p>
+                  <h3 className="colors-iconic-title">
+                    PLANO <em>SUNSHINE</em>
+                  </h3>
+                </div>
+
+                <div className="colors-iconic-actions">
+                  <div className="colors-iconic-mode-switch">
+                    <button
+                      type="button"
+                      className={planoMode === 'gris' ? 'is-active' : ''}
+                      onClick={() => setPlanoMode('gris')}
+                    >
+                      {t('Gris (8)', 'Grey (8)')}
+                    </button>
+                    <button
+                      type="button"
+                      className={planoMode === 'bleu-rose' ? 'is-active' : ''}
+                      onClick={() => setPlanoMode('bleu-rose')}
+                    >
+                      {t('Bleu & Rose (4)', 'Blue & Rose (4)')}
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    className={`colors-iconic-play ${isShowPlaying ? 'is-playing' : ''}`}
+                    onClick={() => setIsShowPlaying((p) => !p)}
+                  >
+                    <span className="colors-play-dot" aria-hidden="true" />
+                    <span>
+                      {isShowPlaying
+                        ? t('Show · Pause', 'Show · Pause')
+                        : t('Lancer le Show', 'Play Show')}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Giant Centered Sunglasses Frame */}
+              <div className="colors-iconic-frame-wrap">
                 <img
                   key={activePlano.frameImage}
                   src={activePlano.frameImage}
                   alt={`Plano Sunshine ${activePlano.name}`}
-                  className="colors-pedestal-frame"
+                  className="colors-iconic-frame-img"
                 />
-                <div className="colors-pedestal-floor" aria-hidden="true" />
               </div>
 
-              <div className="colors-dossier">
-                <div className="colors-plano-switch">
+              {/* Single Clean Horizontal Row of Plano Orbs */}
+              <div className="colors-iconic-orbs-row colors-iconic-orbs-row--centered">
+                {planoItems.map((item, idx) => (
                   <button
+                    key={item.name}
                     type="button"
-                    className={planoMode === 'gris' ? 'is-active' : ''}
-                    onClick={() => setPlanoMode('gris')}
+                    className={`colors-iconic-orb-btn ${
+                      idx === activePlanoIdx ? 'is-active' : ''
+                    }`}
+                    style={{ ['--orb-accent' as string]: item.hex }}
+                    onMouseEnter={() => {
+                      setIsShowPlaying(false);
+                      setActivePlanoIdx(idx);
+                    }}
+                    onClick={() => {
+                      setIsShowPlaying(false);
+                      setActivePlanoIdx(idx);
+                    }}
                   >
-                    {t('Photochromique Gris (8)', 'Photochromic Grey (8)')}
+                    <span className="colors-iconic-orb-circle">
+                      <img src={item.swatchImage} alt={item.name} loading="lazy" />
+                    </span>
+                    <span className="colors-iconic-orb-name">{item.name}</span>
                   </button>
-                  <button
-                    type="button"
-                    className={planoMode === 'bleu-rose' ? 'is-active' : ''}
-                    onClick={() => setPlanoMode('bleu-rose')}
-                  >
-                    {t('Photochromique Bleu & Rose (4)', 'Photochromic Blue & Rose (4)')}
-                  </button>
+                ))}
+              </div>
+
+              <p className="colors-iconic-footnote">
+                {t(
+                  'Gamme de verres photochromiques teintés dégradés Plano Sunshine — verre stock Plano +0.00, indice 1.60, traitement anti-reflet, diamètre 75 mm, base 4.',
+                  'Plano Sunshine tinted gradient photochromic stock lenses — Plano +0.00 power, 1.60 index, anti-reflective coating, 75 mm diameter, base 4.'
+                )}
+              </p>
+            </div>
+
+            {/* Interactive Intérieur / Extérieur UV Slider + Specs + GEN S */}
+            <div className="colors-photo-extras">
+              <div className="colors-compare-panel">
+                <div className="colors-compare-top">
+                  <div>
+                    <p className="eyebrow">
+                      <span className="eyebrow-rule" />
+                      {t(
+                        'Démonstration interactive · Palm Spring',
+                        'Interactive demonstration · Palm Spring'
+                      )}
+                    </p>
+                    <h4 className="cartier-serif-editorial colors-xtractive-heading">
+                      {t(
+                        <>
+                          Intérieur <em>/ Extérieur.</em>
+                        </>,
+                        <>
+                          Indoors <em>/ Outdoors.</em>
+                        </>
+                      )}
+                    </h4>
+                  </div>
+                  <span className="colors-compare-cue">
+                    ← {t('Faites glisser pour activer les UV', 'Drag to activate UV')} →
+                  </span>
                 </div>
 
-                <h3
-                  key={activePlano.name}
-                  className="cartier-serif-editorial colors-dossier-name"
+                <div
+                  ref={compareRef}
+                  className="colors-compare-canvas"
+                  onPointerDown={(e) => {
+                    setIsDraggingCompare(true);
+                    e.currentTarget.setPointerCapture(e.pointerId);
+                    updateCompareFromClientX(e.clientX);
+                  }}
+                  onPointerMove={(e) => {
+                    if (isDraggingCompare) {
+                      updateCompareFromClientX(e.clientX);
+                    }
+                  }}
+                  onPointerUp={() => setIsDraggingCompare(false)}
+                  onPointerCancel={() => setIsDraggingCompare(false)}
                 >
-                  Plano Sunshine <em>{activePlano.name}</em>
-                </h3>
-                <p className="colors-dossier-desc">
-                  {t(
-                    'Gamme de verres photochromiques teintés dégradés. Un look tendance et lumineux qui s’intensifie automatiquement au soleil tout en restant confortable en intérieur.',
-                    'Tinted gradient photochromic lenses offering a refined, luminous look that automatically deepens in sunlight while staying effortless indoors.'
-                  )}
-                </p>
+                  <img
+                    src={PLANO_SUNSHINE_COMPARE.outdoorImage}
+                    alt={t('Plano Sunshine activé en extérieur', 'Plano Sunshine outdoors')}
+                    className="colors-compare-img"
+                    draggable={false}
+                  />
+                  <div
+                    className="colors-compare-clip"
+                    style={{ clipPath: `inset(0 ${100 - comparePos}% 0 0)` }}
+                  >
+                    <img
+                      src={PLANO_SUNSHINE_COMPARE.indoorImage}
+                      alt={t('Plano Sunshine en intérieur', 'Plano Sunshine indoors')}
+                      className="colors-compare-img"
+                      draggable={false}
+                    />
+                  </div>
+                  <span className="colors-compare-pill colors-compare-pill--left">
+                    {t('Intérieur', 'Indoors')}
+                  </span>
+                  <span className="colors-compare-pill colors-compare-pill--right">
+                    {t('Extérieur · UV', 'Outdoors · UV')}
+                  </span>
+                  <div
+                    className="colors-compare-divider"
+                    style={{ left: `${comparePos}%` }}
+                    aria-hidden="true"
+                  >
+                    <span className="colors-compare-knob">⇄</span>
+                  </div>
+                </div>
 
-                <div className="colors-mini-runway colors-mini-runway--4">
-                  {planoItems.map((item, idx) => (
-                    <button
-                      key={item.name}
-                      type="button"
-                      className={`colors-mini-orb ${
-                        idx === activePlanoIdx ? 'is-active' : ''
-                      }`}
-                      style={{ ['--orb-accent' as string]: item.hex }}
-                      onClick={() => {
-                        setIsShowPlaying(false);
-                        setActivePlanoIdx(idx);
-                      }}
-                    >
-                      <img src={item.swatchImage} alt={item.name} loading="lazy" />
-                      <span>{item.name}</span>
-                    </button>
+                <div className="colors-photo-specs">
+                  {PLANO_SUNSHINE_SPECS.map((spec) => (
+                    <div key={spec.labelFr} className="colors-photo-spec">
+                      <span>{t(spec.labelFr, spec.labelEn)}</span>
+                      <strong>{t(spec.valueFr, spec.valueEn)}</strong>
+                    </div>
                   ))}
                 </div>
+              </div>
 
-                {isShowPlaying && (
-                  <div
-                    key={`prog-plano-${planoMode}-${activePlanoIdx}`}
-                    className="colors-show-progress"
-                    aria-hidden="true"
+              {/* Transitions® GEN S™ */}
+              <div className="colors-gens-panel">
+                <div className="colors-gens-visual">
+                  <img
+                    src={TRANSITIONS_GENS_COLORS.heroImage}
+                    alt="Transitions® GEN S™"
+                    loading="lazy"
                   />
-                )}
+                </div>
+                <div className="colors-gens-content">
+                  <div className="colors-gens-top">
+                    <div>
+                      <p className="eyebrow">
+                        <span className="eyebrow-rule" />
+                        {t(
+                          'Verres dynamiques nouvelle génération',
+                          'Next-generation dynamic lenses'
+                        )}
+                      </p>
+                      <h4 className="cartier-serif-editorial colors-xtractive-heading">
+                        Transitions® <em>GEN S™</em>
+                      </h4>
+                    </div>
+                    {onOpenVerre && (
+                      <button
+                        type="button"
+                        className="btn-editorial-outline"
+                        onClick={() => onOpenVerre('transitions-gen-s')}
+                      >
+                        <span>{t('Découvrir la fiche complète', 'Explore full page')}</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="colors-gens-orbs">
+                    {TRANSITIONS_GENS_COLORS.swatches.map((sw) => (
+                      <div key={sw.nameFr} className="colors-gens-orb">
+                        <img
+                          src={sw.image}
+                          alt={t(sw.nameFr, sw.nameEn)}
+                          loading="lazy"
+                        />
+                        <span>{t(sw.nameFr, sw.nameEn)}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
-          )}
-        </div>
+          </>
+        )}
 
         {/* ── ILLUMINATED GALLERY BELOW THE THEATER (COLLECTIONS 01–05) ─ */}
         {isSwatchCollection && (
@@ -660,7 +998,10 @@ export function ColorationsShowcaseSection({
                   </div>
 
                   {group.noteFr && (
-                    <div className="colors-dossier-alert" style={{ marginBottom: '1.25rem' }}>
+                    <div
+                      className="colors-dossier-alert"
+                      style={{ marginBottom: '1.25rem' }}
+                    >
                       {t(
                         group.noteFr,
                         'Available exclusively in 1.50 index. Category 4 tints are not suitable for driving.'
@@ -711,199 +1052,6 @@ export function ColorationsShowcaseSection({
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
-        )}
-
-        {/* ── EXTRA SHOWCASE FOR FLASHS: TRANSITIONS XTRACTIVE FLASH ──── */}
-        {activeCollection === 'flashs' && (
-          <div className="colors-xtractive-panel">
-            <div>
-              <p className="eyebrow">
-                <span className="eyebrow-rule" />
-                {t('12 teintes tendances · Intérieur & Extérieur', '12 trending hues · Indoors & Outdoors')}
-              </p>
-              <h4 className="cartier-serif-editorial colors-xtractive-heading">
-                {t(
-                  <>
-                    Les verres <em>XTRActive® Flash.</em>
-                  </>,
-                  <>
-                    <em>XTRActive® Flash</em> lenses.
-                  </>
-                )}
-              </h4>
-              <p className="colors-dossier-desc">
-                {t(
-                  'Sophistiquez votre look avec nos verres XTRActive® Flash. Combinez le supplément Flash minéral avec les verres Transitions® XTRActive® : totalement miroités sous l’effet des UV en extérieur, ils redeviennent clairs avec un subtil effet Flash en intérieur.',
-                  'Combine the mineral Flash mirror finish with Transitions® XTRActive® lenses: fully mirrored under UV outdoors, returning to clear with a subtle Flash sheen indoors.'
-                )}
-              </p>
-              <p className="colors-xtractive-subnote">
-                {t(
-                  'Disponible sur tous les verres Ophtalmic de fabrication (Transitions® XTRActive® Gris et Brun + supplément Flash Verso).',
-                  'Available on all manufactured Ophtalmic lenses (Transitions® XTRActive® Grey & Brown + Flash Verso supplement).'
-                )}
-              </p>
-            </div>
-
-            <div className="colors-xtractive-orbs">
-              {FLASH_MIROIR_ITEMS.map((item, idx) => (
-                <button
-                  key={`xtr-${item.name}`}
-                  type="button"
-                  className={`colors-disc-card ${
-                    idx === activeFlashIdx ? 'is-selected' : ''
-                  }`}
-                  style={{ ['--disc-accent' as string]: item.hex }}
-                  onClick={() => {
-                    setIsShowPlaying(false);
-                    setActiveFlashIdx(idx);
-                    scrollToTheater();
-                  }}
-                >
-                  <span className="colors-disc-glow" aria-hidden="true" />
-                  <div className="colors-disc-img-wrap">
-                    <img src={item.swatchImage} alt={item.name} loading="lazy" />
-                  </div>
-                  <span className="colors-disc-name">{item.name}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ── EXTRA SHOWCASE FOR PHOTOCHROMIQUES: COMPARATOR + SPECS + GEN S ─ */}
-        {activeCollection === 'photochromiques' && (
-          <div className="colors-photo-extras">
-            {/* Interactive Intérieur / Extérieur UV Slider */}
-            <div className="colors-compare-panel">
-              <div className="colors-compare-top">
-                <div>
-                  <p className="eyebrow">
-                    <span className="eyebrow-rule" />
-                    {t('Démonstration interactive · Palm Spring', 'Interactive demonstration · Palm Spring')}
-                  </p>
-                  <h4 className="cartier-serif-editorial colors-xtractive-heading">
-                    {t(
-                      <>
-                        Intérieur <em>/ Extérieur.</em>
-                      </>,
-                      <>
-                        Indoors <em>/ Outdoors.</em>
-                      </>
-                    )}
-                  </h4>
-                </div>
-                <span className="colors-compare-cue">
-                  ← {t('Faites glisser pour activer les UV', 'Drag to activate UV')} →
-                </span>
-              </div>
-
-              <div
-                ref={compareRef}
-                className="colors-compare-canvas"
-                onPointerDown={(e) => {
-                  setIsDraggingCompare(true);
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  updateCompareFromClientX(e.clientX);
-                }}
-                onPointerMove={(e) => {
-                  if (isDraggingCompare) {
-                    updateCompareFromClientX(e.clientX);
-                  }
-                }}
-                onPointerUp={() => setIsDraggingCompare(false)}
-                onPointerCancel={() => setIsDraggingCompare(false)}
-              >
-                <img
-                  src={PLANO_SUNSHINE_COMPARE.outdoorImage}
-                  alt={t('Plano Sunshine activé en extérieur', 'Plano Sunshine outdoors')}
-                  className="colors-compare-img"
-                  draggable={false}
-                />
-                <div
-                  className="colors-compare-clip"
-                  style={{ clipPath: `inset(0 ${100 - comparePos}% 0 0)` }}
-                >
-                  <img
-                    src={PLANO_SUNSHINE_COMPARE.indoorImage}
-                    alt={t('Plano Sunshine en intérieur', 'Plano Sunshine indoors')}
-                    className="colors-compare-img"
-                    draggable={false}
-                  />
-                </div>
-                <span className="colors-compare-pill colors-compare-pill--left">
-                  {t('Intérieur', 'Indoors')}
-                </span>
-                <span className="colors-compare-pill colors-compare-pill--right">
-                  {t('Extérieur · UV', 'Outdoors · UV')}
-                </span>
-                <div
-                  className="colors-compare-divider"
-                  style={{ left: `${comparePos}%` }}
-                  aria-hidden="true"
-                >
-                  <span className="colors-compare-knob">⇄</span>
-                </div>
-              </div>
-
-              {/* 6 Technical Specs */}
-              <div className="colors-photo-specs">
-                {PLANO_SUNSHINE_SPECS.map((spec) => (
-                  <div key={spec.labelFr} className="colors-photo-spec">
-                    <span>{t(spec.labelFr, spec.labelEn)}</span>
-                    <strong>{t(spec.valueFr, spec.valueEn)}</strong>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Transitions® GEN S™ Luminous Showcase */}
-            <div className="colors-gens-panel">
-              <div className="colors-gens-visual">
-                <img
-                  src={TRANSITIONS_GENS_COLORS.heroImage}
-                  alt="Transitions® GEN S™"
-                  loading="lazy"
-                />
-              </div>
-              <div className="colors-gens-content">
-                <div className="colors-gens-top">
-                  <div>
-                    <p className="eyebrow">
-                      <span className="eyebrow-rule" />
-                      {t('Verres dynamiques nouvelle génération', 'Next-generation dynamic lenses')}
-                    </p>
-                    <h4 className="cartier-serif-editorial colors-xtractive-heading">
-                      Transitions® <em>GEN S™</em>
-                    </h4>
-                  </div>
-                  {onOpenVerre && (
-                    <button
-                      type="button"
-                      className="btn-editorial-outline"
-                      onClick={() => onOpenVerre('transitions-gen-s')}
-                    >
-                      <span>{t('Découvrir la fiche complète', 'Explore full page')}</span>
-                      <span aria-hidden="true">→</span>
-                    </button>
-                  )}
-                </div>
-
-                <div className="colors-gens-orbs">
-                  {TRANSITIONS_GENS_COLORS.swatches.map((sw) => (
-                    <div key={sw.nameFr} className="colors-gens-orb">
-                      <img
-                        src={sw.image}
-                        alt={t(sw.nameFr, sw.nameEn)}
-                        loading="lazy"
-                      />
-                      <span>{t(sw.nameFr, sw.nameEn)}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
           </div>
         )}

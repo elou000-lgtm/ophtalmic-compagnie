@@ -23270,3 +23270,314 @@ footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* ============================================================================
+   OPHTALMIC COLORS — EDITORIAL MEDIA REEL & ICONIC FLASH / PLANO STAGE
+   ============================================================================ */
+.colors-media-reel {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.colors-media-reel--duo {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+}
+
+.colors-media-reel--single {
+  grid-template-columns: 1fr;
+}
+
+.colors-media-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0b0b0f;
+  aspect-ratio: 16 / 9;
+}
+
+.colors-media-reel--single .colors-media-card {
+  aspect-ratio: 21 / 8;
+  max-height: 360px;
+}
+
+.colors-media-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.colors-media-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.34rem 0.78rem;
+  background: rgba(8, 8, 12, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(214, 193, 147, 0.36);
+  color: #d6c193;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.colors-media-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.2rem 1.4rem 1.25rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 7, 0.86) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.colors-media-overlay span {
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d6c193;
+}
+
+.colors-media-overlay strong {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+/* Iconic ophtalmic-colors.fr/les-flashs/ Centered Sunglasses Stage */
+.colors-iconic-frame-stage {
+  position: relative;
+  background: linear-gradient(180deg, #ede6df 0%, #f5f0ea 55%, #ebe3db 100%);
+  color: #0e0e11;
+  padding: clamp(2rem, 4vw, 3.25rem) clamp(1.5rem, 3.5vw, 3.5rem)
+    clamp(2.25rem, 4vw, 3.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.5);
+  scroll-margin-top: 92px;
+}
+
+.colors-iconic-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.colors-iconic-eyebrow {
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7c6234;
+  margin-bottom: 0.35rem;
+}
+
+.colors-iconic-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: #0b0b0e;
+}
+
+.colors-iconic-title em {
+  font-style: italic;
+}
+
+.colors-iconic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.colors-iconic-active-pill {
+  padding: 0.42rem 0.9rem;
+  background: rgba(8, 8, 8, 0.06);
+  border: 1px solid rgba(8, 8, 8, 0.14);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #16161a;
+}
+
+.colors-iconic-mode-switch {
+  display: inline-flex;
+  padding: 0.22rem;
+  background: rgba(8, 8, 8, 0.07);
+  border: 1px solid rgba(8, 8, 8, 0.12);
+  border-radius: 999px;
+}
+
+.colors-iconic-mode-switch button {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: rgba(8, 8, 8, 0.7);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.colors-iconic-mode-switch button.is-active {
+  background: #0e0e11;
+  color: #f6f4ef;
+}
+
+.colors-iconic-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.46rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(8, 8, 8, 0.22);
+  background: rgba(255, 255, 255, 0.55);
+  color: #0e0e11;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.colors-iconic-play.is-playing {
+  background: #0e0e11;
+  border-color: #0e0e11;
+  color: #f6f4ef;
+}
+
+.colors-iconic-play.is-playing .colors-play-dot {
+  background: #d6c193;
+  box-shadow: 0 0 8px #d6c193;
+}
+
+/* Giant Centered Sunglasses */
+.colors-iconic-frame-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2vw, 1.75rem) 0 clamp(1.5rem, 2.5vw, 2.25rem);
+  min-height: clamp(230px, 28vw, 360px);
+}
+
+.colors-iconic-frame-img {
+  width: min(640px, 92%);
+  max-height: 330px;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.18));
+  animation: colorsLensReveal 0.38s var(--ease-expo);
+}
+
+/* Single Clean Horizontal Row of 12 Mirror Orbs (matching ophtalmic-colors.fr) */
+.colors-iconic-orbs-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(0.65rem, 1.4vw, 1.35rem);
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.colors-iconic-orb-btn {
+  --orb-accent: #9a7d46;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.28s var(--ease-expo);
+}
+
+.colors-iconic-orb-btn:hover,
+.colors-iconic-orb-btn.is-active {
+  transform: translateY(-4px);
+}
+
+.colors-iconic-orb-circle {
+  width: clamp(46px, 4.5vw, 60px);
+  height: clamp(46px, 4.5vw, 60px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: 2px solid transparent;
+  transition: border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.colors-iconic-orb-btn.is-active .colors-iconic-orb-circle,
+.colors-iconic-orb-btn:hover .colors-iconic-orb-circle {
+  border-color: var(--orb-accent);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--orb-accent) 42%, transparent);
+}
+
+.colors-iconic-orb-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.colors-iconic-orb-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: rgba(14, 14, 17, 0.72);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.colors-iconic-orb-btn.is-active .colors-iconic-orb-name,
+.colors-iconic-orb-btn:hover .colors-iconic-orb-name {
+  color: #0b0b0e;
+  font-weight: 600;
+}
+
+/* Centered Official Italic Footnote */
+.colors-iconic-footnote {
+  max-width: 760px;
+  margin: 2rem auto 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(14, 14, 17, 0.78);
+}
+
+/* Official XTRActive Visuals Pair */
+.colors-xtractive-visuals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.colors-xtractive-visuals img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 860px) {
+  .colors-media-reel--duo {
+    grid-template-columns: 1fr;
+  }
+  .colors-xtractive-visuals {
+    grid-template-columns: 1fr;
+  }
+}
