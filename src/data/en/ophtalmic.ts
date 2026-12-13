@@ -153,7 +153,7 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
     id: 'groupe',
     label: 'The Company',
     href: '/historique',
-    eyebrow: 'Independent Maison Since 1986',
+    eyebrow: 'Independent Laboratory Since 1986',
     summary:
       'Forty years of French commitment alongside eye care professionals.',
     previewImage: '/images/mega/mega-historique-bw.webp',
