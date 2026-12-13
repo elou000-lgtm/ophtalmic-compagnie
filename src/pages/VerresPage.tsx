@@ -103,7 +103,7 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
             {fam.id === 'materiaux' && (
               <section
                 id="verre-fam-colorations"
-                data-header-theme="light"
+                data-header-theme="dark"
                 className="verres-colors-spotlight"
                 aria-label={t(
                   'Atelier Chromatique — Colorations sur mesure',
@@ -113,7 +113,7 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
                 <div className="shell">
                   <div className="verres-colors-top">
                     <div className="verres-colors-copy">
-                      <p className="eyebrow eyebrow--light">
+                      <p className="eyebrow">
                         <span className="eyebrow-rule" />
                         {t(
                           'Ophtalmic Colors · 180+ nuances sur mesure',
@@ -140,7 +140,7 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
                       <div className="verres-colors-actions">
                         <button
                           type="button"
-                          className="colx-hero-btn colx-hero-btn--solid"
+                          className="verres-colors-cta"
                           onClick={() => onOpenVerre('colorations')}
                         >
                           <span>
@@ -153,6 +153,7 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
                           target="_blank"
                           rel="noopener noreferrer"
                           className="link-editorial"
+                          style={{ color: '#f6f4ef' }}
                         >
                           <span>{t('Voir ophtalmic-colors.fr', 'Visit ophtalmic-colors.fr')}</span>
                           <span className="arrow-icon" aria-hidden="true">↗</span>

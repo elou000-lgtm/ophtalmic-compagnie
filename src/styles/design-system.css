@@ -23882,14 +23882,14 @@ footer {
 
 
 /* ============================================================================
-   VERRES PAGE — SUNLIT COLORATIONS SPOTLIGHT SECTION (BEFORE MATÉRIAUX)
+   VERRES PAGE — OBSIDIAN COLORATIONS SPOTLIGHT SECTION (BEFORE MATÉRIAUX)
    ============================================================================ */
 .verres-colors-spotlight {
-  background: linear-gradient(180deg, #ffffff 0%, #faf6f0 100%);
-  color: #0e0e11;
+  background: #08080b;
+  color: var(--ivory);
   padding: clamp(4.5rem, 8vw, 7rem) 0;
-  border-top: 1px solid rgba(14, 14, 17, 0.08);
-  border-bottom: 1px solid rgba(14, 14, 17, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .verres-colors-top {
@@ -23903,14 +23903,14 @@ footer {
 .verres-colors-title {
   font-size: clamp(2.5rem, 4.6vw, 4.2rem);
   line-height: 1.03;
-  color: #0e0e11;
+  color: #ffffff;
   margin: 0.75rem 0 1.2rem;
 }
 
 .verres-colors-desc {
   font-size: 0.98rem;
   line-height: 1.72;
-  color: rgba(14, 14, 17, 0.74);
+  color: rgba(246, 244, 239, 0.76);
   max-width: 52ch;
 }
 
@@ -23922,11 +23922,32 @@ footer {
   margin-top: 2rem;
 }
 
+.verres-colors-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.75rem;
+  background: #d6c193;
+  border: 1px solid #d6c193;
+  color: #08080b;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.verres-colors-cta:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
 .verres-colors-visual {
   display: block;
   width: 100%;
   padding: 0;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   background: transparent;
   overflow: hidden;
   cursor: pointer;
@@ -23949,26 +23970,28 @@ footer {
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 0.9rem;
   padding-top: 2rem;
-  border-top: 1px solid rgba(14, 14, 17, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .verres-colors-orb-card {
-  --strip-accent: #9a7d46;
+  --strip-accent: #d6c193;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.55rem;
-  padding: 1.1rem 0.65rem;
-  background: #ffffff;
-  border: 1px solid rgba(14, 14, 17, 0.08);
+  padding: 1.15rem 0.65rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   cursor: pointer;
   outline: none;
-  transition: transform 0.3s var(--ease-expo), border-color 0.25s ease;
+  transition: transform 0.3s var(--ease-expo), border-color 0.25s ease,
+    background 0.25s ease;
 }
 
 .verres-colors-orb-card:hover {
   transform: translateY(-4px);
   border-color: var(--strip-accent);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .verres-colors-orb-card img {
@@ -23981,8 +24004,8 @@ footer {
 .verres-colors-orb-card strong {
   font-family: var(--font-serif);
   font-size: 1.12rem;
-  font-weight: 500;
-  color: #0e0e11;
+  font-weight: 400;
+  color: #ffffff;
   text-align: center;
   line-height: 1.15;
 }
@@ -23991,7 +24014,7 @@ footer {
   font-size: 0.64rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #8c6f3b;
+  color: #d6c193;
 }
 
 @media (max-width: 1080px) {
