@@ -22287,31 +22287,31 @@ footer {
   z-index: 2;
 }
 
-/* Minimalist Architectural Collection Tabs — All 7 on ONE clean row */
+/* Vibrant Visible Collection Pills — High Contrast & Alive */
 .colx-nav-row {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.35rem 1.05rem;
-  border-bottom: 1px solid rgba(14, 14, 17, 0.12);
-  margin-bottom: 1.5rem;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
 }
 
 .colx-theater-cats {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 0.55rem;
-  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
 }
 
 .colx-theater-cat-pill {
-  padding: 0.48rem 1.08rem;
+  padding: 0.5rem 1.15rem;
   border-radius: 999px;
-  border: 1px solid rgba(14, 14, 17, 0.16);
-  background: rgba(255, 255, 255, 0.72);
-  color: rgba(14, 14, 17, 0.72);
-  font-size: 0.7rem;
+  border: 1px solid rgba(14, 14, 17, 0.2);
+  background: #ffffff;
+  color: rgba(14, 14, 17, 0.82);
+  font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
@@ -22321,7 +22321,6 @@ footer {
 .colx-theater-cat-pill:hover {
   border-color: #0e0e11;
   color: #0e0e11;
-  background: #ffffff;
 }
 
 .colx-theater-cat-pill.is-active {
@@ -22332,62 +22331,68 @@ footer {
 }
 
 .colx-nav-tab {
+  --tab-accent: #9a7d46;
   position: relative;
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.45rem;
-  padding: 0.9rem 0.15rem 1.1rem;
-  background: transparent;
-  border: none;
-  color: rgba(14, 14, 17, 0.5);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.72rem 1.35rem 0.72rem 0.85rem;
+  background: #ffffff;
+  border: 1.5px solid color-mix(in srgb, var(--tab-accent) 28%, rgba(14, 14, 17, 0.12));
+  border-radius: 999px;
+  color: #0e0e11;
   cursor: pointer;
   outline: none;
-  transition: color 0.25s ease;
-}
-
-.colx-nav-tab::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: #8c6f3b;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s var(--ease-expo);
+  text-align: left;
+  transition: transform 0.28s var(--ease-expo), border-color 0.25s ease,
+    background 0.25s ease, color 0.25s ease;
 }
 
 .colx-nav-tab:hover {
-  color: rgba(14, 14, 17, 0.88);
+  transform: translateY(-3px);
+  border-color: var(--tab-accent);
+  background: color-mix(in srgb, var(--tab-accent) 12%, #ffffff);
 }
 
 .colx-nav-tab.is-active {
-  color: #0e0e11;
+  background: var(--tab-accent);
+  border-color: var(--tab-accent);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
-.colx-nav-tab.is-active::after {
-  transform: scaleX(1);
+.colx-nav-orb {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: none;
 }
 
-.colx-nav-num {
-  font-size: 0.64rem;
-  letter-spacing: 0.14em;
-  color: #8c6f3b;
+.colx-nav-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
 }
 
 .colx-nav-name {
   font-family: var(--font-serif);
-  font-size: clamp(1.12rem, 1.45vw, 1.44rem);
-  font-weight: 400;
+  font-size: 1.32rem;
+  font-weight: 500;
   line-height: 1.1;
   white-space: nowrap;
 }
 
 .colx-nav-count {
-  font-size: 0.64rem;
-  letter-spacing: 0.1em;
-  opacity: 0.55;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.colx-nav-tab.is-active .colx-nav-count {
+  opacity: 0.92;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 /* Monumental Lens Stage Grid */
@@ -23060,20 +23065,18 @@ footer {
 .colx-orb-ring {
   width: clamp(104px, 11vw, 144px);
   height: clamp(104px, 11vw, 144px);
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 5px;
-  border: 2px solid transparent;
+  padding: 2px;
+  border: none;
   filter: none;
   box-shadow: none;
-  transition: border-color 0.22s ease;
 }
 
-.colx-orb-btn.is-active .colx-orb-ring,
-.colx-orb-btn:hover .colx-orb-ring {
-  border-color: var(--orb-accent);
+.colx-orb-btn.is-active .colx-orb-label {
+  border-bottom: 1.5px solid var(--orb-accent);
+  padding-bottom: 2px;
 }
 
 .colx-orb-ring img {

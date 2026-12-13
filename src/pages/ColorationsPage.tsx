@@ -488,7 +488,7 @@ export function ColorationsPage({
         <div className="colx-theater-aura" aria-hidden="true" />
 
         <div className="shell colx-theater-shell">
-          {/* Minimalist Parisian Collection Selector — ALL 7 COLLECTIONS */}
+          {/* Vibrant Collection Selector — ALL 7 COLLECTIONS */}
           <div className="colx-nav-row" role="tablist">
             {COLOR_COLLECTIONS_META.map((col) => {
               const isSwatch = col.id !== 'flashs' && col.id !== 'photochromiques';
@@ -500,6 +500,7 @@ export function ColorationsPage({
                   role="tab"
                   aria-selected={isActive}
                   className={`colx-nav-tab ${isActive ? 'is-active' : ''}`}
+                  style={{ ['--tab-accent' as string]: col.accentHex }}
                   onClick={() => {
                     if (col.id === 'flashs') {
                       setStudioMode('flash');
@@ -514,11 +515,21 @@ export function ColorationsPage({
                     }
                   }}
                 >
-                  <span className="colx-nav-num">{col.index}</span>
-                  <span className="colx-nav-name">
-                    {t(col.labelFr, col.labelEn)}
+                  <img
+                    src={col.previewImage}
+                    alt=""
+                    aria-hidden="true"
+                    className="colx-nav-orb"
+                    loading="lazy"
+                  />
+                  <span className="colx-nav-meta">
+                    <span className="colx-nav-name">
+                      {t(col.labelFr, col.labelEn)}
+                    </span>
+                    <span className="colx-nav-count">
+                      {col.count} {t('teintes', 'tints')}
+                    </span>
                   </span>
-                  <span className="colx-nav-count">{col.count}</span>
                 </button>
               );
             })}
@@ -562,7 +573,6 @@ export function ColorationsPage({
             <div className="colx-stage-grid">
               <div className="colx-lens-monument">
                 <div className="colx-lens-halo" aria-hidden="true" />
-                <div className="colx-lens-ring" aria-hidden="true" />
                 <img
                   key={activeSpot.swatch.image}
                   src={activeSpot.swatch.image}
@@ -1281,7 +1291,6 @@ export function ColorationsPage({
             </button>
 
             <div className="colx-loupe-stage">
-              <div className="colx-loupe-ring" aria-hidden="true" />
               <img
                 key={lightboxItem.swatch.image}
                 src={lightboxItem.swatch.image}
