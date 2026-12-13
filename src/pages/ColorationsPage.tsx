@@ -480,7 +480,7 @@ export function ColorationsPage({
       <section
         ref={theaterRef}
         className="colx-theater"
-        data-header-theme="dark"
+        data-header-theme="light"
         style={{
           ['--colx-accent' as string]: activeSpot?.swatch.hex ?? activeMeta.accentHex,
         }}
@@ -1205,6 +1205,20 @@ export function ColorationsPage({
             </div>
 
             <div className="colx-finale-links">
+              <a
+                href="https://ophtalmic-colors.fr/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-editorial"
+              >
+                <span>
+                  {t(
+                    'Pour plus d’infos, voir ophtalmic-colors.fr',
+                    'For more details, visit ophtalmic-colors.fr'
+                  )}
+                </span>
+                <span className="arrow-icon" aria-hidden="true">↗</span>
+              </a>
               <button
                 type="button"
                 className="link-editorial"
