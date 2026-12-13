@@ -23955,8 +23955,9 @@ footer {
 
 .verres-colors-visual img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: 100% 56%;
   display: block;
   transition: transform 0.65s var(--ease-expo);
 }
