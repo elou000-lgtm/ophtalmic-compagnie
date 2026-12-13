@@ -168,7 +168,9 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
       const rect = stage.getBoundingClientRect();
       const totalScroll = Math.max(stage.offsetHeight - window.innerHeight * 0.4, 1);
       const p = Math.max(0, Math.min(1, -rect.top / totalScroll));
-      const scale = 1.12 - p * 0.12; // 1.12 -> 1.00 smooth zoom-out across the entire hero stage
+      const isMobile = window.innerWidth <= 768;
+      const startScale = isMobile ? 1.06 : 1.12;
+      const scale = startScale - p * (startScale - 1);
       const opacity = 1 - p * 0.18;
       heroVideo.style.transform = `scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
       heroVideo.style.opacity = opacity.toFixed(3);
