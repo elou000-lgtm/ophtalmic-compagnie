@@ -349,7 +349,11 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox, onOpenSearch }
                             )}
                           </div>
                         </div>
-                        {!isStaticItem && (
+                        {isStaticItem ? (
+                          <span className="mega-link-soon">
+                            {t('Bientôt disponible', 'Coming soon')}
+                          </span>
+                        ) : (
                           <span className="mega-link-arrow" aria-hidden="true">
                             {item.action === 'ophtalbox' || item.href.startsWith('#') ? '→' : '↗'}
                           </span>
@@ -496,9 +500,12 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox, onOpenSearch }
                           {!item.href && !item.action ? (
                             <span
                               className="mobile-subnav-link"
-                              style={{ cursor: 'default', opacity: 0.72 }}
+                              style={{ cursor: 'default' }}
                             >
-                              <span>{item.label}</span>
+                              <span style={{ opacity: 0.72 }}>{item.label}</span>
+                              <span className="mobile-subnav-soon">
+                                {t('Bientôt disponible', 'Coming soon')}
+                              </span>
                             </span>
                           ) : item.action === 'ophtalbox' ||
                           item.href.startsWith('/') ||
