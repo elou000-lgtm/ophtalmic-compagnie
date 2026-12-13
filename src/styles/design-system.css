@@ -23008,26 +23008,30 @@ footer {
   color: rgba(14, 14, 17, 0.68);
 }
 
-/* Single Balanced Row of Large Orbs — ZERO SHADOWS */
+/* Balanced 6x2 Large Mirror Orbs (Flash 12) & 4-col Large Orbs (Plano) — ZERO SHADOWS */
 .colx-orbs-row {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: center;
-  align-items: flex-start;
-  gap: clamp(0.45rem, 1.1vw, 1.25rem);
-  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1.75rem;
+  max-width: 960px;
   margin: 0 auto;
+  justify-items: center;
+}
+
+.colx-orbs-row--12 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-width: 1180px;
+  gap: 1.75rem 1.25rem;
 }
 
 .colx-orb-btn {
   --orb-accent: #9a7d46;
-  flex: 1 1 0;
-  max-width: 106px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.2rem;
+  gap: 0.75rem;
+  padding: 0.25rem;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -23037,17 +23041,17 @@ footer {
 
 .colx-orb-btn:hover,
 .colx-orb-btn.is-active {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
 }
 
 .colx-orb-ring {
-  width: clamp(68px, 6.2vw, 90px);
-  height: clamp(68px, 6.2vw, 90px);
+  width: clamp(104px, 11vw, 144px);
+  height: clamp(104px, 11vw, 144px);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3px;
+  padding: 5px;
   border: 2px solid transparent;
   filter: none;
   box-shadow: none;
@@ -23070,8 +23074,8 @@ footer {
 .colx-orb-label {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(0.98rem, 1.15vw, 1.15rem);
-  color: rgba(14, 14, 17, 0.72);
+  font-size: clamp(1.12rem, 1.3vw, 1.3rem);
+  color: rgba(14, 14, 17, 0.74);
   text-align: center;
   line-height: 1.2;
 }
@@ -23769,4 +23773,92 @@ footer {
     height: 42px;
     font-size: 1.35rem;
   }
+}
+
+
+/* ── SUNLIT VIBRANT HERO VARIANT (.colx-hero--light) ─────────────────────── */
+.colx-hero--light {
+  background: #f7f3ed;
+  color: var(--obsidian);
+}
+
+.colx-hero-scrim--light {
+  background: linear-gradient(
+      90deg,
+      rgba(248, 245, 240, 0.92) 0%,
+      rgba(248, 245, 240, 0.72) 38%,
+      rgba(248, 245, 240, 0.08) 70%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(248, 245, 240, 0.55) 0%,
+      transparent 28%,
+      transparent 72%,
+      rgba(248, 245, 240, 0.88) 100%
+    );
+}
+
+.colx-hero--light .colx-back-link {
+  color: rgba(14, 14, 17, 0.65);
+}
+
+.colx-hero--light .colx-back-link:hover {
+  color: #8c6f3b;
+}
+
+.colx-hero--light .colx-hero-title {
+  color: #0e0e11;
+}
+
+.colx-hero--light .colx-hero-sub {
+  color: rgba(14, 14, 17, 0.76);
+}
+
+.colx-hero--light .colx-hero-footer {
+  border-top-color: rgba(14, 14, 17, 0.14);
+}
+
+.colx-hero--light .colx-hero-stat strong {
+  color: #8c6f3b;
+}
+
+.colx-hero--light .colx-hero-stat span {
+  color: rgba(14, 14, 17, 0.64);
+}
+
+.colx-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.7rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.28s ease;
+}
+
+.colx-hero-btn--solid {
+  background: #0e0e11;
+  border: 1px solid #0e0e11;
+  color: #ffffff;
+}
+
+.colx-hero-btn--solid:hover {
+  background: #8c6f3b;
+  border-color: #8c6f3b;
+}
+
+.colx-hero-btn--ghost {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(14, 14, 17, 0.28);
+  color: #0e0e11;
+  backdrop-filter: blur(8px);
+}
+
+.colx-hero-btn--ghost:hover {
+  background: #0e0e11;
+  border-color: #0e0e11;
+  color: #ffffff;
 }

@@ -382,18 +382,18 @@ export function ColorationsPage({
   return (
     <main className="colx-page">
       {/* ══════════════════════════════════════════════════════════════════
-          ACT 1 — FULL-SCREEN HAUTE-MAISON CHROMATIC HERO
+          ACT 1 — SUNLIT VIBRANT CHROMATIC HERO (BRIGHT IVORY STUDIO)
          ══════════════════════════════════════════════════════════════════ */}
-      <section className="colx-hero" data-header-theme="dark">
+      <section className="colx-hero colx-hero--light" data-header-theme="light">
         <img
-          src="/images/colorations/hero-chromatic-atelier.jpg"
+          src="/images/colorations/hero-chromatic-light.jpg"
           alt={t(
-            'Atelier chromatique Ophtalmic Vision — verres teintés sur mesure',
-            'Ophtalmic Vision chromatic atelier — bespoke tinted lenses'
+            'Atelier chromatique Ophtalmic Vision — verres teintés aux couleurs vibrantes',
+            'Ophtalmic Vision chromatic atelier — vibrant bespoke tinted lenses'
           )}
           className="colx-hero-bg"
         />
-        <div className="colx-hero-scrim" aria-hidden="true" />
+        <div className="colx-hero-scrim colx-hero-scrim--light" aria-hidden="true" />
 
         <div className="shell colx-hero-inner">
           <button
@@ -406,7 +406,7 @@ export function ColorationsPage({
           </button>
 
           <div className="colx-hero-copy">
-            <p className="eyebrow">
+            <p className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
               {t(
                 'Ophtalmic Vision · Atelier Chromatique',
@@ -433,7 +433,7 @@ export function ColorationsPage({
             <div className="colx-hero-actions">
               <button
                 type="button"
-                className="btn-editorial-primary"
+                className="colx-hero-btn colx-hero-btn--solid"
                 onClick={() =>
                   theaterRef.current?.scrollIntoView({ behavior: 'smooth' })
                 }
@@ -443,7 +443,7 @@ export function ColorationsPage({
               </button>
               <button
                 type="button"
-                className="btn-editorial-outline"
+                className="colx-hero-btn colx-hero-btn--ghost"
                 onClick={() =>
                   studioRef.current?.scrollIntoView({ behavior: 'smooth' })
                 }
