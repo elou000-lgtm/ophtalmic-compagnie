@@ -23547,3 +23547,117 @@ footer {
     width: min(260px, 75%);
   }
 }
+
+
+/* ── HORIZONTAL GRAND-FORMAT LENS SLIDER ─────────────────────────────────── */
+.colx-slider-bar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.colx-slider-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.colx-slider-arrows button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(8, 8, 8, 0.22);
+  background: transparent;
+  color: var(--obsidian);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.colx-slider-arrows button:hover {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  color: #ffffff;
+}
+
+.colx-lens-slider {
+  display: flex;
+  gap: clamp(1.25rem, 2.2vw, 2.25rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.75rem 0 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(154, 125, 70, 0.45) rgba(8, 8, 8, 0.06);
+}
+
+.colx-lens-slider::-webkit-scrollbar {
+  height: 5px;
+}
+
+.colx-lens-slider::-webkit-scrollbar-track {
+  background: rgba(8, 8, 8, 0.06);
+}
+
+.colx-lens-slider::-webkit-scrollbar-thumb {
+  background: rgba(154, 125, 70, 0.55);
+  border-radius: 999px;
+}
+
+.colx-slide-lens {
+  flex: 0 0 clamp(210px, 20vw, 260px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 0.5rem 1.2rem;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.35s var(--ease-expo), border-color 0.25s ease;
+}
+
+.colx-slide-lens:hover,
+.colx-slide-lens.is-selected {
+  transform: translateY(-5px);
+  border-bottom-color: #9a7d46;
+}
+
+.colx-slide-lens:hover .colx-big-lens-cue,
+.colx-slide-lens:focus-visible .colx-big-lens-cue {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.colx-slide-lens-media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.35rem;
+}
+
+.colx-slide-lens-media img {
+  width: 94%;
+  height: 94%;
+  object-fit: contain;
+  filter: none;
+  transition: transform 0.45s var(--ease-expo);
+}
+
+.colx-slide-lens:hover .colx-slide-lens-media img {
+  transform: scale(1.06);
+}
+
+.colx-slide-lens-cat {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8c6f3b;
+}

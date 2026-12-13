@@ -210,6 +210,7 @@ export function ColorationsPage({
   const theaterRef = useRef<HTMLElement | null>(null);
   const studioRef = useRef<HTMLElement | null>(null);
   const compareRef = useRef<HTMLDivElement | null>(null);
+  const sliderRef = useRef<HTMLDivElement | null>(null);
 
   const swatchCollections = useMemo(
     () =>
@@ -262,6 +263,19 @@ export function ColorationsPage({
   useEffect(() => {
     setSpotIndex((prev) => (prev < flatShowItems.length ? prev : 0));
   }, [flatShowItems.length]);
+
+  useEffect(() => {
+    if (sliderRef.current) {
+      sliderRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+    }
+  }, [activeCollection, activeSubGroup]);
+
+  const scrollSliderBy = (dir: -1 | 1) => {
+    const el = sliderRef.current;
+    if (!el) return;
+    const step = Math.max(280, Math.round(el.clientWidth * 0.72));
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     setActiveStudioIdx(studioMode === 'plano-gris' ? 5 : 0);
@@ -644,7 +658,7 @@ export function ColorationsPage({
       </section>
 
       {/* ══════════════════════════════════════════════════════════════════
-          ACT 2B — OVERSIZED PURE WHITE LENS GALLERY (LARGE 220px+ LENSES)
+          ACT 2B — HORIZONTAL GRAND-FORMAT LENS SLIDER (NO VERTICAL SCROLL)
          ══════════════════════════════════════════════════════════════════ */}
       <section className="colx-gallery" data-header-theme="light">
         <div className="shell">
@@ -653,7 +667,7 @@ export function ColorationsPage({
               <p className="eyebrow eyebrow--light">
                 <span className="eyebrow-rule" />
                 {t('Nuancier intégral', 'Complete palette')} ·{' '}
-                {t(activeMeta.labelFr, activeMeta.labelEn)}
+                {t(activeMeta.labelFr, activeMeta.labelEn)} ({flatShowItems.length})
               </p>
               <h3 className="cartier-serif-editorial colx-gallery-heading">
                 {t(
@@ -667,91 +681,93 @@ export function ColorationsPage({
               </h3>
             </div>
 
-            {currentGroups.length > 1 && (
-              <div className="colx-filter-pills">
+            <div className="colx-slider-bar-right">
+              {currentGroups.length > 1 && (
+                <div className="colx-filter-pills">
+                  <button
+                    type="button"
+                    className={activeSubGroup === 'all' ? 'is-active' : ''}
+                    onClick={() => setActiveSubGroup('all')}
+                  >
+                    {t('Tout', 'All')} ({activeMeta.count})
+                  </button>
+                  {currentGroups.map((grp) => (
+                    <button
+                      key={grp.titleFr}
+                      type="button"
+                      className={activeSubGroup === grp.titleFr ? 'is-active' : ''}
+                      onClick={() => setActiveSubGroup(grp.titleFr)}
+                    >
+                      {translateGroupTitle(grp.titleFr)}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="colx-slider-arrows">
                 <button
                   type="button"
-                  className={activeSubGroup === 'all' ? 'is-active' : ''}
-                  onClick={() => setActiveSubGroup('all')}
+                  aria-label={t('Défiler vers la gauche', 'Slide left')}
+                  onClick={() => scrollSliderBy(-1)}
                 >
-                  {t('Tout', 'All')} ({activeMeta.count})
+                  ←
                 </button>
-                {currentGroups.map((grp) => (
-                  <button
-                    key={grp.titleFr}
-                    type="button"
-                    className={activeSubGroup === grp.titleFr ? 'is-active' : ''}
-                    onClick={() => setActiveSubGroup(grp.titleFr)}
-                  >
-                    {translateGroupTitle(grp.titleFr)}
-                  </button>
-                ))}
+                <button
+                  type="button"
+                  aria-label={t('Défiler vers la droite', 'Slide right')}
+                  onClick={() => scrollSliderBy(1)}
+                >
+                  →
+                </button>
               </div>
-            )}
+            </div>
           </div>
 
-          <div className="colx-groups-stack">
-            {filteredGroups.map((group) => (
-              <div key={group.titleFr} className="colx-group">
-                <div className="colx-group-head">
-                  <h4>{translateGroupTitle(group.titleFr)}</h4>
-                  <span>
-                    {group.swatches.length}{' '}
-                    {t(
-                      group.swatches.length > 1 ? 'teintes' : 'teinte',
-                      group.swatches.length > 1 ? 'tints' : 'tint'
-                    )}
+          {filteredGroups.some((g) => g.noteFr) && (
+            <p className="colx-group-warning">
+              {t(
+                'Disponibles uniquement en indice 1.50, les teintes de catégorie 4 sont interdites pour la conduite.',
+                'Available exclusively in 1.50 index. Category 4 tints are not suitable for driving.'
+              )}
+            </p>
+          )}
+
+          <div
+            ref={sliderRef}
+            className="colx-lens-slider"
+            aria-label={t('Carrousel des teintes', 'Tint carousel')}
+          >
+            {flatShowItems.map((item, idx) => {
+              const isSelected = idx === spotIndex;
+              return (
+                <button
+                  key={`${item.groupTitleFr}-${item.swatch.name}-${idx}`}
+                  type="button"
+                  className={`colx-slide-lens ${isSelected ? 'is-selected' : ''}`}
+                  onClick={() => {
+                    setIsLensShowPlaying(false);
+                    setSpotIndex(idx);
+                    setLightboxIdx(idx);
+                  }}
+                >
+                  <div className="colx-slide-lens-media">
+                    <img
+                      src={item.swatch.image}
+                      alt={item.swatch.name}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <span className="colx-slide-lens-cat">
+                    {translateGroupTitle(item.groupTitleFr)}
                   </span>
-                </div>
-
-                {group.noteFr && (
-                  <p className="colx-group-warning">
-                    {t(
-                      group.noteFr,
-                      'Available exclusively in 1.50 index. Category 4 tints are not suitable for driving.'
-                    )}
-                  </p>
-                )}
-
-                <div className="colx-big-grid">
-                  {group.swatches.map((swatch) => {
-                    const flatIdx = flatShowItems.findIndex(
-                      (f) =>
-                        f.swatch.name === swatch.name &&
-                        f.groupTitleFr === group.titleFr
-                    );
-                    const isSelected = flatIdx === spotIndex;
-                    return (
-                      <button
-                        key={`${group.titleFr}-${swatch.name}`}
-                        type="button"
-                        className={`colx-big-lens ${isSelected ? 'is-selected' : ''}`}
-                        onClick={() => {
-                          if (flatIdx >= 0) {
-                            setIsLensShowPlaying(false);
-                            setSpotIndex(flatIdx);
-                            setLightboxIdx(flatIdx);
-                          }
-                        }}
-                      >
-                        <div className="colx-big-lens-media">
-                          <img
-                            src={swatch.image}
-                            alt={swatch.name}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </div>
-                        <span className="colx-big-lens-name">{swatch.name}</span>
-                        <span className="colx-big-lens-cue">
-                          {t('Voir en grand', 'Inspect')} +
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
+                  <span className="colx-big-lens-name">{item.swatch.name}</span>
+                  <span className="colx-big-lens-cue">
+                    {t('Voir en grand', 'Inspect')} +
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
