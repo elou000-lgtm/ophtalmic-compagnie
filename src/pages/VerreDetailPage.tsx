@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import {
   getVerreById,
   getVerresData,
@@ -11,6 +11,52 @@ import { MindShowcaseSection } from '../components/MindShowcaseSection';
 import { MindScrollHero } from '../components/MindScrollHero';
 import { MyoRelaxShowcaseSection } from '../components/MyoRelaxShowcaseSection';
 import { useLocale } from '../i18n/LocaleContext';
+
+function ViewportFilmVideo({ src }: { src: string }) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.pause();
+    video.currentTime = 0;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      video.play().catch(() => {});
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.pause();
+    };
+  }, [src]);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      muted
+      loop
+      playsInline
+      preload="auto"
+    />
+  );
+}
 
 const VERRE_FILMS: Record<
   string,
@@ -479,28 +525,14 @@ export function VerreDetailPage({
 
               {!film.wide && (
                 <div className="verre-film-frame">
-                  <video
-                    src={film.src}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="auto"
-                  />
+                  <ViewportFilmVideo src={film.src} />
                 </div>
               )}
             </div>
 
             {film.wide && (
               <div className="verre-film-wide-stage">
-                <video
-                  src={film.src}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                />
+                <ViewportFilmVideo src={film.src} />
               </div>
             )}
           </section>
@@ -806,14 +838,7 @@ export function VerreDetailPage({
               </div>
 
               <div className="verre-film-frame">
-                <video
-                  src={film.src}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                />
+                <ViewportFilmVideo src={film.src} />
               </div>
             </div>
           </section>
