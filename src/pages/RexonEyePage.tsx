@@ -81,11 +81,12 @@ function WhyIcon({ kind }: { kind: string }) {
 }
 
 export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
-  const { locale, t } = useLocale();
+  const { t } = useLocale();
   const heroStageRef = useRef<HTMLDivElement>(null);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const beatVideoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const protocolVideoRef = useRef<HTMLVideoElement>(null);
 
   const heroBeats = [
     {
@@ -129,16 +130,24 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
     },
   ];
 
-  // Play each hero card video only while its card is visible in the viewport
+  // Play each hero card video + protocol video only while visible in the viewport
   useEffect(() => {
-    const videos = beatVideoRefs.current.filter((v): v is HTMLVideoElement => v !== null);
+    const videos = [
+      ...beatVideoRefs.current,
+      protocolVideoRef.current,
+    ].filter((v): v is HTMLVideoElement => v !== null);
     if (videos.length === 0) return;
 
+    const started = new WeakSet<HTMLVideoElement>();
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const vid = entry.target as HTMLVideoElement;
           if (entry.isIntersecting) {
+            if (!started.has(vid)) {
+              vid.currentTime = 0;
+              started.add(vid);
+            }
             void vid.play().catch(() => {});
           } else {
             vid.pause();
@@ -720,14 +729,18 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
               </div>
 
               <div className="rexon-protocol-visual-plate">
-                <img
-                  src={locale === 'en' ? '/images/rexon/rexon-protocol-en.png' : '/images/rexon/rexon-protocol-fr.png'}
-                  alt={t(
+                <video
+                  ref={protocolVideoRef}
+                  src="/videos/rexon-protocol.mp4"
+                  poster="/images/rexon/rexon-protocol-poster.jpg"
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={t(
                     'Protocole Rexon-Eye® : 4 séances de traitement, 20 minutes chacune, 1 semaine d’intervalle',
                     'Rexon-Eye® Protocol: 4 treatment sessions, 20 minutes each, 1 week interval'
                   )}
-                  loading="lazy"
-                  decoding="async"
                 />
               </div>
             </div>

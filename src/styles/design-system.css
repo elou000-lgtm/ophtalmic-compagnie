@@ -21716,14 +21716,17 @@ footer {
 }
 
 .rexon-protocol-visual-plate {
-  background: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: clamp(1.35rem, 2.8vw, 2.25rem) clamp(1.1rem, 2.4vw, 1.85rem);
+  background: #14130f;
+  border: 1px solid rgba(214, 193, 147, 0.24);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
 }
 
-.rexon-protocol-visual-plate img {
+.rexon-protocol-visual-plate img,
+.rexon-protocol-visual-plate video {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 
