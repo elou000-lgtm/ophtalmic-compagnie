@@ -191,7 +191,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
     id: 'groupe',
     label: 'La Compagnie',
     href: '/historique',
-    eyebrow: 'Laboratoire indépendant depuis 1986',
+    eyebrow: 'Entreprise indépendante depuis 1986',
     summary:
       'Quarante ans d’engagement français aux côtés des professionnels de la santé visuelle.',
     previewImage: '/images/mega/mega-historique-bw.webp',
