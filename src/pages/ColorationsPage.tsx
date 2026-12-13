@@ -206,6 +206,9 @@ export function ColorationsPage({
   // UV Comparator state
   const [comparePos, setComparePos] = useState<number>(52);
   const [isDraggingCompare, setIsDraggingCompare] = useState<boolean>(false);
+  const [sliderProgress, setSliderProgress] = useState<number>(0);
+  const [canSlideLeft, setCanSlideLeft] = useState<boolean>(false);
+  const [canSlideRight, setCanSlideRight] = useState<boolean>(true);
 
   const theaterRef = useRef<HTMLElement | null>(null);
   const studioRef = useRef<HTMLElement | null>(null);
@@ -264,16 +267,32 @@ export function ColorationsPage({
     setSpotIndex((prev) => (prev < flatShowItems.length ? prev : 0));
   }, [flatShowItems.length]);
 
+  const syncSliderScrollState = () => {
+    const el = sliderRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    setCanSlideLeft(el.scrollLeft > 8);
+    setCanSlideRight(maxScroll > 8 && el.scrollLeft < maxScroll - 8);
+    setSliderProgress(maxScroll > 0 ? Math.min(1, el.scrollLeft / maxScroll) : 1);
+  };
+
   useEffect(() => {
     if (sliderRef.current) {
       sliderRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+      window.setTimeout(syncSliderScrollState, 120);
     }
   }, [activeCollection, activeSubGroup]);
+
+  useEffect(() => {
+    syncSliderScrollState();
+    window.addEventListener('resize', syncSliderScrollState);
+    return () => window.removeEventListener('resize', syncSliderScrollState);
+  }, [flatShowItems.length]);
 
   const scrollSliderBy = (dir: -1 | 1) => {
     const el = sliderRef.current;
     if (!el) return;
-    const step = Math.max(280, Math.round(el.clientWidth * 0.72));
+    const step = Math.max(300, Math.round(el.clientWidth * 0.78));
     el.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
 
@@ -732,42 +751,93 @@ export function ColorationsPage({
             </p>
           )}
 
-          <div
-            ref={sliderRef}
-            className="colx-lens-slider"
-            aria-label={t('Carrousel des teintes', 'Tint carousel')}
-          >
-            {flatShowItems.map((item, idx) => {
-              const isSelected = idx === spotIndex;
-              return (
-                <button
-                  key={`${item.groupTitleFr}-${item.swatch.name}-${idx}`}
-                  type="button"
-                  className={`colx-slide-lens ${isSelected ? 'is-selected' : ''}`}
-                  onClick={() => {
-                    setIsLensShowPlaying(false);
-                    setSpotIndex(idx);
-                    setLightboxIdx(idx);
-                  }}
-                >
-                  <div className="colx-slide-lens-media">
-                    <img
-                      src={item.swatch.image}
-                      alt={item.swatch.name}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <span className="colx-slide-lens-cat">
-                    {translateGroupTitle(item.groupTitleFr)}
-                  </span>
-                  <span className="colx-big-lens-name">{item.swatch.name}</span>
-                  <span className="colx-big-lens-cue">
-                    {t('Voir en grand', 'Inspect')} +
-                  </span>
-                </button>
-              );
-            })}
+          <div className="colx-carousel-shell">
+            <button
+              type="button"
+              className={`colx-carousel-nav colx-carousel-nav--prev ${
+                canSlideLeft ? 'is-visible' : ''
+              }`}
+              aria-label={t('Défiler vers la gauche', 'Slide left')}
+              onClick={() => scrollSliderBy(-1)}
+            >
+              ‹
+            </button>
+
+            <div
+              ref={sliderRef}
+              className="colx-lens-slider"
+              onScroll={syncSliderScrollState}
+              aria-label={t('Carrousel des teintes', 'Tint carousel')}
+            >
+              {flatShowItems.map((item, idx) => {
+                const isSelected = idx === spotIndex;
+                return (
+                  <button
+                    key={`${item.groupTitleFr}-${item.swatch.name}-${idx}`}
+                    type="button"
+                    className={`colx-slide-lens ${isSelected ? 'is-selected' : ''}`}
+                    onClick={() => {
+                      setIsLensShowPlaying(false);
+                      setSpotIndex(idx);
+                      setLightboxIdx(idx);
+                    }}
+                  >
+                    <div className="colx-slide-lens-top">
+                      <span className="colx-slide-lens-cat">
+                        {translateGroupTitle(item.groupTitleFr)}
+                      </span>
+                      <span className="colx-slide-lens-idx">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                    </div>
+                    <div className="colx-slide-lens-media">
+                      <img
+                        src={item.swatch.image}
+                        alt={item.swatch.name}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div className="colx-slide-lens-foot">
+                      <span className="colx-big-lens-name">{item.swatch.name}</span>
+                      <span className="colx-big-lens-cue">
+                        {t('Voir en grand', 'Inspect')} +
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              className={`colx-carousel-nav colx-carousel-nav--next ${
+                canSlideRight ? 'is-visible' : ''
+              }`}
+              aria-label={t('Défiler vers la droite', 'Slide right')}
+              onClick={() => scrollSliderBy(1)}
+            >
+              ›
+            </button>
+          </div>
+
+          <div className="colx-carousel-footer">
+            <div className="colx-carousel-rail" aria-hidden="true">
+              <div
+                className="colx-carousel-rail-fill"
+                style={{
+                  width: `${Math.max(14, Math.round(sliderProgress * 100))}%`,
+                }}
+              />
+            </div>
+            <span className="colx-carousel-hint">
+              {flatShowItems.length}{' '}
+              {t(
+                flatShowItems.length > 1 ? 'teintes disponibles' : 'teinte disponible',
+                flatShowItems.length > 1 ? 'tints available' : 'tint available'
+              )}{' '}
+              · {t('Cliquez sur un verre pour l’inspecter', 'Click any lens to inspect')}
+            </span>
           </div>
         </div>
       </section>
