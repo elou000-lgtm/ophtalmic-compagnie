@@ -22224,10 +22224,11 @@ footer {
 
 /* Floating Dark-Glass Collection Dock */
 .colors-dock {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.65rem;
-  margin-bottom: clamp(2rem, 3.5vw, 2.8rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.2rem);
 }
 
 .colors-dock-pill {
@@ -22235,18 +22236,23 @@ footer {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.72rem 0.8rem;
+  gap: 0.95rem;
+  padding: 0.95rem 1.55rem 0.95rem 1rem;
   background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   border-radius: 999px;
-  color: rgba(246, 244, 239, 0.72);
+  color: rgba(246, 244, 239, 0.76);
   text-align: left;
   cursor: pointer;
+  outline: none;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transition: transform 0.35s var(--ease-expo), border-color 0.3s ease,
     background 0.3s ease, box-shadow 0.4s ease, color 0.3s ease;
+}
+
+.colors-dock-pill:focus-visible {
+  box-shadow: 0 0 0 2px rgba(214, 193, 147, 0.65);
 }
 
 .colors-dock-pill:hover {
@@ -22259,18 +22265,18 @@ footer {
 .colors-dock-pill.is-active {
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--pill-accent) 26%, rgba(20, 20, 24, 0.94)),
-    rgba(14, 14, 18, 0.95)
+    color-mix(in srgb, var(--pill-accent) 28%, rgba(20, 20, 24, 0.94)),
+    rgba(14, 14, 18, 0.96)
   );
-  border-color: color-mix(in srgb, var(--pill-accent) 78%, #d6c193);
+  border-color: color-mix(in srgb, var(--pill-accent) 82%, #d6c193);
   color: #ffffff;
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--pill-accent) 26%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--pill-accent) 28%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .colors-dock-orb {
-  width: 34px;
-  height: 34px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   flex-shrink: 0;
   display: flex;
@@ -22278,12 +22284,12 @@ footer {
   justify-content: center;
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--pill-accent) 32%, rgba(255, 255, 255, 0.08)),
-    rgba(0, 0, 0, 0.4)
+    color-mix(in srgb, var(--pill-accent) 34%, rgba(255, 255, 255, 0.08)),
+    rgba(0, 0, 0, 0.42)
   );
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   overflow: hidden;
-  padding: 3px;
+  padding: 4px;
 }
 
 .colors-dock-orb img {
@@ -22295,23 +22301,21 @@ footer {
 .colors-dock-text {
   display: flex;
   flex-direction: column;
-  min-width: 0;
+  gap: 0.12rem;
 }
 
 .colors-dock-index {
-  font-size: 0.58rem;
-  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
   color: #d6c193;
   line-height: 1.2;
 }
 
 .colors-dock-label {
   font-family: var(--font-serif);
-  font-size: 0.98rem;
+  font-size: 1.28rem;
   line-height: 1.15;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* ── SPOTLIGHT THEATER STAGE ──────────────────────────────────────────────── */
@@ -23202,25 +23206,36 @@ footer {
 
 /* Responsive */
 @media (max-width: 1180px) {
+  .colors-gens-orbs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .colors-photo-specs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
   .colors-dock {
-    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    padding-bottom: 0.25rem;
+    padding-bottom: 0.35rem;
   }
   .colors-dock::-webkit-scrollbar {
     display: none;
   }
   .colors-dock-pill {
     flex: 0 0 auto;
-    min-width: 168px;
+    padding: 0.78rem 1.2rem 0.78rem 0.85rem;
   }
-  .colors-gens-orbs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .colors-dock-orb {
+    width: 44px;
+    height: 44px;
   }
-  .colors-photo-specs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .colors-dock-label {
+    font-size: 1.12rem;
   }
 }
 
