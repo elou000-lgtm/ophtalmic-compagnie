@@ -82,22 +82,61 @@ function WhyIcon({ kind }: { kind: string }) {
 
 export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
   const { locale, t } = useLocale();
+  const heroStageRef = useRef<HTMLDivElement>(null);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  // Silky GPU zoom-out on the fixed opening hero video as the user scrolls
+  const heroBeats = [
+    {
+      num: '01',
+      kicker: t('Technologie QMR® brevetée · 4–64 MHz', 'Patented QMR® Technology · 4–64 MHz'),
+      title: t('Résonance Moléculaire ', 'Quantum Molecular '),
+      titleEm: t('Quantique.', 'Resonance.'),
+      desc: t(
+        'Un signal électrique haute fréquence non thermique qui module l’inflammation chronique en respectant l’intégrité tissulaire.',
+        'A non-thermal high-frequency electrical signal that modulates chronic inflammation while preserving tissue integrity.'
+      ),
+      side: 'left' as const,
+    },
+    {
+      num: '02',
+      kicker: t('Protocole mains libres · 4 × 20 min', 'Hands-Free Protocol · 4 × 20 min'),
+      title: t('Non invasif. Indolore. ', 'Non-invasive. Painless. '),
+      titleEm: t('Apaisant.', 'Soothing.'),
+      desc: t(
+        '4 séances de 20 minutes espacées d’une semaine : le patient se détend confortablement sans présence continue de l’opérateur.',
+        '4 sessions of 20 minutes spaced one week apart: patients relax comfortably without continuous operator presence.'
+      ),
+      side: 'right' as const,
+    },
+    {
+      num: '03',
+      kicker: t('TFOS DEWS III · Classe IIa MDR', 'TFOS DEWS III · Class IIa MDR'),
+      title: t('Régénération cellulaire ', 'Lasting cellular '),
+      titleEm: t('durable.', 'regeneration.'),
+      desc: t(
+        'Active les cellules souches mésenchymateuses (CSM) pour restaurer durablement le film lacrymal et la surface oculaire.',
+        'Activates mesenchymal stem cells (MSCs) to sustainably restore the tear film and ocular surface.'
+      ),
+      side: 'left' as const,
+    },
+  ];
+
+  // Silky GPU zoom-out on the fixed looping hero video across the scrolling hero stage
   useEffect(() => {
+    const stage = heroStageRef.current;
     const heroVideo = heroVideoRef.current;
-    if (!heroVideo) return;
+    if (!stage || !heroVideo) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     let rafId = 0;
     const update = () => {
       rafId = 0;
-      const vh = Math.max(window.innerHeight, 1);
-      const p = Math.max(0, Math.min(1, window.scrollY / vh));
-      const scale = 1.14 - p * 0.14; // 1.14 -> 1.00 zoom-out without ever exposing edges
-      const opacity = 1 - p * 0.25;
+      const rect = stage.getBoundingClientRect();
+      const totalScroll = Math.max(stage.offsetHeight - window.innerHeight * 0.4, 1);
+      const p = Math.max(0, Math.min(1, -rect.top / totalScroll));
+      const scale = 1.12 - p * 0.12; // 1.12 -> 1.00 smooth zoom-out across the entire hero stage
+      const opacity = 1 - p * 0.18;
       heroVideo.style.transform = `scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
       heroVideo.style.opacity = opacity.toFixed(3);
     };
@@ -303,25 +342,60 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
 
   return (
     <div className="rexon-page">
-      {/* ── 0. FULL-BLEED OPENING LOOPING HERO VIDEO (FIXED ON SCROLL) ── */}
-      <header className="rexon-banner-hero section-dark" data-header-theme="dark">
-        <video
-          ref={heroVideoRef}
-          src="/videos/rexon-hero-loop.mp4"
-          poster="/images/rexon/rexon-hero-bust.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="rexon-banner-hero-img"
-          aria-label={t(
-            'Dispositif Rexon-Eye® — Technologie QMR® de Résonance Moléculaire Quantique',
-            'Rexon-Eye® device — Quantum Molecular Resonance QMR® Technology'
-          )}
-        />
-        <div className="rexon-banner-hero-scrim" aria-hidden="true" />
-      </header>
+      {/* ── 0. FIXED LOOPING HERO VIDEO + SCROLLING EDITORIAL FEATURE BEATS ── */}
+      <div ref={heroStageRef} className="rexon-banner-stage section-dark" data-header-theme="dark">
+        <header className="rexon-banner-hero" aria-hidden="true">
+          <video
+            ref={heroVideoRef}
+            src="/videos/rexon-hero-loop.mp4"
+            poster="/images/rexon/rexon-hero-bust.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="rexon-banner-hero-img"
+            aria-label={t(
+              'Dispositif Rexon-Eye® — Technologie QMR® de Résonance Moléculaire Quantique',
+              'Rexon-Eye® device — Quantum Molecular Resonance QMR® Technology'
+            )}
+          />
+          <div className="rexon-banner-hero-scrim" />
+        </header>
+
+        <div className="rexon-banner-beats">
+          {/* Initial opening cue at bottom of first screen so the bust & mask shine cleanly */}
+          <div className="rexon-banner-opening shell">
+            <div className="rexon-banner-opening-bar">
+              <p className="rexon-banner-opening-brand">
+                <RexonWordmark />
+                <span>
+                  {t(
+                    'Traitement régénératif de la sécheresse oculaire',
+                    'Regenerative treatment for dry eye disease'
+                  )}
+                </span>
+              </p>
+            </div>
+          </div>
+
+          {/* 3 Editorial Feature Beats gliding smoothly over the fixed hero video */}
+          {heroBeats.map((beat) => (
+            <div key={beat.num} className={`rexon-banner-beat shell is-${beat.side}`}>
+              <div className="rexon-banner-beat-card">
+                <span className="rexon-banner-beat-kicker">
+                  <span>{beat.num}</span> · {beat.kicker}
+                </span>
+                <h2 className="cartier-serif-editorial rexon-banner-beat-title">
+                  {beat.title}
+                  <em>{beat.titleEm}</em>
+                </h2>
+                <p className="rexon-banner-beat-desc">{beat.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* ── 1. DARK ARCHITECTURAL PRESENTATION & VIDEO ── */}
       <section className="rexon-hero section-dark" data-header-theme="dark">

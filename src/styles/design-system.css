@@ -21018,6 +21018,11 @@ footer {
   color: var(--obsidian);
 }
 
+.rexon-banner-stage {
+  position: relative;
+  background: #061015;
+}
+
 .rexon-banner-hero {
   position: sticky;
   top: 0;
@@ -21045,18 +21050,151 @@ footer {
   background:
     linear-gradient(
       180deg,
-      rgba(6, 15, 20, 0.32) 0%,
-      rgba(6, 15, 20, 0) 16%,
-      rgba(6, 16, 21, 0) 80%,
-      rgba(6, 16, 21, 0.65) 93%,
+      rgba(6, 15, 20, 0.34) 0%,
+      rgba(6, 15, 20, 0) 18%,
+      rgba(6, 16, 21, 0) 74%,
+      rgba(6, 16, 21, 0.7) 92%,
       #061015 100%
     );
   pointer-events: none;
 }
 
+.rexon-banner-beats {
+  position: relative;
+  z-index: 2;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  padding-bottom: clamp(3rem, 7vh, 5rem);
+}
+
+.rexon-banner-opening {
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: clamp(2.2rem, 5vh, 3.6rem);
+}
+
+.rexon-banner-opening-bar {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.rexon-banner-opening-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #ffffff;
+}
+
+.rexon-banner-opening-brand .rexon-wordmark {
+  font-size: clamp(3.3rem, 6.2vw, 5.4rem);
+  line-height: 0.98;
+  color: #ffffff;
+}
+
+.rexon-banner-opening-brand > span:last-child {
+  font-size: clamp(0.84rem, 1.05vw, 0.98rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.rexon-banner-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e6d1a3;
+  padding-bottom: 0.35rem;
+}
+
+.rexon-banner-beat {
+  min-height: 44vh;
+  padding: 1.5rem 0;
+  display: flex;
+  align-items: center;
+}
+
+.rexon-banner-beat.is-left {
+  justify-content: flex-start;
+}
+
+.rexon-banner-beat.is-right {
+  justify-content: flex-end;
+}
+
+.rexon-banner-beat-card {
+  max-width: 470px;
+  padding: clamp(1.65rem, 3vw, 2.35rem);
+  background: rgba(6, 16, 21, 0.68);
+  border: 1px solid rgba(110, 214, 232, 0.22);
+  border-left: 2px solid #d6c193;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+}
+
+.rexon-banner-beat-kicker {
+  display: block;
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e6d1a3;
+}
+
+.rexon-banner-beat-kicker span {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  margin-right: 0.2rem;
+}
+
+.rexon-banner-beat-title {
+  margin-top: 0.75rem;
+  font-size: clamp(1.9rem, 3.1vw, 2.75rem);
+  line-height: 1.08;
+  color: #ffffff;
+}
+
+.rexon-banner-beat-desc {
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.8);
+}
+
 @media (max-width: 768px) {
   .rexon-banner-hero {
-    height: 70svh;
+    height: 100svh;
+  }
+
+  .rexon-banner-opening-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .rexon-banner-beat {
+    min-height: 36svh;
+    padding: 1.25rem 0;
+    justify-content: center !important;
+  }
+
+  .rexon-banner-beat-card {
+    max-width: 100%;
+    padding: 1.4rem 1.35rem;
+  }
+
+  .rexon-banner-beat-title {
+    font-size: clamp(1.65rem, 6.8vw, 2.1rem);
   }
 }
 
@@ -21837,6 +21975,7 @@ footer {
   .site-preloader,
   .route-transition-veil,
   .cookie-banner,
+  .rexon-banner-stage,
   .rexon-banner-hero,
   .rexon-hero-top {
     display: none !important;
