@@ -429,9 +429,6 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
                     preload="metadata"
                     aria-label={`${beat.title}${beat.titleEm}`}
                   />
-                  <span className="rexon-beat-media-num" aria-hidden="true">
-                    {beat.num}
-                  </span>
                 </div>
                 <div className="rexon-beat-body">
                   <span className="rexon-banner-beat-kicker">{beat.kicker}</span>
