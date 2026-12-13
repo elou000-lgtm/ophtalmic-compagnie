@@ -84,6 +84,7 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
   const { locale, t } = useLocale();
   const heroStageRef = useRef<HTMLDivElement>(null);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const beatVideoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const heroBeats = [
@@ -96,6 +97,8 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
         'Un signal électrique haute fréquence non thermique qui module l’inflammation chronique en respectant l’intégrité tissulaire.',
         'A non-thermal high-frequency electrical signal that modulates chronic inflammation while preserving tissue integrity.'
       ),
+      video: '/videos/rexon-resonance.mp4',
+      poster: '/images/rexon/rexon-resonance-poster.jpg',
       side: 'left' as const,
     },
     {
@@ -107,6 +110,8 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
         '4 séances de 20 minutes espacées d’une semaine : le patient se détend confortablement sans présence continue de l’opérateur.',
         '4 sessions of 20 minutes spaced one week apart: patients relax comfortably without continuous operator presence.'
       ),
+      video: '/videos/rexon-noninvasif.mp4',
+      poster: '/images/rexon/rexon-noninvasif-poster.jpg',
       side: 'right' as const,
     },
     {
@@ -118,9 +123,37 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
         'Active les cellules souches mésenchymateuses (CSM) pour restaurer durablement le film lacrymal et la surface oculaire.',
         'Activates mesenchymal stem cells (MSCs) to sustainably restore the tear film and ocular surface.'
       ),
+      video: '/videos/rexon-regeneration.mp4',
+      poster: '/images/rexon/rexon-regeneration-poster.jpg',
       side: 'left' as const,
     },
   ];
+
+  // Play each hero card video only while its card is visible in the viewport
+  useEffect(() => {
+    const videos = beatVideoRefs.current.filter((v): v is HTMLVideoElement => v !== null);
+    if (videos.length === 0) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const vid = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) {
+            void vid.play().catch(() => {});
+          } else {
+            vid.pause();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    videos.forEach((v) => io.observe(v));
+    return () => {
+      io.disconnect();
+      videos.forEach((v) => v.pause());
+    };
+  }, []);
 
   // Silky GPU zoom-out on the fixed looping hero video across the scrolling hero stage
   useEffect(() => {
@@ -379,19 +412,36 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
             </div>
           </div>
 
-          {/* 3 Editorial Feature Beats gliding smoothly over the fixed hero video */}
-          {heroBeats.map((beat) => (
+          {/* 3 Editorial Feature Beats with synchronized cinema videos gliding over the fixed hero */}
+          {heroBeats.map((beat, idx) => (
             <div key={beat.num} className={`rexon-banner-beat shell is-${beat.side}`}>
-              <div className="rexon-banner-beat-card">
-                <span className="rexon-banner-beat-kicker">
-                  <span>{beat.num}</span> · {beat.kicker}
-                </span>
-                <h2 className="cartier-serif-editorial rexon-banner-beat-title">
-                  {beat.title}
-                  <em>{beat.titleEm}</em>
-                </h2>
-                <p className="rexon-banner-beat-desc">{beat.desc}</p>
-              </div>
+              <article className="rexon-banner-beat-card">
+                <div className="rexon-beat-media">
+                  <video
+                    ref={(el) => {
+                      beatVideoRefs.current[idx] = el;
+                    }}
+                    src={beat.video}
+                    poster={beat.poster}
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={`${beat.title}${beat.titleEm}`}
+                  />
+                  <span className="rexon-beat-media-num" aria-hidden="true">
+                    {beat.num}
+                  </span>
+                </div>
+                <div className="rexon-beat-body">
+                  <span className="rexon-banner-beat-kicker">{beat.kicker}</span>
+                  <h2 className="cartier-serif-editorial rexon-banner-beat-title">
+                    {beat.title}
+                    <em>{beat.titleEm}</em>
+                  </h2>
+                  <p className="rexon-banner-beat-desc">{beat.desc}</p>
+                </div>
+              </article>
             </div>
           ))}
         </div>
