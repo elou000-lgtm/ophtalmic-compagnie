@@ -23879,3 +23879,135 @@ footer {
   border-color: #0e0e11;
   color: #ffffff;
 }
+
+
+/* ============================================================================
+   VERRES PAGE — SUNLIT COLORATIONS SPOTLIGHT SECTION (BEFORE MATÉRIAUX)
+   ============================================================================ */
+.verres-colors-spotlight {
+  background: linear-gradient(180deg, #ffffff 0%, #faf6f0 100%);
+  color: #0e0e11;
+  padding: clamp(4.5rem, 8vw, 7rem) 0;
+  border-top: 1px solid rgba(14, 14, 17, 0.08);
+  border-bottom: 1px solid rgba(14, 14, 17, 0.08);
+}
+
+.verres-colors-top {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: center;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.verres-colors-title {
+  font-size: clamp(2.5rem, 4.6vw, 4.2rem);
+  line-height: 1.03;
+  color: #0e0e11;
+  margin: 0.75rem 0 1.2rem;
+}
+
+.verres-colors-desc {
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: rgba(14, 14, 17, 0.74);
+  max-width: 52ch;
+}
+
+.verres-colors-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.verres-colors-visual {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.verres-colors-visual img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s var(--ease-expo);
+}
+
+.verres-colors-visual:hover img {
+  transform: scale(1.03);
+}
+
+.verres-colors-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.9rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(14, 14, 17, 0.1);
+}
+
+.verres-colors-orb-card {
+  --strip-accent: #9a7d46;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 1.1rem 0.65rem;
+  background: #ffffff;
+  border: 1px solid rgba(14, 14, 17, 0.08);
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.3s var(--ease-expo), border-color 0.25s ease;
+}
+
+.verres-colors-orb-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--strip-accent);
+}
+
+.verres-colors-orb-card img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  filter: none;
+}
+
+.verres-colors-orb-card strong {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: #0e0e11;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.verres-colors-orb-card span {
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8c6f3b;
+}
+
+@media (max-width: 1080px) {
+  .verres-colors-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .verres-colors-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .verres-colors-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

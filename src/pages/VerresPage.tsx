@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { getVerresData, type VerreCategory } from '../data/verres';
+import { COLOR_COLLECTIONS_META } from '../data/colorations';
 import { VerresScrollHero } from '../components/VerresScrollHero';
 import { useLocale } from '../i18n/LocaleContext';
 
@@ -98,13 +99,120 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
               : 'section-white lens-family--light';
 
         return (
-          <section
-            key={fam.id}
-            id={`verre-fam-${fam.id}`}
-            data-header-theme={fam.accentTheme === 'dark' ? 'dark' : 'light'}
-            className={`lens-family-section ${themeClass}`}
-            aria-labelledby={`verre-fam-heading-${fam.id}`}
-          >
+          <Fragment key={fam.id}>
+            {fam.id === 'materiaux' && (
+              <section
+                id="verre-fam-colorations"
+                data-header-theme="light"
+                className="verres-colors-spotlight"
+                aria-label={t(
+                  'Atelier Chromatique — Colorations sur mesure',
+                  'Chromatic Atelier — Bespoke Tints'
+                )}
+              >
+                <div className="shell">
+                  <div className="verres-colors-top">
+                    <div className="verres-colors-copy">
+                      <p className="eyebrow eyebrow--light">
+                        <span className="eyebrow-rule" />
+                        {t(
+                          'Ophtalmic Colors · 180+ nuances sur mesure',
+                          'Ophtalmic Colors · 180+ bespoke shades'
+                        )}
+                      </p>
+                      <h2 className="cartier-serif-editorial verres-colors-title">
+                        {t(
+                          <>
+                            Colorations &amp; <em>Solaire.</em>
+                          </>,
+                          <>
+                            Tints &amp; <em>Sunwear.</em>
+                          </>
+                        )}
+                      </h2>
+                      <p className="verres-colors-desc">
+                        {t(
+                          'Des grands classiques aux dégradés lumineux, bi-dégradés, cocktails acidulés, styles créatifs, 12 miroirs Flash et verres photochromiques Plano Sunshine & Transitions® GEN S™ — tous protégés à 100 % contre les UVA et UVB.',
+                          'From timeless classics to luminous gradients, bi-gradients, vibrant cocktails, creative styles, 12 Flash mirrors, and Plano Sunshine & Transitions® GEN S™ photochromic lenses — all with 100% UVA/UVB protection.'
+                        )}
+                      </p>
+
+                      <div className="verres-colors-actions">
+                        <button
+                          type="button"
+                          className="colx-hero-btn colx-hero-btn--solid"
+                          onClick={() => onOpenVerre('colorations')}
+                        >
+                          <span>
+                            {t('Explorer les 180+ teintes', 'Explore 180+ tints')}
+                          </span>
+                          <span aria-hidden="true">→</span>
+                        </button>
+                        <a
+                          href="https://ophtalmic-colors.fr/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link-editorial"
+                        >
+                          <span>{t('Voir ophtalmic-colors.fr', 'Visit ophtalmic-colors.fr')}</span>
+                          <span className="arrow-icon" aria-hidden="true">↗</span>
+                        </a>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="verres-colors-visual"
+                      onClick={() => onOpenVerre('colorations')}
+                      aria-label={t(
+                        'Découvrir la page Colorations',
+                        'Discover the Tints & Colors page'
+                      )}
+                    >
+                      <img
+                        src="/images/colorations/hero-chromatic-light.jpg"
+                        alt={t(
+                          'Atelier chromatique Ophtalmic Vision — verres teintés aux couleurs vibrantes',
+                          'Ophtalmic Vision chromatic atelier — vibrant tinted lenses'
+                        )}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                  </div>
+
+                  {/* 7 Vibrant Collection Orbs Preview Strip */}
+                  <div className="verres-colors-strip">
+                    {COLOR_COLLECTIONS_META.map((col) => (
+                      <button
+                        key={col.id}
+                        type="button"
+                        className="verres-colors-orb-card"
+                        style={{ ['--strip-accent' as string]: col.accentHex }}
+                        onClick={() => onOpenVerre('colorations')}
+                      >
+                        <img
+                          src={col.previewImage}
+                          alt={t(col.labelFr, col.labelEn)}
+                          loading="lazy"
+                        />
+                        <strong>{t(col.labelFr, col.labelEn)}</strong>
+                        <span>
+                          {col.count} {t('teintes', 'tints')}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            )}
+
+            <section
+              id={`verre-fam-${fam.id}`}
+              data-header-theme={fam.accentTheme === 'dark' ? 'dark' : 'light'}
+              className={`lens-family-section ${themeClass}`}
+              aria-labelledby={`verre-fam-heading-${fam.id}`}
+            >
             <div className="shell lens-family-grid">
               {/* Left Sticky Architectural Visual & Narrative */}
               <div className="lens-family-sticky">
@@ -216,6 +324,7 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
               </div>
             </div>
           </section>
+          </Fragment>
         );
       })}
 
