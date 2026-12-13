@@ -10,6 +10,7 @@ import { OpticalLensSimulator } from '../components/OpticalLensSimulator';
 import { MindShowcaseSection } from '../components/MindShowcaseSection';
 import { MindScrollHero } from '../components/MindScrollHero';
 import { MyoRelaxShowcaseSection } from '../components/MyoRelaxShowcaseSection';
+import { ColorationsShowcaseSection } from '../components/ColorationsShowcaseSection';
 import { useLocale } from '../i18n/LocaleContext';
 
 function ViewportFilmVideo({ src }: { src: string }) {
@@ -550,6 +551,11 @@ export function VerreDetailPage({
       {/* ── BESPOKE + PAHD DESIGN CLINICAL SHOWCASE (OPHTALMIC MYORELAX) ──── */}
       {currentProduct.id === 'ophtalmic-myorelax' && (
         <MyoRelaxShowcaseSection />
+      )}
+
+      {/* ── OPHTALMIC COLORS COMPLETE INTERACTIVE STUDIO (COLORATIONS) ──── */}
+      {currentProduct.id === 'colorations' && (
+        <ColorationsShowcaseSection onOpenVerre={onOpenVerre} />
       )}
 
       {/* ── EDITORIAL PRESENTATION & NUMBERED PLUS PRODUIT CARDS ─────────── */}
