@@ -559,6 +559,7 @@ export function VerreDetailPage({
       )}
 
       {/* ── EDITORIAL PRESENTATION & NUMBERED PLUS PRODUIT CARDS ─────────── */}
+      {currentProduct.id !== 'colorations' && (
       <section className="section-white verre-body-section" data-header-theme="light">
         <div className="shell verre-body-grid">
           {/* Left Sticky Editorial Narrative */}
@@ -746,6 +747,7 @@ export function VerreDetailPage({
           </div>
         </div>
       </section>
+      )}
 
       {/* ── DARK GUARANTEES & SERVICES BAND ───────────────────────────────── */}
       {guarantees.length > 0 && (

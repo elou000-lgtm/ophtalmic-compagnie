@@ -156,7 +156,6 @@ export function ColorationsShowcaseSection({
   const [activePlanoIdx, setActivePlanoIdx] = useState<number>(5);
   const [comparePos, setComparePos] = useState<number>(52);
   const [isDraggingCompare, setIsDraggingCompare] = useState<boolean>(false);
-  const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
   const compareRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
 
@@ -282,294 +281,417 @@ export function ColorationsShowcaseSection({
     stageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const panoramicHeroImage =
+    activeCollection === 'flashs'
+      ? activeMeta.secondaryImage ?? activeMeta.heroImage
+      : activeMeta.heroImage;
+
   return (
-    <section
-      className="colors-show-section"
-      data-header-theme="dark"
+    <div
+      className="colors-experience"
       style={{ ['--show-accent' as string]: liveAccentHex }}
-      aria-label={t(
-        'Le Show Chromatique Ophtalmic Colors',
-        'Ophtalmic Colors Chromatic Show'
-      )}
     >
-      {/* Dynamic Atmospheric Chromatic Aura */}
-      <div className="colors-show-aura" aria-hidden="true" />
-      <div
-        className="colors-show-aura colors-show-aura--secondary"
-        aria-hidden="true"
-      />
-
-      <div className="shell colors-show-shell">
-        {/* ── EDITORIAL OPENING ────────────────────────────────────────── */}
-        <div className="colors-show-header">
-          <div className="colors-show-head-left">
-            <p className="eyebrow">
-              <span className="eyebrow-rule" />
-              {t(
-                'Ophtalmic Colors · Le Show Chromatique',
-                'Ophtalmic Colors · The Chromatic Show'
-              )}
-            </p>
-            <h2 className="cartier-serif-editorial colors-show-title">
-              {t(
-                <>
-                  Colorez <em>votre regard.</em>
-                </>,
-                <>
-                  Color <em>your vision.</em>
-                </>
-              )}
-            </h2>
-          </div>
-
-          <div className="colors-show-head-right">
-            <p className="colors-show-lead">
-              {t(
-                'Un regard, mille possibilités. Plus de 180 teintes officielles mises en lumière — des grands classiques aux effets miroités Flash et photochromiques.',
-                'One gaze, a thousand possibilities. Over 180 official tints staged in light — from timeless classics to Flash mirrors and photochromic lenses.'
-              )}
-            </p>
-            <div className="colors-show-metrics">
-              <div>
-                <strong>180+</strong>
-                <span>{t('Teintes', 'Tints')}</span>
-              </div>
-              <div>
-                <strong>7</strong>
-                <span>{t('Collections', 'Collections')}</span>
-              </div>
-              <div>
-                <strong>100 %</strong>
-                <span>{t('UVA / UVB', 'UVA / UVB')}</span>
-              </div>
+      {/* ══════════════════════════════════════════════════════════════════
+          BAND 1 — OBSIDIAN NAVIGATION HEADER & 7 COLLECTION PILLS
+         ══════════════════════════════════════════════════════════════════ */}
+      <section className="colors-nav-band" data-header-theme="dark">
+        <div className="colors-nav-aura" aria-hidden="true" />
+        <div className="shell colors-nav-shell">
+          <div className="colors-show-header">
+            <div className="colors-show-head-left">
+              <p className="eyebrow">
+                <span className="eyebrow-rule" />
+                {t(
+                  'Ophtalmic Colors · Gamme Solaire & Colorations',
+                  'Ophtalmic Colors · Sun & Tint Collection'
+                )}
+              </p>
+              <h2 className="cartier-serif-editorial colors-show-title">
+                {t(
+                  <>
+                    Colorez <em>votre regard.</em>
+                  </>,
+                  <>
+                    Color <em>your vision.</em>
+                  </>
+                )}
+              </h2>
             </div>
-          </div>
-        </div>
 
-        {/* ── FLOATING DARK-GLASS COLLECTION DOCK ──────────────────────── */}
-        <div
-          className="colors-dock"
-          role="tablist"
-          aria-label={t('Collections de colorations', 'Tint collections')}
-        >
-          {COLOR_COLLECTIONS_META.map((col) => {
-            const isActive = col.id === activeCollection;
-            return (
-              <button
-                key={col.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`colors-dock-pill ${isActive ? 'is-active' : ''}`}
-                style={{ ['--pill-accent' as string]: col.accentHex }}
-                onClick={() => handleSelectCollection(col.id)}
-              >
-                <span className="colors-dock-orb" aria-hidden="true">
-                  <img src={col.previewImage} alt="" loading="lazy" />
-                </span>
-                <span className="colors-dock-text">
-                  <span className="colors-dock-index">
-                    {col.index} · {col.count}
-                  </span>
-                  <span className="colors-dock-label">
-                    {t(col.labelFr, col.labelEn)}
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* ── OFFICIAL COLLECTION EDITORIAL FILM & VISUAL SHOWCASE ─────── */}
-        <div
-          className={`colors-media-reel ${
-            activeMeta.heroVideo ? 'colors-media-reel--duo' : 'colors-media-reel--single'
-          }`}
-        >
-          {activeMeta.heroVideo && (
-            <div className="colors-media-card colors-media-card--video">
-              <ViewportCollectionVideo
-                src={activeMeta.heroVideo}
-                poster={activeMeta.heroImage}
-                className="colors-media-el"
-              />
-              <span className="colors-media-tag">
-                {t('Film officiel', 'Official film')} ·{' '}
-                {t(activeMeta.labelFr, activeMeta.labelEn)}
-              </span>
-            </div>
-          )}
-
-          <div className="colors-media-card colors-media-card--photo">
-            <img
-              src={activeMeta.heroImage}
-              alt={t(activeMeta.labelFr, activeMeta.labelEn)}
-              className="colors-media-el"
-              loading="lazy"
-            />
-            <div className="colors-media-overlay">
-              <span>
-                {activeMeta.index} · {t(activeMeta.taglineFr, activeMeta.taglineEn)}
-              </span>
-              <strong>{t(activeMeta.labelFr, activeMeta.labelEn)}</strong>
-            </div>
-          </div>
-        </div>
-
-        {/* ── SPOTLIGHT THEATER STAGE (COLLECTIONS 01–05) ──────────────── */}
-        {isSwatchCollection && activeSpot && (
-          <div ref={stageRef} className="colors-theater">
-            <div className="colors-theater-topbar">
-              <div className="colors-theater-meta">
-                <span className="colors-theater-badge">
-                  {activeMeta.index} · {t(activeMeta.labelFr, activeMeta.labelEn)}
-                </span>
-                <span className="colors-theater-tagline">
-                  {t(activeMeta.taglineFr, activeMeta.taglineEn)}
-                </span>
-              </div>
-
-              <div className="colors-theater-controls">
-                <button
-                  type="button"
-                  className={`colors-play-btn ${isShowPlaying ? 'is-playing' : ''}`}
-                  onClick={() => setIsShowPlaying((p) => !p)}
-                >
-                  <span className="colors-play-dot" aria-hidden="true" />
-                  <span>
-                    {isShowPlaying
-                      ? t('Show en cours · Pause', 'Show playing · Pause')
-                      : t('Lancer le Show', 'Play Show')}
-                  </span>
-                </button>
-
-                <div className="colors-nav-arrows">
-                  <button
-                    type="button"
-                    aria-label={t('Teinte précédente', 'Previous tint')}
-                    onClick={() => {
-                      setIsShowPlaying(false);
-                      setSpotIndex(
-                        (prev) =>
-                          (prev - 1 + flatShowItems.length) % flatShowItems.length
-                      );
-                    }}
-                  >
-                    ‹
-                  </button>
-                  <span className="colors-counter">
-                    {String(spotIndex + 1).padStart(2, '0')} /{' '}
-                    {String(flatShowItems.length).padStart(2, '0')}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label={t('Teinte suivante', 'Next tint')}
-                    onClick={() => {
-                      setIsShowPlaying(false);
-                      setSpotIndex((prev) => (prev + 1) % flatShowItems.length);
-                    }}
-                  >
-                    ›
-                  </button>
+            <div className="colors-show-head-right">
+              <p className="colors-show-lead">
+                {t(
+                  'Un regard, mille possibilités. Plus de 180 teintes officielles — des grands classiques aux effets miroités Flash et photochromiques.',
+                  'One gaze, a thousand possibilities. Over 180 official tints — from timeless classics to Flash mirrors and photochromic lenses.'
+                )}
+              </p>
+              <div className="colors-show-metrics">
+                <div>
+                  <strong>180+</strong>
+                  <span>{t('Teintes', 'Tints')}</span>
+                </div>
+                <div>
+                  <strong>7</strong>
+                  <span>{t('Collections', 'Collections')}</span>
+                </div>
+                <div>
+                  <strong>100 %</strong>
+                  <span>{t('UVA / UVB', 'UVA / UVB')}</span>
                 </div>
               </div>
             </div>
+          </div>
 
-            <div className="colors-spotlight-grid">
-              <div
-                className="colors-pedestal"
-                onMouseMove={(e) => {
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  const x = (e.clientX - rect.left) / rect.width - 0.5;
-                  const y = (e.clientY - rect.top) / rect.height - 0.5;
-                  setTilt({ rx: -y * 14, ry: x * 14 });
-                }}
-                onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-              >
-                <div className="colors-pedestal-ring" aria-hidden="true" />
-                <div
-                  className="colors-pedestal-ring colors-pedestal-ring--outer"
-                  aria-hidden="true"
-                />
-                <div
-                  className="colors-pedestal-lens-wrap"
-                  style={{
-                    transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                  }}
+          <div
+            className="colors-dock"
+            role="tablist"
+            aria-label={t('Collections de colorations', 'Tint collections')}
+          >
+            {COLOR_COLLECTIONS_META.map((col) => {
+              const isActive = col.id === activeCollection;
+              return (
+                <button
+                  key={col.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`colors-dock-pill ${isActive ? 'is-active' : ''}`}
+                  style={{ ['--pill-accent' as string]: col.accentHex }}
+                  onClick={() => handleSelectCollection(col.id)}
                 >
+                  <span className="colors-dock-orb" aria-hidden="true">
+                    <img src={col.previewImage} alt="" loading="lazy" />
+                  </span>
+                  <span className="colors-dock-text">
+                    <span className="colors-dock-index">
+                      {col.index} · {col.count}
+                    </span>
+                    <span className="colors-dock-label">
+                      {t(col.labelFr, col.labelEn)}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          BAND 2 — FULL-BLEED PANORAMIC COLLECTION BANNER (NATURAL RATIO)
+         ══════════════════════════════════════════════════════════════════ */}
+      <section className="colors-panoramic-band" data-header-theme="dark">
+        <img
+          key={panoramicHeroImage}
+          src={panoramicHeroImage}
+          alt={t(activeMeta.labelFr, activeMeta.labelEn)}
+          className="colors-panoramic-img"
+        />
+        <div className="colors-panoramic-scrim" aria-hidden="true" />
+        <div className="shell colors-panoramic-caption">
+          <p className="eyebrow">
+            <span className="eyebrow-rule" />
+            {activeMeta.index} · {t(activeMeta.taglineFr, activeMeta.taglineEn)}
+          </p>
+          <h3 className="cartier-serif-editorial colors-panoramic-title">
+            {t(activeMeta.labelFr, activeMeta.labelEn)}
+          </h3>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          COLLECTIONS 01–05: SPOTLIGHT SHOW + FILM + CLEAN WHITE GALLERY
+         ══════════════════════════════════════════════════════════════════ */}
+      {isSwatchCollection && activeSpot && (
+        <>
+          {/* Full-Bleed Obsidian Spotlight Theater */}
+          <section
+            ref={stageRef}
+            className="colors-spotlight-band"
+            data-header-theme="dark"
+          >
+            <div className="colors-spotlight-aura" aria-hidden="true" />
+            <div className="shell colors-spotlight-shell">
+              <div className="colors-theater-topbar">
+                <div className="colors-theater-meta">
+                  <span className="colors-theater-badge">
+                    {translateGroupTitle(activeSpot.groupTitleFr)}
+                  </span>
+                  <span className="colors-theater-tagline">
+                    {t(activeMeta.taglineFr, activeMeta.taglineEn)}
+                  </span>
+                </div>
+
+                <div className="colors-theater-controls">
+                  <button
+                    type="button"
+                    className={`colors-play-btn ${isShowPlaying ? 'is-playing' : ''}`}
+                    onClick={() => setIsShowPlaying((p) => !p)}
+                  >
+                    <span className="colors-play-dot" aria-hidden="true" />
+                    <span>
+                      {isShowPlaying
+                        ? t('Show en cours · Pause', 'Show playing · Pause')
+                        : t('Lancer le Show', 'Play Show')}
+                    </span>
+                  </button>
+
+                  <div className="colors-nav-arrows">
+                    <button
+                      type="button"
+                      aria-label={t('Teinte précédente', 'Previous tint')}
+                      onClick={() => {
+                        setIsShowPlaying(false);
+                        setSpotIndex(
+                          (prev) =>
+                            (prev - 1 + flatShowItems.length) % flatShowItems.length
+                        );
+                      }}
+                    >
+                      ‹
+                    </button>
+                    <span className="colors-counter">
+                      {String(spotIndex + 1).padStart(2, '0')} /{' '}
+                      {String(flatShowItems.length).padStart(2, '0')}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label={t('Teinte suivante', 'Next tint')}
+                      onClick={() => {
+                        setIsShowPlaying(false);
+                        setSpotIndex((prev) => (prev + 1) % flatShowItems.length);
+                      }}
+                    >
+                      ›
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="colors-spotlight-grid">
+                <div className="colors-pedestal-clean">
+                  <div className="colors-pedestal-ring" aria-hidden="true" />
                   <img
                     key={activeSpot.swatch.image}
                     src={activeSpot.swatch.image}
                     alt={activeSpot.swatch.name}
-                    className="colors-pedestal-lens"
+                    className="colors-pedestal-lens-clean"
                   />
-                  <span className="colors-pedestal-sheen" aria-hidden="true" />
                 </div>
-                <div className="colors-pedestal-floor" aria-hidden="true" />
-              </div>
 
-              <div className="colors-dossier">
-                <span className="colors-dossier-cat">
-                  {translateGroupTitle(activeSpot.groupTitleFr)}
-                </span>
-                <h3
-                  key={activeSpot.swatch.name}
-                  className="cartier-serif-editorial colors-dossier-name"
-                >
-                  <em>{activeSpot.swatch.name}</em>
-                </h3>
-                <p className="colors-dossier-desc">
-                  {t(activeMeta.descriptionFr, activeMeta.descriptionEn)}
-                </p>
+                <div className="colors-dossier">
+                  <span className="colors-dossier-cat">
+                    {t(activeMeta.labelFr, activeMeta.labelEn)} ·{' '}
+                    {translateGroupTitle(activeSpot.groupTitleFr)}
+                  </span>
+                  <h3
+                    key={activeSpot.swatch.name}
+                    className="cartier-serif-editorial colors-dossier-name"
+                  >
+                    <em>{activeSpot.swatch.name}</em>
+                  </h3>
+                  <p className="colors-dossier-desc">
+                    {t(activeMeta.descriptionFr, activeMeta.descriptionEn)}
+                  </p>
 
-                {transmission && (
-                  <div className="colors-transmission-box">
-                    <div className="colors-transmission-head">
-                      <span>{t('Transmission lumineuse', 'Light transmission')}</span>
-                      <strong>{transmission.range}</strong>
+                  {transmission && (
+                    <div className="colors-transmission-box">
+                      <div className="colors-transmission-head">
+                        <span>{t('Transmission lumineuse', 'Light transmission')}</span>
+                        <strong>{transmission.range}</strong>
+                      </div>
+                      <div className="colors-transmission-track">
+                        <div
+                          className="colors-transmission-fill"
+                          style={{ width: `${transmission.percent}%` }}
+                        />
+                      </div>
+                      <p className="colors-transmission-caption">
+                        {t(transmission.labelFr, transmission.labelEn)} · NF EN ISO
+                        8980-3 · 100 % UV Care
+                      </p>
                     </div>
-                    <div className="colors-transmission-track">
-                      <div
-                        className="colors-transmission-fill"
-                        style={{ width: `${transmission.percent}%` }}
-                      />
+                  )}
+
+                  {activeSpot.noteFr && (
+                    <div className="colors-dossier-alert" role="note">
+                      {t(
+                        activeSpot.noteFr,
+                        'Available exclusively in 1.50 index. Category 4 tints are not suitable for driving.'
+                      )}
                     </div>
-                    <p className="colors-transmission-caption">
-                      {t(transmission.labelFr, transmission.labelEn)} · NF EN ISO
-                      8980-3 · 100 % UV Care
-                    </p>
-                  </div>
-                )}
+                  )}
 
-                {activeSpot.noteFr && (
-                  <div className="colors-dossier-alert" role="note">
-                    {t(
-                      activeSpot.noteFr,
-                      'Available exclusively in 1.50 index. Category 4 tints are not suitable for driving.'
-                    )}
-                  </div>
-                )}
-
-                {isShowPlaying && (
-                  <div
-                    key={`prog-${activeCollection}-${spotIndex}`}
-                    className="colors-show-progress"
-                    aria-hidden="true"
-                  />
-                )}
+                  {isShowPlaying && (
+                    <div
+                      key={`prog-${activeCollection}-${spotIndex}`}
+                      className="colors-show-progress"
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          </section>
 
-        {/* ── COLLECTION 06: ICONIC FLASH MIROIR PRESENTATION (ophtalmic-colors.fr/les-flashs/) ── */}
-        {activeCollection === 'flashs' && (
-          <>
-            <div ref={stageRef} className="colors-iconic-frame-stage">
+          {/* Clean Full-Bleed White Gallery of All Tints */}
+          <section className="colors-gallery-band" data-header-theme="light">
+            <div className="shell">
+              {currentGroups.length > 1 && (
+                <div className="colors-light-filter-bar">
+                  <button
+                    type="button"
+                    className={`colors-light-chip ${
+                      activeSubGroup === 'all' ? 'is-active' : ''
+                    }`}
+                    onClick={() => setActiveSubGroup('all')}
+                  >
+                    {t('Toutes les catégories', 'All categories')} · {activeMeta.count}
+                  </button>
+                  {currentGroups.map((grp) => (
+                    <button
+                      key={grp.titleFr}
+                      type="button"
+                      className={`colors-light-chip ${
+                        activeSubGroup === grp.titleFr ? 'is-active' : ''
+                      }`}
+                      onClick={() => setActiveSubGroup(grp.titleFr)}
+                    >
+                      {translateGroupTitle(grp.titleFr)} · {grp.swatches.length}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="colors-light-groups">
+                {filteredGroups.map((group) => (
+                  <div key={group.titleFr} className="colors-light-group">
+                    <div className="colors-light-group-head">
+                      <h4>{translateGroupTitle(group.titleFr)}</h4>
+                      <span>
+                        {group.swatches.length}{' '}
+                        {t(
+                          group.swatches.length > 1 ? 'teintes' : 'teinte',
+                          group.swatches.length > 1 ? 'tints' : 'tint'
+                        )}
+                      </span>
+                    </div>
+
+                    {group.noteFr && (
+                      <p className="colors-light-alert">
+                        {t(
+                          group.noteFr,
+                          'Available exclusively in 1.50 index. Category 4 tints are not suitable for driving.'
+                        )}
+                      </p>
+                    )}
+
+                    <div className="colors-light-grid">
+                      {group.swatches.map((swatch) => {
+                        const flatIdx = flatShowItems.findIndex(
+                          (f) =>
+                            f.swatch.name === swatch.name &&
+                            f.groupTitleFr === group.titleFr
+                        );
+                        const isSelected = flatIdx === spotIndex;
+                        return (
+                          <button
+                            key={`${group.titleFr}-${swatch.name}`}
+                            type="button"
+                            className={`colors-clean-swatch ${
+                              isSelected ? 'is-selected' : ''
+                            }`}
+                            onMouseEnter={() => {
+                              if (flatIdx >= 0) setSpotIndex(flatIdx);
+                            }}
+                            onClick={() => {
+                              if (flatIdx >= 0) {
+                                setIsShowPlaying(false);
+                                setSpotIndex(flatIdx);
+                                scrollToTheater();
+                              }
+                            }}
+                          >
+                            <div className="colors-clean-swatch-img">
+                              <img
+                                src={swatch.image}
+                                alt={swatch.name}
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </div>
+                            <span>{swatch.name}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Official Collection Film Band (Natural Ratio — zero crop!) */}
+          {activeMeta.heroVideo && (
+            <section className="colors-film-band" data-header-theme="dark">
+              <div className="shell">
+                <div
+                  className={`colors-film-grid ${
+                    activeCollection === 'degrades' ? 'colors-film-grid--square' : ''
+                  }`}
+                >
+                  <div className="colors-film-copy">
+                    <p className="eyebrow">
+                      <span className="eyebrow-rule" />
+                      {t('Film officiel · Ophtalmic Colors', 'Official film · Ophtalmic Colors')}
+                    </p>
+                    <h4 className="cartier-serif-editorial colors-film-title">
+                      {t(activeMeta.labelFr, activeMeta.labelEn)} —{' '}
+                      <em>{t(activeMeta.taglineFr, activeMeta.taglineEn)}</em>
+                    </h4>
+                    <p className="colors-dossier-desc">
+                      {t(activeMeta.descriptionFr, activeMeta.descriptionEn)}
+                    </p>
+                  </div>
+
+                  <div
+                    className={`colors-film-frame ${
+                      activeCollection === 'degrades'
+                        ? 'colors-film-frame--square'
+                        : ''
+                    }`}
+                  >
+                    <ViewportCollectionVideo
+                      src={activeMeta.heroVideo}
+                      className="colors-film-video"
+                    />
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+        </>
+      )}
+
+      {/* ══════════════════════════════════════════════════════════════════
+          COLLECTION 06 — FULL-BLEED FLASH MIROIR + XTRACTIVE FLASH
+         ══════════════════════════════════════════════════════════════════ */}
+      {activeCollection === 'flashs' && (
+        <>
+          {/* Full-bleed warm stone section — exact ophtalmic-colors.fr/les-flashs/ layout, ZERO shadows */}
+          <section
+            ref={stageRef}
+            className="colors-stone-band"
+            data-header-theme="light"
+          >
+            <div className="shell">
               <div className="colors-iconic-head">
                 <div>
                   <p className="colors-iconic-eyebrow">
-                    {t('Ophtalmic Colors · 12 effets miroités', 'Ophtalmic Colors · 12 mirror finishes')}
+                    {t(
+                      'Ophtalmic Colors · 12 effets miroités',
+                      'Ophtalmic Colors · 12 mirror finishes'
+                    )}
                   </p>
                   <h3 className="colors-iconic-title">
                     FLASH <em>MIROIR</em>
@@ -578,8 +700,8 @@ export function ColorationsShowcaseSection({
 
                 <div className="colors-iconic-actions">
                   <span className="colors-iconic-active-pill">
-                    Flash {activeFlash.name} ·{' '}
-                    {t('Base', 'Base')} {activeFlash.recommendedBase ?? 'Gris 3'}
+                    Flash {activeFlash.name} · {t('Base', 'Base')}{' '}
+                    {activeFlash.recommendedBase ?? 'Gris 3'}
                   </span>
                   <button
                     type="button"
@@ -596,21 +718,22 @@ export function ColorationsShowcaseSection({
                 </div>
               </div>
 
-              {/* Giant Centered Sunglasses Frame */}
               <div className="colors-iconic-frame-wrap">
                 <img
                   key={activeFlash.frameImage}
                   src={activeFlash.frameImage}
                   alt={`Flash Miroir ${activeFlash.name}`}
-                  className="colors-iconic-frame-img"
+                  className="colors-iconic-frame-img-flat"
                 />
               </div>
 
-              {/* Single Clean Horizontal Row of All 12 Mirror Orbs */}
               <div
                 className="colors-iconic-orbs-row"
                 role="listbox"
-                aria-label={t('Choisir une teinte Flash Miroir', 'Choose a Flash Mirror shade')}
+                aria-label={t(
+                  'Choisir une teinte Flash Miroir',
+                  'Choose a Flash Mirror shade'
+                )}
               >
                 {FLASH_MIROIR_ITEMS.map((item, idx) => (
                   <button
@@ -631,7 +754,7 @@ export function ColorationsShowcaseSection({
                       setActiveFlashIdx(idx);
                     }}
                   >
-                    <span className="colors-iconic-orb-circle">
+                    <span className="colors-iconic-orb-circle-flat">
                       <img src={item.swatchImage} alt={item.name} loading="lazy" />
                     </span>
                     <span className="colors-iconic-orb-name">{item.name}</span>
@@ -639,7 +762,6 @@ export function ColorationsShowcaseSection({
                 ))}
               </div>
 
-              {/* Centered Official Italic Technical Note */}
               <p className="colors-iconic-footnote">
                 {t(
                   'Association possible avec toutes les colorations. Il est conseillé d’associer une coloration Gris 3 à tous les Flashs sauf pour les Flash Gold, Pink et Bronze, pour lesquels le Brun 3 est plus adapté. Traitement Antireflet Verso face arrière systématique (disponible en Verso UV également pour une meilleure protection).',
@@ -647,91 +769,89 @@ export function ColorationsShowcaseSection({
                 )}
               </p>
             </div>
+          </section>
 
-            {/* Transitions XTRActive Flash + Official Editorial Visuals */}
-            <div className="colors-xtractive-panel">
-              <div>
-                <p className="eyebrow">
-                  <span className="eyebrow-rule" />
-                  {t(
-                    '12 teintes tendances · Intérieur & Extérieur',
-                    '12 trending hues · Indoors & Outdoors'
-                  )}
-                </p>
-                <h4 className="cartier-serif-editorial colors-xtractive-heading">
-                  {t(
-                    <>
-                      Les verres <em>XTRActive® Flash.</em>
-                    </>,
-                    <>
-                      <em>XTRActive® Flash</em> lenses.
-                    </>
-                  )}
-                </h4>
-                <p className="colors-dossier-desc">
-                  {t(
-                    'Sophistiquez votre look avec nos verres XTRActive® Flash. Que vous soyez en intérieur ou en extérieur, combinez le supplément Flash minéral avec les verres Transitions® XTRActive® : totalement miroités sous l’effet des UV en extérieur, ils redeviennent clairs avec un subtil effet Flash en intérieur.',
-                    'Elevate your look with XTRActive® Flash. Indoors or outdoors, combine the mineral Flash mirror finish with Transitions® XTRActive® lenses: fully mirrored under UV outdoors, returning to clear with a subtle Flash sheen indoors.'
-                  )}
-                </p>
-                <p className="colors-xtractive-subnote">
-                  {t(
-                    'Disponible sur tous les verres Ophtalmic de fabrication (Transitions® XTRActive® Gris et Brun + supplément Flash Verso).',
-                    'Available on all manufactured Ophtalmic lenses (Transitions® XTRActive® Grey & Brown + Flash Verso supplement).'
-                  )}
-                </p>
+          {/* Full-bleed Obsidian Band — Transitions XTRActive Flash Film + Natural-Ratio Visuals */}
+          <section className="colors-film-band" data-header-theme="dark">
+            <div className="shell">
+              <div className="colors-film-grid">
+                <div className="colors-film-copy">
+                  <p className="eyebrow">
+                    <span className="eyebrow-rule" />
+                    {t(
+                      '12 teintes tendances · Intérieur & Extérieur',
+                      '12 trending hues · Indoors & Outdoors'
+                    )}
+                  </p>
+                  <h4 className="cartier-serif-editorial colors-film-title">
+                    {t(
+                      <>
+                        Les verres <em>XTRActive® Flash.</em>
+                      </>,
+                      <>
+                        <em>XTRActive® Flash</em> lenses.
+                      </>
+                    )}
+                  </h4>
+                  <p className="colors-dossier-desc">
+                    {t(
+                      'Sophistiquez votre look avec nos verres XTRActive® Flash. Combinez le supplément Flash minéral avec les verres Transitions® XTRActive® : totalement miroités sous l’effet des UV en extérieur, ils redeviennent clairs avec un subtil effet Flash en intérieur.',
+                      'Elevate your signature look with XTRActive® Flash. Combine the mineral Flash mirror finish with Transitions® XTRActive® lenses: fully mirrored under UV outdoors, returning to clear with a subtle Flash sheen indoors.'
+                    )}
+                  </p>
+                  <p className="colors-xtractive-subnote">
+                    {t(
+                      'Disponible sur tous les verres Ophtalmic de fabrication (Transitions® XTRActive® Gris et Brun + supplément Flash Verso).',
+                      'Available on all manufactured Ophtalmic lenses (Transitions® XTRActive® Grey & Brown + Flash Verso supplement).'
+                    )}
+                  </p>
+                </div>
 
-                <div className="colors-xtractive-visuals">
-                  <img
-                    src="/images/colorations/editorial/xtractive-banner.jpg"
-                    alt="Transitions XTRActive Flash"
-                    loading="lazy"
-                  />
-                  <img
-                    src="/images/colorations/editorial/xtractive-lens.jpg"
-                    alt="Effet XTRActive Flash"
-                    loading="lazy"
+                <div className="colors-film-frame">
+                  <ViewportCollectionVideo
+                    src="/videos/colorations/xtractive-flash.mp4"
+                    className="colors-film-video"
                   />
                 </div>
               </div>
 
-              <div className="colors-xtractive-orbs">
-                {FLASH_MIROIR_ITEMS.map((item, idx) => (
-                  <button
-                    key={`xtr-${item.name}`}
-                    type="button"
-                    className={`colors-disc-card ${
-                      idx === activeFlashIdx ? 'is-selected' : ''
-                    }`}
-                    style={{ ['--disc-accent' as string]: item.hex }}
-                    onClick={() => {
-                      setIsShowPlaying(false);
-                      setActiveFlashIdx(idx);
-                      scrollToTheater();
-                    }}
-                  >
-                    <span className="colors-disc-glow" aria-hidden="true" />
-                    <div className="colors-disc-img-wrap">
-                      <img src={item.swatchImage} alt={item.name} loading="lazy" />
-                    </div>
-                    <span className="colors-disc-name">{item.name}</span>
-                  </button>
-                ))}
+              {/* Natural-ratio full-width XTRActive banner (1920x744 — zero crop!) */}
+              <div className="colors-natural-banner">
+                <img
+                  src="/images/colorations/editorial/xtractive-banner.jpg"
+                  alt="Transitions XTRActive Flash"
+                  loading="lazy"
+                />
               </div>
             </div>
-          </>
-        )}
+          </section>
+        </>
+      )}
 
-        {/* ── COLLECTION 07: ICONIC PLANO SUNSHINE + COMPARATOR + GEN S ── */}
-        {activeCollection === 'photochromiques' && (
-          <>
-            <div ref={stageRef} className="colors-iconic-frame-stage">
+      {/* ══════════════════════════════════════════════════════════════════
+          COLLECTION 07 — PLANO SUNSHINE + UV COMPARATOR + TRANSITIONS GEN S
+         ══════════════════════════════════════════════════════════════════ */}
+      {activeCollection === 'photochromiques' && (
+        <>
+          {/* Full-bleed warm stone section — exact Plano Sunshine layout, ZERO shadows */}
+          <section
+            ref={stageRef}
+            className="colors-stone-band"
+            data-header-theme="light"
+          >
+            <div className="shell">
               <div className="colors-iconic-head">
                 <div>
                   <p className="colors-iconic-eyebrow">
                     {planoMode === 'gris'
-                      ? t('Plano Sunshine · Photochromique Gris', 'Plano Sunshine · Photochromic Grey')
-                      : t('Plano Sunshine · Photochromique Bleu & Rose', 'Plano Sunshine · Photochromic Blue & Rose')}
+                      ? t(
+                          'Plano Sunshine · Photochromique Gris',
+                          'Plano Sunshine · Photochromic Grey'
+                        )
+                      : t(
+                          'Plano Sunshine · Photochromique Bleu & Rose',
+                          'Plano Sunshine · Photochromic Blue & Rose'
+                        )}
                   </p>
                   <h3 className="colors-iconic-title">
                     PLANO <em>SUNSHINE</em>
@@ -770,18 +890,16 @@ export function ColorationsShowcaseSection({
                 </div>
               </div>
 
-              {/* Giant Centered Sunglasses Frame */}
               <div className="colors-iconic-frame-wrap">
                 <img
                   key={activePlano.frameImage}
                   src={activePlano.frameImage}
                   alt={`Plano Sunshine ${activePlano.name}`}
-                  className="colors-iconic-frame-img"
+                  className="colors-iconic-frame-img-flat"
                 />
               </div>
 
-              {/* Single Clean Horizontal Row of Plano Orbs */}
-              <div className="colors-iconic-orbs-row colors-iconic-orbs-row--centered">
+              <div className="colors-iconic-orbs-row">
                 {planoItems.map((item, idx) => (
                   <button
                     key={item.name}
@@ -799,7 +917,7 @@ export function ColorationsShowcaseSection({
                       setActivePlanoIdx(idx);
                     }}
                   >
-                    <span className="colors-iconic-orb-circle">
+                    <span className="colors-iconic-orb-circle-flat">
                       <img src={item.swatchImage} alt={item.name} loading="lazy" />
                     </span>
                     <span className="colors-iconic-orb-name">{item.name}</span>
@@ -814,35 +932,61 @@ export function ColorationsShowcaseSection({
                 )}
               </p>
             </div>
+          </section>
 
-            {/* Interactive Intérieur / Extérieur UV Slider + Specs + GEN S */}
-            <div className="colors-photo-extras">
-              <div className="colors-compare-panel">
-                <div className="colors-compare-top">
-                  <div>
-                    <p className="eyebrow">
-                      <span className="eyebrow-rule" />
-                      {t(
-                        'Démonstration interactive · Palm Spring',
-                        'Interactive demonstration · Palm Spring'
-                      )}
-                    </p>
-                    <h4 className="cartier-serif-editorial colors-xtractive-heading">
-                      {t(
-                        <>
-                          Intérieur <em>/ Extérieur.</em>
-                        </>,
-                        <>
-                          Indoors <em>/ Outdoors.</em>
-                        </>
-                      )}
-                    </h4>
+          {/* Full-bleed Obsidian Band — Plano Sunshine Film + UV Comparator + Technical Specs */}
+          <section className="colors-film-band" data-header-theme="dark">
+            <div className="shell">
+              <div className="colors-film-grid">
+                <div className="colors-film-copy">
+                  <p className="eyebrow">
+                    <span className="eyebrow-rule" />
+                    {t(
+                      'Démonstration interactive · Palm Spring',
+                      'Interactive demonstration · Palm Spring'
+                    )}
+                  </p>
+                  <h4 className="cartier-serif-editorial colors-film-title">
+                    {t(
+                      <>
+                        Intérieur <em>/ Extérieur.</em>
+                      </>,
+                      <>
+                        Indoors <em>/ Outdoors.</em>
+                      </>
+                    )}
+                  </h4>
+                  <p className="colors-dossier-desc">
+                    {t(
+                      'Faites glisser le curseur ci-dessous pour observer la transition instantanée de la teinte sous l’effet des UV.',
+                      'Drag the slider below to observe the instant tint transition under UV light.'
+                    )}
+                  </p>
+
+                  <div className="colors-photo-specs colors-photo-specs--compact">
+                    {PLANO_SUNSHINE_SPECS.map((spec) => (
+                      <div key={spec.labelFr} className="colors-photo-spec">
+                        <span>{t(spec.labelFr, spec.labelEn)}</span>
+                        <strong>{t(spec.valueFr, spec.valueEn)}</strong>
+                      </div>
+                    ))}
                   </div>
-                  <span className="colors-compare-cue">
-                    ← {t('Faites glisser pour activer les UV', 'Drag to activate UV')} →
-                  </span>
                 </div>
 
+                <div className="colors-film-frame">
+                  <ViewportCollectionVideo
+                    src="/videos/colorations/plano-sunshine.mp4"
+                    className="colors-film-video"
+                  />
+                </div>
+              </div>
+
+              <div className="colors-compare-wrap">
+                <div className="colors-compare-top">
+                  <span className="colors-compare-cue">
+                    ← {t('Faites glisser pour comparer Intérieur / Extérieur', 'Drag to compare Indoors / Outdoors')} →
+                  </span>
+                </div>
                 <div
                   ref={compareRef}
                   className="colors-compare-canvas"
@@ -890,172 +1034,64 @@ export function ColorationsShowcaseSection({
                     <span className="colors-compare-knob">⇄</span>
                   </div>
                 </div>
-
-                <div className="colors-photo-specs">
-                  {PLANO_SUNSHINE_SPECS.map((spec) => (
-                    <div key={spec.labelFr} className="colors-photo-spec">
-                      <span>{t(spec.labelFr, spec.labelEn)}</span>
-                      <strong>{t(spec.valueFr, spec.valueEn)}</strong>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Transitions® GEN S™ */}
-              <div className="colors-gens-panel">
-                <div className="colors-gens-visual">
-                  <img
-                    src={TRANSITIONS_GENS_COLORS.heroImage}
-                    alt="Transitions® GEN S™"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="colors-gens-content">
-                  <div className="colors-gens-top">
-                    <div>
-                      <p className="eyebrow">
-                        <span className="eyebrow-rule" />
-                        {t(
-                          'Verres dynamiques nouvelle génération',
-                          'Next-generation dynamic lenses'
-                        )}
-                      </p>
-                      <h4 className="cartier-serif-editorial colors-xtractive-heading">
-                        Transitions® <em>GEN S™</em>
-                      </h4>
-                    </div>
-                    {onOpenVerre && (
-                      <button
-                        type="button"
-                        className="btn-editorial-outline"
-                        onClick={() => onOpenVerre('transitions-gen-s')}
-                      >
-                        <span>{t('Découvrir la fiche complète', 'Explore full page')}</span>
-                        <span aria-hidden="true">→</span>
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="colors-gens-orbs">
-                    {TRANSITIONS_GENS_COLORS.swatches.map((sw) => (
-                      <div key={sw.nameFr} className="colors-gens-orb">
-                        <img
-                          src={sw.image}
-                          alt={t(sw.nameFr, sw.nameEn)}
-                          loading="lazy"
-                        />
-                        <span>{t(sw.nameFr, sw.nameEn)}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
               </div>
             </div>
-          </>
-        )}
+          </section>
 
-        {/* ── ILLUMINATED GALLERY BELOW THE THEATER (COLLECTIONS 01–05) ─ */}
-        {isSwatchCollection && (
-          <div className="colors-runway-gallery">
-            {currentGroups.length > 1 && (
-              <div className="colors-filter-bar">
-                <button
-                  type="button"
-                  className={`colors-filter-chip ${
-                    activeSubGroup === 'all' ? 'is-active' : ''
-                  }`}
-                  onClick={() => setActiveSubGroup('all')}
-                >
-                  {t('Tout voir', 'View all')} · {activeMeta.count}
-                </button>
-                {currentGroups.map((grp) => (
+          {/* Full-bleed Pure White Band — Transitions GEN S */}
+          <section className="colors-gallery-band" data-header-theme="light">
+            <div className="shell">
+              <div className="colors-gens-clean-head">
+                <div>
+                  <p className="eyebrow eyebrow--light">
+                    <span className="eyebrow-rule" />
+                    {t(
+                      'Verres dynamiques nouvelle génération',
+                      'Next-generation dynamic lenses'
+                    )}
+                  </p>
+                  <h4 className="cartier-serif-editorial colors-gens-clean-title">
+                    Transitions® <em>GEN S™</em>
+                  </h4>
+                </div>
+                {onOpenVerre && (
                   <button
-                    key={grp.titleFr}
                     type="button"
-                    className={`colors-filter-chip ${
-                      activeSubGroup === grp.titleFr ? 'is-active' : ''
-                    }`}
-                    onClick={() => setActiveSubGroup(grp.titleFr)}
+                    className="link-editorial"
+                    onClick={() => onOpenVerre('transitions-gen-s')}
                   >
-                    {translateGroupTitle(grp.titleFr)} · {grp.swatches.length}
+                    <span>{t('Découvrir la fiche complète', 'Explore full page')}</span>
+                    <span className="arrow-icon" aria-hidden="true">
+                      →
+                    </span>
                   </button>
+                )}
+              </div>
+
+              <div className="colors-gens-clean-visual">
+                <img
+                  src={TRANSITIONS_GENS_COLORS.heroImage}
+                  alt="Transitions® GEN S™"
+                  loading="lazy"
+                />
+              </div>
+
+              <div className="colors-gens-light-grid">
+                {TRANSITIONS_GENS_COLORS.swatches.map((sw) => (
+                  <div key={sw.nameFr} className="colors-gens-light-orb">
+                    <img
+                      src={sw.image}
+                      alt={t(sw.nameFr, sw.nameEn)}
+                      loading="lazy"
+                    />
+                    <span>{t(sw.nameFr, sw.nameEn)}</span>
+                  </div>
                 ))}
               </div>
-            )}
-
-            <div className="colors-runway-groups">
-              {filteredGroups.map((group) => (
-                <div key={group.titleFr} className="colors-runway-group">
-                  <div className="colors-runway-group-head">
-                    <h4>{translateGroupTitle(group.titleFr)}</h4>
-                    <span>
-                      {group.swatches.length}{' '}
-                      {t(
-                        group.swatches.length > 1 ? 'teintes' : 'teinte',
-                        group.swatches.length > 1 ? 'tints' : 'tint'
-                      )}
-                    </span>
-                  </div>
-
-                  {group.noteFr && (
-                    <div
-                      className="colors-dossier-alert"
-                      style={{ marginBottom: '1.25rem' }}
-                    >
-                      {t(
-                        group.noteFr,
-                        'Available exclusively in 1.50 index. Category 4 tints are not suitable for driving.'
-                      )}
-                    </div>
-                  )}
-
-                  <div className="colors-disc-grid">
-                    {group.swatches.map((swatch) => {
-                      const flatIdx = flatShowItems.findIndex(
-                        (f) =>
-                          f.swatch.name === swatch.name &&
-                          f.groupTitleFr === group.titleFr
-                      );
-                      const isSelected = flatIdx === spotIndex;
-                      return (
-                        <button
-                          key={`${group.titleFr}-${swatch.name}`}
-                          type="button"
-                          className={`colors-disc-card ${
-                            isSelected ? 'is-selected' : ''
-                          }`}
-                          style={{ ['--disc-accent' as string]: swatch.hex }}
-                          onMouseEnter={() => {
-                            if (flatIdx >= 0) setSpotIndex(flatIdx);
-                          }}
-                          onClick={() => {
-                            if (flatIdx >= 0) {
-                              setIsShowPlaying(false);
-                              setSpotIndex(flatIdx);
-                              scrollToTheater();
-                            }
-                          }}
-                        >
-                          <span className="colors-disc-glow" aria-hidden="true" />
-                          <div className="colors-disc-img-wrap">
-                            <img
-                              src={swatch.image}
-                              alt={swatch.name}
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          </div>
-                          <span className="colors-disc-name">{swatch.name}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
             </div>
-          </div>
-        )}
-      </div>
-    </section>
+          </section>
+        </>
+      )}
+    </div>
   );
 }
