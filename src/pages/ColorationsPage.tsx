@@ -426,10 +426,11 @@ export function ColorationsPage({
         <div className="colx-theater-aura" aria-hidden="true" />
 
         <div className="shell colx-theater-shell">
-          {/* Minimalist Parisian Collection Selector */}
+          {/* Minimalist Parisian Collection Selector — ALL 7 COLLECTIONS */}
           <div className="colx-nav-row" role="tablist">
-            {swatchCollections.map((col) => {
-              const isActive = col.id === activeCollection;
+            {COLOR_COLLECTIONS_META.map((col) => {
+              const isSwatch = col.id !== 'flashs' && col.id !== 'photochromiques';
+              const isActive = isSwatch && col.id === activeCollection;
               return (
                 <button
                   key={col.id}
@@ -438,9 +439,17 @@ export function ColorationsPage({
                   aria-selected={isActive}
                   className={`colx-nav-tab ${isActive ? 'is-active' : ''}`}
                   onClick={() => {
-                    setActiveCollection(col.id as SwatchCollectionId);
-                    setActiveSubGroup('all');
-                    setSpotIndex(0);
+                    if (col.id === 'flashs') {
+                      setStudioMode('flash');
+                      studioRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else if (col.id === 'photochromiques') {
+                      setStudioMode('plano-gris');
+                      studioRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else {
+                      setActiveCollection(col.id as SwatchCollectionId);
+                      setActiveSubGroup('all');
+                      setSpotIndex(0);
+                    }
                   }}
                 >
                   <span className="colx-nav-num">{col.index}</span>
@@ -451,6 +460,39 @@ export function ColorationsPage({
                 </button>
               );
             })}
+          </div>
+
+          {/* Sub-Categories Strip right inside the Theater */}
+          <div className="colx-theater-cats" aria-label={t('Catégories de teintes', 'Tint categories')}>
+            {currentGroups.length > 1 && (
+              <button
+                type="button"
+                className={`colx-theater-cat-pill ${activeSubGroup === 'all' ? 'is-active' : ''}`}
+                onClick={() => {
+                  setActiveSubGroup('all');
+                  setSpotIndex(0);
+                }}
+              >
+                {t('Toutes les catégories', 'All categories')} ({activeMeta.count})
+              </button>
+            )}
+            {currentGroups.map((grp) => (
+              <button
+                key={grp.titleFr}
+                type="button"
+                className={`colx-theater-cat-pill ${
+                  activeSubGroup === grp.titleFr || currentGroups.length === 1
+                    ? 'is-active'
+                    : ''
+                }`}
+                onClick={() => {
+                  setActiveSubGroup(grp.titleFr);
+                  setSpotIndex(0);
+                }}
+              >
+                {translateGroupTitle(grp.titleFr)} ({grp.swatches.length})
+              </button>
+            ))}
           </div>
 
           {/* Monumental Stage: Giant 460px Lens + Optical Dossier */}
