@@ -196,6 +196,7 @@ export function ColorationsPage({
   const [activeSubGroup, setActiveSubGroup] = useState<string>('all');
   const [spotIndex, setSpotIndex] = useState<number>(21); // Brun 3 / rich signature default
   const [isLensShowPlaying, setIsLensShowPlaying] = useState<boolean>(true);
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   // Eyewear Studio state (Flash Miroir + Plano Sunshine)
   const [studioMode, setStudioMode] = useState<EyewearStudioMode>('flash');
@@ -283,6 +284,34 @@ export function ColorationsPage({
     }, 2800);
     return () => window.clearInterval(id);
   }, [isStudioPlaying, activeStudioItems.length]);
+
+  // Keyboard navigation for Full-Screen Chromatic Loupe Lightbox
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxIdx(null);
+      } else if (e.key === 'ArrowRight' && flatShowItems.length > 1) {
+        setLightboxIdx((prev) =>
+          prev === null ? null : (prev + 1) % flatShowItems.length
+        );
+      } else if (e.key === 'ArrowLeft' && flatShowItems.length > 1) {
+        setLightboxIdx((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + flatShowItems.length) % flatShowItems.length
+        );
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIdx, flatShowItems.length]);
+
+  const lightboxItem =
+    lightboxIdx !== null ? flatShowItems[lightboxIdx] ?? null : null;
+  const lightboxTransmission = lightboxItem
+    ? getCategoryTransmission(lightboxItem.groupTitleFr)
+    : null;
 
   const activeSpot = flatShowItems[spotIndex] ?? flatShowItems[0];
   const activeStudioItem =
@@ -697,17 +726,11 @@ export function ColorationsPage({
                         key={`${group.titleFr}-${swatch.name}`}
                         type="button"
                         className={`colx-big-lens ${isSelected ? 'is-selected' : ''}`}
-                        onMouseEnter={() => {
-                          if (flatIdx >= 0) setSpotIndex(flatIdx);
-                        }}
                         onClick={() => {
                           if (flatIdx >= 0) {
                             setIsLensShowPlaying(false);
                             setSpotIndex(flatIdx);
-                            theaterRef.current?.scrollIntoView({
-                              behavior: 'smooth',
-                              block: 'start',
-                            });
+                            setLightboxIdx(flatIdx);
                           }
                         }}
                       >
@@ -720,6 +743,9 @@ export function ColorationsPage({
                           />
                         </div>
                         <span className="colx-big-lens-name">{swatch.name}</span>
+                        <span className="colx-big-lens-cue">
+                          {t('Voir en grand', 'Inspect')} +
+                        </span>
                       </button>
                     );
                   })}
@@ -1127,6 +1153,116 @@ export function ColorationsPage({
           </div>
         </div>
       </section>
+
+      {/* ══════════════════════════════════════════════════════════════════
+          FULL-SCREEN CHROMATIC LOUPE LIGHTBOX (OPENS IN-PLACE ON CLICK)
+         ══════════════════════════════════════════════════════════════════ */}
+      {lightboxItem && lightboxIdx !== null && (
+        <div
+          className="colx-loupe-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxItem.swatch.name}
+          style={{ ['--loupe-accent' as string]: lightboxItem.swatch.hex }}
+          onClick={() => setLightboxIdx(null)}
+        >
+          <div className="colx-loupe-aura" aria-hidden="true" />
+          <div
+            className="colx-loupe-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="colx-loupe-close"
+              aria-label={t('Fermer', 'Close')}
+              onClick={() => setLightboxIdx(null)}
+            >
+              ✕
+            </button>
+
+            <div className="colx-loupe-stage">
+              <div className="colx-loupe-ring" aria-hidden="true" />
+              <img
+                key={lightboxItem.swatch.image}
+                src={lightboxItem.swatch.image}
+                alt={lightboxItem.swatch.name}
+                className="colx-loupe-img"
+              />
+            </div>
+
+            <div className="colx-loupe-info">
+              <div className="colx-dossier-top">
+                <span className="colx-dossier-pill">
+                  {activeMeta.index} · {t(activeMeta.labelFr, activeMeta.labelEn)}
+                </span>
+                <span className="colx-dossier-cat">
+                  {translateGroupTitle(lightboxItem.groupTitleFr)}
+                </span>
+              </div>
+
+              <h3 className="cartier-serif-editorial colx-loupe-title">
+                <em>{lightboxItem.swatch.name}</em>
+              </h3>
+
+              <p className="colx-dossier-copy">
+                {t(activeMeta.descriptionFr, activeMeta.descriptionEn)}
+              </p>
+
+              {lightboxTransmission && (
+                <div className="colx-iso-meter">
+                  <div className="colx-iso-meter-head">
+                    <span>{t('Transmission lumineuse', 'Light transmission')}</span>
+                    <strong>{lightboxTransmission.range}</strong>
+                  </div>
+                  <div className="colx-iso-meter-track">
+                    <div
+                      className="colx-iso-meter-bar"
+                      style={{ width: `${lightboxTransmission.percent}%` }}
+                    />
+                  </div>
+                  <p className="colx-iso-meter-note">
+                    {t(lightboxTransmission.labelFr, lightboxTransmission.labelEn)} · NF EN ISO 8980-3 · 100 % UV Care
+                  </p>
+                </div>
+              )}
+
+              {lightboxItem.noteFr && (
+                <p className="colx-dossier-warning">
+                  {t(
+                    lightboxItem.noteFr,
+                    'Available exclusively in 1.50 index. Category 4 tints are not suitable for driving.'
+                  )}
+                </p>
+              )}
+
+              <div className="colx-loupe-nav">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxIdx(
+                      (lightboxIdx - 1 + flatShowItems.length) % flatShowItems.length
+                    )
+                  }
+                >
+                  ← {t('Précédent', 'Previous')}
+                </button>
+                <span className="colx-loupe-count">
+                  {String(lightboxIdx + 1).padStart(2, '0')} /{' '}
+                  {String(flatShowItems.length).padStart(2, '0')}
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxIdx((lightboxIdx + 1) % flatShowItems.length)
+                  }
+                >
+                  {t('Suivant', 'Next')} →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
