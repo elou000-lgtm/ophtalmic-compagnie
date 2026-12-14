@@ -736,7 +736,6 @@ export function App() {
             <BrandStatement />
             <ExpertiseSection onNavigateTo={handleNavigateTo} />
             <ProductsShowcase onNavigateTo={handleNavigateTo} />
-            <HomeVisualAdvisorTeaser onNavigateTo={handleNavigateTo} />
             <FrenchExpertise onNavigateTo={handleNavigateTo} />
             <LaboratoryFullSection />
             <ResearchSection onNavigateTo={handleNavigateTo} />
@@ -748,6 +747,7 @@ export function App() {
               onOpenOphtalbox={() => setOphtalboxOpen(true)}
               onNavigateTo={handleNavigateTo}
             />
+            <HomeVisualAdvisorTeaser onNavigateTo={handleNavigateTo} />
             <FinalStatement onNavigateTo={handleNavigateTo} />
           </>
         )}
