@@ -346,17 +346,6 @@ export function InnovationPage({ onNavigateTo, onOpenOphtalbox }: InnovationPage
               ))}
             </div>
 
-            <div
-              className="inno-circular-strip"
-              aria-label={t('Boucle d’économie circulaire', 'Circular economy loop')}
-            >
-              <span>{t('Recherche', 'Research')}</span>
-              <span className="inno-circ-sep" aria-hidden="true">→</span>
-              <span>{t('Économie circulaire', 'Circular Economy')}</span>
-              <span className="inno-circ-sep" aria-hidden="true">→</span>
-              <span>{t('Ressources', 'Resources')}</span>
-            </div>
-
             <div className="inno-rse-plaque">
               <div className="inno-rse-badge">
                 <img

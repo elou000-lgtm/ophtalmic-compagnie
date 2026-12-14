@@ -10879,7 +10879,8 @@ img {
 .inno-eco-card h3 {
   margin-top: 0.65rem;
   font-family: var(--font-serif);
-  font-size: 1.28rem;
+  font-size: 1.65rem;
+  line-height: 1.15;
   font-weight: 400;
   color: var(--obsidian);
 }
