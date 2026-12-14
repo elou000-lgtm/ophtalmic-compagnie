@@ -21951,10 +21951,14 @@ footer {
   background: var(--obsidian);
   border-color: var(--obsidian);
   color: var(--white);
+  cursor: pointer;
+}
+
+.rexon-evidence-actions .cta-luxury--solid::before {
+  background: #8c6f3b;
 }
 
 .rexon-evidence-actions .cta-luxury--solid:hover {
-  background: #8c6f3b;
   border-color: #8c6f3b;
   color: var(--white);
 }

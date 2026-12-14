@@ -6,7 +6,6 @@ interface RexonEyePageProps {
 }
 
 const OIS_URL = 'https://www.ophtalmic-ois.com/';
-const SCIENTIFIC_DOC_URL = 'https://rexoneye.com/download-request/';
 
 function RexonWordmark({ inline = false }: { inline?: boolean }) {
   return (
@@ -817,17 +816,14 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
               </p>
 
               <div className="rexon-evidence-actions">
-                <a
-                  href={SCIENTIFIC_DOC_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
                   className="cta-luxury cta-luxury--solid"
                 >
                   <span>
                     {t('Documentation scientifique', 'Scientific Documentation')}
                   </span>
-                  <span className="cta-arrow" aria-hidden="true">↗</span>
-                </a>
+                </button>
                 <a
                   href={OIS_URL}
                   target="_blank"
