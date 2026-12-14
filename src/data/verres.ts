@@ -54,11 +54,11 @@ export const VERRE_FAMILIES: VerreFamily[] = [
     "imagePosition": "50% 48%",
     "products": [
       {
-        "id": "dynami-osm",
-        "name": "Dynami OSM",
-        "subtitle": "Votre regard, notre précision",
+        "id": "mind",
+        "name": "Mind",
+        "subtitle": "Le progressif Multi-Design®",
         "category": "Designs",
-        "image": "/images/verres/dynami-osm.webp"
+        "image": "/images/verres/mind.webp"
       },
       {
         "id": "maxview",
@@ -66,6 +66,20 @@ export const VERRE_FAMILIES: VerreFamily[] = [
         "subtitle": "Verre progressif au design harmonisé",
         "category": "Designs",
         "image": "/images/verres/maxview.webp"
+      },
+      {
+        "id": "insight",
+        "name": "Insight",
+        "subtitle": "Gamme Designs Ophtalmic Vision",
+        "category": "Designs",
+        "image": "/images/verres/insight.webp"
+      },
+      {
+        "id": "dynami-osm",
+        "name": "Dynami OSM",
+        "subtitle": "Votre regard, notre précision",
+        "category": "Designs",
+        "image": "/images/verres/dynami-osm.webp"
       },
       {
         "id": "ophtalmic-myorelax",
@@ -80,20 +94,6 @@ export const VERRE_FAMILIES: VerreFamily[] = [
         "subtitle": "Améliore la vision des daltoniens",
         "category": "Designs",
         "image": "/images/verres/colorsee.webp"
-      },
-      {
-        "id": "insight",
-        "name": "Insight",
-        "subtitle": "Gamme Designs Ophtalmic Vision",
-        "category": "Designs",
-        "image": "/images/verres/insight.webp"
-      },
-      {
-        "id": "mind",
-        "name": "Mind",
-        "subtitle": "Le progressif Multi-Design®",
-        "category": "Designs",
-        "image": "/images/verres/mind.webp"
       },
       {
         "id": "b-fit",

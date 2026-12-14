@@ -25,11 +25,11 @@ export const VERRE_FAMILIES_EN: VerreFamily[] = [
     imagePosition: '50% 48%',
     products: [
       {
-        id: 'dynami-osm',
-        name: 'Dynami OSM',
-        subtitle: 'Your gaze, our precision',
+        id: 'mind',
+        name: 'Mind',
+        subtitle: 'The Multi-Design® progressive lens',
         category: 'Designs',
-        image: '/images/verres/dynami-osm.webp',
+        image: '/images/verres/mind.webp',
       },
       {
         id: 'maxview',
@@ -37,6 +37,20 @@ export const VERRE_FAMILIES_EN: VerreFamily[] = [
         subtitle: 'Progressive lens with harmonized binocular design',
         category: 'Designs',
         image: '/images/verres/maxview.webp',
+      },
+      {
+        id: 'insight',
+        name: 'Insight',
+        subtitle: 'Ophtalmic Vision Design Collection',
+        category: 'Designs',
+        image: '/images/verres/insight.webp',
+      },
+      {
+        id: 'dynami-osm',
+        name: 'Dynami OSM',
+        subtitle: 'Your gaze, our precision',
+        category: 'Designs',
+        image: '/images/verres/dynami-osm.webp',
       },
       {
         id: 'ophtalmic-myorelax',
@@ -51,20 +65,6 @@ export const VERRE_FAMILIES_EN: VerreFamily[] = [
         subtitle: 'Enhancing color vision for color-vision deficiency',
         category: 'Designs',
         image: '/images/verres/colorsee.webp',
-      },
-      {
-        id: 'insight',
-        name: 'Insight',
-        subtitle: 'Ophtalmic Vision Design Collection',
-        category: 'Designs',
-        image: '/images/verres/insight.webp',
-      },
-      {
-        id: 'mind',
-        name: 'Mind',
-        subtitle: 'The Multi-Design® progressive lens',
-        category: 'Designs',
-        image: '/images/verres/mind.webp',
       },
       {
         id: 'b-fit',
