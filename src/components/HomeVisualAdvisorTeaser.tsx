@@ -83,7 +83,7 @@ export function HomeVisualAdvisorTeaser({
           )}
         >
           <img
-            src="/images/master/visual-advisor-teaser.jpg"
+            src="/images/master/visual-advisor-teaser.jpg?v=2"
             alt={t(
               'Accompagnement optique personnalisé Ophtalmic Compagnie',
               'Personalized optical guidance by Ophtalmic Compagnie'
