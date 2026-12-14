@@ -24036,3 +24036,154 @@ footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* ============================================================================
+   HOMEPAGE — TROUVER MA SOLUTION VISUELLE TEASER SECTION
+   ============================================================================ */
+.home-advisor-section {
+  background: #f7f7f5;
+  color: #0e0e11;
+  padding: clamp(5rem, 9vw, 8rem) 0 clamp(4rem, 7vw, 6rem);
+  border-top: 1px solid rgba(14, 14, 17, 0.08);
+}
+
+.home-advisor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.home-advisor-title {
+  font-size: clamp(2.6rem, 4.8vw, 4.5rem);
+  line-height: 1.02;
+  color: #0e0e11;
+  margin: 0.85rem 0 1.35rem;
+}
+
+.home-advisor-desc {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: rgba(14, 14, 17, 0.72);
+  max-width: 48ch;
+}
+
+.home-advisor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.35rem;
+  margin-top: 2.25rem;
+}
+
+.home-advisor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.85rem;
+  background: #0e0e11;
+  border: 1px solid #0e0e11;
+  color: #ffffff;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.28s ease;
+}
+
+.home-advisor-btn:hover {
+  background: #8c6f3b;
+  border-color: #8c6f3b;
+}
+
+.home-advisor-meta {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(14, 14, 17, 0.54);
+}
+
+.home-advisor-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home-advisor-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 1.45rem 1.4rem;
+  background: #ffffff;
+  border: 1px solid rgba(14, 14, 17, 0.09);
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.3s var(--ease-expo), border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.home-advisor-card:hover {
+  transform: translateY(-3px);
+  border-color: #9a7d46;
+  background: #fcfaf6;
+}
+
+.home-advisor-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.home-advisor-card-num {
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  color: #8c6f3b;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-advisor-card-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(14, 14, 17, 0.5);
+}
+
+.home-advisor-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 400;
+  line-height: 1.22;
+  color: #0e0e11;
+  padding-right: 1.4rem;
+}
+
+.home-advisor-card-arrow {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  font-size: 0.95rem;
+  color: rgba(14, 14, 17, 0.35);
+  transition: transform 0.28s var(--ease-expo), color 0.25s ease;
+}
+
+.home-advisor-card:hover .home-advisor-card-arrow {
+  color: #8c6f3b;
+  transform: translateX(4px);
+}
+
+@media (max-width: 960px) {
+  .home-advisor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-advisor-cards {
+    grid-template-columns: 1fr;
+  }
+}

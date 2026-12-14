@@ -17,6 +17,7 @@ import { Footer } from './components/Footer';
 import { OphtalboxModal } from './components/OphtalboxModal';
 import { GlobalSearchModal } from './components/GlobalSearchModal';
 import { VisualAdvisorSection } from './components/VisualAdvisorSection';
+import { HomeVisualAdvisorTeaser } from './components/HomeVisualAdvisorTeaser';
 import { CookieConsent } from './components/CookieConsent';
 import { SitePreloader } from './components/SitePreloader';
 import { ActualitesPage } from './pages/ActualitesPage';
@@ -735,6 +736,7 @@ export function App() {
             <BrandStatement />
             <ExpertiseSection onNavigateTo={handleNavigateTo} />
             <ProductsShowcase onNavigateTo={handleNavigateTo} />
+            <HomeVisualAdvisorTeaser onNavigateTo={handleNavigateTo} />
             <FrenchExpertise onNavigateTo={handleNavigateTo} />
             <LaboratoryFullSection />
             <ResearchSection onNavigateTo={handleNavigateTo} />
