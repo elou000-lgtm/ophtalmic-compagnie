@@ -21947,6 +21947,18 @@ footer {
   gap: 0.9rem;
 }
 
+.rexon-evidence-actions .cta-luxury--solid {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  color: var(--white);
+}
+
+.rexon-evidence-actions .cta-luxury--solid:hover {
+  background: #8c6f3b;
+  border-color: #8c6f3b;
+  color: var(--white);
+}
+
 .rexon-specs-col {
   background: var(--white);
   border: 1px solid var(--line-light);
