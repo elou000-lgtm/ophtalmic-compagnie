@@ -9,51 +9,6 @@ export function HomeVisualAdvisorTeaser({
 }: HomeVisualAdvisorTeaserProps) {
   const { t } = useLocale();
 
-  const needs = [
-    {
-      num: '01',
-      labelFr: 'Presbytie',
-      labelEn: 'Presbyopia',
-      titleFr: 'Voir net de près comme de loin',
-      titleEn: 'See clearly near and far',
-    },
-    {
-      num: '02',
-      labelFr: 'Correction',
-      labelEn: 'Correction',
-      titleFr: 'Corriger ma vue au quotidien',
-      titleEn: 'Correct my everyday vision',
-    },
-    {
-      num: '03',
-      labelFr: 'Protection & Solaire',
-      labelEn: 'Protection & Sun',
-      titleFr: 'Protéger mes yeux de la lumière',
-      titleEn: 'Protect my eyes from light',
-    },
-    {
-      num: '04',
-      labelFr: 'Enfant',
-      labelEn: 'Child',
-      titleFr: 'Freiner la myopie de mon enfant',
-      titleEn: 'Help slow my child’s myopia',
-    },
-    {
-      num: '05',
-      labelFr: 'Contactologie',
-      labelEn: 'Contact Lenses',
-      titleFr: 'Porter des lentilles confortables',
-      titleEn: 'Wear comfortable contact lenses',
-    },
-    {
-      num: '06',
-      labelFr: 'Confort oculaire',
-      labelEn: 'Ocular Comfort',
-      titleFr: 'Apaiser mes yeux secs ou fatigués',
-      titleEn: 'Soothe dry or tired eyes',
-    },
-  ];
-
   const openAdvisor = () => onNavigateTo('/trouver-ma-solution');
 
   return (
@@ -118,29 +73,25 @@ export function HomeVisualAdvisorTeaser({
           </p>
         </div>
 
-        <div className="home-advisor-cards">
-          {needs.map((item) => (
-            <button
-              key={item.num}
-              type="button"
-              className="home-advisor-card"
-              onClick={openAdvisor}
-            >
-              <div className="home-advisor-card-top">
-                <span className="home-advisor-card-num">{item.num}</span>
-                <span className="home-advisor-card-label">
-                  {t(item.labelFr, item.labelEn)}
-                </span>
-              </div>
-              <strong className="home-advisor-card-title">
-                {t(item.titleFr, item.titleEn)}
-              </strong>
-              <span className="home-advisor-card-arrow" aria-hidden="true">
-                →
-              </span>
-            </button>
-          ))}
-        </div>
+        <button
+          type="button"
+          className="home-advisor-visual"
+          onClick={openAdvisor}
+          aria-label={t(
+            'Démarrer le guide Trouver ma solution visuelle',
+            'Start the Find my visual solution guide'
+          )}
+        >
+          <img
+            src="/images/master/visual-advisor-teaser.jpg"
+            alt={t(
+              'Accompagnement optique personnalisé Ophtalmic Compagnie',
+              'Personalized optical guidance by Ophtalmic Compagnie'
+            )}
+            loading="lazy"
+            decoding="async"
+          />
+        </button>
       </div>
     </section>
   );
