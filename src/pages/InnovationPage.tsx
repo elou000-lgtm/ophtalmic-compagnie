@@ -356,6 +356,33 @@ export function InnovationPage({ onNavigateTo, onOpenOphtalbox }: InnovationPage
               <span className="inno-circ-sep" aria-hidden="true">→</span>
               <span>{t('Ressources', 'Resources')}</span>
             </div>
+
+            <div className="inno-rse-plaque">
+              <div className="inno-rse-badge">
+                <img
+                  src="/images/innovation/engage-rse-afnor.jpg"
+                  alt={t(
+                    'Label Engagé RSE — Modèle AFAQ 26000 Confirmé 2 étoiles — AFNOR Certification',
+                    'Engagé RSE Label — AFAQ 26000 Confirmed 2 Stars — AFNOR Certification'
+                  )}
+                  loading="lazy"
+                />
+              </div>
+              <div className="inno-rse-copy">
+                <span className="inno-rse-kicker">
+                  {t('AFNOR Certification · Modèle AFAQ 26000', 'AFNOR Certification · AFAQ 26000 Model')}
+                </span>
+                <h3>
+                  {t('Labellisé Engagé RSE — Confirmé ★★', 'Engagé RSE Certified — Confirmed ★★')}
+                </h3>
+                <p>
+                  {t(
+                    'Une reconnaissance indépendante de la démarche de responsabilité sociétale et environnementale d’Ophtalmic Compagnie.',
+                    'Independent recognition of Ophtalmic Compagnie’s corporate social and environmental responsibility commitment.'
+                  )}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
