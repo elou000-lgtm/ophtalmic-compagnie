@@ -24104,6 +24104,15 @@ footer {
   color: rgba(14, 14, 17, 0.54);
 }
 
+.home-advisor-disclaimer {
+  margin-top: 1.5rem;
+  font-size: 0.76rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: rgba(14, 14, 17, 0.52);
+  max-width: 56ch;
+}
+
 .home-advisor-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
