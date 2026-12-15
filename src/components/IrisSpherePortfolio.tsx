@@ -449,49 +449,6 @@ export function IrisSpherePortfolio({ onOpenLens }: IrisSpherePortfolioProps) {
         <div className="iris-portal-vignette" />
       </div>
 
-      {/* EDITORIAL TITLE HEADER (Sits above the growing sphere) */}
-      <div className="iris-header">
-        <p className="eyebrow">
-          <span className="eyebrow-rule" />
-          {t('Ophtalmic Contactologie · Portfolio Immersif', 'Ophtalmic Contactology · Immersive Portfolio')}
-        </p>
-        <h2 className="cartier-serif-editorial iris-title">
-          {t(
-            <>
-              Au cœur <em>du regard.</em>
-            </>,
-            <>
-              Into the heart <em>of vision.</em>
-            </>
-          )}
-        </h2>
-      </div>
-
-      {/* ENTRY CTA OVER MACRO EYE */}
-      {phase === 'eye' && (
-        <div className="iris-entry-cue">
-          <button
-            type="button"
-            className="iris-dive-btn"
-            onClick={(e) => {
-              e.stopPropagation();
-              enterSphere();
-            }}
-          >
-            <span>
-              {t('Plonger dans la sphère', 'Dive into the sphere')}
-            </span>
-            <span aria-hidden="true">↓</span>
-          </button>
-          <span className="iris-entry-sub">
-            {t(
-              'Faites défiler ou cliquez pour traverser l’iris',
-              'Scroll or click to pass through the iris'
-            )}
-          </span>
-        </div>
-      )}
-
       {/* LAYER 3: 3D FIBONACCI SPHERE OF CONTACT LENS BOX CARDS */}
       <div ref={sphereLayerRef} className="iris-sphere-wrap">
         <div className="iris-sphere-center">

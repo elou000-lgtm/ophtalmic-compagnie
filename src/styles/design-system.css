@@ -24289,82 +24289,6 @@ footer {
     );
 }
 
-/* Title Header above the Sphere */
-.iris-header {
-  position: absolute;
-  top: clamp(4.75rem, 8vh, 6.5rem);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 5;
-  text-align: center;
-  width: min(720px, calc(100% - 2rem));
-  pointer-events: none;
-  transition: transform 0.8s var(--ease-expo), opacity 0.5s ease;
-}
-
-.iris-header .eyebrow {
-  justify-content: center;
-}
-
-.iris-title {
-  font-size: clamp(2.5rem, 4.8vw, 4.4rem);
-  line-height: 1.02;
-  color: #ffffff;
-  margin-top: 0.65rem;
-}
-
-.iris-stage.is-sphere .iris-header {
-  transform: translate(-50%, -18px) scale(0.84);
-}
-
-.iris-stage.has-selection .iris-header {
-  opacity: 0.22;
-}
-
-/* Entry Dive Cue over Macro Eye */
-.iris-entry-cue {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(2.2rem, 6vh, 4rem);
-  transform: translateX(-50%);
-  z-index: 6;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.iris-dive-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.92rem 1.85rem;
-  border-radius: 999px;
-  background: rgba(8, 8, 12, 0.76);
-  border: 1px solid rgba(214, 193, 147, 0.62);
-  color: #ffffff;
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  cursor: pointer;
-  transition: all 0.28s ease;
-}
-
-.iris-dive-btn:hover {
-  background: #d6c193;
-  border-color: #d6c193;
-  color: #08080b;
-}
-
-.iris-entry-sub {
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(246, 244, 239, 0.66);
-}
-
 /* 3D Fibonacci Sphere of Contact Lens Box Photo Cards */
 .iris-sphere-wrap {
   position: absolute;
@@ -24373,7 +24297,6 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 5.5rem;
   opacity: 0;
   will-change: transform, opacity;
   transition: filter 0.45s ease;
