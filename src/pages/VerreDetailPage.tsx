@@ -120,6 +120,17 @@ const VERRE_FILMS: Record<
     titleEmEn: 'at every moment.',
     placement: 'bottom',
   },
+  epsy: {
+    src: '/videos/epsy.mp4',
+    ariaFr: 'Film de présentation Ophtalmic Epsy',
+    ariaEn: 'Ophtalmic Epsy showcase film',
+    eyebrowFr: 'Ophtalmic Epsy · Progressif digital',
+    eyebrowEn: 'Ophtalmic Epsy · Digital progressive',
+    titleFr: 'La performance progressive ',
+    titleEmFr: 'accessible à tous.',
+    titleEn: 'Progressive performance ',
+    titleEmEn: 'for everyone.',
+  },
 };
 
 const CATALOG_LENS_MATCHERS: Array<{ pattern: RegExp; id: string }> = [
