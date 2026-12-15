@@ -248,9 +248,9 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     index: '01',
     id: 'vision',
     title: 'Ophtalmic Vision',
-    subtitle: 'Verres de prescription & montures',
+    subtitle: 'Verres de prescription & solaires',
     description:
-      'Conception et surfaçage Freeform de verres ophtalmiques et solaires au sein de notre laboratoire français de Villepinte, complétés par l’univers montures Ophtalmic Eyewear.',
+      'Conception et surfaçage Freeform de verres ophtalmiques et solaires Origine France Garantie au sein de notre laboratoire français de Villepinte.',
     href: '/verres-et-montures',
     image: '/images/verres/filtres-solaires-editorial.webp',
     specimenImage: '/images/verres/filtres-solaires-editorial.webp',
@@ -260,6 +260,20 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
   },
   {
     index: '02',
+    id: 'montures',
+    title: 'Ophtalmic Eyewear',
+    subtitle: 'Montures optiques & solaires',
+    description:
+      'Collections optiques et solaires exclusives réunies au sein d’Ophtalmic Eyewear, alliant lignes architecturales, légèreté ergonomique et maîtrise des finitions.',
+    href: '/montures',
+    image: '/images/master/montures-act2.webp',
+    specimenImage: '/images/master/montures-act2.webp',
+    specimenPosition: '50% 50%',
+    imageAlt: 'Montures optiques sculpturales en acétate et titane Ophtalmic Eyewear',
+    layout: 'portrait-right',
+  },
+  {
+    index: '03',
     id: 'contactologie',
     title: 'Ophtalmic Contactologie',
     subtitle: 'Laboratoire indépendant de lentilles',
@@ -273,7 +287,7 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     layout: 'wide-left',
   },
   {
-    index: '03',
+    index: '04',
     id: 'sante',
     title: 'Ophtalmic Santé',
     subtitle: 'Préservation & confort oculaire',
@@ -287,7 +301,7 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     layout: 'split-balanced',
   },
   {
-    index: '04',
+    index: '05',
     id: 'ois',
     title: 'Ophtalmic Intelligence System',
     subtitle: 'OIS — Instruments & unités d’examen',

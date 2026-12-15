@@ -133,19 +133,25 @@ const ORB_PALETTES: Array<[[number, number, number], [number, number, number], [
     [0.88, 0.55, 0.52],
     [0.68, 0.42, 0.82],
   ],
-  // 02 Contactologie — Saphir lumineux · Aqua cristallin · Perle azur
+  // 02 Montures — Écaille bronze · Champagne doré · Quartz doux
+  [
+    [0.82, 0.58, 0.34],
+    [0.92, 0.78, 0.54],
+    [0.64, 0.52, 0.68],
+  ],
+  // 03 Contactologie — Saphir lumineux · Aqua cristallin · Perle azur
   [
     [0.20, 0.58, 0.94],
     [0.26, 0.80, 0.84],
     [0.54, 0.70, 0.96],
   ],
-  // 03 Santé — Émeraude botanique · Sauge lumineuse · Champagne clair
+  // 04 Santé — Émeraude botanique · Sauge lumineuse · Champagne clair
   [
     [0.28, 0.76, 0.58],
     [0.58, 0.84, 0.68],
     [0.92, 0.77, 0.46],
   ],
-  // 04 Instruments OIS — Indigo optique · Améthyste · Cobalt
+  // 05 Instruments OIS — Indigo optique · Améthyste · Cobalt
   [
     [0.38, 0.42, 0.92],
     [0.68, 0.36, 0.86],
@@ -480,7 +486,9 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
                 <span className="specimen-short-label">
                   {area.id === 'ois'
                     ? t('Instruments & unités d’examen', 'Instruments & examination units')
-                    : area.title.replace('Ophtalmic ', '')}
+                    : area.id === 'montures'
+                      ? t('Montures', 'Frames')
+                      : area.title.replace('Ophtalmic ', '')}
                 </span>
               </a>
             );
@@ -491,7 +499,13 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
         <div className="sunlit-spotlight" aria-live="polite">
           <h2 id="expertise-heading" className="sunlit-mixed-title">
             <span className="sunlit-italic">Ophtalmic</span>
-            {activeArea.id === 'vision' || activeArea.id === 'sante' ? <br /> : ' '}
+            {activeArea.id === 'vision' ||
+            activeArea.id === 'montures' ||
+            activeArea.id === 'sante' ? (
+              <br />
+            ) : (
+              ' '
+            )}
             <span className="sunlit-caps">{titleParts}</span>
           </h2>
 

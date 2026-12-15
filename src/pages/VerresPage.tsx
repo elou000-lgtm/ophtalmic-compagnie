@@ -307,16 +307,6 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
                             <span>{t('Voir la fiche produit', 'View product sheet')}</span>
                             <span aria-hidden="true">→</span>
                           </a>
-                          <a
-                            href="https://www.ophtalmic-espace.fr/EspaceClient/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="lens-tile-link lens-tile-link--subtle"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <span>{t('Commander sur E-SPACE', 'Order on E-SPACE')}</span>
-                            <span aria-hidden="true">↗</span>
-                          </a>
                         </div>
                       </div>
                     </article>

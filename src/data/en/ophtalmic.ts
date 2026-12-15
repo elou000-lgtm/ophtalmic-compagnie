@@ -196,9 +196,9 @@ export const EXPERTISE_AREAS_EN: ExpertiseArea[] = [
     index: '01',
     id: 'vision',
     title: 'Ophtalmic Vision',
-    subtitle: 'Prescription lenses & frames',
+    subtitle: 'Prescription & sun lenses',
     description:
-      'Design and Freeform digital surfacing of ophthalmic and sun lenses at our French laboratory in Villepinte, complemented by the Ophtalmic Eyewear frame collections.',
+      'Design and Freeform digital surfacing of Origine France Garantie ophthalmic and sun lenses at our French laboratory in Villepinte.',
     href: '/verres-et-montures',
     image: '/images/verres/filtres-solaires-editorial.webp',
     specimenImage: '/images/verres/filtres-solaires-editorial.webp',
@@ -208,6 +208,20 @@ export const EXPERTISE_AREAS_EN: ExpertiseArea[] = [
   },
   {
     index: '02',
+    id: 'montures',
+    title: 'Ophtalmic Eyewear',
+    subtitle: 'Optical & sun frames',
+    description:
+      'Exclusive optical and sun frame collections united within Ophtalmic Eyewear, combining architectural lines, ergonomic balance, and refined finishing.',
+    href: '/montures',
+    image: '/images/master/montures-act2.webp',
+    specimenImage: '/images/master/montures-act2.webp',
+    specimenPosition: '50% 50%',
+    imageAlt: 'Sculptural acetate and titanium Ophtalmic Eyewear optical frames',
+    layout: 'portrait-right',
+  },
+  {
+    index: '03',
     id: 'contactologie',
     title: 'Ophtalmic Contactologie',
     subtitle: 'Independent contact lens laboratory',
@@ -221,7 +235,7 @@ export const EXPERTISE_AREAS_EN: ExpertiseArea[] = [
     layout: 'wide-left',
   },
   {
-    index: '03',
+    index: '04',
     id: 'sante',
     title: 'Ophtalmic Santé',
     subtitle: 'Ocular preservation & comfort',
@@ -235,7 +249,7 @@ export const EXPERTISE_AREAS_EN: ExpertiseArea[] = [
     layout: 'split-balanced',
   },
   {
-    index: '04',
+    index: '05',
     id: 'ois',
     title: 'Ophtalmic Intelligence System',
     subtitle: 'OIS — Examination instruments & units',
