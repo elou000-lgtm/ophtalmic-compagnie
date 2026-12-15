@@ -138,12 +138,6 @@ export function IrisSpherePortfolio({ onOpenLens }: IrisSpherePortfolioProps) {
     setPhase('sphere');
   };
 
-  const resetToEye = () => {
-    setSelectedIdx(null);
-    animRef.current.targetProgress = 0;
-    setPhase('eye');
-  };
-
   // Draw atmospheric twilight pine forest corridor onto canvas once
   useEffect(() => {
     const canvas = forestCanvasRef.current;
@@ -243,7 +237,7 @@ export function IrisSpherePortfolio({ onOpenLens }: IrisSpherePortfolioProps) {
     const updateRadius = () => {
       const w = stageRef.current?.clientWidth ?? window.innerWidth;
       const h = stageRef.current?.clientHeight ?? window.innerHeight;
-      animRef.current.radius = Math.min(310, Math.max(150, Math.min(w * 0.32, h * 0.34)));
+      animRef.current.radius = Math.min(355, Math.max(175, Math.min(w * 0.36, h * 0.37)));
     };
     updateRadius();
     window.addEventListener('resize', updateRadius);
@@ -335,8 +329,8 @@ export function IrisSpherePortfolio({ onOpenLens }: IrisSpherePortfolioProps) {
           const sx = px * perspective;
           const sy = py * perspective;
           const depthNorm = (z2 + 1) * 0.5; // 0 (back) .. 1 (front)
-          const cardScale = (0.58 + depthNorm * 0.58) * perspective * 0.85;
-          const cardOpacity = 0.16 + Math.pow(depthNorm, 1.35) * 0.84;
+          const cardScale = (0.62 + depthNorm * 0.62) * perspective * 0.88;
+          const cardOpacity = 0.22 + Math.pow(depthNorm, 1.25) * 0.78;
 
           el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scale(${cardScale.toFixed(3)})`;
           el.style.opacity = cardOpacity.toFixed(3);
@@ -532,28 +526,6 @@ export function IrisSpherePortfolio({ onOpenLens }: IrisSpherePortfolioProps) {
           ))}
         </div>
       </div>
-
-      {/* SPHERE HUD BAR */}
-      {phase === 'sphere' && !activeItem && (
-        <div className="iris-sphere-hud">
-          <span>
-            {t(
-              'Glissez ou utilisez la molette pour faire tourner · Cliquez sur une boîte pour l’examiner',
-              'Drag or scroll to rotate · Click any box to inspect'
-            )}
-          </span>
-          <button
-            type="button"
-            className="iris-replay-btn"
-            onClick={(e) => {
-              e.stopPropagation();
-              resetToEye();
-            }}
-          >
-            ↺ {t('Revoir l’iris', 'Replay iris')}
-          </button>
-        </div>
-      )}
 
       {/* PRODUCT FLY-FORWARD INFORMATION PANEL */}
       {activeItem && selectedIdx !== null && (

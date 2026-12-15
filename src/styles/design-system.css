@@ -24391,17 +24391,18 @@ footer {
 
 .iris-sphere-card {
   position: absolute;
-  left: -74px;
-  top: -54px;
-  width: 148px;
-  padding: 0.55rem 0.55rem 0.5rem;
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(214, 193, 147, 0.32);
-  border-radius: 6px;
+  left: -102px;
+  top: -76px;
+  width: 204px;
+  padding: 0.75rem 0.75rem 0.65rem;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 10px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.45rem;
   cursor: pointer;
   outline: none;
   will-change: transform, opacity;
@@ -24411,26 +24412,27 @@ footer {
 .iris-sphere-card:hover,
 .iris-sphere-card.is-selected {
   border-color: #d6c193;
-  box-shadow: 0 0 28px rgba(214, 193, 147, 0.42);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(214, 193, 147, 0.45);
 }
 
 .iris-sphere-card-img {
   width: 100%;
-  height: 76px;
+  height: 112px;
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .iris-sphere-card-img img {
-  width: 92%;
-  height: 92%;
+  width: 96%;
+  height: 96%;
   object-fit: contain;
 }
 
 .iris-sphere-card-name {
   font-family: var(--font-sans);
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   color: #0e0e11;
@@ -24440,52 +24442,6 @@ footer {
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
-}
-
-/* Bottom Sphere HUD */
-.iris-sphere-hud {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(1.3rem, 3.2vh, 2.2rem);
-  transform: translateX(-50%);
-  z-index: 6;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  padding: 0.55rem 1.2rem;
-  border-radius: 999px;
-  background: rgba(10, 10, 14, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  max-width: calc(100% - 2rem);
-}
-
-.iris-sphere-hud span {
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(246, 244, 239, 0.72);
-}
-
-.iris-replay-btn {
-  padding: 0.34rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid rgba(214, 193, 147, 0.45);
-  background: transparent;
-  color: #d6c193;
-  font-size: 0.64rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.iris-replay-btn:hover {
-  background: #d6c193;
-  color: #08080b;
 }
 
 /* Product Fly-Forward Detail Panel */
@@ -24551,8 +24507,8 @@ footer {
 
 .iris-detail-pedestal {
   background: #ffffff;
-  border-radius: 8px;
-  padding: 2rem;
+  border-radius: 10px;
+  padding: 1.25rem;
   aspect-ratio: 4 / 3;
   display: flex;
   align-items: center;
@@ -24560,8 +24516,8 @@ footer {
 }
 
 .iris-detail-pedestal img {
-  width: 88%;
-  height: 88%;
+  width: 95%;
+  height: 95%;
   object-fit: contain;
   animation: colxFadeScale 0.35s var(--ease-expo);
 }
@@ -24677,11 +24633,11 @@ footer {
     overflow-y: auto;
   }
   .iris-sphere-card {
-    width: 118px;
-    left: -59px;
-    top: -46px;
+    width: 152px;
+    left: -76px;
+    top: -58px;
   }
   .iris-sphere-card-img {
-    height: 60px;
+    height: 84px;
   }
 }
