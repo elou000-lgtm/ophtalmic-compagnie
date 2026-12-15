@@ -1,3 +1,4 @@
+import { MovitraAcetateScrollHero } from '../components/MovitraAcetateScrollHero';
 import { MovitraMotusScroll } from '../components/MovitraMotusScroll';
 import { useLocale } from '../i18n/LocaleContext';
 
@@ -32,26 +33,72 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
             preload="auto"
           />
           <div className="mvt-hero-scrim" />
+          <div className="mvt-italy-overlay" aria-hidden="true" />
         </div>
 
         <div className="shell mvt-hero-inner">
-          <button
-            type="button"
-            className="mvt-back-btn"
-            onClick={() => onNavigateTo('/montures')}
-          >
-            <span aria-hidden="true">←</span>
-            <span>{t('Retour aux Montures', 'Back to Frames')}</span>
-          </button>
+          <div className="mvt-hero-toprow">
+            <button
+              type="button"
+              className="mvt-back-btn"
+              onClick={() => onNavigateTo('/montures')}
+            >
+              <span aria-hidden="true">←</span>
+              <span>{t('Retour aux Montures', 'Back to Frames')}</span>
+            </button>
+
+            {/* Official Exclusive Distributor Circular Stamp ("Tampon") */}
+            <div
+              className="mvt-exclusive-stamp"
+              aria-label={t(
+                'Ophtalmic Compagnie — Distributeur exclusif France',
+                'Ophtalmic Compagnie — Exclusive Distributor in France'
+              )}
+            >
+              <svg viewBox="0 0 180 180" className="mvt-stamp-svg" aria-hidden="true">
+                <defs>
+                  <path
+                    id="mvtStampCircle"
+                    d="M 90,90 m -66,0 a 66,66 0 1,1 132,0 a 66,66 0 1,1 -132,0"
+                  />
+                </defs>
+                <circle cx="90" cy="90" r="85" className="mvt-stamp-ring" />
+                <circle cx="90" cy="90" r="52" className="mvt-stamp-ring-inner" />
+                <text className="mvt-stamp-ring-text">
+                  <textPath href="#mvtStampCircle" startOffset="0%">
+                    {t(
+                      'OPHTALMIC COMPAGNIE · DISTRIBUTEUR EXCLUSIF FRANCE · ',
+                      'OPHTALMIC COMPAGNIE · EXCLUSIVE DISTRIBUTOR FRANCE · '
+                    )}
+                  </textPath>
+                </text>
+              </svg>
+              <div className="mvt-stamp-core">
+                <span className="mvt-stamp-core-top">{t('EXCLUSIF', 'EXCLUSIVE')}</span>
+                <span className="mvt-stamp-core-mid">FRANCE</span>
+                <span className="mvt-stamp-italy" aria-hidden="true">
+                  <i className="is-green" />
+                  <i className="is-white" />
+                  <i className="is-red" />
+                </span>
+              </div>
+            </div>
+          </div>
 
           <div className="mvt-hero-content">
-            <p className="eyebrow">
-              <span className="eyebrow-rule" />
-              {t(
-                'Ophtalmic Compagnie · Distributeur exclusif France',
-                'Ophtalmic Compagnie · Exclusive Distributor in France'
-              )}
-            </p>
+            <div className="mvt-italy-pill">
+              <span className="mvt-italy-flag" aria-hidden="true">
+                <i className="is-green" />
+                <i className="is-white" />
+                <i className="is-red" />
+              </span>
+              <span>
+                {t(
+                  'Ophtalmic Compagnie · Distributeur exclusif France',
+                  'Ophtalmic Compagnie · Exclusive Distributor in France'
+                )}
+              </span>
+            </div>
 
             <h1 id="mvt-hero-heading" className="mvt-wordmark">
               MOVITRA
@@ -117,6 +164,9 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
           </div>
         </div>
       </section>
+
+      {/* ── ACT 1B: OFFICIAL MOVITRA ACETATE SCROLL-DRIVEN HERO (229 FRAMES) */}
+      <MovitraAcetateScrollHero />
 
       {/* ── ACT 2: SCROLL-DRIVEN PATENTED MOTUS ROTATION (125 FRAMES) ────── */}
       <MovitraMotusScroll />
@@ -380,22 +430,13 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
             )}
           </p>
           <div className="mvt-hero-actions">
-            <a
-              href="https://www.ophtalmic-espace.fr/EspaceClient/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cta-luxury"
-            >
-              <span>{t('Accéder à Ophtalmic Eyewear', 'Access Ophtalmic Eyewear')}</span>
-              <span className="cta-arrow" aria-hidden="true">↗</span>
-            </a>
             <button
               type="button"
-              className="news-action-ghost"
+              className="cta-luxury"
               onClick={() => onNavigateTo('/contact')}
             >
               <span>{t('Contacter un délégué commercial', 'Contact our sales team')}</span>
-              <span aria-hidden="true">→</span>
+              <span className="cta-arrow" aria-hidden="true">→</span>
             </button>
             <a
               href="https://movitra.com/"
