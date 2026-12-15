@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { getLentillesData, type CorrectionFilter } from '../data/lentilles';
 import { LentillesScrollHero } from '../components/LentillesScrollHero';
-import { LentillesThreeShowcase } from '../components/LentillesThreeShowcase';
+import { IrisSpherePortfolio } from '../components/IrisSpherePortfolio';
 import { useLocale } from '../i18n/LocaleContext';
 
 interface LentillesPageProps {
@@ -265,8 +265,8 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
         </div>
       </section>
 
-      {/* ── SCROLL-DRIVEN THREE.JS CONTACT LENS SHOWCASE (3 ACTS) ─────────── */}
-      <LentillesThreeShowcase onOpenLens={onOpenLens} />
+      {/* ── SINGLE-SCREEN EYE -> FOREST -> 3D LENS SPHERE PORTFOLIO ──────── */}
+      <IrisSpherePortfolio onOpenLens={onOpenLens} />
     </div>
   );
 }
