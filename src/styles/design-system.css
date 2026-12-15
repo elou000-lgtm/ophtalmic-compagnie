@@ -25033,16 +25033,17 @@ footer {
 .mvt-pillar > span {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.15rem;
+  font-size: 1.35rem;
   color: #8c6f3b;
 }
 
 .mvt-pillar h3 {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
+  font-size: clamp(1.65rem, 2.2vw, 2.05rem);
   font-weight: 400;
+  line-height: 1.15;
   color: #0e0e11;
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.4rem;
 }
 
 .mvt-pillar p {
