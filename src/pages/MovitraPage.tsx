@@ -7,6 +7,7 @@ import {
   type MovitraType,
 } from '../data/movitra';
 import { useLocale } from '../i18n/LocaleContext';
+import { MovitraMotusScroll } from '../components/MovitraMotusScroll';
 
 interface MovitraCollectionRailProps {
   index: string;
@@ -339,9 +340,11 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
         </div>
       </section>
 
-      {/* ── ACT 2: MOTUS PATENTED ROTATION SYSTEM (IVORY) ────────────────── */}
+      {/* ── ACT 2: SCROLL-DRIVEN PATENTED MOTUS ROTATION (125 FRAMES) ────── */}
+      <MovitraMotusScroll />
+
+      {/* ── ACT 2B: MOTUS ENGINEERING & VIDEO STORY (IVORY) ──────────────── */}
       <section
-        id="movitra-motus"
         data-header-theme="light"
         className="section-ivory mvt-motus-section"
         aria-labelledby="mvt-motus-heading"
