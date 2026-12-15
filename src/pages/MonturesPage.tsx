@@ -172,8 +172,8 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
               </p>
               <p>
                 {t(
-                  'Notre plateforme a vocation à s’enrichir régulièrement de nouvelles collections, de grandes marques et d’offres exclusives tout au long de l’année.',
-                  'Our platform is continuously enriched with new collections, leading brands, and exclusive offers throughout the year.'
+                  'Aux côtés de nos collections exclusives, notre plateforme réunit également une sélection de montures de grandes marques internationales — Marc Jacobs, Police, Tommy Hilfiger, Guess et bien d’autres — enrichie tout au long de l’année.',
+                  'Alongside our exclusive collections, our platform also brings together a curated selection of international designer frames — Marc Jacobs, Police, Tommy Hilfiger, Guess, and more — enriched throughout the year.'
                 )}
               </p>
 
@@ -219,7 +219,97 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
         </div>
       </section>
 
-      {/* ── CHAPTER 02: COLLECTION BINÔME (IVORY) ─────────────────────────── */}
+      {/* ── CHAPTER 02: GRANDES MARQUES INTERNATIONALES (STUDIO WHITE) ────── */}
+      <section
+        id="mnt-marques"
+        data-header-theme="light"
+        className="section-white mnt-brands-section"
+        aria-labelledby="mnt-brands-heading"
+      >
+        <div className="shell">
+          <div className="mnt-brands-header">
+            <div className="lens-family-meta">
+              <span className="lens-family-index">02</span>
+              <span className="lens-family-badge">
+                {t('Montures de grandes marques · Optique & Solaire', 'Designer Frame Brands · Optical & Sun')}
+              </span>
+            </div>
+
+            <h2 id="mnt-brands-heading" className="cartier-serif-editorial mnt-brands-title">
+              {t(
+                <>
+                  Des marques emblématiques, <em>réunies pour vous.</em>
+                </>,
+                <>
+                  Iconic designer brands, <em>curated for your boutique.</em>
+                </>
+              )}
+            </h2>
+
+            <p className="mnt-brands-lead">
+              {t(
+                'En complément de ses collections exclusives, Ophtalmic Compagnie propose aux opticiens un catalogue de montures optiques et solaires issues des plus grandes maisons de mode internationales, renouvelé au fil des saisons.',
+                'Alongside its exclusive lines, Ophtalmic Compagnie offers opticians a curated catalog of optical and sun frames from leading international fashion houses, refreshed every season.'
+              )}
+            </p>
+          </div>
+
+          <div className="mnt-brands-grid">
+            {[
+              {
+                name: 'MARC JACOBS',
+                style: 'mnt-brand-wordmark--mj',
+                tag: t('Optique & Solaire', 'Optical & Sun'),
+                note: t('Audace créative & chic new-yorkais', 'Creative audacity & New York chic'),
+              },
+              {
+                name: 'POLICE',
+                style: 'mnt-brand-wordmark--police',
+                tag: t('Optique & Solaire', 'Optical & Sun'),
+                note: t('Design italien affirmé & caractère urbain', 'Bold Italian design & urban character'),
+              },
+              {
+                name: 'TOMMY HILFIGER',
+                style: 'mnt-brand-wordmark--th',
+                tag: t('Optique & Solaire', 'Optical & Sun'),
+                note: t('Élégance preppy & intemporelle', 'Timeless preppy elegance'),
+              },
+              {
+                name: 'GUESS',
+                style: 'mnt-brand-wordmark--guess',
+                tag: t('Optique & Solaire', 'Optical & Sun'),
+                note: t('Silhouettes mode & allure contemporaine', 'Fashion silhouettes & contemporary allure'),
+              },
+            ].map((brand) => (
+              <div key={brand.name} className="mnt-brand-tile">
+                <span className="mnt-brand-tag">{brand.tag}</span>
+                <span className={`mnt-brand-wordmark ${brand.style}`}>{brand.name}</span>
+                <p className="mnt-brand-note">{brand.note}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mnt-brands-footer">
+            <p>
+              {t(
+                'Et de nombreuses autres marques internationales disponibles tout au long de l’année sur votre portail Ophtalmic Eyewear.',
+                'And many more international designer brands available throughout the year on your Ophtalmic Eyewear portal.'
+              )}
+            </p>
+            <a
+              href="https://www.ophtalmic-espace.fr/EspaceClient/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lens-tile-link"
+            >
+              <span>{t('Découvrir toutes les marques sur Ophtalmic Eyewear', 'Discover all brands on Ophtalmic Eyewear')}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── CHAPTER 03: COLLECTION BINÔME (IVORY) ─────────────────────────── */}
       <section
         id="mnt-binome"
         data-header-theme="light"
@@ -229,7 +319,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
         <div className="shell lens-family-grid">
           <div className="lens-family-sticky">
             <div className="lens-family-meta">
-              <span className="lens-family-index">02</span>
+              <span className="lens-family-index">03</span>
               <span className="lens-family-badge">
                 {t(
                   '30 montures tendance · Hommes, Femmes & Mixtes',
@@ -313,7 +403,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
         </div>
       </section>
 
-      {/* ── CHAPTER 03: LA PTITE COLLECTION (STUDIO WHITE) ────────────────── */}
+      {/* ── CHAPTER 04: LA PTITE COLLECTION (STUDIO WHITE) ────────────────── */}
       <section
         id="mnt-ptite"
         data-header-theme="light"
@@ -323,7 +413,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
         <div className="shell lens-family-grid">
           <div className="lens-family-sticky">
             <div className="lens-family-meta">
-              <span className="lens-family-index">03</span>
+              <span className="lens-family-index">04</span>
               <span className="lens-family-badge">
                 {t('Gamme exclusive de montures', 'Exclusive eyewear range')}
               </span>
