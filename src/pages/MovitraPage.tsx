@@ -2,6 +2,17 @@ import { MovitraAcetateScrollHero } from '../components/MovitraAcetateScrollHero
 import { MovitraMotusScroll } from '../components/MovitraMotusScroll';
 import { useLocale } from '../i18n/LocaleContext';
 
+const NOMAD_STRIP_FRAMES = [
+  { id: 'nomad-01-1', name: 'NOMAD 01', image: '/images/movitra/products/nomad-01-1.jpg' },
+  { id: 'nomad-01-2', name: 'NOMAD 01', image: '/images/movitra/products/nomad-01-2.jpg' },
+  { id: 'nomad-01-3', name: 'NOMAD 01', image: '/images/movitra/products/nomad-01-3.jpg' },
+  { id: 'nomad-01-4', name: 'NOMAD 01', image: '/images/movitra/products/nomad-01-4.jpg' },
+  { id: 'nomad-02', name: 'NOMAD 02', image: '/images/movitra/products/nomad-02.jpg' },
+  { id: 'nomad-02-2', name: 'NOMAD 02', image: '/images/movitra/products/nomad-02-2.jpg' },
+  { id: 'nomad-02-3', name: 'NOMAD 02', image: '/images/movitra/products/nomad-02-3.jpg' },
+  { id: 'nomad-02-4', name: 'NOMAD 02', image: '/images/movitra/products/nomad-02-4.jpg' },
+];
+
 interface MovitraPageProps {
   onNavigateTo: (selector: string) => void;
 }
@@ -327,6 +338,24 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
             <img src="/images/movitra/nomad-gallery-01.jpg" alt="Movitra The Nomad 01" loading="lazy" />
             <img src="/images/movitra/nomad-gallery-02.jpg" alt="Movitra The Nomad 02" loading="lazy" />
             <img src="/images/movitra/nomad-gallery-03.jpg" alt="Movitra The Nomad 03" loading="lazy" />
+          </div>
+        </div>
+
+        {/* Full-Width Non-Clickable Nomad Frames Continuous Marquee */}
+        <div className="mvt-nomad-marquee" aria-hidden="true">
+          <div className="mvt-nomad-marquee-track">
+            {[0, 1].map((dup) => (
+              <div key={dup} className="mvt-nomad-marquee-group">
+                {NOMAD_STRIP_FRAMES.map((frame) => (
+                  <div key={`${dup}-${frame.id}`} className="mvt-nomad-marquee-card">
+                    <div className="mvt-nomad-marquee-img">
+                      <img src={frame.image} alt="" loading="lazy" decoding="async" draggable={false} />
+                    </div>
+                    <span>{frame.name}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </section>
