@@ -172,8 +172,8 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
               </p>
               <p>
                 {t(
-                  'Aux côtés de nos collections exclusives, notre plateforme réunit également une sélection de montures de grandes marques internationales — Marc Jacobs, Police, Tommy Hilfiger, Guess et bien d’autres — enrichie tout au long de l’année.',
-                  'Alongside our exclusive collections, our platform also brings together a curated selection of international designer frames — Marc Jacobs, Police, Tommy Hilfiger, Guess, and more — enriched throughout the year.'
+                  'Aux côtés de nos collections exclusives, notre plateforme réunit également une sélection de montures de grandes marques internationales — Marc Jacobs, Police, Tommy Hilfiger, Guess, Ferragamo, Karl Lagerfeld et bien d’autres — enrichie tout au long de l’année.',
+                  'Alongside our exclusive collections, our platform also brings together a curated selection of international designer frames — Marc Jacobs, Police, Tommy Hilfiger, Guess, Ferragamo, Karl Lagerfeld, and more — enriched throughout the year.'
                 )}
               </p>
 
@@ -279,6 +279,18 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
                 style: 'mnt-brand-wordmark--guess',
                 tag: t('Optique & Solaire', 'Optical & Sun'),
                 note: t('Silhouettes mode & allure contemporaine', 'Fashion silhouettes & contemporary allure'),
+              },
+              {
+                name: 'FERRAGAMO',
+                style: 'mnt-brand-wordmark--ferragamo',
+                tag: t('Optique & Solaire', 'Optical & Sun'),
+                note: t('Savoir-faire florentin & raffinement italien', 'Florentine craftsmanship & Italian refinement'),
+              },
+              {
+                name: 'KARL LAGERFELD',
+                style: 'mnt-brand-wordmark--kl',
+                tag: t('Optique & Solaire', 'Optical & Sun'),
+                note: t('Lignes graphiques & chic parisien', 'Graphic lines & Parisian chic'),
               },
             ].map((brand) => (
               <div key={brand.name} className="mnt-brand-tile">

@@ -24552,7 +24552,7 @@ footer {
 
 .mnt-brands-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 2vw, 1.5rem);
 }
 
@@ -24614,6 +24614,20 @@ footer {
   font-size: clamp(1.65rem, 2.3vw, 2.05rem);
   font-weight: 500;
   letter-spacing: 0.24em;
+}
+
+.mnt-brand-wordmark--ferragamo {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.1vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+.mnt-brand-wordmark--kl {
+  font-family: var(--font-sans);
+  font-size: clamp(1.28rem, 1.8vw, 1.62rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
 }
 
 .mnt-brand-note {
