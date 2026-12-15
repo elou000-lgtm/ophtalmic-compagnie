@@ -34,9 +34,6 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
       {/* ── SPECTACULAR 4-ACT SCROLL-DRIVEN WEBGL2 CONTACTOLOGY HERO ──────── */}
       <LentillesScrollHero />
 
-      {/* ── SINGLE-SCREEN EYE -> FOREST -> 3D LENS SPHERE PORTFOLIO ──────── */}
-      <IrisSpherePortfolio onOpenLens={onOpenLens} />
-
       {/* ── INTERACTIVE CORRECTION SELECTOR & QUICK-JUMP RIBBON ───────────── */}
       <section
         data-header-theme="light"
@@ -277,6 +274,9 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
           </button>
         </div>
       </section>
+
+      {/* ── SINGLE-SCREEN EYE -> FOREST -> 3D LENS SPHERE PORTFOLIO ──────── */}
+      <IrisSpherePortfolio onOpenLens={onOpenLens} />
     </div>
   );
 }
