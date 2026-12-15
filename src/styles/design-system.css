@@ -24222,3 +24222,466 @@ footer {
     align-items: flex-start;
   }
 }
+
+
+/* ============================================================================
+   IRIS -> FOREST -> 3D LENS BOX SPHERE SINGLE-SCREEN PORTFOLIO (.iris-*)
+   ============================================================================ */
+.iris-stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 700px;
+  background: #040406;
+  color: var(--ivory);
+  overflow: hidden;
+  user-select: none;
+  cursor: pointer;
+}
+
+.iris-stage.is-sphere {
+  cursor: grab;
+}
+
+.iris-stage.is-sphere:active {
+  cursor: grabbing;
+}
+
+.iris-portal-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.iris-portal-layer img,
+.iris-forest-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.iris-portal-layer--forest {
+  z-index: 2;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.iris-portal-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at 50% 50%,
+      transparent 22%,
+      rgba(4, 4, 6, 0.78) 82%,
+      rgba(4, 4, 6, 0.96) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 4, 6, 0.76) 0%,
+      transparent 28%,
+      transparent 72%,
+      rgba(4, 4, 6, 0.88) 100%
+    );
+}
+
+/* Title Header above the Sphere */
+.iris-header {
+  position: absolute;
+  top: clamp(4.75rem, 8vh, 6.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  text-align: center;
+  width: min(720px, calc(100% - 2rem));
+  pointer-events: none;
+  transition: transform 0.8s var(--ease-expo), opacity 0.5s ease;
+}
+
+.iris-header .eyebrow {
+  justify-content: center;
+}
+
+.iris-title {
+  font-size: clamp(2.5rem, 4.8vw, 4.4rem);
+  line-height: 1.02;
+  color: #ffffff;
+  margin-top: 0.65rem;
+}
+
+.iris-stage.is-sphere .iris-header {
+  transform: translate(-50%, -18px) scale(0.84);
+}
+
+.iris-stage.has-selection .iris-header {
+  opacity: 0.22;
+}
+
+/* Entry Dive Cue over Macro Eye */
+.iris-entry-cue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(2.2rem, 6vh, 4rem);
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.iris-dive-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.92rem 1.85rem;
+  border-radius: 999px;
+  background: rgba(8, 8, 12, 0.76);
+  border: 1px solid rgba(214, 193, 147, 0.62);
+  color: #ffffff;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: all 0.28s ease;
+}
+
+.iris-dive-btn:hover {
+  background: #d6c193;
+  border-color: #d6c193;
+  color: #08080b;
+}
+
+.iris-entry-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(246, 244, 239, 0.66);
+}
+
+/* 3D Fibonacci Sphere of Contact Lens Box Photo Cards */
+.iris-sphere-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 5.5rem;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: filter 0.45s ease;
+}
+
+.iris-stage.has-selection .iris-sphere-wrap {
+  filter: blur(3px) brightness(0.42);
+}
+
+.iris-sphere-center {
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+.iris-sphere-card {
+  position: absolute;
+  left: -74px;
+  top: -54px;
+  width: 148px;
+  padding: 0.55rem 0.55rem 0.5rem;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(214, 193, 147, 0.32);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  outline: none;
+  will-change: transform, opacity;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.iris-sphere-card:hover,
+.iris-sphere-card.is-selected {
+  border-color: #d6c193;
+  box-shadow: 0 0 28px rgba(214, 193, 147, 0.42);
+}
+
+.iris-sphere-card-img {
+  width: 100%;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iris-sphere-card-img img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+}
+
+.iris-sphere-card-name {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #0e0e11;
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Bottom Sphere HUD */
+.iris-sphere-hud {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.3rem, 3.2vh, 2.2rem);
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(10, 10, 14, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  max-width: calc(100% - 2rem);
+}
+
+.iris-sphere-hud span {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(246, 244, 239, 0.72);
+}
+
+.iris-replay-btn {
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 193, 147, 0.45);
+  background: transparent;
+  color: #d6c193;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.iris-replay-btn:hover {
+  background: #d6c193;
+  color: #08080b;
+}
+
+/* Product Fly-Forward Detail Panel */
+.iris-detail-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  cursor: default;
+  animation: colxLoupeFade 0.28s ease;
+}
+
+.iris-detail-card {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  background: rgba(12, 12, 16, 0.92);
+  border: 1px solid rgba(214, 193, 147, 0.3);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: clamp(1.75rem, 3.5vw, 3.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.12fr);
+  gap: clamp(1.75rem, 3.5vw, 3.5rem);
+  align-items: center;
+  color: #f6f4ef;
+  animation: irisFlyForward 0.42s var(--ease-expo);
+}
+
+@keyframes irisFlyForward {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.iris-detail-close {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.iris-detail-close:hover {
+  border-color: #d6c193;
+  color: #d6c193;
+}
+
+.iris-detail-pedestal {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 2rem;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iris-detail-pedestal img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  animation: colxFadeScale 0.35s var(--ease-expo);
+}
+
+.iris-detail-title {
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  line-height: 1.06;
+  color: #ffffff;
+  margin: 0.7rem 0 1rem;
+}
+
+.iris-detail-desc {
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: rgba(246, 244, 239, 0.76);
+}
+
+.iris-detail-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.45rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.iris-detail-specs span {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #d6c193;
+}
+
+.iris-detail-specs strong {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.iris-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.85rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.iris-detail-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.82rem 1.45rem;
+  background: #d6c193;
+  border: 1px solid #d6c193;
+  color: #08080b;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.iris-detail-cta:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.iris-detail-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 0.22rem 0.38rem;
+}
+
+.iris-detail-nav button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.iris-detail-nav button:hover {
+  background: rgba(214, 193, 147, 0.2);
+  color: #d6c193;
+}
+
+.iris-detail-nav span {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: rgba(246, 244, 239, 0.72);
+  padding: 0 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 860px) {
+  .iris-detail-card {
+    grid-template-columns: 1fr;
+    max-height: 90svh;
+    overflow-y: auto;
+  }
+  .iris-sphere-card {
+    width: 118px;
+    left: -59px;
+    top: -46px;
+  }
+  .iris-sphere-card-img {
+    height: 60px;
+  }
+}

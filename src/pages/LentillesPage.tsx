@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { getLentillesData, type CorrectionFilter } from '../data/lentilles';
 import { LentillesScrollHero } from '../components/LentillesScrollHero';
+import { IrisSpherePortfolio } from '../components/IrisSpherePortfolio';
 import { useLocale } from '../i18n/LocaleContext';
 
 interface LentillesPageProps {
@@ -32,6 +33,9 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
     <div className="lens-page">
       {/* ── SPECTACULAR 4-ACT SCROLL-DRIVEN WEBGL2 CONTACTOLOGY HERO ──────── */}
       <LentillesScrollHero />
+
+      {/* ── SINGLE-SCREEN EYE -> FOREST -> 3D LENS SPHERE PORTFOLIO ──────── */}
+      <IrisSpherePortfolio onOpenLens={onOpenLens} />
 
       {/* ── INTERACTIVE CORRECTION SELECTOR & QUICK-JUMP RIBBON ───────────── */}
       <section
