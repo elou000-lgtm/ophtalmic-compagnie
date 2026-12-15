@@ -82,8 +82,8 @@ export function buildDeskProps(): THREE.Group {
   foam.position.y = 0.435;
   coffeeGroup.add(foam);
 
-  coffeeGroup.position.set(2.92, 0.0, -1.08);
-  coffeeGroup.rotation.y = -0.55;
+  coffeeGroup.position.set(3.25, 0.0, -1.55);
+  coffeeGroup.rotation.y = -0.5;
   group.add(coffeeGroup);
 
   // ── 2. GRAPHITE PENCIL (Left of Book) ──────────────────────────────────
@@ -136,8 +136,8 @@ export function buildDeskProps(): THREE.Group {
   pencilGroup.add(eraser);
 
   pencilGroup.rotation.z = Math.PI / 2;
-  pencilGroup.rotation.y = 1.24;
-  pencilGroup.position.set(-2.78, 0.044, 0.26);
+  pencilGroup.rotation.y = 1.28;
+  pencilGroup.position.set(-3.15, 0.044, 0.32);
   group.add(pencilGroup);
 
   // ── 3. BUSINESS CARDS STACK (Bottom-Left of Desk) ──────────────────────
@@ -174,8 +174,8 @@ export function buildDeskProps(): THREE.Group {
   topCard.receiveShadow = true;
   cardsGroup.add(topCard);
 
-  cardsGroup.position.set(-2.95, 0, 1.38);
-  cardsGroup.rotation.y = 0.24;
+  cardsGroup.position.set(-3.05, 0, 1.55);
+  cardsGroup.rotation.y = 0.22;
   group.add(cardsGroup);
 
   // ── 4. SMALL SUCCULENT PLANT (Top-Left of Desk) ────────────────────────
@@ -238,7 +238,7 @@ export function buildDeskProps(): THREE.Group {
     plantGroup.add(leaf);
   }
 
-  plantGroup.position.set(-2.95, 0, -1.22);
+  plantGroup.position.set(-3.35, 0, -1.6);
   group.add(plantGroup);
 
   return group;

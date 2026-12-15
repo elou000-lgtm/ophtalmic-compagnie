@@ -149,9 +149,9 @@ export function LensCatalogBook3D({ onOpenLens }: LensCatalogBook3DProps) {
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
 
-    const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 40);
-    camera.position.set(0.25, 4.9, 3.65);
-    camera.lookAt(0.05, 0.04, 0.1);
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 40);
+    camera.position.set(0.35, 6.2, 4.35);
+    camera.lookAt(0.4, 0.05, 0.1);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -166,19 +166,19 @@ export function LensCatalogBook3D({ onOpenLens }: LensCatalogBook3DProps) {
     container.appendChild(renderer.domElement);
 
     // ── LIGHTING: WARM DESK LAMP HALO + SOFT COOL RIM ────────────────────
-    const ambient = new THREE.AmbientLight('#e2dbd0', 0.42);
+    const ambient = new THREE.AmbientLight('#dcd6cc', 0.34);
     scene.add(ambient);
 
     const lampSpot = new THREE.SpotLight(
-      '#fff1dc',
-      62,
+      '#ffebd2',
+      46,
       18,
-      Math.PI / 2.9,
-      0.58,
-      1.25
+      Math.PI / 3.1,
+      0.62,
+      1.35
     );
-    lampSpot.position.set(0.55, 5.8, 1.45);
-    lampSpot.target.position.set(0.0, 0, 0.08);
+    lampSpot.position.set(0.9, 6.4, 1.35);
+    lampSpot.target.position.set(0.15, 0, 0.05);
     lampSpot.castShadow = true;
     lampSpot.shadow.mapSize.set(2048, 2048);
     lampSpot.shadow.bias = -0.0004;
@@ -186,7 +186,7 @@ export function LensCatalogBook3D({ onOpenLens }: LensCatalogBook3DProps) {
     scene.add(lampSpot);
     scene.add(lampSpot.target);
 
-    const rimLight = new THREE.DirectionalLight('#c4d8f2', 0.65);
+    const rimLight = new THREE.DirectionalLight('#b7cde8', 0.55);
     rimLight.position.set(-4.5, 3.8, -3.5);
     scene.add(rimLight);
 
@@ -214,14 +214,14 @@ export function LensCatalogBook3D({ onOpenLens }: LensCatalogBook3DProps) {
     const bookGroup = new THREE.Group();
     scene.add(bookGroup);
 
-    // Back rigid black hardcover board (right side) + Left open hardcover board
+    // Back rigid black hardcover board (sits under right stack)
     const boardMat = new THREE.MeshStandardMaterial({
-      color: '#111113',
-      roughness: 0.68,
-      metalness: 0.1,
+      color: '#101012',
+      roughness: 0.72,
+      metalness: 0.08,
     });
     const backBoard = new THREE.Mesh(
-      new THREE.BoxGeometry(PAGE_W + 0.16, 0.045, PAGE_H + 0.16),
+      new THREE.BoxGeometry(PAGE_W + 0.14, 0.045, PAGE_H + 0.14),
       boardMat
     );
     backBoard.position.set(PAGE_W / 2 + 0.04, 0.022, 0);
@@ -229,36 +229,12 @@ export function LensCatalogBook3D({ onOpenLens }: LensCatalogBook3DProps) {
     backBoard.receiveShadow = true;
     bookGroup.add(backBoard);
 
-    // Cream-ivory physical page-block thickness under right & left stacks
-    const paperEdgeMat = new THREE.MeshStandardMaterial({
-      color: '#dfd8cb',
-      roughness: 0.82,
-      metalness: 0.02,
-    });
-    const rightPageBlock = new THREE.Mesh(
-      new THREE.BoxGeometry(PAGE_W - 0.02, 0.06, PAGE_H - 0.02),
-      paperEdgeMat
-    );
-    rightPageBlock.position.set(PAGE_W / 2, 0.052, 0);
-    rightPageBlock.castShadow = true;
-    rightPageBlock.receiveShadow = true;
-    bookGroup.add(rightPageBlock);
-
-    const leftPageBlock = new THREE.Mesh(
-      new THREE.BoxGeometry(PAGE_W - 0.02, 0.06, PAGE_H - 0.02),
-      paperEdgeMat
-    );
-    leftPageBlock.position.set(-PAGE_W / 2, 0.052, 0);
-    leftPageBlock.scale.y = 0.01;
-    leftPageBlock.visible = false;
-    bookGroup.add(leftPageBlock);
-
     // Spine strip
     const spineMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(0.14, 0.095, PAGE_H + 0.16),
+      new THREE.BoxGeometry(0.12, 0.09, PAGE_H + 0.14),
       boardMat
     );
-    spineMesh.position.set(-0.02, 0.048, 0);
+    spineMesh.position.set(-0.02, 0.045, 0);
     spineMesh.castShadow = true;
     bookGroup.add(spineMesh);
 
@@ -477,10 +453,10 @@ export function LensCatalogBook3D({ onOpenLens }: LensCatalogBook3DProps) {
     };
 
     const getSommaireRowFromUV = (uv: THREE.Vector2): number => {
-      // Canvas y = (1 - uv.y) * 900
-      const cy = (1 - uv.y) * 900;
-      const row = Math.floor((cy - 260) / 104);
-      if (row >= 0 && row < LENS_BOOK_SPREADS.length && uv.x > 0.05 && uv.x < 0.92) {
+      // Canvas y = (1 - uv.y) * PAGE_PX_H
+      const cy = (1 - uv.y) * 700;
+      const row = Math.floor((cy - 206) / 78);
+      if (row >= 0 && row < LENS_BOOK_SPREADS.length && uv.x > 0.06 && uv.x < 0.92) {
         return row;
       }
       return -1;
@@ -687,30 +663,17 @@ export function LensCatalogBook3D({ onOpenLens }: LensCatalogBook3DProps) {
         0.075
       );
 
-      // Dynamic paper-block edge thickness as pages turn
-      const turnedRatio = st.isOpen ? (st.spreadIndex + 1) / totalSheets : 0;
-      const rightThick = Math.max(0.12, 1 - turnedRatio);
-      rightPageBlock.scale.y = THREE.MathUtils.lerp(rightPageBlock.scale.y, rightThick, 0.1);
-      rightPageBlock.position.y = 0.044 + (rightPageBlock.scale.y * 0.06) / 2;
-
-      leftPageBlock.visible = st.isOpen && st.spreadIndex > 0;
-      if (leftPageBlock.visible) {
-        const leftThick = Math.max(0.12, turnedRatio);
-        leftPageBlock.scale.y = THREE.MathUtils.lerp(leftPageBlock.scale.y, leftThick, 0.1);
-        leftPageBlock.position.y = 0.044 + (leftPageBlock.scale.y * 0.06) / 2;
-      }
-
-      // Close-up dramatic oblique camera framing (like reference!) + cursor parallax tilt
+      // Camera dolly-in when open + gentle cursor parallax tilt
       if (st.isOpen) {
-        camPosTarget.set(st.mouseX * 0.28, 3.25 - st.mouseY * 0.18, 2.48);
-        camLookTarget.set(st.mouseX * 0.12, 0.04, 0.12 + st.mouseY * 0.07);
+        camPosTarget.set(st.mouseX * 0.32, 4.35 - st.mouseY * 0.22, 2.55);
+        camLookTarget.set(st.mouseX * 0.14, 0.05, 0.14 + st.mouseY * 0.08);
       } else {
         camPosTarget.set(
-          0.25 + st.mouseX * 0.38,
-          4.85 - st.mouseY * 0.24,
-          3.45
+          0.35 + st.mouseX * 0.45,
+          5.95 - st.mouseY * 0.28,
+          4.15
         );
-        camLookTarget.set(0.05 + st.mouseX * 0.14, 0.04, 0.12 + st.mouseY * 0.09);
+        camLookTarget.set(0.1 + st.mouseX * 0.15, 0.05, 0.12 + st.mouseY * 0.1);
       }
       camera.position.lerp(camPosTarget, 0.065);
       camLookCurrent.lerp(camLookTarget, 0.075);
