@@ -254,51 +254,31 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
             </p>
           </div>
 
-          <div className="mnt-brands-grid">
-            {[
-              {
-                name: 'MARC JACOBS',
-                style: 'mnt-brand-wordmark--mj',
-                tag: t('Optique & Solaire', 'Optical & Sun'),
-                note: t('Audace créative & chic new-yorkais', 'Creative audacity & New York chic'),
-              },
-              {
-                name: 'POLICE',
-                style: 'mnt-brand-wordmark--police',
-                tag: t('Optique & Solaire', 'Optical & Sun'),
-                note: t('Design italien affirmé & caractère urbain', 'Bold Italian design & urban character'),
-              },
-              {
-                name: 'TOMMY HILFIGER',
-                style: 'mnt-brand-wordmark--th',
-                tag: t('Optique & Solaire', 'Optical & Sun'),
-                note: t('Élégance preppy & intemporelle', 'Timeless preppy elegance'),
-              },
-              {
-                name: 'GUESS',
-                style: 'mnt-brand-wordmark--guess',
-                tag: t('Optique & Solaire', 'Optical & Sun'),
-                note: t('Silhouettes mode & allure contemporaine', 'Fashion silhouettes & contemporary allure'),
-              },
-              {
-                name: 'FERRAGAMO',
-                style: 'mnt-brand-wordmark--ferragamo',
-                tag: t('Optique & Solaire', 'Optical & Sun'),
-                note: t('Savoir-faire florentin & raffinement italien', 'Florentine craftsmanship & Italian refinement'),
-              },
-              {
-                name: 'KARL LAGERFELD',
-                style: 'mnt-brand-wordmark--kl',
-                tag: t('Optique & Solaire', 'Optical & Sun'),
-                note: t('Lignes graphiques & chic parisien', 'Graphic lines & Parisian chic'),
-              },
-            ].map((brand) => (
-              <div key={brand.name} className="mnt-brand-tile">
-                <span className="mnt-brand-tag">{brand.tag}</span>
-                <span className={`mnt-brand-wordmark ${brand.style}`}>{brand.name}</span>
-                <p className="mnt-brand-note">{brand.note}</p>
-              </div>
-            ))}
+          <div
+            className="mnt-brands-marquee"
+            aria-label={t('Grandes marques internationales', 'International designer brands')}
+          >
+            <div className="mnt-brands-track">
+              {[0, 1].map((dup) => (
+                <div key={dup} className="mnt-brands-group" aria-hidden={dup === 1}>
+                  {[
+                    { name: 'MARC JACOBS', style: 'mnt-brand-wordmark--mj' },
+                    { name: 'POLICE', style: 'mnt-brand-wordmark--police' },
+                    { name: 'TOMMY HILFIGER', style: 'mnt-brand-wordmark--th' },
+                    { name: 'GUESS', style: 'mnt-brand-wordmark--guess' },
+                    { name: 'FERRAGAMO', style: 'mnt-brand-wordmark--ferragamo' },
+                    { name: 'KARL LAGERFELD', style: 'mnt-brand-wordmark--kl' },
+                  ].map((brand) => (
+                    <span
+                      key={`${dup}-${brand.name}`}
+                      className={`mnt-brand-wordmark ${brand.style}`}
+                    >
+                      {brand.name}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="mnt-brands-footer">
