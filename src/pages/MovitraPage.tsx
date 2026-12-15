@@ -1,12 +1,131 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   MOVITRA_COLLECTIONS,
   MOVITRA_FRAMES,
+  type MovitraCollectionMeta,
   type MovitraFrame,
-  type MovitraMaterial,
   type MovitraType,
 } from '../data/movitra';
 import { useLocale } from '../i18n/LocaleContext';
+
+interface MovitraCollectionRailProps {
+  index: string;
+  collection: MovitraCollectionMeta;
+  frames: MovitraFrame[];
+  locale: 'fr' | 'en';
+  onSelectFrame: (frame: MovitraFrame) => void;
+}
+
+function MovitraCollectionRail({
+  index,
+  collection,
+  frames,
+  locale,
+  onSelectFrame,
+}: MovitraCollectionRailProps) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(frames.length > 4);
+  const [progress, setProgress] = useState(0);
+
+  const syncScrollState = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    setCanPrev(el.scrollLeft > 8);
+    setCanNext(el.scrollLeft < maxScroll - 8);
+    setProgress(maxScroll > 0 ? Math.min(1, el.scrollLeft / maxScroll) : 1);
+  };
+
+  useEffect(() => {
+    syncScrollState();
+    window.addEventListener('resize', syncScrollState);
+    return () => window.removeEventListener('resize', syncScrollState);
+  }, [frames.length]);
+
+  const slideBy = (dir: -1 | 1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = Math.max(280, Math.round(el.clientWidth * 0.78));
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+
+  const title = locale === 'fr' ? collection.labelFr : collection.labelEn;
+  const tagline = locale === 'fr' ? collection.taglineFr : collection.taglineEn;
+
+  return (
+    <div id={`mvt-col-${collection.id}`} className="mvt-rail-block">
+      <div className="mvt-rail-head">
+        <div className="mvt-rail-title-wrap">
+          <div className="mvt-rail-kicker">
+            <span className="mvt-rail-index">{index}</span>
+            <span className="mvt-rail-count">
+              {frames.length}{' '}
+              {locale === 'fr'
+                ? `monture${frames.length > 1 ? 's' : ''}`
+                : `frame${frames.length > 1 ? 's' : ''}`}
+            </span>
+          </div>
+          <h3 className="cartier-serif-editorial mvt-rail-title">{title}</h3>
+          <p className="mvt-rail-tagline">{tagline}</p>
+        </div>
+
+        <div className="mvt-rail-controls">
+          <button
+            type="button"
+            className="mvt-rail-arrow"
+            disabled={!canPrev}
+            aria-label={locale === 'fr' ? 'Précédent' : 'Previous'}
+            onClick={() => slideBy(-1)}
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            className="mvt-rail-arrow"
+            disabled={!canNext}
+            aria-label={locale === 'fr' ? 'Suivant' : 'Next'}
+            onClick={() => slideBy(1)}
+          >
+            →
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={trackRef}
+        className="mvt-rail-track"
+        onScroll={syncScrollState}
+      >
+        {frames.map((frame) => (
+          <article
+            key={frame.slug}
+            className="mvt-slide-card"
+            onClick={() => onSelectFrame(frame)}
+          >
+            <div className="mvt-slide-media">
+              <img
+                src={frame.image}
+                alt={`${frame.name} — ${frame.color}`}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
+            </div>
+            <div className="mvt-slide-meta">
+              <h4 className="mvt-slide-name">{frame.name}</h4>
+              <p className="mvt-slide-color">{frame.color}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="mvt-rail-progress" aria-hidden="true">
+        <span style={{ width: `${Math.max(12, Math.round(progress * 100))}%` }} />
+      </div>
+    </div>
+  );
+}
 
 interface MovitraPageProps {
   onNavigateTo: (selector: string) => void;
@@ -16,7 +135,6 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
   const { locale, t } = useLocale();
 
   const [typeFilter, setTypeFilter] = useState<'all' | MovitraType>('all');
-  const [materialFilter, setMaterialFilter] = useState<'all' | MovitraMaterial>('all');
   const [collectionFilter, setCollectionFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFrame, setActiveFrame] = useState<MovitraFrame | null>(null);
@@ -32,14 +150,22 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
     return MOVITRA_FRAMES.filter((f) => {
       if (collectionFilter !== 'all' && f.sectionId !== collectionFilter) return false;
       if (typeFilter !== 'all' && f.type !== typeFilter) return false;
-      if (materialFilter !== 'all' && f.material !== materialFilter) return false;
       if (q) {
         const hay = `${f.name} ${f.color} ${f.collection}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [collectionFilter, typeFilter, materialFilter, searchQuery]);
+  }, [collectionFilter, typeFilter, searchQuery]);
+
+  // Group filtered frames by their official collection for horizontal carousels
+  const visibleCollections = useMemo(() => {
+    return MOVITRA_COLLECTIONS.map((col, idx) => ({
+      index: String(idx + 1).padStart(2, '0'),
+      collection: col,
+      frames: filteredFrames.filter((f) => f.sectionId === col.id),
+    })).filter((entry) => entry.frames.length > 0);
+  }, [filteredFrames]);
 
   // Sibling colorways of the currently inspected model
   const siblingVariants = useMemo(() => {
@@ -80,7 +206,6 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
 
   const resetFilters = () => {
     setTypeFilter('all');
-    setMaterialFilter('all');
     setCollectionFilter('all');
     setSearchQuery('');
   };
@@ -361,7 +486,6 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
                 onClick={() => {
                   setCollectionFilter('capsule');
                   setTypeFilter('all');
-                  setMaterialFilter('all');
                   setSearchQuery('');
                   scrollToSection('movitra-catalog');
                 }}
@@ -420,7 +544,7 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
             </div>
           </div>
 
-          {/* Primary Type & Material Filter Bar */}
+          {/* Minimalist Filter & Collection Bar */}
           <div className="mvt-filters-bar">
             <div className="mvt-filter-group" role="tablist" aria-label={t('Type de monture', 'Frame type')}>
               {(
@@ -449,42 +573,23 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
               ))}
             </div>
 
-            <div className="mvt-filter-group" aria-label={t('Matériau', 'Material')}>
-              {(
-                [
-                  { id: 'all', label: t('Tous matériaux', 'All materials') },
-                  { id: 'acetate', label: t('Acétate', 'Acetate') },
-                  { id: 'combo', label: 'Combo' },
-                  { id: 'titanium', label: t('Titane', 'Titanium') },
-                  { id: 'ultralight', label: 'Ultralight' },
-                  { id: 'nomad', label: 'Nomad' },
-                ] as const
-              ).map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  className={`mvt-pill mvt-pill--subtle ${
-                    materialFilter === m.id && collectionFilter === 'all' ? 'is-active' : ''
-                  }`}
-                  onClick={() => {
-                    setCollectionFilter('all');
-                    setMaterialFilter(m.id);
-                  }}
-                >
-                  {m.label}
-                </button>
-              ))}
-            </div>
+            {(typeFilter !== 'all' ||
+              collectionFilter !== 'all' ||
+              searchQuery.trim() !== '') && (
+              <button type="button" className="mvt-reset-btn" onClick={resetFilters}>
+                {t('Réinitialiser', 'Reset')}
+              </button>
+            )}
           </div>
 
-          {/* 9 Official Collections Quick Strip */}
+          {/* 9 Official Collections Quick-Filter Strip */}
           <div className="mvt-collections-strip">
             <button
               type="button"
               className={`mvt-col-chip ${collectionFilter === 'all' ? 'is-active' : ''}`}
               onClick={() => setCollectionFilter('all')}
             >
-              {t('9 Collections', '9 Collections')}
+              {t('Toutes les gammes', 'All ranges')}
             </button>
             {MOVITRA_COLLECTIONS.map((col) => {
               const count = MOVITRA_FRAMES.filter((f) => f.sectionId === col.id).length;
@@ -495,7 +600,6 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
                   className={`mvt-col-chip ${collectionFilter === col.id ? 'is-active' : ''}`}
                   onClick={() => {
                     setTypeFilter('all');
-                    setMaterialFilter('all');
                     setCollectionFilter(col.id);
                   }}
                 >
@@ -506,36 +610,8 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
             })}
           </div>
 
-          {/* Active Collection Description & Count */}
-          <div className="mvt-catalog-meta">
-            <span>
-              <strong>{filteredFrames.length}</strong>{' '}
-              {t(
-                `monture${filteredFrames.length > 1 ? 's' : ''} affichée${filteredFrames.length > 1 ? 's' : ''}`,
-                `frame${filteredFrames.length > 1 ? 's' : ''} shown`
-              )}
-              {collectionFilter !== 'all' && collectionMap.get(collectionFilter) && (
-                <>
-                  {' · '}
-                  {locale === 'fr'
-                    ? collectionMap.get(collectionFilter)?.taglineFr
-                    : collectionMap.get(collectionFilter)?.taglineEn}
-                </>
-              )}
-            </span>
-
-            {(typeFilter !== 'all' ||
-              materialFilter !== 'all' ||
-              collectionFilter !== 'all' ||
-              searchQuery.trim() !== '') && (
-              <button type="button" className="mvt-reset-btn" onClick={resetFilters}>
-                {t('Réinitialiser les filtres', 'Reset filters')}
-              </button>
-            )}
-          </div>
-
-          {/* Complete 4-Column Studio Product Grid */}
-          {filteredFrames.length === 0 ? (
+          {/* Horizontal Editorial Carousels per Collection */}
+          {visibleCollections.length === 0 ? (
             <div className="mvt-empty">
               <p>
                 {t(
@@ -548,27 +624,16 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
               </button>
             </div>
           ) : (
-            <div className="mvt-grid">
-              {filteredFrames.map((frame) => (
-                <article
-                  key={frame.slug}
-                  className="mvt-card"
-                  onClick={() => setActiveFrame(frame)}
-                >
-                  <div className="mvt-card-media">
-                    <img
-                      src={frame.image}
-                      alt={`${frame.name} — ${frame.color}`}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span className="mvt-card-badge">{frame.collection}</span>
-                  </div>
-                  <div className="mvt-card-body">
-                    <h3 className="mvt-card-name">{frame.name}</h3>
-                    <p className="mvt-card-color">{frame.color}</p>
-                  </div>
-                </article>
+            <div className="mvt-rails-stack">
+              {visibleCollections.map((entry) => (
+                <MovitraCollectionRail
+                  key={entry.collection.id}
+                  index={entry.index}
+                  collection={entry.collection}
+                  frames={entry.frames}
+                  locale={locale}
+                  onSelectFrame={setActiveFrame}
+                />
               ))}
             </div>
           )}

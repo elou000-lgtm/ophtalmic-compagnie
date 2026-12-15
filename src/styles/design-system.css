@@ -25215,82 +25215,182 @@ footer {
   cursor: pointer;
 }
 
-.mvt-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1rem, 1.8vw, 1.5rem);
+/* Horizontal Editorial Carousels per Collection (.mvt-rail-*) */
+.mvt-rails-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.5rem, 6vw, 5.25rem);
+  margin-top: clamp(2.5rem, 4vw, 3.5rem);
 }
 
-.mvt-card {
+.mvt-rail-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.mvt-rail-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.mvt-rail-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.mvt-rail-index {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: #8c6f3b;
+}
+
+.mvt-rail-count {
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(14, 14, 17, 0.48);
+}
+
+.mvt-rail-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+  line-height: 1.08;
+  color: #0e0e11;
+  margin: 0;
+}
+
+.mvt-rail-tagline {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(14, 14, 17, 0.56);
+  margin: 0.4rem 0 0;
+  max-width: 600px;
+}
+
+.mvt-rail-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.mvt-rail-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(14, 14, 17, 0.16);
   background: #ffffff;
-  border: 1px solid rgba(14, 14, 17, 0.08);
-  border-radius: 6px;
-  overflow: hidden;
+  color: #0e0e11;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: transform 0.35s var(--ease-expo), border-color 0.3s ease, box-shadow 0.35s ease;
+  transition: all 0.25s ease;
 }
 
-.mvt-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(140, 111, 59, 0.55);
-  box-shadow: 0 20px 42px -18px rgba(14, 14, 17, 0.15);
+.mvt-rail-arrow:hover:not(:disabled) {
+  background: #0e0e11;
+  border-color: #0e0e11;
+  color: #ffffff;
 }
 
-.mvt-card-media {
-  position: relative;
+.mvt-rail-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.mvt-rail-track {
+  display: flex;
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  padding-bottom: 0.75rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.mvt-rail-track::-webkit-scrollbar {
+  display: none;
+}
+
+.mvt-slide-card {
+  flex: 0 0 clamp(215px, 21vw, 272px);
+  scroll-snap-align: start;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.mvt-slide-media {
   aspect-ratio: 4 / 5;
   background: #f5f5f3;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background 0.3s ease;
 }
 
-.mvt-card-media img {
+.mvt-slide-media img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: transform 0.55s var(--ease-expo);
+  transition: transform 0.6s var(--ease-expo);
 }
 
-.mvt-card:hover .mvt-card-media img {
-  transform: scale(1.07);
+.mvt-slide-card:hover .mvt-slide-media {
+  background: #efeee9;
 }
 
-.mvt-card-badge {
-  position: absolute;
-  top: 0.65rem;
-  left: 0.65rem;
-  padding: 0.25rem 0.55rem;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(14, 14, 17, 0.08);
-  font-size: 0.58rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(14, 14, 17, 0.72);
+.mvt-slide-card:hover .mvt-slide-media img {
+  transform: scale(1.08);
 }
 
-.mvt-card-body {
-  padding: 0.95rem 1rem 1.05rem;
+.mvt-slide-meta {
+  padding: 0 0.15rem;
 }
 
-.mvt-card-name {
+.mvt-slide-name {
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #0e0e11;
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.22rem;
 }
 
-.mvt-card-color {
-  font-size: 0.82rem;
-  color: rgba(14, 14, 17, 0.62);
+.mvt-slide-color {
+  font-size: 0.8rem;
+  color: rgba(14, 14, 17, 0.56);
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.mvt-rail-progress {
+  margin-top: 1.15rem;
+  height: 1px;
+  width: 100%;
+  background: rgba(14, 14, 17, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.mvt-rail-progress span {
+  display: block;
+  height: 100%;
+  background: #8c6f3b;
+  transition: width 0.25s ease;
 }
 
 .mvt-empty {
