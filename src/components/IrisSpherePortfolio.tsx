@@ -80,22 +80,13 @@ export function IrisSpherePortfolio({ onOpenLens }: IrisSpherePortfolioProps) {
     });
   }, [families]);
 
-  // Phase UI state: 'eye' | 'diving' | 'sphere'
-  const [phase, setPhase] = useState<'eye' | 'sphere'>('eye');
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
 
   // Refs for zero-rerender 60fps animation
   const stageRef = useRef<HTMLElement | null>(null);
-  const eyeLayerRef = useRef<HTMLDivElement | null>(null);
-  const forestLayerRef = useRef<HTMLDivElement | null>(null);
-  const forestCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const sphereLayerRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const animRef = useRef({
-    // Portal progress: 0 = macro eye, 0.35 = inside iris/forest, 0.72 = forest -> darkness, 1 = sphere full
-    progress: 0,
-    targetProgress: 0,
     // Sphere 3D rotation (radians)
     rotX: 0.14,
     rotY: 0,
@@ -135,104 +126,7 @@ export function IrisSpherePortfolio({ onOpenLens }: IrisSpherePortfolioProps) {
     return () => window.removeEventListener('keydown', onKey);
   }, [selectedIdx, items.length]);
 
-  const enterSphere = () => {
-    animRef.current.targetProgress = 1;
-    setPhase('sphere');
-  };
-
-  // Draw atmospheric twilight pine forest corridor onto canvas once
-  useEffect(() => {
-    const canvas = forestCanvasRef.current;
-    if (!canvas) return;
-    const w = 1600;
-    const h = 900;
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const cx = w / 2;
-    const cy = h * 0.48;
-
-    // Deep emerald-obsidian twilight sky
-    const sky = ctx.createRadialGradient(cx, cy, 20, cx, cy, w * 0.65);
-    sky.addColorStop(0, '#071412');
-    sky.addColorStop(0.28, '#0f2822');
-    sky.addColorStop(0.6, '#071110');
-    sky.addColorStop(1, '#020405');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, w, h);
-
-    // Volumetric golden-champagne twilight shafts radiating from vanishing center
-    for (let i = 0; i < 14; i++) {
-      const ang = (i / 14) * Math.PI * 2 + 0.12;
-      const spread = 0.045 + (i % 3) * 0.02;
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(Math.cos(ang - spread) * w, Math.sin(ang - spread) * w);
-      ctx.lineTo(Math.cos(ang + spread) * w, Math.sin(ang + spread) * w);
-      ctx.closePath();
-      const rayGrad = ctx.createRadialGradient(0, 0, 10, 0, 0, w * 0.55);
-      rayGrad.addColorStop(0, 'rgba(214, 193, 147, 0.14)');
-      rayGrad.addColorStop(0.55, 'rgba(72, 138, 118, 0.06)');
-      rayGrad.addColorStop(1, 'transparent');
-      ctx.fillStyle = rayGrad;
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // Layered pine silhouettes framing the vanishing corridor (far -> near)
-    const layers = [
-      { count: 28, color: 'rgba(13, 34, 28, 0.62)', minGap: 90, maxW: 26 },
-      { count: 22, color: 'rgba(8, 22, 19, 0.82)', minGap: 185, maxW: 44 },
-      { count: 16, color: 'rgba(4, 10, 10, 0.96)', minGap: 310, maxW: 72 },
-    ];
-    layers.forEach((layer, li) => {
-      for (let i = 0; i < layer.count; i++) {
-        const side = i % 2 === 0 ? -1 : 1;
-        const t = Math.floor(i / 2) / (layer.count / 2);
-        const tx = cx + side * (layer.minGap + t * (w * 0.52 - layer.minGap));
-        const trunkW = 8 + (1 - t) * (layer.maxW * 0.25) + li * 4;
-
-        ctx.fillStyle = layer.color;
-        // Tall trunk
-        ctx.fillRect(tx - trunkW / 2, 0, trunkW, h);
-
-        // Conifer boughs silhouette
-        const boughs = 12;
-        for (let b = 0; b < boughs; b++) {
-          const by = (b / boughs) * h * 0.88;
-          const bw = layer.maxW * (0.65 + (b / boughs) * 1.15);
-          ctx.beginPath();
-          ctx.moveTo(tx, by - 28);
-          ctx.lineTo(tx - bw, by + 34);
-          ctx.lineTo(tx + bw, by + 34);
-          ctx.closePath();
-          ctx.fill();
-        }
-      }
-
-      // Soft mist veil between tree layers
-      const mist = ctx.createRadialGradient(cx, cy, 40, cx, cy, w * 0.55);
-      mist.addColorStop(0, 'rgba(4, 8, 9, 0.35)');
-      mist.addColorStop(0.45, 'rgba(32, 74, 62, 0.12)');
-      mist.addColorStop(1, 'transparent');
-      ctx.fillStyle = mist;
-      ctx.fillRect(0, 0, w, h);
-    });
-
-    // Dark central vanishing abyss (leads smoothly into obsidian sphere space)
-    const abyss = ctx.createRadialGradient(cx, cy, 0, cx, cy, 240);
-    abyss.addColorStop(0, 'rgba(4, 4, 6, 0.96)');
-    abyss.addColorStop(0.55, 'rgba(4, 6, 8, 0.45)');
-    abyss.addColorStop(1, 'transparent');
-    ctx.fillStyle = abyss;
-    ctx.fillRect(0, 0, w, h);
-  }, []);
-
-  // Main 60fps RAF loop for portal dive + 3D Fibonacci sphere projection
+  // Main 60fps RAF loop for 3D Fibonacci sphere projection
   useEffect(() => {
     let rafId = 0;
 
@@ -250,52 +144,7 @@ export function IrisSpherePortfolio({ onOpenLens }: IrisSpherePortfolioProps) {
       rafId = window.requestAnimationFrame(tick);
       const a = animRef.current;
 
-      // Smoothly interpolate portal dive progress
-      const stepSpeed = a.targetProgress > a.progress ? 0.026 : 0.045;
-      a.progress += (a.targetProgress - a.progress) * stepSpeed;
-      if (Math.abs(a.progress - a.targetProgress) < 0.0008) {
-        a.progress = a.targetProgress;
-      }
-
-      const p = a.progress;
-
-      // 1. Macro Eye layer: 0.0 -> 0.44 (zooms straight through central pupil!)
-      const eyeEl = eyeLayerRef.current;
-      if (eyeEl) {
-        const eyeT = Math.min(1, p / 0.44);
-        const eyeScale = 1 + Math.pow(eyeT, 2.2) * 14;
-        const eyeOpacity = p < 0.28 ? 1 : Math.max(0, 1 - (p - 0.28) / 0.18);
-        eyeEl.style.transform = `scale(${eyeScale.toFixed(3)})`;
-        eyeEl.style.opacity = eyeOpacity.toFixed(3);
-        eyeEl.style.visibility = eyeOpacity > 0.01 ? 'visible' : 'hidden';
-      }
-
-      // 2. Twilight Forest corridor layer: 0.16 -> 0.78 (emerges inside pupil, plunges into darkness!)
-      const forestEl = forestLayerRef.current;
-      if (forestEl) {
-        const forestIn = Math.max(0, Math.min(1, (p - 0.16) / 0.2));
-        const forestOut = Math.max(0, Math.min(1, (0.76 - p) / 0.24));
-        const forestOpacity = Math.min(forestIn, forestOut);
-        const forestT = Math.max(0, Math.min(1, (p - 0.16) / 0.6));
-        const forestScale = 0.88 + Math.pow(forestT, 1.65) * 3.4;
-        forestEl.style.transform = `scale(${forestScale.toFixed(3)})`;
-        forestEl.style.opacity = forestOpacity.toFixed(3);
-        forestEl.style.visibility = forestOpacity > 0.01 ? 'visible' : 'hidden';
-      }
-
-      // 3. 3D Sphere container: rises & grows beneath title from p = 0.56 -> 1.0
-      const sphereEl = sphereLayerRef.current;
-      const sphereT = Math.max(0, Math.min(1, (p - 0.54) / 0.46));
-      const easedSphere = 1 - Math.pow(1 - sphereT, 3);
-      if (sphereEl) {
-        const liftY = (1 - easedSphere) * 110;
-        const scale = 0.32 + easedSphere * 0.68;
-        sphereEl.style.opacity = easedSphere.toFixed(3);
-        sphereEl.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-        sphereEl.style.pointerEvents = sphereT > 0.65 ? 'auto' : 'none';
-      }
-
-      // 4. 3D Sphere inertial rotation & card projection
+      // 3D Sphere inertial rotation & card projection
       if (!a.dragging) {
         a.rotY += a.velY;
         a.rotX += a.velX;
@@ -306,42 +155,40 @@ export function IrisSpherePortfolio({ onOpenLens }: IrisSpherePortfolioProps) {
         a.rotX = Math.max(-1.15, Math.min(1.15, a.rotX));
       }
 
-      if (sphereT > 0.02) {
-        const cosY = Math.cos(a.rotY);
-        const sinY = Math.sin(a.rotY);
-        const cosX = Math.cos(a.rotX);
-        const sinX = Math.sin(a.rotX);
-        const rx = a.radiusX;
-        const ry = a.radiusY;
-        const rz = a.radiusZ;
-        const fov = 940;
+      const cosY = Math.cos(a.rotY);
+      const sinY = Math.sin(a.rotY);
+      const cosX = Math.cos(a.rotX);
+      const sinX = Math.sin(a.rotX);
+      const rx = a.radiusX;
+      const ry = a.radiusY;
+      const rz = a.radiusZ;
+      const fov = 940;
 
-        for (let i = 0; i < items.length; i++) {
-          const el = cardRefs.current[i];
-          if (!el) continue;
-          const it = items[i];
+      for (let i = 0; i < items.length; i++) {
+        const el = cardRefs.current[i];
+        if (!el) continue;
+        const it = items[i];
 
-          // Rotate around Y then X
-          const x1 = it.nx * cosY - it.nz * sinY;
-          const z1 = it.nx * sinY + it.nz * cosY;
-          const y2 = it.ny * cosX - z1 * sinX;
-          const z2 = it.ny * sinX + z1 * cosX;
+        // Rotate around Y then X
+        const x1 = it.nx * cosY - it.nz * sinY;
+        const z1 = it.nx * sinY + it.nz * cosY;
+        const y2 = it.ny * cosX - z1 * sinX;
+        const z2 = it.ny * sinX + z1 * cosX;
 
-          const px = x1 * rx;
-          const py = y2 * ry;
-          const pz = z2 * rz;
+        const px = x1 * rx;
+        const py = y2 * ry;
+        const pz = z2 * rz;
 
-          const perspective = fov / (fov - pz);
-          const sx = px * perspective;
-          const sy = py * perspective;
-          const depthNorm = (z2 + 1) * 0.5; // 0 (back) .. 1 (front)
-          const cardScale = (0.62 + depthNorm * 0.62) * perspective * 0.88;
-          const cardOpacity = 0.22 + Math.pow(depthNorm, 1.25) * 0.78;
+        const perspective = fov / (fov - pz);
+        const sx = px * perspective;
+        const sy = py * perspective;
+        const depthNorm = (z2 + 1) * 0.5; // 0 (back) .. 1 (front)
+        const cardScale = (0.62 + depthNorm * 0.62) * perspective * 0.88;
+        const cardOpacity = 0.22 + Math.pow(depthNorm, 1.25) * 0.78;
 
-          el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scale(${cardScale.toFixed(3)})`;
-          el.style.opacity = cardOpacity.toFixed(3);
-          el.style.zIndex = String(Math.round(depthNorm * 100));
-        }
+        el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scale(${cardScale.toFixed(3)})`;
+        el.style.opacity = cardOpacity.toFixed(3);
+        el.style.zIndex = String(Math.round(depthNorm * 100));
       }
     };
 
@@ -352,38 +199,23 @@ export function IrisSpherePortfolio({ onOpenLens }: IrisSpherePortfolioProps) {
     };
   }, [items]);
 
-  // Wheel interaction: dive through iris OR rotate the sphere!
+  // Wheel interaction: spin the sphere
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
 
     const onWheel = (e: WheelEvent) => {
       if (animRef.current.selected) return;
-      const a = animRef.current;
-      // While in eye phase and scrolling down, dive smoothly into the sphere
-      if (a.targetProgress < 1 && e.deltaY > 0) {
-        e.preventDefault();
-        a.targetProgress = 1;
-        setPhase('sphere');
-        return;
-      }
-      // Once in sphere phase, subtle horizontal/vertical wheel spins the sphere
-      if (a.progress > 0.85) {
-        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-        a.velY += delta * 0.00028;
-      }
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      animRef.current.velY += delta * 0.00028;
     };
 
-    el.addEventListener('wheel', onWheel, { passive: false });
+    el.addEventListener('wheel', onWheel, { passive: true });
     return () => el.removeEventListener('wheel', onWheel);
   }, []);
 
   const onSpherePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (selectedIdx !== null) return;
-    if (animRef.current.progress < 0.6) {
-      enterSphere();
-      return;
-    }
     animRef.current.dragging = true;
     animRef.current.dragMoved = false;
     animRef.current.lastX = e.clientX;
@@ -422,41 +254,19 @@ export function IrisSpherePortfolio({ onOpenLens }: IrisSpherePortfolioProps) {
   return (
     <section
       ref={stageRef}
-      className={`iris-stage ${phase === 'sphere' ? 'is-sphere' : ''} ${
-        activeItem ? 'has-selection' : ''
-      }`}
+      className={`iris-stage is-sphere ${activeItem ? 'has-selection' : ''}`}
       data-header-theme="dark"
       aria-label={t(
-        'Portfolio immersif Œil vers Sphère de lentilles',
-        'Immersive Eye-to-Sphere Contact Lens Portfolio'
+        'Sphère 3D interactive des boîtes de lentilles',
+        'Interactive 3D Contact Lens Box Sphere'
       )}
       onPointerDown={onSpherePointerDown}
       onPointerMove={onSpherePointerMove}
       onPointerUp={onSpherePointerUp}
       onPointerCancel={onSpherePointerUp}
     >
-      {/* LAYER 1: MACRO HUMAN EYE PORTAL */}
-      <div ref={eyeLayerRef} className="iris-portal-layer iris-portal-layer--eye">
-        <img
-          src="/images/master/visual-01b-iris.webp"
-          alt={t('Gros plan d’un œil — Ophtalmic Contactologie', 'Macro human eye — Ophtalmic Contactology')}
-          draggable={false}
-        />
-        <div className="iris-portal-vignette" aria-hidden="true" />
-      </div>
-
-      {/* LAYER 2: MYSTICAL TWILIGHT FOREST CORRIDOR */}
-      <div
-        ref={forestLayerRef}
-        className="iris-portal-layer iris-portal-layer--forest"
-        aria-hidden="true"
-      >
-        <canvas ref={forestCanvasRef} className="iris-forest-canvas" />
-        <div className="iris-portal-vignette" />
-      </div>
-
-      {/* LAYER 3: 3D FIBONACCI SPHERE OF CONTACT LENS BOX CARDS */}
-      <div ref={sphereLayerRef} className="iris-sphere-wrap">
+      {/* 3D FIBONACCI SPHERE OF CONTACT LENS BOX CARDS */}
+      <div className="iris-sphere-wrap">
         <div className="iris-sphere-center">
           {items.map((item, idx) => (
             <button
