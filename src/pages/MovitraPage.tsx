@@ -86,20 +86,6 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
           </div>
 
           <div className="mvt-hero-content">
-            <div className="mvt-italy-pill">
-              <span className="mvt-italy-flag" aria-hidden="true">
-                <i className="is-green" />
-                <i className="is-white" />
-                <i className="is-red" />
-              </span>
-              <span>
-                {t(
-                  'Ophtalmic Compagnie · Distributeur exclusif France',
-                  'Ophtalmic Compagnie · Exclusive Distributor in France'
-                )}
-              </span>
-            </div>
-
             <h1 id="mvt-hero-heading" className="mvt-wordmark">
               MOVITRA
             </h1>
@@ -247,30 +233,30 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
 
           <div className="mvt-motus-media">
             <div className="mvt-video-frame">
-              <video
-                src="/videos/movitra/motus-rotation.mp4"
-                poster="/images/movitra/motus-01.jpg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
+              <img
+                src="/images/movitra/motus-02.jpg"
+                alt={t(
+                  'Monture Movitra repliée grâce au système rotatif breveté MOTUS',
+                  'Movitra frame folded with the patented MOTUS rotation system'
+                )}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                loading="lazy"
               />
             </div>
             <div className="mvt-motus-stills">
               <img
-                src="/images/movitra/motus-02.jpg"
+                src="/images/movitra/about-02.jpg"
                 alt={t(
-                  'Détail du mécanisme rotatif Movitra MOTUS',
-                  'Movitra MOTUS rotating hinge detail'
+                  'Architecture de la monture Movitra en titane rotatif MOTUS',
+                  'Movitra rotating titanium MOTUS frame architecture'
                 )}
                 loading="lazy"
               />
               <img
-                src="/images/movitra/motus-03.jpg"
+                src="/images/movitra/about-01.jpg"
                 alt={t(
-                  'Architecture de la monture Movitra en rotation',
-                  'Movitra frame architecture in rotation'
+                  'Campagne milanaise Movitra FW26-27',
+                  'Movitra Milan FW26-27 campaign'
                 )}
                 loading="lazy"
               />

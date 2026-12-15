@@ -381,8 +381,8 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
             style={{ cursor: 'pointer' }}
           >
             <video
-              src="/videos/movitra/motus-rotation.mp4"
-              poster="/images/movitra/motus-01.jpg"
+              src="/videos/movitra/hero-fw26.mp4"
+              poster="/images/movitra/motus-02.jpg"
               autoPlay
               muted
               loop

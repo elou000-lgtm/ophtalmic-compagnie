@@ -144,11 +144,6 @@ export function MovitraAcetateScrollHero() {
       <div className="mvt-acetate-sticky">
         <canvas ref={canvasRef} className="mvt-acetate-canvas" />
       </div>
-
-      <div className="mvt-acetate-cue" aria-hidden="true">
-        <span className="mvt-acetate-cue-line" />
-        <span className="mvt-acetate-cue-label">Scroll</span>
-      </div>
     </section>
   );
 }
