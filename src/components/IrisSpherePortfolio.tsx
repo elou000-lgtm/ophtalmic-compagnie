@@ -106,7 +106,9 @@ export function IrisSpherePortfolio({ onOpenLens }: IrisSpherePortfolioProps) {
     lastX: 0,
     lastY: 0,
     selected: false,
-    radius: 265,
+    radiusX: 500,
+    radiusY: 310,
+    radiusZ: 360,
   });
 
   useEffect(() => {
@@ -237,7 +239,9 @@ export function IrisSpherePortfolio({ onOpenLens }: IrisSpherePortfolioProps) {
     const updateRadius = () => {
       const w = stageRef.current?.clientWidth ?? window.innerWidth;
       const h = stageRef.current?.clientHeight ?? window.innerHeight;
-      animRef.current.radius = Math.min(355, Math.max(175, Math.min(w * 0.36, h * 0.37)));
+      animRef.current.radiusX = Math.min(640, Math.max(190, w * 0.41));
+      animRef.current.radiusY = Math.min(335, Math.max(175, h * 0.35));
+      animRef.current.radiusZ = Math.min(400, Math.max(185, (animRef.current.radiusX + animRef.current.radiusY) * 0.48));
     };
     updateRadius();
     window.addEventListener('resize', updateRadius);
@@ -307,8 +311,10 @@ export function IrisSpherePortfolio({ onOpenLens }: IrisSpherePortfolioProps) {
         const sinY = Math.sin(a.rotY);
         const cosX = Math.cos(a.rotX);
         const sinX = Math.sin(a.rotX);
-        const R = a.radius;
-        const fov = 760;
+        const rx = a.radiusX;
+        const ry = a.radiusY;
+        const rz = a.radiusZ;
+        const fov = 940;
 
         for (let i = 0; i < items.length; i++) {
           const el = cardRefs.current[i];
@@ -321,9 +327,9 @@ export function IrisSpherePortfolio({ onOpenLens }: IrisSpherePortfolioProps) {
           const y2 = it.ny * cosX - z1 * sinX;
           const z2 = it.ny * sinX + z1 * cosX;
 
-          const px = x1 * R;
-          const py = y2 * R;
-          const pz = z2 * R;
+          const px = x1 * rx;
+          const py = y2 * ry;
+          const pz = z2 * rz;
 
           const perspective = fov / (fov - pz);
           const sx = px * perspective;
