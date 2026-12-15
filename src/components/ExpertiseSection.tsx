@@ -419,7 +419,7 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
         <div className="sunlit-header">
           <p className="eyebrow eyebrow--light">
             <span className="eyebrow-rule" />
-            {t('Nos métiers · Quatre pôles d’expertise', 'Our disciplines · Four centres of expertise')}
+            {t('Nos métiers · Cinq pôles d’expertise', 'Our disciplines · Five centres of expertise')}
             <span className="eyebrow-rule" />
           </p>
         </div>
