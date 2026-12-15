@@ -305,7 +305,98 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
         </div>
       </section>
 
-      {/* ── CHAPTER 03: COLLECTION BINÔME (IVORY) ─────────────────────────── */}
+      {/* ── CHAPTER 03: MOVITRA — DISTRIBUTEUR EXCLUSIF FRANCE (DARK) ─────── */}
+      <section
+        id="mnt-movitra"
+        data-header-theme="dark"
+        className="section-dark mnt-movitra-section"
+        aria-labelledby="mnt-movitra-heading"
+      >
+        <div className="shell mnt-movitra-grid">
+          <div className="mnt-movitra-copy">
+            <p className="eyebrow">
+              <span className="eyebrow-rule" />
+              {t(
+                '03 · Distributeur exclusif France',
+                '03 · Exclusive Distributor in France'
+              )}
+            </p>
+
+            <h2 id="mnt-movitra-heading" className="mnt-movitra-wordmark">
+              MOVITRA
+            </h2>
+            <p className="mnt-movitra-sub">
+              {t(
+                'MILANO · SYSTÈME ROTATIF BREVETÉ MOTUS® · MADE IN ITALY',
+                'MILANO · PATENTED MOTUS® ROTATION SYSTEM · MADE IN ITALY'
+              )}
+            </p>
+
+            <p className="mnt-movitra-lead">
+              {t(
+                'Ophtalmic Compagnie est le distributeur exclusif des montures Movitra. Fondée à Milan, la maison italienne révolutionne la lunetterie avec son mécanisme rotatif breveté MOTUS qui permet à la monture de pivoter sur elle-même pour protéger intégralement les verres.',
+                'Ophtalmic Compagnie is the exclusive distributor of Movitra eyewear. Founded in Milan, the Italian house revolutionizes eyewear with its patented MOTUS rotating mechanism, allowing the frame to twist smoothly and protect both sides of the lenses.'
+              )}
+            </p>
+            <p>
+              {t(
+                'Découvrez l’intégralité des 310 références optiques, solaires et de la capsule japonaise The Nomad — acétate italien Mazzucchelli, combo, titane et ultralight — sur notre page dédiée.',
+                'Explore all 310 optical, sun, and Japanese Nomad capsule references — Italian Mazzucchelli acetate, combo, titanium, and ultralight — on our dedicated Movitra page.'
+              )}
+            </p>
+
+            <div className="mvt-hero-actions">
+              <button
+                type="button"
+                className="cta-luxury"
+                onClick={() => onNavigateTo('/montures/movitra')}
+              >
+                <span>{t('Découvrir l’univers & le catalogue Movitra', 'Explore the Movitra universe & catalog')}</span>
+                <span className="cta-arrow" aria-hidden="true">→</span>
+              </button>
+              <a
+                href="https://movitra.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="news-action-ghost"
+              >
+                <span>movitra.com</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div
+            className="mnt-movitra-media"
+            role="button"
+            tabIndex={0}
+            aria-label={t('Ouvrir la page Movitra', 'Open Movitra page')}
+            onClick={() => onNavigateTo('/montures/movitra')}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onNavigateTo('/montures/movitra');
+              }
+            }}
+            style={{ cursor: 'pointer' }}
+          >
+            <video
+              src="/videos/movitra/motus-rotation.mp4"
+              poster="/images/movitra/motus-01.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
+            <span className="mnt-movitra-badge">
+              {t('310 montures · 9 collections · Brevet MOTUS®', '310 frames · 9 collections · MOTUS® Patent')}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* ── CHAPTER 04: COLLECTION BINÔME (IVORY) ─────────────────────────── */}
       <section
         id="mnt-binome"
         data-header-theme="light"
@@ -315,7 +406,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
         <div className="shell lens-family-grid">
           <div className="lens-family-sticky">
             <div className="lens-family-meta">
-              <span className="lens-family-index">03</span>
+              <span className="lens-family-index">04</span>
               <span className="lens-family-badge">
                 {t(
                   '30 montures tendance · Hommes, Femmes & Mixtes',
@@ -399,7 +490,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
         </div>
       </section>
 
-      {/* ── CHAPTER 04: LA PTITE COLLECTION (STUDIO WHITE) ────────────────── */}
+      {/* ── CHAPTER 05: LA PTITE COLLECTION (STUDIO WHITE) ────────────────── */}
       <section
         id="mnt-ptite"
         data-header-theme="light"
@@ -409,7 +500,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
         <div className="shell lens-family-grid">
           <div className="lens-family-sticky">
             <div className="lens-family-meta">
-              <span className="lens-family-index">04</span>
+              <span className="lens-family-index">05</span>
               <span className="lens-family-badge">
                 {t('Gamme exclusive de montures', 'Exclusive eyewear range')}
               </span>

@@ -31,6 +31,7 @@ import { DynamiOsmPage } from './pages/DynamiOsmPage';
 import { HistoriquePage } from './pages/HistoriquePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { MonturesPage } from './pages/MonturesPage';
+import { MovitraPage } from './pages/MovitraPage';
 import { RecrutementPage } from './pages/RecrutementPage';
 import { FaqPage } from './pages/FaqPage';
 import { MentionsLegalesPage } from './pages/MentionsLegalesPage';
@@ -64,6 +65,7 @@ type AppRoute =
   | { page: 'historique' }
   | { page: 'services' }
   | { page: 'montures' }
+  | { page: 'movitra' }
   | { page: 'recrutement' }
   | { page: 'faq' }
   | { page: 'mentions' }
@@ -89,6 +91,7 @@ function readRoute(): AppRoute {
   if (p === '/historique') return { page: 'historique' };
   if (p === '/services') return { page: 'services' };
   if (p === '/montures') return { page: 'montures' };
+  if (p === '/montures/movitra' || p === '/movitra') return { page: 'movitra' };
   if (p === '/recrutement') return { page: 'recrutement' };
   if (p === '/questions-frequentes') return { page: 'faq' };
   if (p === '/mentions-legales') return { page: 'mentions' };
@@ -138,6 +141,7 @@ function routeToPath(r: AppRoute): string {
   if (r.page === 'historique') return '/historique';
   if (r.page === 'services') return '/services';
   if (r.page === 'montures') return '/montures';
+  if (r.page === 'movitra') return '/montures/movitra';
   if (r.page === 'recrutement') return '/recrutement';
   if (r.page === 'faq') return '/questions-frequentes';
   if (r.page === 'mentions') return '/mentions-legales';
@@ -497,6 +501,11 @@ export function App() {
         return;
       }
 
+      if (selector === '/montures/movitra' || selector === '/movitra') {
+        navigateRoute({ page: 'movitra' }, hashAfter);
+        return;
+      }
+
       if (selector === '/questions-frequentes') {
         navigateRoute({ page: 'faq' }, hashAfter);
         return;
@@ -695,6 +704,8 @@ export function App() {
             onOpenOphtalbox={() => setOphtalboxOpen(true)}
             onNavigateTo={handleNavigateTo}
           />
+        ) : route.page === 'movitra' ? (
+          <MovitraPage onNavigateTo={handleNavigateTo} />
         ) : route.page === 'recrutement' ? (
           <RecrutementPage onNavigateTo={handleNavigateTo} />
         ) : route.page === 'faq' ? (
