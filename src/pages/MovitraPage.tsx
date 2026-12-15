@@ -340,25 +340,24 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
             <img src="/images/movitra/nomad-gallery-03.jpg" alt="Movitra The Nomad 03" loading="lazy" />
           </div>
         </div>
-
-        {/* Full-Width Non-Clickable Nomad Frames Continuous Marquee */}
-        <div className="mvt-nomad-marquee" aria-hidden="true">
-          <div className="mvt-nomad-marquee-track">
-            {[0, 1].map((dup) => (
-              <div key={dup} className="mvt-nomad-marquee-group">
-                {NOMAD_STRIP_FRAMES.map((frame) => (
-                  <div key={`${dup}-${frame.id}`} className="mvt-nomad-marquee-card">
-                    <div className="mvt-nomad-marquee-img">
-                      <img src={frame.image} alt="" loading="lazy" decoding="async" draggable={false} />
-                    </div>
-                    <span>{frame.name}</span>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
+
+      {/* Full-Width Non-Clickable Nomad Frames Continuous Marquee on Pure White */}
+      <div className="mvt-nomad-marquee" data-header-theme="light" aria-hidden="true">
+        <div className="mvt-nomad-marquee-track">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="mvt-nomad-marquee-group">
+              {NOMAD_STRIP_FRAMES.map((frame) => (
+                <div key={`${dup}-${frame.id}`} className="mvt-nomad-marquee-card">
+                  <div className="mvt-nomad-marquee-img">
+                    <img src={frame.image} alt="" loading="lazy" decoding="async" draggable={false} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* ── ACT 4: COMPLETE COLLECTIONS INVITATION -> MOVITRA.COM (WHITE) ── */}
       <section

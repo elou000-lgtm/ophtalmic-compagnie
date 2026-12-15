@@ -25955,8 +25955,8 @@ footer {
 .mvt-nomad-marquee {
   width: 100%;
   overflow: hidden;
-  margin-top: clamp(3rem, 5.5vw, 4.75rem);
-  padding: 0.5rem 0;
+  background: #ffffff;
+  padding: clamp(2.5rem, 4.5vw, 4rem) 0 0;
   pointer-events: none;
   user-select: none;
 }
