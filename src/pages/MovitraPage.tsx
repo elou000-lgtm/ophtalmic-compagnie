@@ -444,8 +444,8 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
           </h2>
           <p className="mvt-cta-desc">
             {t(
-              'En tant que distributeur exclusif des montures Movitra, Ophtalmic Compagnie accompagne les opticiens avec un stock dédié, un accompagnement commercial sur-mesure et une commande simplifiée sur E-SPACE.',
-              'As the exclusive distributor of Movitra eyewear, Ophtalmic Compagnie supports opticians with dedicated stock, tailored commercial guidance, and streamlined ordering on E-SPACE.'
+              'En tant que distributeur exclusif des montures Movitra, Ophtalmic Compagnie accompagne les opticiens avec un stock dédié et un accompagnement commercial sur-mesure.',
+              'As the exclusive distributor of Movitra eyewear, Ophtalmic Compagnie supports opticians with dedicated stock and tailored commercial guidance.'
             )}
           </p>
           <div className="mvt-hero-actions">
