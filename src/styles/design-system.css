@@ -24575,7 +24575,7 @@ footer {
 .mnt-brands-track {
   display: flex;
   width: max-content;
-  animation: mntBrandsScroll 32s linear infinite;
+  animation: mntBrandsScroll 42s linear infinite;
 }
 
 .mnt-brands-marquee:hover .mnt-brands-track {
@@ -24651,6 +24651,34 @@ footer {
   font-size: clamp(1.32rem, 2vw, 1.78rem);
   font-weight: 600;
   letter-spacing: 0.2em;
+}
+
+.mnt-brand-wordmark--longchamp {
+  font-family: var(--font-serif);
+  font-size: clamp(1.48rem, 2.2vw, 1.98rem);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+}
+
+.mnt-brand-wordmark--swarovski {
+  font-family: var(--font-serif);
+  font-size: clamp(1.52rem, 2.25vw, 2.02rem);
+  font-weight: 400;
+  letter-spacing: 0.26em;
+}
+
+.mnt-brand-wordmark--cavalli {
+  font-family: var(--font-sans);
+  font-size: clamp(1.34rem, 2vw, 1.8rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+}
+
+.mnt-brand-wordmark--boss {
+  font-family: var(--font-sans);
+  font-size: clamp(1.65rem, 2.55vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: 0.34em;
 }
 
 .mnt-brands-footer {

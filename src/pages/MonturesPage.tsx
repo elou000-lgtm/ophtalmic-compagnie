@@ -268,6 +268,10 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
                     { name: 'GUESS', style: 'mnt-brand-wordmark--guess' },
                     { name: 'FERRAGAMO', style: 'mnt-brand-wordmark--ferragamo' },
                     { name: 'KARL LAGERFELD', style: 'mnt-brand-wordmark--kl' },
+                    { name: 'LONGCHAMP', style: 'mnt-brand-wordmark--longchamp' },
+                    { name: 'SWAROVSKI', style: 'mnt-brand-wordmark--swarovski' },
+                    { name: 'JUST CAVALLI', style: 'mnt-brand-wordmark--cavalli' },
+                    { name: 'BOSS', style: 'mnt-brand-wordmark--boss' },
                   ].map((brand) => (
                     <span
                       key={`${dup}-${brand.name}`}
