@@ -3,92 +3,6 @@ import { MonturesScrollHero } from '../components/MonturesScrollHero';
 import { getVerresDetails } from '../data/verresDetails';
 import { useLocale } from '../i18n/LocaleContext';
 
-// Lightweight inline scroll-driven preview of the Movitra FW26-27 Acetate sequence
-const PREVIEW_FRAMES = Array.from({ length: 54 }, (_, i) =>
-  `/images/movitra/acetate-hero/frame-${String(14 + i * 4).padStart(3, '0')}.jpg`
-);
-
-function MovitraInlineScrollVisual() {
-  const wrapRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const imgsRef = useRef<Array<HTMLImageElement | null>>(new Array(PREVIEW_FRAMES.length).fill(null));
-  const stateRef = useRef({ current: 18, target: 18, lastDrawn: -1 });
-
-  useEffect(() => {
-    let cancelled = false;
-
-    const draw = (idx: number) => {
-      const canvas = canvasRef.current;
-      const img = imgsRef.current[idx];
-      if (!canvas || !img || !img.complete || img.naturalWidth === 0) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const cw = Math.round(canvas.clientWidth * dpr);
-      const ch = Math.round(canvas.clientHeight * dpr);
-      if (!cw || !ch) return;
-      if (canvas.width !== cw || canvas.height !== ch) {
-        canvas.width = cw;
-        canvas.height = ch;
-      }
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      ctx.fillStyle = '#000000';
-      ctx.fillRect(0, 0, cw, ch);
-      const ir = img.naturalWidth / img.naturalHeight;
-      const cr = cw / ch;
-      const dw = cr > ir ? cw : ch * ir;
-      const dh = cr > ir ? cw / ir : ch;
-      ctx.drawImage(img, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
-      stateRef.current.lastDrawn = idx;
-    };
-
-    PREVIEW_FRAMES.forEach((src, i) => {
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = src;
-      img.onload = () => {
-        if (cancelled) return;
-        imgsRef.current[i] = img;
-        if (i === 18 && stateRef.current.lastDrawn === -1) draw(18);
-      };
-    });
-
-    let rafId = 0;
-    const onResize = () => {
-      stateRef.current.lastDrawn = -1;
-    };
-    window.addEventListener('resize', onResize);
-
-    const tick = () => {
-      rafId = window.requestAnimationFrame(tick);
-      const el = wrapRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
-      const st = stateRef.current;
-      st.target = progress * (PREVIEW_FRAMES.length - 1);
-      st.current += (st.target - st.current) * 0.14;
-      const idx = Math.max(0, Math.min(PREVIEW_FRAMES.length - 1, Math.round(st.current)));
-      if (idx !== st.lastDrawn && imgsRef.current[idx]) {
-        draw(idx);
-      }
-    };
-    rafId = window.requestAnimationFrame(tick);
-
-    return () => {
-      cancelled = true;
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', onResize);
-    };
-  }, []);
-
-  return (
-    <div ref={wrapRef} style={{ width: '100%', height: '100%', background: '#000' }}>
-      <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />
-    </div>
-  );
-}
-
 interface MonturesPageProps {
   onOpenOphtalbox: () => void;
   onNavigateTo: (selector: string) => void;
@@ -457,7 +371,15 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
             }}
             style={{ cursor: 'pointer' }}
           >
-            <MovitraInlineScrollVisual />
+            <video
+              src="/videos/movitra/hero-fw26.mp4"
+              poster="/images/movitra/hero-fw26-poster.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
           </div>
         </div>
       </section>

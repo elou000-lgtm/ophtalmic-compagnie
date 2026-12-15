@@ -387,7 +387,12 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
         )}
       >
         <div className="mvt-cta-bg" aria-hidden="true">
-          <img src="/images/movitra/campaign-cta.jpg" alt="" loading="lazy" />
+          <img
+            src="/images/movitra/campaign-cta.jpg"
+            alt=""
+            style={{ objectPosition: '50% 14%' }}
+            loading="lazy"
+          />
           <div className="mvt-cta-scrim" />
         </div>
 
