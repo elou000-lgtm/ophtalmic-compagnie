@@ -24986,41 +24986,6 @@ footer {
   }
 }
 
-.mvt-scroll-hud {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(1.35rem, 3vh, 2.2rem);
-  transform: translateX(-50%);
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.45rem 1.05rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba(14, 14, 17, 0.12);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  font-size: 0.64rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #0e0e11;
-  font-variant-numeric: tabular-nums;
-}
-
-.mvt-scroll-bar {
-  width: clamp(90px, 14vw, 160px);
-  height: 2px;
-  background: rgba(14, 14, 17, 0.14);
-  overflow: hidden;
-}
-
-.mvt-scroll-bar span {
-  display: block;
-  height: 100%;
-  background: #8c6f3b;
-}
-
 /* MOTUS Section */
 .mvt-motus-section {
   padding: clamp(5.5rem, 9.5vw, 9rem) 0;

@@ -19,7 +19,6 @@ export function MovitraMotusScroll() {
   });
 
   const [beat, setBeat] = useState<0 | 1 | 2>(0);
-  const [progressPct, setProgressPct] = useState(0);
 
   // Preload all 125 WebP frames progressively (first frame immediately, then all frames)
   useEffect(() => {
@@ -58,20 +57,12 @@ export function MovitraMotusScroll() {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, cw, ch);
 
-      // Contain-bottom fit so the titanium bridge fills the lower 75% cleanly
+      // Full-width edge-to-edge fit, cropping out the bottom ~9% baked white fade
       const imgRatio = img.naturalWidth / img.naturalHeight;
-      const canvasRatio = cw / ch;
-      let dw = cw;
-      let dh = ch;
-      if (canvasRatio > imgRatio) {
-        dh = ch;
-        dw = ch * imgRatio;
-      } else {
-        dw = cw;
-        dh = cw / imgRatio;
-      }
-      const dx = (cw - dw) * 0.5;
-      const dy = ch - dh;
+      const dw = cw;
+      const dh = cw / imgRatio;
+      const dx = 0;
+      const dy = ch - dh * 0.9;
       ctx.drawImage(img, dx, dy, dw, dh);
       stateRef.current.lastDrawn = idx;
     };
@@ -126,8 +117,6 @@ export function MovitraMotusScroll() {
 
       const nextBeat: 0 | 1 | 2 = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
       setBeat((prev) => (prev === nextBeat ? prev : nextBeat));
-      const pct = Math.round(p * 100);
-      setProgressPct((prev) => (prev === pct ? prev : pct));
     };
 
     rafId = window.requestAnimationFrame(tick);
@@ -214,14 +203,6 @@ export function MovitraMotusScroll() {
             </h2>
             <p className="mvt-scroll-sub">{activeBeat.sub}</p>
           </div>
-        </div>
-
-        <div className="mvt-scroll-hud" aria-hidden="true">
-          <span>MOTUS®</span>
-          <div className="mvt-scroll-bar">
-            <span style={{ width: `${progressPct}%` }} />
-          </div>
-          <span>{Math.round((progressPct / 100) * 180)}°</span>
         </div>
       </div>
     </section>

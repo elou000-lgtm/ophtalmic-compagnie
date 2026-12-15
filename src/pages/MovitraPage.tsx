@@ -1,233 +1,17 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  MOVITRA_COLLECTIONS,
-  MOVITRA_FRAMES,
-  type MovitraCollectionMeta,
-  type MovitraFrame,
-  type MovitraType,
-} from '../data/movitra';
-import { useLocale } from '../i18n/LocaleContext';
 import { MovitraMotusScroll } from '../components/MovitraMotusScroll';
-
-interface MovitraCollectionRailProps {
-  index: string;
-  collection: MovitraCollectionMeta;
-  frames: MovitraFrame[];
-  locale: 'fr' | 'en';
-  onSelectFrame: (frame: MovitraFrame) => void;
-}
-
-function MovitraCollectionRail({
-  index,
-  collection,
-  frames,
-  locale,
-  onSelectFrame,
-}: MovitraCollectionRailProps) {
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(frames.length > 4);
-  const [progress, setProgress] = useState(0);
-
-  const syncScrollState = () => {
-    const el = trackRef.current;
-    if (!el) return;
-    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
-    setCanPrev(el.scrollLeft > 8);
-    setCanNext(el.scrollLeft < maxScroll - 8);
-    setProgress(maxScroll > 0 ? Math.min(1, el.scrollLeft / maxScroll) : 1);
-  };
-
-  useEffect(() => {
-    syncScrollState();
-    window.addEventListener('resize', syncScrollState);
-    return () => window.removeEventListener('resize', syncScrollState);
-  }, [frames.length]);
-
-  const slideBy = (dir: -1 | 1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const step = Math.max(280, Math.round(el.clientWidth * 0.78));
-    el.scrollBy({ left: dir * step, behavior: 'smooth' });
-  };
-
-  const title = locale === 'fr' ? collection.labelFr : collection.labelEn;
-  const tagline = locale === 'fr' ? collection.taglineFr : collection.taglineEn;
-
-  return (
-    <div id={`mvt-col-${collection.id}`} className="mvt-rail-block">
-      <div className="mvt-rail-head">
-        <div className="mvt-rail-title-wrap">
-          <div className="mvt-rail-kicker">
-            <span className="mvt-rail-index">{index}</span>
-            <span className="mvt-rail-count">
-              {frames.length}{' '}
-              {locale === 'fr'
-                ? `monture${frames.length > 1 ? 's' : ''}`
-                : `frame${frames.length > 1 ? 's' : ''}`}
-            </span>
-          </div>
-          <h3 className="cartier-serif-editorial mvt-rail-title">{title}</h3>
-          <p className="mvt-rail-tagline">{tagline}</p>
-        </div>
-
-        <div className="mvt-rail-controls">
-          <button
-            type="button"
-            className="mvt-rail-arrow"
-            disabled={!canPrev}
-            aria-label={locale === 'fr' ? 'Précédent' : 'Previous'}
-            onClick={() => slideBy(-1)}
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            className="mvt-rail-arrow"
-            disabled={!canNext}
-            aria-label={locale === 'fr' ? 'Suivant' : 'Next'}
-            onClick={() => slideBy(1)}
-          >
-            →
-          </button>
-        </div>
-      </div>
-
-      <div
-        ref={trackRef}
-        className="mvt-rail-track"
-        onScroll={syncScrollState}
-      >
-        {frames.map((frame) => (
-          <article
-            key={frame.slug}
-            className="mvt-slide-card"
-            onClick={() => onSelectFrame(frame)}
-          >
-            <div className="mvt-slide-media">
-              <img
-                src={frame.image}
-                alt={`${frame.name} — ${frame.color}`}
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-              />
-            </div>
-            <div className="mvt-slide-meta">
-              <h4 className="mvt-slide-name">{frame.name}</h4>
-              <p className="mvt-slide-color">{frame.color}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <div className="mvt-rail-progress" aria-hidden="true">
-        <span style={{ width: `${Math.max(12, Math.round(progress * 100))}%` }} />
-      </div>
-    </div>
-  );
-}
+import { useLocale } from '../i18n/LocaleContext';
 
 interface MovitraPageProps {
   onNavigateTo: (selector: string) => void;
 }
 
 export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
-  const { locale, t } = useLocale();
-
-  const [typeFilter, setTypeFilter] = useState<'all' | MovitraType>('all');
-  const [collectionFilter, setCollectionFilter] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeFrame, setActiveFrame] = useState<MovitraFrame | null>(null);
-
-  const collectionMap = useMemo(() => {
-    const map = new Map<string, (typeof MOVITRA_COLLECTIONS)[number]>();
-    for (const c of MOVITRA_COLLECTIONS) map.set(c.id, c);
-    return map;
-  }, []);
-
-  const filteredFrames = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return MOVITRA_FRAMES.filter((f) => {
-      if (collectionFilter !== 'all' && f.sectionId !== collectionFilter) return false;
-      if (typeFilter !== 'all' && f.type !== typeFilter) return false;
-      if (q) {
-        const hay = `${f.name} ${f.color} ${f.collection}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-  }, [collectionFilter, typeFilter, searchQuery]);
-
-  // Group filtered frames by their official collection for horizontal carousels
-  const visibleCollections = useMemo(() => {
-    return MOVITRA_COLLECTIONS.map((col, idx) => ({
-      index: String(idx + 1).padStart(2, '0'),
-      collection: col,
-      frames: filteredFrames.filter((f) => f.sectionId === col.id),
-    })).filter((entry) => entry.frames.length > 0);
-  }, [filteredFrames]);
-
-  // Sibling colorways of the currently inspected model
-  const siblingVariants = useMemo(() => {
-    if (!activeFrame) return [];
-    return MOVITRA_FRAMES.filter(
-      (f) => f.name === activeFrame.name && f.sectionId === activeFrame.sectionId
-    );
-  }, [activeFrame]);
-
-  // Keyboard nav inside Frame Loupe
-  useEffect(() => {
-    if (!activeFrame) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setActiveFrame(null);
-      } else if (e.key === 'ArrowRight') {
-        const idx = filteredFrames.findIndex((f) => f.slug === activeFrame.slug);
-        if (idx >= 0) {
-          setActiveFrame(filteredFrames[(idx + 1) % filteredFrames.length]);
-        }
-      } else if (e.key === 'ArrowLeft') {
-        const idx = filteredFrames.findIndex((f) => f.slug === activeFrame.slug);
-        if (idx >= 0) {
-          setActiveFrame(
-            filteredFrames[(idx - 1 + filteredFrames.length) % filteredFrames.length]
-          );
-        }
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [activeFrame, filteredFrames]);
+  const { t } = useLocale();
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-
-  const resetFilters = () => {
-    setTypeFilter('all');
-    setCollectionFilter('all');
-    setSearchQuery('');
-  };
-
-  const opticalCount = useMemo(
-    () => MOVITRA_FRAMES.filter((f) => f.type === 'optical').length,
-    []
-  );
-  const sunCount = useMemo(
-    () => MOVITRA_FRAMES.filter((f) => f.type === 'sun').length,
-    []
-  );
-  const capsuleCount = useMemo(
-    () => MOVITRA_FRAMES.filter((f) => f.type === 'capsule').length,
-    []
-  );
-
-  const uniqueModelCount = useMemo(
-    () => new Set(MOVITRA_FRAMES.map((f) => f.name)).size,
-    []
-  );
 
   return (
     <div className="mvt-page">
@@ -273,7 +57,10 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
               MOVITRA
             </h1>
             <p className="mvt-hero-origin">
-              {t('MILANO · PRECISION IN MOTION · MADE IN ITALY', 'MILANO · PRECISION IN MOTION · MADE IN ITALY')}
+              {t(
+                'MILANO · PRECISION IN MOTION · MADE IN ITALY',
+                'MILANO · PRECISION IN MOTION · MADE IN ITALY'
+              )}
             </p>
 
             <p className="mvt-hero-lead">
@@ -284,19 +71,20 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
             </p>
 
             <div className="mvt-hero-actions">
-              <button
-                type="button"
+              <a
+                href="https://movitra.com/products/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="cta-luxury"
-                onClick={() => scrollToSection('movitra-catalog')}
               >
                 <span>
                   {t(
-                    `Explorer tout le catalogue (${MOVITRA_FRAMES.length})`,
-                    `Explore the full catalog (${MOVITRA_FRAMES.length})`
+                    'Voir toutes les montures sur movitra.com',
+                    'View all frames on movitra.com'
                   )}
                 </span>
-                <span className="cta-arrow" aria-hidden="true">↓</span>
-              </button>
+                <span className="cta-arrow" aria-hidden="true">↗</span>
+              </a>
 
               <button
                 type="button"
@@ -304,33 +92,23 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
                 onClick={() => scrollToSection('movitra-motus')}
               >
                 <span>{t('Le système breveté MOTUS', 'The patented MOTUS system')}</span>
-                <span aria-hidden="true">→</span>
+                <span aria-hidden="true">↓</span>
               </button>
-
-              <a
-                href="https://movitra.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="news-action-ghost"
-              >
-                <span>movitra.com</span>
-                <span aria-hidden="true">↗</span>
-              </a>
             </div>
           </div>
 
           <div className="mvt-hero-metrics">
             <div>
-              <strong>{MOVITRA_FRAMES.length}</strong>
-              <span>{t('Références au catalogue', 'Catalog references')}</span>
-            </div>
-            <div>
-              <strong>{uniqueModelCount}</strong>
-              <span>{t('Modèles iconiques', 'Iconic models')}</span>
-            </div>
-            <div>
               <strong>MOTUS®</strong>
               <span>{t('Mécanisme rotatif breveté', 'Patented rotation system')}</span>
+            </div>
+            <div>
+              <strong>2016</strong>
+              <span>{t('Fondée à Milan', 'Founded in Milan')}</span>
+            </div>
+            <div>
+              <strong>ZEISS</strong>
+              <span>{t('Verres solaires haute définition', 'High-definition sun lenses')}</span>
             </div>
             <div>
               <strong>100%</strong>
@@ -388,7 +166,12 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
               <div className="mvt-pillar">
                 <span>02</span>
                 <div>
-                  <h3>{t('Artisanat italien Mazzucchelli & Titane', 'Italian Mazzucchelli Craft & Titanium')}</h3>
+                  <h3>
+                    {t(
+                      'Artisanat italien Mazzucchelli & Titane',
+                      'Italian Mazzucchelli Craft & Titanium'
+                    )}
+                  </h3>
                   <p>
                     {t(
                       'Acétate italien haute densité, acier chirurgical et titane usiné au micron.',
@@ -427,12 +210,18 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
             <div className="mvt-motus-stills">
               <img
                 src="/images/movitra/motus-02.jpg"
-                alt={t('Détail du mécanisme rotatif Movitra MOTUS', 'Movitra MOTUS rotating hinge detail')}
+                alt={t(
+                  'Détail du mécanisme rotatif Movitra MOTUS',
+                  'Movitra MOTUS rotating hinge detail'
+                )}
                 loading="lazy"
               />
               <img
                 src="/images/movitra/motus-03.jpg"
-                alt={t('Architecture de la monture Movitra en rotation', 'Movitra frame architecture in rotation')}
+                alt={t(
+                  'Architecture de la monture Movitra en rotation',
+                  'Movitra frame architecture in rotation'
+                )}
                 loading="lazy"
               />
             </div>
@@ -466,7 +255,10 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
                 <span className="eyebrow-rule" />
                 {t('02 · Capsule Collector · Made in Japan', '02 · Collector Capsule · Made in Japan')}
               </p>
-              <h2 id="mvt-nomad-heading" className="cartier-serif-editorial mvt-section-title mvt-section-title--light">
+              <h2
+                id="mvt-nomad-heading"
+                className="cartier-serif-editorial mvt-section-title mvt-section-title--light"
+              >
                 {t(
                   <>
                     The Nomad : <em>le mouvement crée l’émotion.</em>
@@ -483,19 +275,15 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
                 )}
               </p>
 
-              <button
-                type="button"
+              <a
+                href="https://movitra.com/nomad/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="cta-luxury"
-                onClick={() => {
-                  setCollectionFilter('capsule');
-                  setTypeFilter('all');
-                  setSearchQuery('');
-                  scrollToSection('movitra-catalog');
-                }}
               >
-                <span>{t(`Voir les ${capsuleCount} pièces The Nomad`, `View the ${capsuleCount} Nomad pieces`)}</span>
-                <span className="cta-arrow" aria-hidden="true">↓</span>
-              </button>
+                <span>{t('Découvrir The Nomad sur movitra.com', 'Discover The Nomad on movitra.com')}</span>
+                <span className="cta-arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
 
@@ -507,139 +295,49 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
         </div>
       </section>
 
-      {/* ── ACT 4: COMPLETE INTERACTIVE CATALOG (ALL 310 FRAMES) ─────────── */}
+      {/* ── ACT 4: COMPLETE COLLECTIONS INVITATION -> MOVITRA.COM (WHITE) ── */}
       <section
         id="movitra-catalog"
         data-header-theme="light"
         className="section-white mvt-catalog-section"
         aria-labelledby="mvt-catalog-heading"
       >
-        <div className="shell">
-          <div className="mvt-catalog-head">
-            <div>
-              <p className="eyebrow eyebrow--light">
-                <span className="eyebrow-rule" />
-                {t('03 · Catalogue Complet Officiel', '03 · Official Complete Catalog')}
-              </p>
-              <h2 id="mvt-catalog-heading" className="cartier-serif-editorial mvt-section-title">
-                {t(
-                  <>
-                    Toutes les montures <em>Movitra.</em>
-                  </>,
-                  <>
-                    Every Movitra <em>frame.</em>
-                  </>
-                )}
-              </h2>
-            </div>
+        <div className="shell" style={{ maxWidth: '860px', textAlign: 'center' }}>
+          <p className="eyebrow eyebrow--light" style={{ justifyContent: 'center' }}>
+            <span className="eyebrow-rule" />
+            {t('03 · Catalogue Officiel', '03 · Official Catalog')}
+            <span className="eyebrow-rule" />
+          </p>
 
-            <div className="mvt-search-wrap">
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t(
-                  'Rechercher un modèle ou coloris (ex. Triplex, Nexus, Inceptus, Black…)',
-                  'Search model or colorway (e.g. Triplex, Nexus, Inceptus, Black…)'
-                )}
-                aria-label={t('Rechercher dans le catalogue Movitra', 'Search Movitra catalog')}
-              />
-            </div>
-          </div>
-
-          {/* Minimalist Filter & Collection Bar */}
-          <div className="mvt-filters-bar">
-            <div className="mvt-filter-group" role="tablist" aria-label={t('Type de monture', 'Frame type')}>
-              {(
-                [
-                  { id: 'all', label: t(`Tout (${MOVITRA_FRAMES.length})`, `All (${MOVITRA_FRAMES.length})`) },
-                  { id: 'optical', label: t(`Optique (${opticalCount})`, `Optical (${opticalCount})`) },
-                  { id: 'sun', label: t(`Solaire (${sunCount})`, `Sun (${sunCount})`) },
-                  { id: 'capsule', label: t(`Capsule Nomad (${capsuleCount})`, `Nomad Capsule (${capsuleCount})`) },
-                ] as const
-              ).map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={typeFilter === item.id && collectionFilter === 'all'}
-                  className={`mvt-pill ${
-                    typeFilter === item.id && collectionFilter === 'all' ? 'is-active' : ''
-                  }`}
-                  onClick={() => {
-                    setCollectionFilter('all');
-                    setTypeFilter(item.id);
-                  }}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-
-            {(typeFilter !== 'all' ||
-              collectionFilter !== 'all' ||
-              searchQuery.trim() !== '') && (
-              <button type="button" className="mvt-reset-btn" onClick={resetFilters}>
-                {t('Réinitialiser', 'Reset')}
-              </button>
+          <h2 id="mvt-catalog-heading" className="cartier-serif-editorial mvt-section-title">
+            {t(
+              <>
+                Découvrez toutes les montures sur <em>movitra.com.</em>
+              </>,
+              <>
+                Explore every frame on <em>movitra.com.</em>
+              </>
             )}
-          </div>
+          </h2>
 
-          {/* 9 Official Collections Quick-Filter Strip */}
-          <div className="mvt-collections-strip">
-            <button
-              type="button"
-              className={`mvt-col-chip ${collectionFilter === 'all' ? 'is-active' : ''}`}
-              onClick={() => setCollectionFilter('all')}
+          <p className="mvt-body-lead" style={{ marginInline: 'auto', maxWidth: '640px' }}>
+            {t(
+              'Pour découvrir l’intégralité des collections optiques, solaires et capsules (Acétate, Combo, Titane, Ultralight et The Nomad), rendez-vous directement sur le site officiel movitra.com.',
+              'To explore all optical, sun, and capsule collections (Acetate, Combo, Titanium, Ultralight, and The Nomad), visit the official movitra.com website.'
+            )}
+          </p>
+
+          <div className="mvt-hero-actions" style={{ justifyContent: 'center' }}>
+            <a
+              href="https://movitra.com/products/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cta-luxury cta-luxury--dark"
             >
-              {t('Toutes les gammes', 'All ranges')}
-            </button>
-            {MOVITRA_COLLECTIONS.map((col) => {
-              const count = MOVITRA_FRAMES.filter((f) => f.sectionId === col.id).length;
-              return (
-                <button
-                  key={col.id}
-                  type="button"
-                  className={`mvt-col-chip ${collectionFilter === col.id ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setTypeFilter('all');
-                    setCollectionFilter(col.id);
-                  }}
-                >
-                  <span>{locale === 'fr' ? col.labelFr : col.labelEn}</span>
-                  <em>{count}</em>
-                </button>
-              );
-            })}
+              <span>{t('Voir toutes les montures sur movitra.com', 'View all frames on movitra.com')}</span>
+              <span className="cta-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
-
-          {/* Horizontal Editorial Carousels per Collection */}
-          {visibleCollections.length === 0 ? (
-            <div className="mvt-empty">
-              <p>
-                {t(
-                  'Aucune monture ne correspond à cette recherche.',
-                  'No frames match this search.'
-                )}
-              </p>
-              <button type="button" className="mvt-pill is-active" onClick={resetFilters}>
-                {t('Afficher les 310 montures', 'Show all 310 frames')}
-              </button>
-            </div>
-          ) : (
-            <div className="mvt-rails-stack">
-              {visibleCollections.map((entry) => (
-                <MovitraCollectionRail
-                  key={entry.collection.id}
-                  index={entry.index}
-                  collection={entry.collection}
-                  frames={entry.frames}
-                  locale={locale}
-                  onSelectFrame={setActiveFrame}
-                />
-              ))}
-            </div>
-          )}
         </div>
       </section>
 
@@ -647,7 +345,10 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
       <section
         data-header-theme="dark"
         className="section-dark mvt-cta-band"
-        aria-label={t('Distribution exclusive Ophtalmic Compagnie', 'Ophtalmic Compagnie exclusive distribution')}
+        aria-label={t(
+          'Distribution exclusive Ophtalmic Compagnie',
+          'Ophtalmic Compagnie exclusive distribution'
+        )}
       >
         <div className="mvt-cta-bg" aria-hidden="true">
           <img src="/images/movitra/campaign-cta.jpg" alt="" loading="lazy" />
@@ -657,7 +358,10 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
         <div className="shell mvt-cta-inner">
           <p className="eyebrow">
             <span className="eyebrow-rule" />
-            {t('Distribution Exclusive · Opticiens Partenaires', 'Exclusive Distribution · Partner Opticians')}
+            {t(
+              'Distribution Exclusive · Opticiens Partenaires',
+              'Exclusive Distribution · Partner Opticians'
+            )}
           </p>
           <h2 className="cartier-serif-editorial mvt-cta-title">
             {t(
@@ -705,124 +409,6 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
           </div>
         </div>
       </section>
-
-      {/* ── FULL-SCREEN MOVITRA FRAME LOUPE MODAL ────────────────────────── */}
-      {activeFrame && (
-        <div
-          className="mvt-loupe-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeFrame.name} ${activeFrame.color}`}
-          onClick={() => setActiveFrame(null)}
-        >
-          <div className="mvt-loupe-card" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="mvt-loupe-close"
-              aria-label={t('Fermer', 'Close')}
-              onClick={() => setActiveFrame(null)}
-            >
-              ✕
-            </button>
-
-            <div className="mvt-loupe-visual">
-              <img
-                key={activeFrame.slug}
-                src={activeFrame.image}
-                alt={`${activeFrame.name} — ${activeFrame.color}`}
-              />
-            </div>
-
-            <div className="mvt-loupe-info">
-              <p className="eyebrow eyebrow--light">
-                <span className="eyebrow-rule" />
-                MOVITRA · {activeFrame.collection}
-              </p>
-
-              <h3 className="cartier-serif-editorial mvt-loupe-title">
-                {activeFrame.name}
-              </h3>
-              <p className="mvt-loupe-color">{activeFrame.color}</p>
-
-              <p className="mvt-loupe-desc">
-                {locale === 'fr'
-                  ? collectionMap.get(activeFrame.sectionId)?.taglineFr
-                  : collectionMap.get(activeFrame.sectionId)?.taglineEn}
-              </p>
-
-              <div className="mvt-loupe-specs">
-                <div>
-                  <span>{t('Mécanisme', 'Mechanism')}</span>
-                  <strong>MOTUS® {t('Rotatif breveté', 'Patented Rotation')}</strong>
-                </div>
-                <div>
-                  <span>{t('Origine', 'Origin')}</span>
-                  <strong>
-                    {activeFrame.type === 'capsule'
-                      ? t('Façonné au Japon', 'Handcrafted in Japan')
-                      : t('Made in Italy · Milan', 'Made in Italy · Milan')}
-                  </strong>
-                </div>
-                <div>
-                  <span>{t('Distribution France', 'Distribution in France')}</span>
-                  <strong>{t('Exclusivité Ophtalmic Compagnie', 'Exclusive to Ophtalmic Compagnie')}</strong>
-                </div>
-                <div>
-                  <span>{t('Catégorie', 'Category')}</span>
-                  <strong>{activeFrame.collection}</strong>
-                </div>
-              </div>
-
-              {siblingVariants.length > 1 && (
-                <div className="mvt-loupe-variants">
-                  <span className="mvt-loupe-variants-label">
-                    {t(
-                      `Autres coloris ${activeFrame.name} (${siblingVariants.length})`,
-                      `Other ${activeFrame.name} colorways (${siblingVariants.length})`
-                    )}
-                  </span>
-                  <div className="mvt-loupe-thumbs">
-                    {siblingVariants.map((v) => (
-                      <button
-                        key={v.slug}
-                        type="button"
-                        className={`mvt-loupe-thumb ${
-                          v.slug === activeFrame.slug ? 'is-active' : ''
-                        }`}
-                        title={v.color}
-                        onClick={() => setActiveFrame(v)}
-                      >
-                        <img src={v.image} alt={v.color} />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <div className="mvt-loupe-actions">
-                <a
-                  href="https://www.ophtalmic-espace.fr/EspaceClient/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cta-luxury cta-luxury--dark"
-                >
-                  <span>{t('Commander sur E-SPACE', 'Order on E-SPACE')}</span>
-                  <span className="cta-arrow" aria-hidden="true">↗</span>
-                </a>
-                <a
-                  href={activeFrame.movitraUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lens-tile-link"
-                >
-                  <span>{t('Fiche movitra.com', 'movitra.com sheet')}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
