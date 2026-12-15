@@ -3,6 +3,92 @@ import { MonturesScrollHero } from '../components/MonturesScrollHero';
 import { getVerresDetails } from '../data/verresDetails';
 import { useLocale } from '../i18n/LocaleContext';
 
+// Lightweight inline scroll-driven preview of the Movitra FW26-27 Acetate sequence
+const PREVIEW_FRAMES = Array.from({ length: 54 }, (_, i) =>
+  `/images/movitra/acetate-hero/frame-${String(14 + i * 4).padStart(3, '0')}.jpg`
+);
+
+function MovitraInlineScrollVisual() {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const imgsRef = useRef<Array<HTMLImageElement | null>>(new Array(PREVIEW_FRAMES.length).fill(null));
+  const stateRef = useRef({ current: 18, target: 18, lastDrawn: -1 });
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const draw = (idx: number) => {
+      const canvas = canvasRef.current;
+      const img = imgsRef.current[idx];
+      if (!canvas || !img || !img.complete || img.naturalWidth === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.round(canvas.clientWidth * dpr);
+      const ch = Math.round(canvas.clientHeight * dpr);
+      if (!cw || !ch) return;
+      if (canvas.width !== cw || canvas.height !== ch) {
+        canvas.width = cw;
+        canvas.height = ch;
+      }
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, cw, ch);
+      const ir = img.naturalWidth / img.naturalHeight;
+      const cr = cw / ch;
+      const dw = cr > ir ? cw : ch * ir;
+      const dh = cr > ir ? cw / ir : ch;
+      ctx.drawImage(img, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
+      stateRef.current.lastDrawn = idx;
+    };
+
+    PREVIEW_FRAMES.forEach((src, i) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+      img.onload = () => {
+        if (cancelled) return;
+        imgsRef.current[i] = img;
+        if (i === 18 && stateRef.current.lastDrawn === -1) draw(18);
+      };
+    });
+
+    let rafId = 0;
+    const onResize = () => {
+      stateRef.current.lastDrawn = -1;
+    };
+    window.addEventListener('resize', onResize);
+
+    const tick = () => {
+      rafId = window.requestAnimationFrame(tick);
+      const el = wrapRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+      const st = stateRef.current;
+      st.target = progress * (PREVIEW_FRAMES.length - 1);
+      st.current += (st.target - st.current) * 0.14;
+      const idx = Math.max(0, Math.min(PREVIEW_FRAMES.length - 1, Math.round(st.current)));
+      if (idx !== st.lastDrawn && imgsRef.current[idx]) {
+        draw(idx);
+      }
+    };
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', onResize);
+    };
+  }, []);
+
+  return (
+    <div ref={wrapRef} style={{ width: '100%', height: '100%', background: '#000' }}>
+      <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />
+    </div>
+  );
+}
+
 interface MonturesPageProps {
   onOpenOphtalbox: () => void;
   onNavigateTo: (selector: string) => void;
@@ -334,14 +420,14 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
 
             <p className="mnt-movitra-lead">
               {t(
-                'Ophtalmic Compagnie est le distributeur exclusif des montures Movitra. Fondée à Milan, la maison italienne révolutionne la lunetterie avec son mécanisme rotatif breveté MOTUS qui permet à la monture de pivoter sur elle-même pour protéger intégralement les verres.',
-                'Ophtalmic Compagnie is the exclusive distributor of Movitra eyewear. Founded in Milan, the Italian house revolutionizes eyewear with its patented MOTUS rotating mechanism, allowing the frame to twist smoothly and protect both sides of the lenses.'
+                'Ophtalmic Compagnie est le distributeur exclusif France des montures Movitra. Fondée à Milan, la maison italienne révolutionne la lunetterie avec son mécanisme rotatif breveté MOTUS® qui permet à la monture de pivoter sur elle-même pour protéger intégralement les verres.',
+                'Ophtalmic Compagnie is the exclusive French distributor of Movitra eyewear. Founded in Milan, the Italian house revolutionizes eyewear with its patented MOTUS® rotating mechanism, allowing the frame to twist smoothly and protect both sides of the lenses.'
               )}
             </p>
             <p>
               {t(
-                'Découvrez l’intégralité des 310 références optiques, solaires et de la capsule japonaise The Nomad — acétate italien Mazzucchelli, combo, titane et ultralight — sur notre page dédiée.',
-                'Explore all 310 optical, sun, and Japanese Nomad capsule references — Italian Mazzucchelli acetate, combo, titanium, and ultralight — on our dedicated Movitra page.'
+                'Acétate italien Mazzucchelli, titane usiné avec une précision horlogère, verres solaires ZEISS et capsule collector The Nomad façonnée au Japon.',
+                'Italian Mazzucchelli acetate, precision-machined titanium, ZEISS sun lenses, and The Nomad collector capsule handcrafted in Japan.'
               )}
             </p>
 
@@ -351,18 +437,9 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
                 className="cta-luxury"
                 onClick={() => onNavigateTo('/montures/movitra')}
               >
-                <span>{t('Découvrir l’univers & le catalogue Movitra', 'Explore the Movitra universe & catalog')}</span>
+                <span>{t('Découvrir l’univers Movitra', 'Discover the Movitra universe')}</span>
                 <span className="cta-arrow" aria-hidden="true">→</span>
               </button>
-              <a
-                href="https://movitra.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="news-action-ghost"
-              >
-                <span>movitra.com</span>
-                <span aria-hidden="true">↗</span>
-              </a>
             </div>
           </div>
 
@@ -380,18 +457,7 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
             }}
             style={{ cursor: 'pointer' }}
           >
-            <video
-              src="/videos/movitra/hero-fw26.mp4"
-              poster="/images/movitra/motus-02.jpg"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-            />
-            <span className="mnt-movitra-badge">
-              {t('310 montures · 9 collections · Brevet MOTUS®', '310 frames · 9 collections · MOTUS® Patent')}
-            </span>
+            <MovitraInlineScrollVisual />
           </div>
         </div>
       </section>
