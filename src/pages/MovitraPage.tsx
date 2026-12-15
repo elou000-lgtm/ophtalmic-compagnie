@@ -367,12 +367,6 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
         aria-labelledby="mvt-catalog-heading"
       >
         <div className="shell" style={{ maxWidth: '860px', textAlign: 'center' }}>
-          <p className="eyebrow eyebrow--light" style={{ justifyContent: 'center' }}>
-            <span className="eyebrow-rule" />
-            {t('03 · Catalogue Officiel', '03 · Official Catalog')}
-            <span className="eyebrow-rule" />
-          </p>
-
           <h2 id="mvt-catalog-heading" className="cartier-serif-editorial mvt-section-title">
             {t(
               <>
@@ -425,13 +419,6 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
         </div>
 
         <div className="shell mvt-cta-inner">
-          <p className="eyebrow">
-            <span className="eyebrow-rule" />
-            {t(
-              'Distribution Exclusive · Opticiens Partenaires',
-              'Exclusive Distribution · Partner Opticians'
-            )}
-          </p>
           <h2 className="cartier-serif-editorial mvt-cta-title">
             {t(
               <>
