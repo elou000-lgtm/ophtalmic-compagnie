@@ -97,8 +97,17 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
           </div>
 
           <div className="mvt-hero-content">
-            <h1 id="mvt-hero-heading" className="mvt-wordmark">
-              MOVITRA
+            <h1 id="mvt-hero-heading" className="mvt-wordmark-wrap">
+              <img
+                src="/images/movitra/movitra-logo.svg"
+                alt="MOVITRA"
+                style={{
+                  height: 'clamp(64px, 9vw, 112px)',
+                  width: 'auto',
+                  display: 'block',
+                  margin: '0.5rem 0 1.15rem',
+                }}
+              />
             </h1>
             <p className="mvt-hero-origin">
               {t(

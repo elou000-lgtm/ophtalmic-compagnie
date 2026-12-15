@@ -322,8 +322,12 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
               )}
             </p>
 
-            <h2 id="mnt-movitra-heading" className="mnt-movitra-wordmark">
-              MOVITRA
+            <h2 id="mnt-movitra-heading" style={{ margin: '1rem 0 0.85rem' }}>
+              <img
+                src="/images/movitra/movitra-logo.svg"
+                alt="MOVITRA"
+                style={{ height: 'clamp(46px, 5.5vw, 72px)', width: 'auto', display: 'block' }}
+              />
             </h2>
             <p className="mnt-movitra-sub">
               {t(
