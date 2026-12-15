@@ -131,6 +131,17 @@ const VERRE_FILMS: Record<
     titleEn: 'Progressive performance ',
     titleEmEn: 'for everyone.',
   },
+  maxview: {
+    src: '/videos/maxview.mp4',
+    ariaFr: 'Film de présentation Ophtalmic Maxview',
+    ariaEn: 'Ophtalmic Maxview showcase film',
+    eyebrowFr: 'Ophtalmic Maxview · Design binoculaire harmonisé',
+    eyebrowEn: 'Ophtalmic Maxview · Harmonized binocular design',
+    titleFr: 'Une vision progressive ',
+    titleEmFr: 'fluide et harmonisée.',
+    titleEn: 'Fluid, harmonized ',
+    titleEmEn: 'progressive vision.',
+  },
 };
 
 const CATALOG_LENS_MATCHERS: Array<{ pattern: RegExp; id: string }> = [
