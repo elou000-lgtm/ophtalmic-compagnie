@@ -317,8 +317,8 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
             <p className="eyebrow">
               <span className="eyebrow-rule" />
               {t(
-                '03 · Distributeur exclusif France',
-                '03 · Exclusive Distributor in France'
+                'Distributeur exclusif France',
+                'Exclusive Distributor in France'
               )}
             </p>
 
