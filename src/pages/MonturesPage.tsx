@@ -228,13 +228,6 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
       >
         <div className="shell">
           <div className="mnt-brands-header">
-            <div className="lens-family-meta">
-              <span className="lens-family-index">02</span>
-              <span className="lens-family-badge">
-                {t('Montures de grandes marques · Optique & Solaire', 'Designer Frame Brands · Optical & Sun')}
-              </span>
-            </div>
-
             <h2 id="mnt-brands-heading" className="cartier-serif-editorial mnt-brands-title">
               {t(
                 <>
