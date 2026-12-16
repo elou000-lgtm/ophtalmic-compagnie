@@ -135,6 +135,7 @@ export function MovitraAcetateScrollHero() {
     <section
       ref={containerRef}
       data-header-theme="dark"
+      data-header-hide="scroll-driven"
       className="mvt-acetate-track"
       aria-label={t(
         'Séquence scroll-driven Movitra Acétate FW26-27',

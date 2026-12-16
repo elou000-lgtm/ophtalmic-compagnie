@@ -387,7 +387,7 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
   return (
     <div className="rexon-page">
       {/* ── 0. FIXED LOOPING HERO VIDEO + SCROLLING EDITORIAL FEATURE BEATS ── */}
-      <div ref={heroStageRef} className="rexon-banner-stage section-dark" data-header-theme="dark">
+      <div ref={heroStageRef} className="rexon-banner-stage section-dark" data-header-theme="dark" data-header-hide="scroll-driven">
         <header className="rexon-banner-hero" aria-hidden="true">
           <video
             ref={heroVideoRef}

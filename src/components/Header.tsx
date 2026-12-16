@@ -17,6 +17,7 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox, onOpenSearch }
 
   const [compact, setCompact] = useState(false);
   const [overDark, setOverDark] = useState(true);
+  const [hiddenForScrollDriven, setHiddenForScrollDriven] = useState(false);
   const [openMega, setOpenMega] = useState<MegaKey | null>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number>(0);
   const [isHoveringList, setIsHoveringList] = useState(false);
@@ -42,6 +43,19 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox, onOpenSearch }
         }
       });
       setOverDark(isDark);
+
+      const hideZones = document.querySelectorAll<HTMLElement>('[data-header-hide="scroll-driven"]');
+      let shouldHide = false;
+      hideZones.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY + 60) {
+          const isAtTopOfPage = window.scrollY < 48 && rect.top >= -48;
+          if (!isAtTopOfPage) {
+            shouldHide = true;
+          }
+        }
+      });
+      setHiddenForScrollDriven(shouldHide);
     };
 
     syncHeaderTheme();
@@ -101,6 +115,7 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox, onOpenSearch }
           compact ? 'is-compact' : '',
           useLightInk ? 'is-over-dark' : 'is-over-light',
           openMega || mobileOpen ? 'is-mega-open' : '',
+          hiddenForScrollDriven && !openMega && !mobileOpen ? 'is-scroll-hidden' : '',
         ]
           .filter(Boolean)
           .join(' ')}

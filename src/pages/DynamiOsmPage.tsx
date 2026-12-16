@@ -530,6 +530,7 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
         ref={scrollSectionRef}
         className="section-dark dynami-scroll-stage"
         data-header-theme="dark"
+        data-header-hide="scroll-driven"
       >
         <div className="dynami-scroll-sticky">
           <div className="shell dynami-scroll-inner">

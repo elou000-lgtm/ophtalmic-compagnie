@@ -182,6 +182,7 @@ export function MovitraMotusScroll() {
       id="movitra-motus"
       ref={trackRef}
       data-header-theme="light"
+      data-header-hide="scroll-driven"
       className="mvt-scroll-track"
       aria-label={t(
         'Animation interactive du système rotatif breveté MOTUS',

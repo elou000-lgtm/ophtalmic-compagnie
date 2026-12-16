@@ -236,6 +236,7 @@ export function ProductsShowcase({ onNavigateTo }: ProductsShowcaseProps) {
       id="produits"
       className="section-ivory sig-gallery-section"
       data-header-theme="light"
+      data-header-hide="scroll-driven"
       aria-labelledby="produits-heading"
     >
       <div className="shell">

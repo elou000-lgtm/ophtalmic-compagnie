@@ -277,6 +277,7 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
       ref={sectionRef}
       className="section-dark mind-scroll-hero"
       data-header-theme="dark"
+      data-header-hide="scroll-driven"
       aria-labelledby="verre-detail-title"
     >
       <h1 id="verre-detail-title" className="sr-only">

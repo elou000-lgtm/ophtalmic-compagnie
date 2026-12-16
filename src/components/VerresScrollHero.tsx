@@ -540,6 +540,7 @@ export function VerresScrollHero() {
     <section
       ref={wrapRef}
       data-header-theme="dark"
+      data-header-hide="scroll-driven"
       className="hero-wrapper lens-scroll-hero"
       aria-labelledby="verres-hero-heading"
     >
