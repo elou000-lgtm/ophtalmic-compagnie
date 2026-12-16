@@ -24592,10 +24592,6 @@ footer {
   animation: mntBrandsScroll 48s linear infinite;
 }
 
-.mnt-brands-marquee:hover .mnt-brands-track {
-  animation-play-state: paused;
-}
-
 .mnt-brands-group {
   display: flex;
   align-items: center;
