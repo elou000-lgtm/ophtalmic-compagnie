@@ -385,7 +385,7 @@ img {
 
 /* ── FULL-WIDTH TRANSPARENT NON-STICKY HEADER + ENLARGED LOGO ──────────── */
 .site-header {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
@@ -396,14 +396,28 @@ img {
   background: transparent;
   border-bottom: 1px solid transparent;
   transition:
-    background-color 0.4s ease,
-    border-color 0.4s ease,
-    color 0.35s ease;
+    transform 0.42s var(--ease-expo),
+    opacity 0.32s ease,
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    backdrop-filter 0.35s ease;
 }
 
-.site-header.is-compact {
+.site-header.is-compact.is-over-light {
   height: var(--header-h);
-  background: transparent;
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom-color: rgba(14, 14, 17, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.site-header.is-compact.is-over-dark {
+  height: var(--header-h);
+  background: rgba(8, 8, 11, 0.72);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .site-header.is-over-dark {
