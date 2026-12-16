@@ -227,6 +227,7 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
       id="hero"
       ref={wrapperRef}
       data-header-theme="dark"
+      data-header-hide="scroll-driven"
       className="hero-wrapper"
       aria-label={t('Ophtalmic Compagnie — L’Art de la Vision', 'Ophtalmic Compagnie — The Art of Vision')}
     >
