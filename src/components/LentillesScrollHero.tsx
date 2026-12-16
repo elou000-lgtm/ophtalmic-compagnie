@@ -465,6 +465,10 @@ export function LentillesScrollHero() {
         onUpdate: (self) => {
           const p = self.progress;
           targetP = p;
+          if (p < 0.99 && !active) {
+            active = true;
+            if (rafId === null) rafId = window.requestAnimationFrame(render);
+          }
           if (wrapRef.current) {
             wrapRef.current.dataset.headerTheme = p >= 0.78 ? 'light' : 'dark';
           }
@@ -473,6 +477,10 @@ export function LentillesScrollHero() {
             lastAct = next;
             setActiveAct(next);
           }
+        },
+        onEnter: () => {
+          active = true;
+          if (rafId === null) rafId = window.requestAnimationFrame(render);
         },
         onLeave: () => {
           active = false;
@@ -552,15 +560,33 @@ export function LentillesScrollHero() {
       0.92
     );
 
+    const refreshId = window.requestAnimationFrame(() => {
+      if (disposed) return;
+      resize();
+      ScrollTrigger.refresh();
+      if (window.scrollY < 100) {
+        targetP = 0;
+        curP = 0;
+        active = true;
+        if (rafId === null) rafId = window.requestAnimationFrame(render);
+      }
+    });
+
     return () => {
       disposed = true;
       active = false;
+      window.cancelAnimationFrame(refreshId);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
       tl.scrollTrigger?.kill();
       tl.kill();
-      if (gl && prog) gl.deleteProgram(prog);
+      if (gl) {
+        textures.forEach((t) => t && gl.deleteTexture(t));
+        if (vao) gl.deleteVertexArray(vao);
+        if (prog) gl.deleteProgram(prog);
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+      }
     };
   }, []);
 

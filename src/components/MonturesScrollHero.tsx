@@ -420,6 +420,11 @@ export function MonturesScrollHero() {
         onUpdate: (self) => {
           const p = self.progress;
           targetP = p;
+          if (p < 0.99 && !active) {
+            active = true;
+            void video.play().catch(() => {});
+            if (rafId === null) rafId = window.requestAnimationFrame(render);
+          }
           if (wrapRef.current) {
             wrapRef.current.dataset.headerTheme = p >= 0.80 ? 'light' : 'dark';
           }
@@ -428,6 +433,11 @@ export function MonturesScrollHero() {
             lastAct = next;
             setActiveAct(next);
           }
+        },
+        onEnter: () => {
+          active = true;
+          void video.play().catch(() => {});
+          if (rafId === null) rafId = window.requestAnimationFrame(render);
         },
         onLeave: () => {
           active = false;
@@ -496,9 +506,24 @@ export function MonturesScrollHero() {
       0.93
     );
 
+    // Ensure fresh ScrollTrigger geometry & active render loop after SPA route transitions
+    const refreshId = window.requestAnimationFrame(() => {
+      if (disposed) return;
+      resize();
+      ScrollTrigger.refresh();
+      if (window.scrollY < 100) {
+        targetP = 0;
+        curP = 0;
+        active = true;
+        void video.play().catch(() => {});
+        if (rafId === null) rafId = window.requestAnimationFrame(render);
+      }
+    });
+
     return () => {
       disposed = true;
       active = false;
+      window.cancelAnimationFrame(refreshId);
       video.pause();
       video.removeAttribute('src');
       video.load();
@@ -507,7 +532,12 @@ export function MonturesScrollHero() {
       window.removeEventListener('pointermove', onMove);
       tl.scrollTrigger?.kill();
       tl.kill();
-      if (gl && prog) gl.deleteProgram(prog);
+      if (gl) {
+        textures.forEach((t) => t && gl.deleteTexture(t));
+        if (vao) gl.deleteVertexArray(vao);
+        if (prog) gl.deleteProgram(prog);
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+      }
     };
   }, []);
 
