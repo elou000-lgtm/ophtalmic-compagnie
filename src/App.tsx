@@ -183,6 +183,7 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [cookiePrefsSignal, setCookiePrefsSignal] = useState(0);
   const [advisorKey, setAdvisorKey] = useState(0);
+  const [routeNonce, setRouteNonce] = useState(0);
   const [routeVeilActive, setRouteVeilActive] = useState(false);
   const [route, setRoute] = useState<AppRoute>(() => readRoute());
   const [showHomePreloader, setShowHomePreloader] = useState(() => readRoute().page === 'home');
@@ -405,6 +406,7 @@ export function App() {
         setAdvisorKey((k) => k + 1);
       }
       isPopNavRef.current = false;
+      setRouteNonce((n) => n + 1);
       setRoute(nextRoute);
 
       const tRefresh = window.setTimeout(() => {
@@ -637,13 +639,13 @@ export function App() {
       </a>
 
       <Header
-        routeKey={routeToPath(route)}
+        routeKey={`${routeToPath(route)}-${routeNonce}`}
         onNavigateTo={handleNavigateTo}
         onOpenOphtalbox={() => setOphtalboxOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
       />
 
-      <main id="main-content">
+      <main id="main-content" key={`${routeToPath(route)}-${routeNonce}`}>
         {route.page === 'article' && activeArticle ? (
           <ArticleDetailPage
             article={activeArticle}
