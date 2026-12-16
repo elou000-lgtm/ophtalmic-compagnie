@@ -150,7 +150,7 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
             </div>
           </div>
 
-          <div className="mvt-hero-metrics">
+          <div className="mvt-hero-metrics" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
             <div>
               <strong>MOTUS®</strong>
               <span>{t('Mécanisme rotatif breveté', 'Patented rotation system')}</span>
@@ -158,10 +158,6 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
             <div>
               <strong>2016</strong>
               <span>{t('Fondée à Milan', 'Founded in Milan')}</span>
-            </div>
-            <div>
-              <strong>ZEISS</strong>
-              <span>{t('Verres solaires haute définition', 'High-definition sun lenses')}</span>
             </div>
             <div>
               <strong>100%</strong>
@@ -239,11 +235,11 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
               <div className="mvt-pillar">
                 <span>03</span>
                 <div>
-                  <h3>{t('Verres solaires ZEISS', 'ZEISS Sun Lenses')}</h3>
+                  <h3>{t('Design milanais & confort quotidien', 'Milanese Design & Everyday Comfort')}</h3>
                   <p>
                     {t(
-                      'Les éditions solaires intègrent des verres ZEISS pour une clarté optique sans compromis.',
-                      'Sun editions feature ZEISS lenses for uncompromising optical clarity.'
+                      'Des silhouettes architecturales dessinées à Milan pour un équilibre et un porté remarquables.',
+                      'Architectural silhouettes designed in Milan for remarkable balance and everyday wearability.'
                     )}
                   </p>
                 </div>

@@ -337,8 +337,8 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
             </p>
             <p>
               {t(
-                'Acétate italien Mazzucchelli, titane usiné avec une précision horlogère, verres solaires ZEISS et capsule collector The Nomad façonnée au Japon.',
-                'Italian Mazzucchelli acetate, precision-machined titanium, ZEISS sun lenses, and The Nomad collector capsule handcrafted in Japan.'
+                'Acétate italien Mazzucchelli, titane usiné avec une précision horlogère et capsule collector The Nomad façonnée au Japon.',
+                'Italian Mazzucchelli acetate, precision-machined titanium, and The Nomad collector capsule handcrafted in Japan.'
               )}
             </p>
 

@@ -39,8 +39,8 @@ export const MOVITRA_COLLECTIONS: MovitraCollectionMeta[] = [
     type: 'sun',
     labelFr: 'Acétate Solaire',
     labelEn: 'Acetate Sun',
-    taglineFr: 'Silhouettes sculpturales en acétate italien, équipées de verres solaires ZEISS haute définition.',
-    taglineEn: 'Sculptural Italian acetate silhouettes fitted with high-definition ZEISS sun lenses.',
+    taglineFr: 'Silhouettes sculpturales en acétate italien haute densité avec système rotatif breveté MOTUS.',
+    taglineEn: 'Sculptural high-density Italian acetate silhouettes with the patented MOTUS rotation system.',
   },
   {
     id: 'combo-optical',
@@ -75,8 +75,8 @@ export const MOVITRA_COLLECTIONS: MovitraCollectionMeta[] = [
     type: 'sun',
     labelFr: 'Titane Solaire',
     labelEn: 'Titanium Sun',
-    taglineFr: 'Minimalisme architectural en titane et verres solaires ZEISS haute performance.',
-    taglineEn: 'Architectural titanium minimalism paired with high-performance ZEISS sun lenses.',
+    taglineFr: 'Minimalisme architectural en titane pur et mécanisme rotatif breveté MOTUS.',
+    taglineEn: 'Architectural pure titanium minimalism with the patented MOTUS rotation mechanism.',
   },
   {
     id: 'ultralight-optical',
