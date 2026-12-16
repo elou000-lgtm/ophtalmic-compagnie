@@ -499,7 +499,7 @@ export function ObsidianCloudTransition({ onNavigateTo }: ObsidianCloudTransitio
   }, []);
 
   return (
-    <div ref={wrapRef} data-header-theme="light" className="ink-portal-wrap">
+    <div ref={wrapRef} data-header-theme="light" data-header-hide="scroll-driven" className="ink-portal-wrap">
       <div ref={stageRef} className="ink-portal-stage">
         {/* Full-Width 60fps Scroll-Driven Eyewear Sequence Canvas */}
         <div className="fashion-stage-viewport" aria-hidden="true">

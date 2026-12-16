@@ -438,6 +438,7 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
         ref={voyageWrapRef}
         className="section-dark hist-voyage-wrap"
         data-header-theme="dark"
+        data-header-hide="scroll-driven"
         aria-label={t('Voyage chronologique de 1986 à 2026', 'Chronological journey from 1986 to 2026')}
       >
         <div

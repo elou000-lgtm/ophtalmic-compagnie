@@ -384,7 +384,7 @@ export function SantePage({ onNavigateTo }: SantePageProps) {
   return (
     <div className="sante-page">
       {/* ── SECTION 1: SCROLL-DRIVEN CRYSTAL DROP HERO ── */}
-      <header ref={heroRef} className="section-dark sante-hero-v2" data-header-theme="dark">
+      <header ref={heroRef} className="section-dark sante-hero-v2" data-header-theme="dark" data-header-hide="scroll-driven">
         <div className="sante-hero-media" aria-hidden="true">
           <canvas ref={seqCanvasRef} className="sante-hero-seq-canvas" />
           <div className="sante-hero-scrim" />
