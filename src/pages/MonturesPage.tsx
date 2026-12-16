@@ -314,8 +314,28 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
       >
         <div className="shell mnt-movitra-grid">
           <div className="mnt-movitra-copy">
-            <p className="eyebrow">
+            <p className="eyebrow" style={{ gap: '0.75rem' }}>
               <span className="eyebrow-rule" />
+              <span
+                aria-hidden="true"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                }}
+              >
+                <svg width="20" height="13" viewBox="0 0 21 14" style={{ borderRadius: '2px', overflow: 'hidden', boxShadow: '0 0 0 1px rgba(255,255,255,0.22)' }}>
+                  <rect x="0" y="0" width="7" height="14" fill="#002395" />
+                  <rect x="7" y="0" width="7" height="14" fill="#F4F5F0" />
+                  <rect x="14" y="0" width="7" height="14" fill="#ED2939" />
+                </svg>
+                <span style={{ color: '#d6c193', fontSize: '0.7rem', lineHeight: 1 }}>×</span>
+                <svg width="20" height="13" viewBox="0 0 21 14" style={{ borderRadius: '2px', overflow: 'hidden', boxShadow: '0 0 0 1px rgba(255,255,255,0.22)' }}>
+                  <rect x="0" y="0" width="7" height="14" fill="#008C45" />
+                  <rect x="7" y="0" width="7" height="14" fill="#F4F5F0" />
+                  <rect x="14" y="0" width="7" height="14" fill="#CD212A" />
+                </svg>
+              </span>
               {t(
                 'Distributeur exclusif France',
                 'Exclusive Distributor in France'

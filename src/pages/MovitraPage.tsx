@@ -87,10 +87,26 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
               <div className="mvt-stamp-core">
                 <span className="mvt-stamp-core-top">{t('EXCLUSIF', 'EXCLUSIVE')}</span>
                 <span className="mvt-stamp-core-mid">FRANCE</span>
-                <span className="mvt-stamp-italy" aria-hidden="true">
-                  <i className="is-green" />
-                  <i className="is-white" />
-                  <i className="is-red" />
+                <span
+                  aria-hidden="true"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.3rem',
+                    marginTop: '0.32rem',
+                  }}
+                >
+                  <svg width="18" height="11" viewBox="0 0 21 14" style={{ borderRadius: '1.5px', boxShadow: '0 0 0 1px rgba(255,255,255,0.24)' }}>
+                    <rect x="0" y="0" width="7" height="14" fill="#002395" />
+                    <rect x="7" y="0" width="7" height="14" fill="#F4F5F0" />
+                    <rect x="14" y="0" width="7" height="14" fill="#ED2939" />
+                  </svg>
+                  <span style={{ color: '#d6c193', fontSize: '0.62rem', lineHeight: 1 }}>×</span>
+                  <svg width="18" height="11" viewBox="0 0 21 14" style={{ borderRadius: '1.5px', boxShadow: '0 0 0 1px rgba(255,255,255,0.24)' }}>
+                    <rect x="0" y="0" width="7" height="14" fill="#008C45" />
+                    <rect x="7" y="0" width="7" height="14" fill="#F4F5F0" />
+                    <rect x="14" y="0" width="7" height="14" fill="#CD212A" />
+                  </svg>
                 </span>
               </div>
             </div>
