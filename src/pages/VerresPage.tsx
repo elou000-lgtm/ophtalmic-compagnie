@@ -144,7 +144,7 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
                           onClick={() => onOpenVerre('colorations')}
                         >
                           <span>
-                            {t('Explorer les 180+ teintes', 'Explore 180+ tints')}
+                            {t('Explorer', 'Explore')}
                           </span>
                           <span aria-hidden="true">→</span>
                         </button>
