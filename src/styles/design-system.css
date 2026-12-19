@@ -17059,7 +17059,7 @@ img {
   aspect-ratio: 9 / 16;
   overflow: hidden;
   background: #eaeae6;
-  border-radius: 2px;
+  border-radius: 44px 0 44px 0;
 }
 
 .sig-card-media {
