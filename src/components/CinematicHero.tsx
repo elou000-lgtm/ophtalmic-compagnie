@@ -391,7 +391,7 @@ export function CinematicHero({ onNavigateTo: _onNavigateTo }: CinematicHeroProp
               OPHTALMIC COMPAGNIE
             </p>
             <p className="cartier-hero-title cartier-hero-title--ink">
-              {t('QUATRE DÉCENNIES DE HAUTE OPTIQUE', 'FOUR DECADES OF HAUTE OPTIQUE')}
+              {t('QUATRE DÉCENNIES DE HAUTE PRÉCISION', 'FOUR DECADES OF HIGH PRECISION')}
             </p>
           </div>
         </div>
