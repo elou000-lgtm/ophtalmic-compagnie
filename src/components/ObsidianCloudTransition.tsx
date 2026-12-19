@@ -376,7 +376,19 @@ export function ObsidianCloudTransition({ onNavigateTo }: ObsidianCloudTransitio
       currentFrame += (targetFrame - currentFrame) * 0.22;
       if (Math.abs(targetFrame - currentFrame) < 0.005) currentFrame = targetFrame;
 
-      renderSequence(false);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const cw = Math.max(1, Math.round((seqCanvas.clientWidth || window.innerWidth) * dpr));
+      const ch = Math.max(1, Math.round((seqCanvas.clientHeight || window.innerHeight) * dpr));
+      const resized = seqCanvas.width !== cw || seqCanvas.height !== ch;
+      if (resized) {
+        seqCanvas.width = cw;
+        seqCanvas.height = ch;
+        curtainCanvas.width = cw;
+        curtainCanvas.height = ch;
+        if (gl) gl.viewport(0, 0, cw, ch);
+      }
+
+      renderSequence(resized);
 
       // Only execute WebGL2 ink curtain shader while curtain is still visible (prog < 0.42)
       if (currentP < 0.42 || targetP < 0.42) {

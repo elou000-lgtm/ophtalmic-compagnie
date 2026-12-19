@@ -359,6 +359,14 @@ export function MonturesScrollHero() {
       curY += (targetY - curY) * 0.08;
 
       if (gl && prog && vao) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const cw = Math.max(1, Math.round((canvas.clientWidth || window.innerWidth) * dpr));
+        const ch = Math.max(1, Math.round((canvas.clientHeight || window.innerHeight) * dpr));
+        if (canvas.width !== cw || canvas.height !== ch) {
+          canvas.width = cw;
+          canvas.height = ch;
+          gl.viewport(0, 0, cw, ch);
+        }
         if (curP < 0.48 && video.readyState >= 2) {
           uploadVideoFrame();
         } else if (!videoTexReady && video.readyState >= 2) {

@@ -171,6 +171,8 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
 
     resize();
     window.addEventListener('resize', resize);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+    ro?.observe(canvas);
 
     const loadOne = (i: number) =>
       new Promise<void>((resolve) => {
@@ -194,6 +196,7 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
       return () => {
         disposed = true;
         window.removeEventListener('resize', resize);
+      ro?.disconnect();
       };
     }
 
@@ -268,6 +271,7 @@ export function MindScrollHero(_props: MindScrollHeroProps) {
     return () => {
       disposed = true;
       window.removeEventListener('resize', resize);
+      ro?.disconnect();
       st?.kill();
     };
   }, []);

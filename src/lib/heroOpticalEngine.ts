@@ -692,6 +692,15 @@ export class HeroOpticalEngine {
   }
 
   private renderFrame() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    const cw = Math.max(1, Math.round((this.canvas.clientWidth || window.innerWidth) * dpr));
+    const ch = Math.max(1, Math.round((this.canvas.clientHeight || window.innerHeight) * dpr));
+    if (this.canvas.width !== cw || this.canvas.height !== ch) {
+      this.canvas.width = cw;
+      this.canvas.height = ch;
+      this.isMobile = window.innerWidth <= 768;
+      if (this.gl) this.gl.viewport(0, 0, cw, ch);
+    }
     const w = this.canvas.width;
     const h = this.canvas.height;
     const elapsed = (performance.now() - this.startTime) * 0.001;

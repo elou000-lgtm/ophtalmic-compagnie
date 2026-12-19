@@ -382,6 +382,14 @@ export function VerresScrollHero() {
       curY += (targetY - curY) * 0.08;
 
       if (gl && prog && vao) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const cw = Math.max(1, Math.round((canvas.clientWidth || window.innerWidth) * dpr));
+        const ch = Math.max(1, Math.round((canvas.clientHeight || window.innerHeight) * dpr));
+        if (canvas.width !== cw || canvas.height !== ch) {
+          canvas.width = cw;
+          canvas.height = ch;
+          gl.viewport(0, 0, cw, ch);
+        }
         gl.useProgram(prog);
         gl.bindVertexArray(vao);
         for (let i = 0; i < 3; i++) {

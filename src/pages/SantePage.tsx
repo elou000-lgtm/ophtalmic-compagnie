@@ -288,6 +288,8 @@ export function SantePage({ onNavigateTo }: SantePageProps) {
 
     resize();
     window.addEventListener('resize', resize);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+    ro?.observe(hero);
 
     const loadOne = (i: number) =>
       new Promise<void>((resolve) => {
@@ -351,6 +353,7 @@ export function SantePage({ onNavigateTo }: SantePageProps) {
     return () => {
       disposed = true;
       window.removeEventListener('resize', resize);
+      ro?.disconnect();
       st?.kill();
     };
   }, []);
