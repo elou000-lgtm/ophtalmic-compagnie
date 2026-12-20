@@ -410,7 +410,7 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
             <figure className="pres-portrait-frame">
               <div className="pres-portrait-media">
                 <img
-                  src="/images/president/charli-tamsot.webp"
+                  src="/images/president/charli-tamsot.webp?v=2"
                   alt={t(
                     'Charli Tamsot, Président Fondateur d’Ophtalmic Compagnie',
                     'Charli Tamsot, Founding Chairman of Ophtalmic Compagnie'
@@ -448,7 +448,7 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
             <div className="pres-aside-card">
               <div className="pres-aside-id">
                 <img
-                  src="/images/president/charli-tamsot.webp"
+                  src="/images/president/charli-tamsot.webp?v=2"
                   alt="Charli Tamsot"
                   className="pres-aside-avatar"
                 />
