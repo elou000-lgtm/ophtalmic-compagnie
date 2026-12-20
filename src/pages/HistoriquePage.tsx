@@ -50,6 +50,7 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [voyageProgress, setVoyageProgress] = useState(0);
   const [expandedYear, setExpandedYear] = useState<string | null>(null);
+  const [filmPlaying, setFilmPlaying] = useState(false);
 
   const activeItem = allMilestones[activeIdx] ?? allMilestones[0];
   const isFortyYears = activeIdx === allMilestones.length - 1;
@@ -484,24 +485,92 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
               overflow: 'hidden',
             }}
           >
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/wPtFl7ZDWKI?rel=0&modestbranding=1"
-              title={t(
-                'Ophtalmic Compagnie — 40 ans d’histoire',
-                'Ophtalmic Compagnie — 40 years of history'
-              )}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-              loading="lazy"
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                border: 0,
-              }}
-            />
+            {filmPlaying ? (
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/wPtFl7ZDWKI?autoplay=1&rel=0&modestbranding=1"
+                title={t(
+                  'Ophtalmic Compagnie — 40 ans d’histoire',
+                  'Ophtalmic Compagnie — 40 years of history'
+                )}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  width: '100%',
+                  height: '100%',
+                  border: 0,
+                }}
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setFilmPlaying(true)}
+                aria-label={t(
+                  'Lancer la vidéo Ophtalmic Compagnie — 40 ans',
+                  'Play Ophtalmic Compagnie — 40 years film'
+                )}
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  width: '100%',
+                  height: '100%',
+                  padding: 0,
+                  border: 0,
+                  background: '#08080b',
+                  cursor: 'pointer',
+                  display: 'grid',
+                  placeItems: 'center',
+                }}
+              >
+                <img
+                  src="/images/master/historique-40ans-1986-poster.webp"
+                  alt={t(
+                    '1986 — L’aventure commence · Film 40 ans Ophtalmic Compagnie',
+                    '1986 — The adventure begins · Ophtalmic Compagnie 40th anniversary film'
+                  )}
+                  loading="lazy"
+                  decoding="async"
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    display: 'block',
+                  }}
+                />
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: 'relative',
+                    zIndex: 2,
+                    width: 'clamp(64px, 7vw, 88px)',
+                    height: 'clamp(64px, 7vw, 88px)',
+                    borderRadius: '999px',
+                    background: 'rgba(8, 8, 11, 0.72)',
+                    border: '1px solid rgba(255, 255, 255, 0.55)',
+                    backdropFilter: 'blur(8px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                    display: 'grid',
+                    placeItems: 'center',
+                    boxShadow: '0 14px 36px rgba(0, 0, 0, 0.45)',
+                    transition: 'transform 0.3s ease, background 0.3s ease',
+                  }}
+                >
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="#ffffff"
+                    style={{ marginLeft: '3px' }}
+                  >
+                    <polygon points="6,4 20,12 6,20" />
+                  </svg>
+                </span>
+              </button>
+            )}
           </div>
         </div>
       </section>
