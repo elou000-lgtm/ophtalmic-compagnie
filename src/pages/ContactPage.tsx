@@ -96,6 +96,9 @@ const PRO_PORTALS = [
 const MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=Ophtalmic+Compagnie+33+rue+des+Vanesses+Villepinte';
 
+const CONTACT_RECIPIENT = 'eyal.a@optix-online.com';
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_RECIPIENT}`;
+
 export function ContactPage({ onNavigateTo }: ContactPageProps) {
   const { isEn, t } = useLocale();
   const [profile, setProfile] = useState<ProfileId>('Opticien');
@@ -104,15 +107,62 @@ export function ContactPage({ onNavigateTo }: ContactPageProps) {
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
   const [rgpd, setRgpd] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const selectedProfile = PROFILES.find((item) => item.id === profile) ?? PROFILES[0];
   const profileLabel = t(selectedProfile.fr, selectedProfile.en);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim() || !rgpd) return;
-    setSubmitted(true);
+    if (submitting || !name.trim() || !email.trim() || !message.trim() || !rgpd) return;
+    if (honeypot) {
+      setSubmitted(true);
+      return;
+    }
+
+    setSubmitting(true);
+    setErrorMsg(null);
+
+    try {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `[Ophtalmic Contact · ${profileLabel}] ${name.trim()}`,
+          _replyto: email.trim(),
+          _template: 'table',
+          _captcha: 'false',
+          _honey: honeypot,
+          Profil: profileLabel,
+          Nom: name.trim(),
+          Email: email.trim(),
+          Téléphone: phone.trim() || 'Non renseigné',
+          Message: message.trim(),
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Send failed');
+      }
+
+      setSubmitted(true);
+    } catch {
+      setErrorMsg(
+        t(
+          'Une erreur est survenue lors de l’envoi. Veuillez réessayer ou nous écrire directement à eyal.a@optix-online.com.',
+          'An error occurred while sending your message. Please try again or email us directly at eyal.a@optix-online.com.'
+        )
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const resetForm = () => {
@@ -121,6 +171,7 @@ export function ContactPage({ onNavigateTo }: ContactPageProps) {
     setPhone('');
     setMessage('');
     setRgpd(false);
+    setErrorMsg(null);
     setSubmitted(false);
   };
 
@@ -271,7 +322,7 @@ export function ContactPage({ onNavigateTo }: ContactPageProps) {
             {submitted ? (
               <div className="contact-success-card" role="status" aria-live="polite">
                 <span className="contact-success-kicker">
-                  {t('Message préparé', 'Message prepared')} · {profileLabel}
+                  {t('Message envoyé', 'Message sent')} · {profileLabel}
                 </span>
                 <h3 className="cartier-serif-editorial">
                   {t('Merci', 'Thank you')}, {name}.
@@ -279,16 +330,15 @@ export function ContactPage({ onNavigateTo }: ContactPageProps) {
                 <p>
                   {isEn ? (
                     <>
-                      Your enquiry has been recorded for our dedicated team{' '}
-                      <strong>({profileLabel})</strong>. You may also send it directly by email to{' '}
-                      <a href="mailto:ophtalmic@ophtalmic.fr">ophtalmic@ophtalmic.fr</a>.
+                      Your enquiry has been successfully sent to our dedicated team{' '}
+                      <strong>({profileLabel})</strong>. We will get back to you promptly at{' '}
+                      <strong>{email}</strong>.
                     </>
                   ) : (
                     <>
-                      Votre demande a bien été enregistrée pour notre équipe dédiée{' '}
-                      <strong>({profileLabel})</strong>. Vous pouvez également l’adresser
-                      directement par messagerie à{' '}
-                      <a href="mailto:ophtalmic@ophtalmic.fr">ophtalmic@ophtalmic.fr</a>.
+                      Votre demande a bien été transmise à notre équipe dédiée{' '}
+                      <strong>({profileLabel})</strong>. Nous vous répondrons dans les plus brefs
+                      délais à l’adresse <strong>{email}</strong>.
                     </>
                   )}
                 </p>
@@ -298,7 +348,7 @@ export function ContactPage({ onNavigateTo }: ContactPageProps) {
                     <span className="cta-arrow" aria-hidden="true">→</span>
                   </button>
                   <a
-                    href={`mailto:ophtalmic@ophtalmic.fr?subject=${encodeURIComponent(
+                    href={`mailto:${CONTACT_RECIPIENT}?subject=${encodeURIComponent(
                       `[Contact ${profileLabel}] ${name}`
                     )}&body=${encodeURIComponent(message)}`}
                     className="btn-lux btn-lux-ghost-dark"
@@ -309,6 +359,16 @@ export function ContactPage({ onNavigateTo }: ContactPageProps) {
               </div>
             ) : (
               <form className="contact-form" onSubmit={handleSubmit}>
+                <input
+                  type="text"
+                  name="_honey"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
+                />
                 <div className="contact-field-group">
                   <span className="contact-field-label">{t('Vous êtes', 'You are')}</span>
                   <div
@@ -427,9 +487,35 @@ export function ContactPage({ onNavigateTo }: ContactPageProps) {
                   </span>
                 </label>
 
+                {errorMsg && (
+                  <p
+                    role="alert"
+                    style={{
+                      margin: 0,
+                      padding: '0.85rem 1rem',
+                      border: '1px solid rgba(185, 28, 28, 0.35)',
+                      background: 'rgba(185, 28, 28, 0.06)',
+                      color: '#991b1b',
+                      fontSize: '0.86rem',
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    {errorMsg}
+                  </p>
+                )}
+
                 <div className="contact-submit-row">
-                  <button type="submit" className="cta-luxury cta-luxury--dark">
-                    <span>{t('Envoyer le message', 'Send message')}</span>
+                  <button
+                    type="submit"
+                    className="cta-luxury cta-luxury--dark"
+                    disabled={submitting}
+                    style={submitting ? { opacity: 0.65, cursor: 'wait' } : undefined}
+                  >
+                    <span>
+                      {submitting
+                        ? t('Envoi en cours…', 'Sending…')
+                        : t('Envoyer le message', 'Send message')}
+                    </span>
                     <span className="cta-arrow" aria-hidden="true">→</span>
                   </button>
                 </div>
