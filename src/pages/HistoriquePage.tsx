@@ -433,6 +433,79 @@ export function HistoriquePage({ onNavigateTo }: HistoriquePageProps) {
         </div>
       </section>
 
+      {/* ── OFFICIAL 40-YEAR FILM SHOWCASE (YOUTUBE) ──────────────────────── */}
+      <section
+        className="section-white"
+        data-header-theme="light"
+        aria-labelledby="hist-film-heading"
+        style={{ paddingBlock: 'clamp(4.5rem, 8vw, 7rem)' }}
+      >
+        <div className="shell">
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'flex-end',
+              justifyContent: 'space-between',
+              gap: '1.25rem',
+              marginBottom: 'clamp(2rem, 3.5vw, 3rem)',
+            }}
+          >
+            <div>
+              <p className="eyebrow eyebrow--light" style={{ marginBottom: '0.85rem' }}>
+                <span className="eyebrow-rule" />
+                {t('Film rétrospectif · 1986 — 2026', 'Retrospective film · 1986 — 2026')}
+              </p>
+              <h2 id="hist-film-heading" className="hist-figures-title" style={{ margin: 0 }}>
+                {t('Quarante ans d’histoire ', 'Forty years of history ')}
+                <em>{t('en images.', 'in motion.')}</em>
+              </h2>
+            </div>
+
+            <a
+              href="https://youtu.be/wPtFl7ZDWKI"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-editorial"
+            >
+              <span>{t('Ouvrir sur YouTube', 'Watch on YouTube')}</span>
+              <span className="arrow-icon" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              aspectRatio: '16 / 9',
+              backgroundColor: '#08080b',
+              border: '1px solid rgba(8, 8, 8, 0.12)',
+              boxShadow: '0 28px 70px rgba(8, 8, 8, 0.12)',
+              overflow: 'hidden',
+            }}
+          >
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/wPtFl7ZDWKI?rel=0&modestbranding=1"
+              title={t(
+                'Ophtalmic Compagnie — 40 ans d’histoire',
+                'Ophtalmic Compagnie — 40 years of history'
+              )}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              loading="lazy"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                border: 0,
+              }}
+            />
+          </div>
+        </div>
+      </section>
+
       {/* ── SPECTACULAR PINNED SCROLL-DRIVEN TIME VOYAGE (1986 -> 2026) ───── */}
       <section
         ref={voyageWrapRef}
