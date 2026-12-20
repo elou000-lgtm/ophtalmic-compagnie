@@ -611,7 +611,6 @@ export function DynamiOsmPage(_props: DynamiOsmPageProps) {
           <div className="dynami-avantages-grid">
             {avantages.map((item) => (
               <article key={item.num} className="dynami-avantage-card">
-                <span className="dynami-avantage-num">{item.num}</span>
                 <h3 className="dynami-avantage-title">{item.title}</h3>
                 <p className="dynami-avantage-desc">{item.desc}</p>
               </article>

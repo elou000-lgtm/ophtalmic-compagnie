@@ -5402,14 +5402,15 @@ img {
 }
 
 .lens-product-tile:hover {
-  background: var(--obsidian);
-  border-color: var(--obsidian);
-  color: var(--white);
+  background: var(--white);
+  border-color: rgba(8, 8, 8, 0.24);
+  color: var(--obsidian);
   transform: translateX(6px);
+  box-shadow: 0 18px 40px rgba(8, 8, 8, 0.08);
 }
 
 .lens-family--dark .lens-product-tile:hover {
-  background: #f6f4ef;
+  background: var(--white);
   border-color: var(--white);
   color: var(--obsidian);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
