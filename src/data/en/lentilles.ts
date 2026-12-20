@@ -12,12 +12,12 @@ export const LENS_FAMILIES_EN: LensFamily[] = [
   {
     id: 'hr-perfexion',
     index: '01',
-    name: 'Ophtalmic HR PerfeXion & Ophtalmic HR 1 Day',
+    name: 'Ophtalmic HR PerfeXion',
     subtitle: 'A new universe for your fittings',
     category: 'Monthly',
-    materialBadge: 'Silicone Hydrogel · Monthly & Daily · RX',
+    materialBadge: 'Silicone Hydrogel · Monthly & RX',
     description:
-      'Complete ranges designed to fit myopic, hyperopic, astigmatic and presbyopic wearers in both monthly and daily disposable formats, with custom-made RX options for astigmatic presbyopes.',
+      'Monthly range designed to fit myopic, hyperopic, astigmatic and presbyopic wearers, with custom-made RX options for astigmatic presbyopes.',
     accentTheme: 'dark',
     image: '/images/master/visual-07-contactology.webp',
     video: '/videos/perfexion.mp4',
@@ -73,6 +73,21 @@ export const LENS_FAMILIES_EN: LensFamily[] = [
         material: 'Silicone Hydrogel',
         tagline: 'A new universe for your fittings',
       },
+    ],
+  },
+  {
+    id: 'hr-1-day',
+    index: '02',
+    name: 'Ophtalmic HR 1 Day',
+    subtitle: 'High-oxygenation 1 Day daily disposable lenses',
+    category: 'Daily',
+    materialBadge: 'Silicone Hydrogel · 1 Day Daily',
+    description:
+      'The freedom of daily replacement paired with high-breathability Silicone Hydrogel for myopia, hyperopia, astigmatism and presbyopia.',
+    accentTheme: 'light',
+    image: '/images/lentilles/ophtalmic-hr-monochrome.webp',
+    imagePosition: '50% 50%',
+    products: [
       {
         id: 'hr-1-day',
         name: 'Ophtalmic HR 1 Day',
@@ -104,7 +119,7 @@ export const LENS_FAMILIES_EN: LensFamily[] = [
   },
   {
     id: 'sweet',
-    index: '02',
+    index: '03',
     name: 'Ophtalmic Sweet',
     subtitle: 'Pushing the boundaries of comfort · Effortlessly gentle fitting',
     category: 'Daily',
@@ -169,14 +184,14 @@ export const LENS_FAMILIES_EN: LensFamily[] = [
   },
   {
     id: 'rx-universel',
-    index: '03',
+    index: '04',
     name: 'Ophtalmic RX Universel',
     subtitle: 'Custom-made RX lenses in Silicone Hydrogel & Hydrogel',
     category: 'Custom RX',
     materialBadge: 'Hydrogel & Silicone Hydrogel · RX',
     description:
       'A comprehensive custom-made range offered in both hydrogel and silicone hydrogel to meet the specific visual needs of every wearer.',
-    accentTheme: 'light',
+    accentTheme: 'dark',
     image: '/images/lentilles/rx-universel-monochrome.webp',
     video: '/videos/rx-universel.mp4',
     imagePosition: '50% 52%',
@@ -265,14 +280,14 @@ export const LENS_FAMILIES_EN: LensFamily[] = [
   },
   {
     id: 'rx-universel-myorelax',
-    index: '04',
+    index: '05',
     name: 'Ophtalmic RX Universel Myorelax',
     subtitle: 'Myopia management',
     category: 'Myopia Management',
     materialBadge: 'Silicone Hydrogel · Myopia Management',
     description:
       'Custom-made contactology solutions dedicated to myopia management, available in spherical and toric geometries to support long-term visual development.',
-    accentTheme: 'dark',
+    accentTheme: 'light',
     image: '/images/lentilles/myorelax-enfant.webp',
     video: '/videos/myorelax.mp4?v=2',
     imagePosition: '50% 30%',
@@ -301,14 +316,14 @@ export const LENS_FAMILIES_EN: LensFamily[] = [
   },
   {
     id: 'srt',
-    index: '05',
+    index: '06',
     name: 'Ophtalmic SRT',
     subtitle: 'ScreenRelax Technology® · Digital eye comfort',
     category: 'Monthly',
     materialBadge: 'Silicone Hydrogel · Monthly',
     description:
       'Engineered with ScreenRelax Technology® to ease accommodative effort during screen use and relieve symptoms associated with digital eye strain.',
-    accentTheme: 'light',
+    accentTheme: 'ivory',
     image: '/images/lentilles/ophtalmic-srt-monochrome.webp',
     imagePosition: '50% 50%',
     products: [
@@ -325,14 +340,14 @@ export const LENS_FAMILIES_EN: LensFamily[] = [
   },
   {
     id: 'hydrofeel-55',
-    index: '06',
+    index: '07',
     name: 'Ophtalmic Hydrofeel 55',
     subtitle: 'Hydration & aspheric geometry',
     category: 'Monthly',
     materialBadge: '55% Hydrogel · Monthly',
     description:
       'Engineered to preserve moisture comfort throughout wearing time, in aspheric geometry for crisp contrast or toric design for dependable axis stability.',
-    accentTheme: 'ivory',
+    accentTheme: 'dark',
     image: '/images/lentilles/hydrofeel-55-editorial.webp?v=2',
     imagePosition: '50% 50%',
     products: [
@@ -358,14 +373,14 @@ export const LENS_FAMILIES_EN: LensFamily[] = [
   },
   {
     id: 'max2-plus',
-    index: '07',
+    index: '08',
     name: 'Ophtalmic Max2+',
     subtitle: 'Maximum wearing comfort · Inherent wettability',
     category: 'Monthly',
     materialBadge: 'Silicone Hydrogel · Bi-weekly',
     description:
       'Bi-weekly silicone hydrogel contact lens offering inherent wettability with no surface treatment or added wetting agent to preserve natural ocular physiology.',
-    accentTheme: 'dark',
+    accentTheme: 'light',
     image: '/images/master/hero-scene2-lens.webp',
     imagePosition: '50% 50%',
     products: [
@@ -382,14 +397,14 @@ export const LENS_FAMILIES_EN: LensFamily[] = [
   },
   {
     id: 'access',
-    index: '08',
+    index: '09',
     name: 'Ophtalmic Access',
     subtitle: 'Accessible daily disposable silicone hydrogel lens',
     category: 'Daily',
     materialBadge: 'Silicone Hydrogel · 1 Day Daily',
     description:
       'The freedom of an accessible daily disposable silicone hydrogel lens with UV filter designed for myopic and hyperopic wearers.',
-    accentTheme: 'light',
+    accentTheme: 'dark',
     image: '/images/lentilles/ophtalmic-hr-monochrome.webp',
     imagePosition: '50% 50%',
     products: [

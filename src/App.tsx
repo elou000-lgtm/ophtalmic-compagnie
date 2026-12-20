@@ -664,6 +664,7 @@ export function App() {
             onNavigateBack={() => navigateRoute({ page: 'lentilles' })}
             onOpenLens={(id) => navigateRoute({ page: 'lens', id })}
             onOpenOphtalbox={() => setOphtalboxOpen(true)}
+            onOpenLocator={() => navigateRoute({ page: 'partenaires' })}
           />
         ) : route.page === 'lentilles' ? (
           <LentillesPage

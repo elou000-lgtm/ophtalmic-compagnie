@@ -13,6 +13,7 @@ interface LensDetailPageProps {
   onNavigateBack: () => void;
   onOpenLens: (id: string) => void;
   onOpenOphtalbox: () => void;
+  onOpenLocator?: () => void;
 }
 
 export function LensDetailPage({
@@ -20,6 +21,7 @@ export function LensDetailPage({
   family,
   onNavigateBack,
   onOpenLens,
+  onOpenLocator,
 }: LensDetailPageProps) {
   const { locale, t } = useLocale();
   const localizedEntry = getLensById(product.id, locale);
@@ -100,6 +102,38 @@ export function LensDetailPage({
                 >
                   <span>{t('Lentille d’essai OPHTALWEB', 'OPHTALWEB trial lens')}</span>
                   <span aria-hidden="true">↗</span>
+                </a>
+
+                <a
+                  href="/opticiens-partenaires"
+                  className="news-action-ghost"
+                  onClick={(e) => {
+                    if (onOpenLocator) {
+                      e.preventDefault();
+                      onOpenLocator();
+                    }
+                  }}
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 21s-6-5.686-6-11a6 6 0 1 1 12 0c0 5.314-6 11-6 11Z" />
+                    <circle cx="12" cy="10" r="2.2" />
+                  </svg>
+                  <span>
+                    {t(
+                      'Trouver votre professionnel de la vue',
+                      'Find your eye care professional'
+                    )}
+                  </span>
                 </a>
               </div>
             </div>
