@@ -375,16 +375,6 @@ export function SolutionsEntretienPage({ onNavigateTo }: SolutionsEntretienPageP
 
                   <div className="sol-chapter-actions">
                     <a
-                      href={sol.pdfUrl}
-                      download={sol.pdfDownload}
-                      target={sol.pdfDownload ? undefined : '_blank'}
-                      rel={sol.pdfDownload ? undefined : 'noopener noreferrer'}
-                      className="cta-luxury cta-luxury--dark"
-                    >
-                      <span>{sol.pdfLabel}</span>
-                      <span className="cta-arrow" aria-hidden="true">↓</span>
-                    </a>
-                    <a
                       href="https://www.ophtalmic-espace.fr"
                       target="_blank"
                       rel="noopener noreferrer"

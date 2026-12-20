@@ -9,7 +9,7 @@ interface LentillesPageProps {
   onOpenLens: (id: string) => void;
 }
 
-export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProps) {
+export function LentillesPage({ onOpenLens }: LentillesPageProps) {
   const { locale, t } = useLocale();
   const { correctionFilters, correctionFilterLabels, families } = getLentillesData(locale);
   const [correction, setCorrection] = useState<CorrectionFilter>('Toutes');
@@ -72,7 +72,7 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
                 onClick={() => scrollToFamily(fam.id)}
               >
                 <span className="lens-jump-num">{fam.index}</span>
-                <span>{fam.name.replace(/^Ophtalmic\s+/, '')}</span>
+                <span>{fam.name}</span>
               </button>
             ))}
           </div>
@@ -243,25 +243,26 @@ export function LentillesPage({ onOpenOphtalbox, onOpenLens }: LentillesPageProp
             <span className="lens-pro-cta">{t('Ouvrir OPHTALWEB ↗', 'Open OPHTALWEB ↗')}</span>
           </a>
 
-          <button
-            type="button"
+          <a
+            href="https://databox.ophtalmic-compagnie.fr/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="lens-pro-card lens-pro-card--dark"
-            onClick={onOpenOphtalbox}
           >
             <span className="eyebrow">
-              {t('03 · Cabinet connecté', '03 · Connected practice')}
+              {t('03 · Calculateur', '03 · Fitting calculator')}
             </span>
-            <h3 className="lens-pro-title">OPHTALBOX</h3>
+            <h3 className="lens-pro-title">DATABOX</h3>
             <p className="lens-pro-desc">
               {t(
-                'Meuble connecté de lentilles d’essai avec recherche lumineuse et réassort automatisé.',
-                'Connected trial lens cabinet with illuminated search and automated replenishment.'
+                'Le puissant calculateur mis à disposition des professionnels de la vue pour simplifier l’adaptation et la commande de lentilles de contact.',
+                'The powerful calculator made available to eye care professionals to simplify contact lens fitting and ordering.'
               )}
             </p>
             <span className="lens-pro-cta">
-              {t('Voir la démonstration →', 'View demonstration →')}
+              {t('Ouvrir DATABOX ↗', 'Open DATABOX ↗')}
             </span>
-          </button>
+          </a>
         </div>
       </section>
 

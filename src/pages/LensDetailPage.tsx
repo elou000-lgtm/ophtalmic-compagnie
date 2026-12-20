@@ -20,7 +20,6 @@ export function LensDetailPage({
   family,
   onNavigateBack,
   onOpenLens,
-  onOpenOphtalbox,
 }: LensDetailPageProps) {
   const { locale, t } = useLocale();
   const localizedEntry = getLensById(product.id, locale);
@@ -151,29 +150,31 @@ export function LensDetailPage({
 
             <div className="lens-specs-probox">
               <p className="eyebrow eyebrow--light" style={{ marginBottom: '0.6rem' }}>
-                {t('Cabinet & Magasin connecté', 'Connected Practice & Store')}
+                {t('Calculateur contactologie', 'Contactology Calculator')}
               </p>
               <p className="lens-specs-probox-copy">
                 {locale === 'en' ? (
                   <>
-                    Locate your trial lenses instantly in-practice with the connected{' '}
-                    <strong>Ophtalbox</strong> cabinet.
+                    The powerful <strong>Databox</strong> calculator made available to eye care
+                    professionals to simplify contact lens fitting and ordering.
                   </>
                 ) : (
                   <>
-                    Retrouvez instantanément vos lentilles d’essai en cabinet grâce au meuble connecté{' '}
-                    <strong>Ophtalbox</strong>.
+                    Le puissant calculateur <strong>Databox</strong> mis à disposition des
+                    professionnels de la vue pour simplifier l’adaptation et la commande de
+                    lentilles de contact.
                   </>
                 )}
               </p>
-              <button
-                type="button"
+              <a
+                href="https://databox.ophtalmic-compagnie.fr/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="link-editorial"
-                onClick={onOpenOphtalbox}
               >
-                <span>{t('Découvrir Ophtalbox', 'Discover Ophtalbox')}</span>
-                <span className="arrow-icon" aria-hidden="true">→</span>
-              </button>
+                <span>{t('Ouvrir Databox', 'Open Databox')}</span>
+                <span className="arrow-icon" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
 

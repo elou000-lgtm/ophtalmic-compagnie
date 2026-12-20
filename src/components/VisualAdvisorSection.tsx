@@ -413,7 +413,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
         href: '/lentilles-de-contact/sweet-1-day-progressive',
         image: '/images/lentilles/sweet-1-day-progressive.webp',
         companions: [
-          { category: 'Haute respirabilité', categoryEn: 'High Breathability', name: 'HR 1 Day Progressive', desc: 'Silicone-hydrogel journalière', descEn: 'Daily silicone hydrogel', href: '/lentilles-de-contact/hr-1-day-progressive' },
+          { category: 'Haute respirabilité', categoryEn: 'High Breathability', name: 'Ophtalmic HR 1 Day Progressive', desc: 'Silicone-hydrogel journalière', descEn: 'Daily silicone hydrogel', href: '/lentilles-de-contact/hr-1-day-progressive' },
           { category: 'En lunettes', categoryEn: 'Eyeglass Option', name: 'Ophtalmic MIND®', desc: 'Verre progressif Multi-Design®', descEn: 'Multi-Design® progressive lens', href: '/verres-et-montures/mind' },
         ],
       };
@@ -463,7 +463,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
         image: '/images/lentilles/hr-perfexion-progressive.webp',
         companions: [
           { category: 'Entretien', categoryEn: 'Lens Care', name: 'Jazz Essentiel', desc: 'Nettoyage & hydratation quotidienne', descEn: 'Daily cleansing & hydration', href: '/solutions-dentretien#jazz-essentiel' },
-          { category: 'Alternative mensuelle', categoryEn: 'Monthly Option', name: 'Ophtalmic Sweet Progressive', desc: 'Confort doux mensuel', descEn: 'Soft monthly progressive', href: '/lentilles-de-contact/sweet-progressive' },
+          { category: 'Alternative bimensuelle', categoryEn: 'Bi-weekly Option', name: 'Ophtalmic Sweet Progressive', desc: 'Confort doux bimensuel', descEn: 'Soft bi-weekly progressive', href: '/lentilles-de-contact/sweet-progressive' },
         ],
       };
     }
@@ -599,8 +599,8 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
         href: priority === 'actif' ? '/lentilles-de-contact/hr-1-day-toric' : '/lentilles-de-contact/hr-perfexion-toric',
         image: priority === 'actif' ? '/images/lentilles/hr-1-day-toric.webp' : '/images/lentilles/hr-perfexion-toric.webp',
         companions: [
-          { category: 'Alternative douceur', categoryEn: 'Soft Option', name: 'Ophtalmic Sweet Toric', desc: 'Mensuelle torique haute douceur', descEn: 'Soft monthly toric lens', href: '/lentilles-de-contact/sweet-toric' },
-          { category: 'Hydrogel', categoryEn: 'Hydrogel', name: 'Hydrofeel 55 Toric', desc: 'Hydratation 55 % pour yeux sensibles', descEn: '55% hydration for sensitive eyes', href: '/lentilles-de-contact/hydrofeel-55-toric' },
+          { category: 'Alternative douceur', categoryEn: 'Soft Option', name: 'Ophtalmic Sweet Toric', desc: 'Bimensuelle torique haute douceur', descEn: 'Soft bi-weekly toric lens', href: '/lentilles-de-contact/sweet-toric' },
+          { category: 'Hydrogel', categoryEn: 'Hydrogel', name: 'Ophtalmic Hydrofeel 55 Toric', desc: 'Hydratation 55 % pour yeux sensibles', descEn: '55% hydration for sensitive eyes', href: '/lentilles-de-contact/hydrofeel-55-toric' },
           { category: 'Entretien', categoryEn: 'Lens Care', name: 'Jazz Essentiel', desc: 'Solution multifonction quotidienne', descEn: 'Daily multipurpose solution', href: '/solutions-dentretien#jazz-essentiel' },
         ],
       };
@@ -907,7 +907,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
         href: '/lentilles-de-contact/sweet-1-day-spheric',
         image: '/images/lentilles/sweet-1-day-spheric.webp',
         companions: [
-          { category: 'Silicone-Hydrogel', categoryEn: 'Silicone Hydrogel', name: 'HR 1 Day', desc: 'Haute oxygénation journalière', descEn: 'High-oxygen daily lens', href: '/lentilles-de-contact/hr-1-day' },
+          { category: 'Silicone-Hydrogel', categoryEn: 'Silicone Hydrogel', name: 'Ophtalmic HR 1 Day', desc: 'Haute oxygénation journalière', descEn: 'High-oxygen daily lens', href: '/lentilles-de-contact/hr-1-day' },
           { category: 'Hydratation', categoryEn: 'Hydration', name: 'Ophtalmic Hydrofeel®', desc: 'Confort oculaire sans conservateur', descEn: 'Preservative-free ocular comfort', href: '/sante#hydrofeel' },
         ],
       };
@@ -933,7 +933,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
         image: priority === 'actif' ? '/images/lentilles/hr-1-day-toric.webp' : '/images/lentilles/hr-perfexion-toric.webp',
         companions: [
           { category: 'Mensuelle douceur', categoryEn: 'Soft Monthly', name: 'Sweet Toric', desc: 'Confort hydratant mensuel', descEn: 'Hydrating monthly comfort', href: '/lentilles-de-contact/sweet-toric' },
-          { category: 'Hydrogel', categoryEn: 'Hydrogel', name: 'Hydrofeel 55 Toric', desc: 'Haute teneur en eau', descEn: 'High water content', href: '/lentilles-de-contact/hydrofeel-55-toric' },
+          { category: 'Hydrogel', categoryEn: 'Hydrogel', name: 'Ophtalmic Hydrofeel 55 Toric', desc: 'Haute teneur en eau', descEn: 'High water content', href: '/lentilles-de-contact/hydrofeel-55-toric' },
           { category: 'Entretien', categoryEn: 'Lens Care', name: 'Jazz Essentiel', desc: 'Solution multifonction dédiée', descEn: 'Dedicated multipurpose solution', href: '/solutions-dentretien#jazz-essentiel' },
         ],
       };
@@ -991,7 +991,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
       image: priority === 'confort' ? '/images/lentilles/sweet-spheric.webp' : '/images/lentilles/hr-perfexion-spheric.webp',
       companions: [
         { category: 'Entretien', categoryEn: 'Lens Care', name: 'Jazz Essentiel', desc: 'Nettoyage, rinçage & hydratation', descEn: 'Cleansing, rinsing & hydration', href: '/solutions-dentretien#jazz-essentiel' },
-        { category: 'Hydrogel', categoryEn: 'Hydrogel', name: 'Hydrofeel 55 Aspheric', desc: 'Teneur en eau 55 % haute tolérance', descEn: '55% water content high tolerance', href: '/lentilles-de-contact/hydrofeel-55-aspheric' },
+        { category: 'Hydrogel', categoryEn: 'Hydrogel', name: 'Ophtalmic Hydrofeel 55 Aspheric', desc: 'Teneur en eau 55 % haute tolérance', descEn: '55% water content high tolerance', href: '/lentilles-de-contact/hydrofeel-55-aspheric' },
         { category: 'Bi-mensuelle', categoryEn: 'Bi-Weekly', name: 'Ophtalmic Max2+', desc: 'Renouvellement bi-mensuel', descEn: 'Bi-weekly replacement', href: '/lentilles-de-contact/max2-plus' },
       ],
     };

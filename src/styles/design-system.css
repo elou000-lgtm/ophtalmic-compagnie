@@ -5396,9 +5396,9 @@ img {
 }
 
 .lens-family--dark .lens-product-tile {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: var(--white);
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--obsidian);
 }
 
 .lens-product-tile:hover {
@@ -5409,9 +5409,10 @@ img {
 }
 
 .lens-family--dark .lens-product-tile:hover {
-  background: var(--white);
+  background: #f6f4ef;
   border-color: var(--white);
   color: var(--obsidian);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
 }
 
 .lens-tile-top {
@@ -5893,8 +5894,9 @@ img {
   font-family: var(--font-serif);
   font-size: 1.2rem;
   font-weight: 400;
-  line-height: 1.28;
+  line-height: 1.32;
   color: var(--obsidian);
+  white-space: pre-line;
 }
 
 /* Related Lenses in Same Family */

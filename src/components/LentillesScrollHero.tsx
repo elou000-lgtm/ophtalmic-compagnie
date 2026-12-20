@@ -666,11 +666,13 @@ export function LentillesScrollHero() {
           aria-hidden={activeAct !== 2}
         >
           <div className="cartier-hero-stack">
-            <p className="cartier-hero-title cartier-hero-title--sm">SILICONE HYDROGEL &amp; RX</p>
+            <p className="cartier-hero-title cartier-hero-title--sm">
+              {t('STANDARD & SUR MESURE', 'STANDARD & CUSTOM-MADE')}
+            </p>
             <p className="cartier-scroll-label">
               {t(
-                '28 RÉFÉRENCES · JOURNALIÈRES, MENSUELLES & SUR-MESURE',
-                '28 REFERENCES · DAILY, MONTHLY & CUSTOM-MADE'
+                '28 RÉFÉRENCES · JOURNALIÈRES, BIMENSUELLES & MENSUELLES',
+                '28 REFERENCES · DAILY, BI-WEEKLY & MONTHLY'
               )}
             </p>
           </div>
