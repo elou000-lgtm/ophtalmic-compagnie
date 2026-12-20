@@ -9,7 +9,7 @@ import type {
 export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
   metiers: {
     id: 'metiers',
-    label: 'Our Expertise',
+    label: 'Our Divisions',
     href: '#metiers',
     eyebrow: 'Five Pillars of Expertise',
     summary:

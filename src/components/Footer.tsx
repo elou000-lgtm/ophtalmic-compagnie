@@ -103,7 +103,7 @@ export function Footer({
 
           {/* Business Areas */}
           <div>
-            <h3 className="footer-col-title">{t('Nos métiers', 'Our Expertise')}</h3>
+            <h3 className="footer-col-title">{t('Nos pôles', 'Our Divisions')}</h3>
             <ul className="footer-links">
               {expertiseAreas.map((area) => (
                 <li key={area.id}>

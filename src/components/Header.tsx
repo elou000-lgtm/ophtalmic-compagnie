@@ -156,7 +156,7 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox, onOpenSearch }
               onMouseEnter={() => openMenuTab('metiers')}
               onClick={() => openMenuTab(openMega === 'metiers' ? null : 'metiers')}
             >
-              {t('Nos métiers', 'Our Expertise')}
+              {t('Nos pôles', 'Our Divisions')}
             </button>
 
             <button

@@ -47,7 +47,7 @@ export interface MegaMenuSection {
 export const MEGA_MENUS: Record<string, MegaMenuSection> = {
   metiers: {
     id: 'metiers',
-    label: 'Nos métiers',
+    label: 'Nos pôles',
     href: '#metiers',
     eyebrow: 'Cinq pôles d’expertise',
     summary:
