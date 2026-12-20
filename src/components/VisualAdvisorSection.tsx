@@ -1071,7 +1071,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
         { fr: 'Disponible en pharmacie et chez les opticiens partenaires', en: 'Available in pharmacies and partner opticians' },
       ],
       href: '/sante',
-      image: '/images/mega/mega-sante.webp',
+      image: '/images/sante/kelior-hydrofeel-duo.webp',
       companions: [
         { category: 'Gouttes hydratantes', categoryEn: 'Hydrating Drops', name: 'Ophtalmic Hydrofeel®', desc: 'Hydratation sans conservateur', descEn: 'Preservative-free hydration', href: '/sante#hydrofeel' },
         { category: 'Protection écran', categoryEn: 'Screen Shield', name: 'Blufence UV', desc: 'Filtration lumière bleue sur verres', descEn: 'Blue-light lens filtration', href: '/verres-et-montures/blufence-uv' },
@@ -1096,7 +1096,7 @@ function resolveRecommendation(need: NeedId, sub: string, priority: PriorityId):
       { fr: 'Complémentaire d’une prise en charge RexonEye® en cabinet', en: 'Complements in-office RexonEye® care' },
     ],
     href: '/sante#hydrofeel',
-    image: '/images/mega/mega-sante.webp',
+    image: '/images/sante/hydrofeel-gouttes-studio.webp',
     companions: [
       { category: 'En cabinet', categoryEn: 'In-Office', name: 'RexonEye® (QMR)', desc: 'Traitement non invasif de la sécheresse oculaire', descEn: 'Non-invasive dry eye treatment', href: '/instruments#rexon-eye' },
       { category: 'Micronutrition', categoryEn: 'Micronutrition', name: 'Kelior DHA', desc: 'Soutien nutritionnel oculaire', descEn: 'Ocular nutritional support', href: '/sante' },
