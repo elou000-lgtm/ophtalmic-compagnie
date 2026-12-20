@@ -97,7 +97,7 @@ const MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=Ophtalmic+Compagnie+33+rue+des+Vanesses+Villepinte';
 
 const CONTACT_RECIPIENT = 'eyal.a@optix-online.com';
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_RECIPIENT}`;
+const CONTACT_API_ENDPOINT = '/api/contact';
 
 export function ContactPage({ onNavigateTo }: ContactPageProps) {
   const { isEn, t } = useLocale();
@@ -127,29 +127,25 @@ export function ContactPage({ onNavigateTo }: ContactPageProps) {
     setErrorMsg(null);
 
     try {
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      const response = await fetch(CONTACT_API_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: `[Ophtalmic Contact · ${profileLabel}] ${name.trim()}`,
-          _replyto: email.trim(),
-          _template: 'table',
-          _captcha: 'false',
-          _honey: honeypot,
-          Profil: profileLabel,
-          Nom: name.trim(),
-          Email: email.trim(),
-          Téléphone: phone.trim() || 'Non renseigné',
-          Message: message.trim(),
+          profile: profileLabel,
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          message: message.trim(),
+          honeypot,
         }),
       });
 
       const data = await response.json().catch(() => ({}));
-      if (!response.ok || data.success === 'false' || data.success === false) {
-        throw new Error(data.message || 'Send failed');
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || 'Send failed');
       }
 
       setSubmitted(true);
