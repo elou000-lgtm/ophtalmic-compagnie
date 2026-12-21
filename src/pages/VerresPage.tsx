@@ -340,7 +340,7 @@ export function VerresPage({ onOpenOphtalbox: _onOpenOphtalbox, onOpenVerre, onN
               <img
                 src="/images/brand/espace-logo.png"
                 alt="e·SPACE by Ophtalmic"
-                className="lens-pro-logo"
+                className="lens-pro-logo lens-pro-logo--espace"
               />
             </h3>
             <p className="lens-pro-desc">

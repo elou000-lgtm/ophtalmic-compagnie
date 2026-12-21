@@ -5730,11 +5730,16 @@ img {
 }
 
 .lens-pro-logo {
-  height: clamp(2.15rem, 2.8vw, 2.75rem);
+  height: clamp(3.15rem, 4.2vw, 4.1rem);
   width: auto;
-  max-width: 215px;
+  max-width: 310px;
   object-fit: contain;
   display: block;
+}
+
+.lens-pro-logo--espace {
+  height: clamp(2.35rem, 3.1vw, 3rem);
+  max-width: 240px;
 }
 
 .lens-pro-desc {

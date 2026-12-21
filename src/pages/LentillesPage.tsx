@@ -218,7 +218,7 @@ export function LentillesPage({ onOpenLens }: LentillesPageProps) {
               <img
                 src="/images/brand/espace-logo.png"
                 alt="e·SPACE by Ophtalmic"
-                className="lens-pro-logo"
+                className="lens-pro-logo lens-pro-logo--espace"
               />
             </h3>
             <p className="lens-pro-desc">
@@ -239,7 +239,13 @@ export function LentillesPage({ onOpenLens }: LentillesPageProps) {
             <span className="eyebrow eyebrow--light">
               {t('02 · Ophtalmologistes', '02 · Ophthalmologists')}
             </span>
-            <h3 className="lens-pro-title">OPHTALWEB</h3>
+            <h3 className="lens-pro-title lens-pro-title--logo">
+              <img
+                src="/images/brand/ophtalweb-logo.png"
+                alt="Ophtalweb Contactologie"
+                className="lens-pro-logo lens-pro-logo--espace"
+              />
+            </h3>
             <p className="lens-pro-desc">
               {t(
                 'Calculateurs d’adaptation contactologique et commande de lentilles d’essai RX.',

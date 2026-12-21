@@ -355,7 +355,7 @@ export function ServicesPage({ onOpenOphtalbox: _onOpenOphtalbox, onNavigateTo }
               <img
                 src="/images/brand/espace-logo.png"
                 alt="e·SPACE by Ophtalmic"
-                className="lens-pro-logo"
+                className="lens-pro-logo lens-pro-logo--espace"
               />
             </h3>
             <p className="lens-pro-desc">
@@ -376,7 +376,13 @@ export function ServicesPage({ onOpenOphtalbox: _onOpenOphtalbox, onNavigateTo }
             <span className="eyebrow eyebrow--light">
               {t('02 · Adaptation & Essais', '02 · Fitting & Trials')}
             </span>
-            <h3 className="lens-pro-title">OPHTALWEB</h3>
+            <h3 className="lens-pro-title lens-pro-title--logo">
+              <img
+                src="/images/brand/ophtalweb-logo.png"
+                alt="Ophtalweb Contactologie"
+                className="lens-pro-logo lens-pro-logo--espace"
+              />
+            </h3>
             <p className="lens-pro-desc">
               {t(
                 'Outils d’aide à l’adaptation contactologique et commande de lentilles d’essai pour les professionnels de la vue.',
