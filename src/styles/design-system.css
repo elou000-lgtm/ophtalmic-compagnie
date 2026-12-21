@@ -5706,6 +5706,10 @@ img {
   color: var(--white);
 }
 
+.lens-pro-card--dark .eyebrow {
+  color: rgba(255, 255, 255, 0.84);
+}
+
 .lens-pro-card--dark:hover {
   border-color: rgba(255, 255, 255, 0.42);
 }
@@ -6105,7 +6109,7 @@ img {
 .lens-hero-kicker {
   margin: 0 0 clamp(0.65rem, 1.4vh, 1.1rem);
   font-family: var(--font-sans);
-  font-size: clamp(0.68rem, 0.85vw, 0.82rem);
+  font-size: clamp(0.84rem, 1.08vw, 1.05rem);
   font-weight: 400;
   letter-spacing: 0.34em;
   text-transform: uppercase;

@@ -249,7 +249,7 @@ export function LentillesPage({ onOpenLens }: LentillesPageProps) {
             rel="noopener noreferrer"
             className="lens-pro-card lens-pro-card--dark"
           >
-            <span className="eyebrow">
+            <span className="eyebrow eyebrow--dark">
               {t('03 · Calculateur', '03 · Fitting calculator')}
             </span>
             <h3 className="lens-pro-title">DATABOX</h3>
