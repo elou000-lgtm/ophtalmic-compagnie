@@ -814,22 +814,12 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
 
             {/* Editorial Signature Plate */}
             <footer className="pres-signature-block">
-              <div className="pres-signature-flourish" aria-hidden="true">
-                <svg viewBox="0 0 260 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path
-                    d="M12 44C26 16 44 10 52 24C58 34 38 48 48 48C62 48 76 22 92 24C102 25 96 44 108 42C122 40 134 18 148 20C156 21 148 42 162 40C178 38 192 22 214 26C228 28 236 35 248 30"
-                    stroke="currentColor"
-                    strokeWidth="1.35"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M22 54C88 49 164 47 238 51"
-                    stroke="currentColor"
-                    strokeWidth="0.9"
-                    strokeLinecap="round"
-                    opacity="0.45"
-                  />
-                </svg>
+              <div className="pres-signature-flourish">
+                <img
+                  src="/images/president/charli-tamsot-signature.png"
+                  alt={t('Signature de Charli Tamsot', 'Signature of Charli Tamsot')}
+                  className="pres-signature-img"
+                />
               </div>
               <div className="pres-signature-meta">
                 <strong>Charli Tamsot</strong>

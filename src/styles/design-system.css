@@ -660,7 +660,7 @@ img {
 
 .mega-col-intro {
   padding-right: clamp(1rem, 2.5vw, 2.5rem);
-  border-right: 1px solid rgba(8, 8, 8, 0.08);
+  border-right: none;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -700,8 +700,8 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding-block: 0.95rem;
-  border-bottom: 1px solid rgba(8, 8, 8, 0.09);
+  padding-block: 0.9rem;
+  border-bottom: none;
   color: var(--obsidian);
   transition:
     padding-left 0.45s var(--ease-expo),
@@ -710,20 +710,7 @@ img {
 }
 
 .mega-links-list li:first-child .mega-link-row {
-  border-top: 1px solid rgba(8, 8, 8, 0.09);
-}
-
-.mega-link-row::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: var(--obsidian);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.5s var(--ease-expo);
+  border-top: none;
 }
 
 .mega-links-list.has-hover .mega-link-row:not(.is-focused) {
@@ -734,11 +721,6 @@ img {
 .mega-link-row:hover {
   padding-left: 0.65rem;
   opacity: 1;
-}
-
-.mega-link-row.is-focused::after,
-.mega-link-row:hover::after {
-  transform: scaleX(1);
 }
 
 .mega-link-left {
@@ -14104,8 +14086,17 @@ img {
 }
 
 .pres-signature-flourish {
-  width: 210px;
+  width: 175px;
+  margin-left: clamp(2rem, 5vw, 4.5rem);
   color: var(--obsidian);
+  flex-shrink: 0;
+}
+
+.pres-signature-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .pres-signature-meta {
