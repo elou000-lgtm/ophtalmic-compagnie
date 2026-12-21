@@ -129,6 +129,19 @@ export function GlobalSearchModal({ open, onClose, onNavigateTo }: GlobalSearchM
         keywords: 'montures eyewear lunettes collections',
       },
       {
+        id: 'page-movitra',
+        title: t('Movitra — Montures italiennes brevetées', 'Movitra — Patented Italian Eyewear'),
+        subtitle: t(
+          'Mécanisme rotatif Motus breveté · Acétate, Titane & The Nomad · Distributeur exclusif',
+          'Patented Motus rotating mechanism · Acetate, Titanium & The Nomad · Exclusive distributor'
+        ),
+        category: t('Montures', 'Frames'),
+        href: '/movitra',
+        keywords:
+          'movitra italie milan motus nomad acetate titane ultralight montures lunettes solaires optiques pliables brevet distributeur exclusif',
+        image: '/images/movitra/boutique-corner-cta.webp?v=4',
+      },
+      {
         id: 'page-ois',
         title: t('Ophtalmic Intelligence System (OIS)', 'Ophtalmic Intelligence System (OIS)'),
         subtitle: t('Instruments de précision et unités d’examen ophtalmologique', 'Precision instruments and ophthalmic examination units'),
@@ -334,8 +347,8 @@ export function GlobalSearchModal({ open, onClose, onNavigateTo }: GlobalSearchM
                 <div className="gsearch-empty">
                   <p>
                     {t(
-                      `Aucun résultat pour « ${query} ». Essayez un nom de gamme (MIND, MyoRelax, Sweet 1 Day, Hydrofeel, RexonEye).`,
-                      `No results for “${query}”. Try a range name (MIND, MyoRelax, Sweet 1 Day, Hydrofeel, RexonEye).`
+                      `Aucun résultat pour « ${query} ». Essayez un nom de gamme (MIND, MyoRelax, Sweet 1 Day, Hydrofeel, Movitra, RexonEye).`,
+                      `No results for “${query}”. Try a range name (MIND, MyoRelax, Sweet 1 Day, Hydrofeel, Movitra, RexonEye).`
                     )}
                   </p>
                 </div>

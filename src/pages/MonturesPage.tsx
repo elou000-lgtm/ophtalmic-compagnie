@@ -585,7 +585,13 @@ export function MonturesPage({ onOpenOphtalbox: _onOpenOphtalbox, onNavigateTo }
             className="lens-pro-card"
           >
             <span className="eyebrow eyebrow--light">{t('01 · Portail Pro', '01 · Pro Portal')}</span>
-            <h3 className="lens-pro-title">Ophtalmic Eyewear</h3>
+            <h3 className="lens-pro-title lens-pro-title--logo">
+              <img
+                src="/images/brand/ophtalmic-eyewear-logo-dark.png"
+                alt="Ophtalmic Eyewear"
+                className="lens-pro-logo lens-pro-logo--espace"
+              />
+            </h3>
             <p className="lens-pro-desc">
               {t(
                 'Découvrez toutes les collections de montures et passez vos commandes 24h/24 depuis votre portail E-SPACE.',
