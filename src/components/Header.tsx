@@ -364,14 +364,22 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox, onOpenSearch }
                             )}
                           </div>
                         </div>
-                        {isStaticItem ? (
-                          <span className="mega-link-soon">
-                            {t('Bientôt disponible', 'Coming soon')}
-                          </span>
-                        ) : (
-                          <span className="mega-link-arrow" aria-hidden="true">
-                            {item.action === 'ophtalbox' || item.href.startsWith('#') ? '→' : '↗'}
-                          </span>
+                        {(item.hoverLogo || isStaticItem) && (
+                          <div className="mega-link-right">
+                            {item.hoverLogo && (
+                              <img
+                                src={item.hoverLogo}
+                                alt=""
+                                aria-hidden="true"
+                                className="mega-link-hover-logo"
+                              />
+                            )}
+                            {isStaticItem && (
+                              <span className="mega-link-soon">
+                                {t('Bientôt disponible', 'Coming soon')}
+                              </span>
+                            )}
+                          </div>
                         )}
                       </>
                     );

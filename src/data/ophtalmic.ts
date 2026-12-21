@@ -31,6 +31,7 @@ export interface NavLinkItem {
   previewImage?: string;
   previewVideo?: string;
   previewCaption?: string;
+  hoverLogo?: string;
 }
 
 export interface MegaMenuSection {
@@ -68,6 +69,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         description: 'Verres ophtalmiques Freeform Origine France Garantie et montures',
         previewImage: '/images/mega/mega-vision.jpg?v=2',
         previewCaption: 'Ophtalmic Vision — Verres surfacés à Villepinte & montures',
+        hoverLogo: '/images/brand/ophtalmic-vision-logo.png',
       },
       {
         label: 'Ophtalmic Services',

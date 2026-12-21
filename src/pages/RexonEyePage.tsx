@@ -675,7 +675,6 @@ export function RexonEyePage({ onNavigateTo }: RexonEyePageProps) {
           <div className="rexon-patients-grid">
             {idealPatients.map((item) => (
               <article key={item.num} className="rexon-patient-card">
-                <span className="rexon-patient-num">{item.num}</span>
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
               </article>

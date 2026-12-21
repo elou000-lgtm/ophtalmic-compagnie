@@ -779,6 +779,32 @@ img {
   line-height: 1.45;
 }
 
+.mega-link-right {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  flex-shrink: 0;
+}
+
+.mega-link-hover-logo {
+  height: 30px;
+  width: auto;
+  max-width: 156px;
+  object-fit: contain;
+  opacity: 0;
+  transform: translateX(10px) scale(0.96);
+  pointer-events: none;
+  transition:
+    opacity 0.38s var(--ease-expo),
+    transform 0.48s var(--ease-expo);
+}
+
+.mega-link-row.is-focused .mega-link-hover-logo,
+.mega-link-row:hover .mega-link-hover-logo {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
 .mega-link-arrow {
   font-size: 0.9rem;
   color: var(--mineral-dark);
