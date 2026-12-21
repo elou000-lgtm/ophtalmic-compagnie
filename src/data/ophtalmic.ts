@@ -62,6 +62,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         description: 'Conception et développement de lentilles innovantes',
         previewImage: '/images/lentilles/ophtalmic-hr-monochrome.webp',
         previewCaption: 'Ophtalmic Contactologie — Géométries de haute précision',
+        hoverLogo: '/images/brand/icon-contactologie.png',
       },
       {
         label: 'Ophtalmic Vision',
@@ -69,7 +70,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         description: 'Verres ophtalmiques Freeform Origine France Garantie et montures',
         previewImage: '/images/mega/mega-vision.jpg?v=2',
         previewCaption: 'Ophtalmic Vision — Verres surfacés à Villepinte & montures',
-        hoverLogo: '/images/brand/ophtalmic-vision-logo.png',
+        hoverLogo: '/images/brand/icon-vision.png',
       },
       {
         label: 'Ophtalmic Services',
@@ -77,6 +78,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         description: 'Distribution multimarques, logistique et accompagnement opticiens',
         previewImage: '/images/master/services-logistics.webp',
         previewCaption: 'Ophtalmic Services — Portail E-SPACE & logistique dédiée',
+        hoverLogo: '/images/brand/icon-services.png',
       },
       {
         label: 'Ophtalmic Santé',
@@ -91,6 +93,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         description: 'Instruments d’examen, imagerie et unités connectées',
         previewImage: '/images/mega/mega-ois.jpg?v=2',
         previewCaption: 'OIS — Instrumentation de diagnostic & unités connectées',
+        hoverLogo: '/images/brand/icon-ois.png',
       },
     ],
   },

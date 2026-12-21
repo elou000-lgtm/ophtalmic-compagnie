@@ -357,6 +357,11 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox, onOpenSearch }
                     const rowContent = (
                       <>
                         <div className="mega-link-left">
+                          {item.hoverLogo && (
+                            <span className="mega-link-hover-icon" aria-hidden="true">
+                              <img src={item.hoverLogo} alt="" />
+                            </span>
+                          )}
                           <div>
                             <div className="mega-link-title">{item.label}</div>
                             {item.description && (
@@ -364,21 +369,11 @@ export function Header({ routeKey, onNavigateTo, onOpenOphtalbox, onOpenSearch }
                             )}
                           </div>
                         </div>
-                        {(item.hoverLogo || isStaticItem) && (
+                        {isStaticItem && (
                           <div className="mega-link-right">
-                            {item.hoverLogo && (
-                              <img
-                                src={item.hoverLogo}
-                                alt=""
-                                aria-hidden="true"
-                                className="mega-link-hover-logo"
-                              />
-                            )}
-                            {isStaticItem && (
-                              <span className="mega-link-soon">
-                                {t('Bientôt disponible', 'Coming soon')}
-                              </span>
-                            )}
+                            <span className="mega-link-soon">
+                              {t('Bientôt disponible', 'Coming soon')}
+                            </span>
                           </div>
                         )}
                       </>

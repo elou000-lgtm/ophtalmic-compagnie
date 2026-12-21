@@ -743,8 +743,42 @@ img {
 
 .mega-link-left {
   display: flex;
-  align-items: baseline;
-  gap: 1.15rem;
+  align-items: center;
+  gap: 0;
+}
+
+.mega-link-hover-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 34px;
+  margin-right: 0;
+  opacity: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  transform: translateX(-8px) scale(0.84);
+  pointer-events: none;
+  transition:
+    width 0.42s var(--ease-expo),
+    margin-right 0.42s var(--ease-expo),
+    opacity 0.34s ease,
+    transform 0.44s var(--ease-expo);
+}
+
+.mega-link-hover-icon img {
+  width: 34px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+}
+
+.mega-link-row.is-focused .mega-link-hover-icon,
+.mega-link-row:hover .mega-link-hover-icon {
+  width: 34px;
+  margin-right: 0.9rem;
+  opacity: 1;
+  transform: translateX(0) scale(1);
 }
 
 .mega-link-num {
@@ -784,25 +818,6 @@ img {
   align-items: center;
   gap: 1.15rem;
   flex-shrink: 0;
-}
-
-.mega-link-hover-logo {
-  height: 30px;
-  width: auto;
-  max-width: 156px;
-  object-fit: contain;
-  opacity: 0;
-  transform: translateX(10px) scale(0.96);
-  pointer-events: none;
-  transition:
-    opacity 0.38s var(--ease-expo),
-    transform 0.48s var(--ease-expo);
-}
-
-.mega-link-row.is-focused .mega-link-hover-logo,
-.mega-link-row:hover .mega-link-hover-logo {
-  opacity: 1;
-  transform: translateX(0) scale(1);
 }
 
 .mega-link-arrow {
@@ -5463,7 +5478,7 @@ img {
   aspect-ratio: 4 / 3;
   width: 100%;
   background: #ffffff;
-  border: 1px solid rgba(8, 8, 8, 0.08);
+  border: none;
   padding: 0.45rem;
   display: grid;
   place-items: center;

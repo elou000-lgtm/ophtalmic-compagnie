@@ -23,6 +23,7 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
         description: 'Design and development of innovative contact lenses',
         previewImage: '/images/lentilles/ophtalmic-hr-monochrome.webp',
         previewCaption: 'Ophtalmic Contactologie — High-precision lens geometries',
+        hoverLogo: '/images/brand/icon-contactologie.png',
       },
       {
         label: 'Ophtalmic Vision',
@@ -30,7 +31,7 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
         description: 'Origine France Garantie Freeform ophthalmic lenses and frames',
         previewImage: '/images/mega/mega-vision.jpg?v=2',
         previewCaption: 'Ophtalmic Vision — Lenses surfaced in Villepinte & eyewear',
-        hoverLogo: '/images/brand/ophtalmic-vision-logo.png',
+        hoverLogo: '/images/brand/icon-vision.png',
       },
       {
         label: 'Ophtalmic Services',
@@ -38,6 +39,7 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
         description: 'Multi-brand distribution, logistics, and dedicated optician support',
         previewImage: '/images/master/services-logistics.webp',
         previewCaption: 'Ophtalmic Services — E-SPACE portal & dedicated logistics',
+        hoverLogo: '/images/brand/icon-services.png',
       },
       {
         label: 'Ophtalmic Santé',
@@ -52,6 +54,7 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
         description: 'Examination instruments, imaging systems, and connected refraction units',
         previewImage: '/images/mega/mega-ois.jpg?v=2',
         previewCaption: 'OIS — Diagnostic instrumentation & connected examination units',
+        hoverLogo: '/images/brand/icon-ois.png',
       },
     ],
   },
