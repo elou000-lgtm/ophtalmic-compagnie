@@ -8,7 +8,7 @@ interface MonturesPageProps {
   onNavigateTo: (selector: string) => void;
 }
 
-export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProps) {
+export function MonturesPage({ onOpenOphtalbox: _onOpenOphtalbox, onNavigateTo }: MonturesPageProps) {
   const { locale, t } = useLocale();
   const verresDetails = getVerresDetails(locale);
   const binome = verresDetails['collection-binome'];
@@ -611,21 +611,30 @@ export function MonturesPage({ onOpenOphtalbox, onNavigateTo }: MonturesPageProp
             <span className="lens-pro-cta">{t('Explorer les verres →', 'Explore lenses →')}</span>
           </button>
 
-          <button
-            type="button"
-            className="lens-pro-card lens-pro-card--dark"
-            onClick={onOpenOphtalbox}
+          <a
+            href="https://databox.ophtalmic-compagnie.fr/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lens-pro-card"
           >
-            <span className="eyebrow">{t('03 · Écosystème connecté', '03 · Connected Ecosystem')}</span>
-            <h3 className="lens-pro-title">OPHTALBOX</h3>
+            <span className="eyebrow eyebrow--light">
+              {t('03 · Calculateur', '03 · Fitting calculator')}
+            </span>
+            <h3 className="lens-pro-title lens-pro-title--logo">
+              <img
+                src="/images/brand/databox-logo.png?v=2"
+                alt="dataBOX"
+                className="lens-pro-logo"
+              />
+            </h3>
             <p className="lens-pro-desc">
               {t(
-                'Découvrez l’ensemble des outils connectés Ophtalmic au service de votre magasin.',
-                'Discover the complete suite of Ophtalmic connected tools designed for your practice.'
+                'Le puissant calculateur mis à disposition des professionnels de la vue pour simplifier l’adaptation et la commande de lentilles de contact.',
+                'The powerful calculator made available to eye care professionals to simplify contact lens fitting and ordering.'
               )}
             </p>
-            <span className="lens-pro-cta">{t('Voir la démonstration →', 'Watch the demo →')}</span>
-          </button>
+            <span className="lens-pro-cta">{t('Ouvrir DATABOX ↗', 'Open DATABOX ↗')}</span>
+          </a>
         </div>
       </section>
 

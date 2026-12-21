@@ -10,7 +10,7 @@ interface VerresPageProps {
   onNavigateTo: (selector: string) => void;
 }
 
-export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: VerresPageProps) {
+export function VerresPage({ onOpenOphtalbox: _onOpenOphtalbox, onOpenVerre, onNavigateTo }: VerresPageProps) {
   const { locale, t } = useLocale();
   const [category, setCategory] = useState<VerreCategory>('Tous');
 
@@ -336,7 +336,13 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
             className="lens-pro-card"
           >
             <span className="eyebrow eyebrow--light">{t('01 · Opticiens', '01 · Opticians')}</span>
-            <h3 className="lens-pro-title">E-SPACE</h3>
+            <h3 className="lens-pro-title lens-pro-title--logo">
+              <img
+                src="/images/brand/espace-logo.png"
+                alt="e·SPACE by Ophtalmic"
+                className="lens-pro-logo"
+              />
+            </h3>
             <p className="lens-pro-desc">
               {t(
                 'Commande en ligne 24h/24 de l’ensemble des verres Origine France Garantie et montures.',
@@ -366,25 +372,32 @@ export function VerresPage({ onOpenOphtalbox, onOpenVerre, onNavigateTo }: Verre
             </span>
           </button>
 
-          <button
-            type="button"
-            className="lens-pro-card lens-pro-card--dark"
-            onClick={onOpenOphtalbox}
+          <a
+            href="https://databox.ophtalmic-compagnie.fr/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lens-pro-card"
           >
-            <span className="eyebrow">
-              {t('03 · Écosystème connecté', '03 · Connected ecosystem')}
+            <span className="eyebrow eyebrow--light">
+              {t('03 · Calculateur', '03 · Fitting calculator')}
             </span>
-            <h3 className="lens-pro-title">OPHTALBOX</h3>
+            <h3 className="lens-pro-title lens-pro-title--logo">
+              <img
+                src="/images/brand/databox-logo.png?v=2"
+                alt="dataBOX"
+                className="lens-pro-logo"
+              />
+            </h3>
             <p className="lens-pro-desc">
               {t(
-                'Accès unifié aux outils d’accompagnement optique, mesures 3D Dynami OSM et services pro.',
-                'Unified access to optical support tools, Dynami OSM 3D measurements, and professional services.'
+                'Le puissant calculateur mis à disposition des professionnels de la vue pour simplifier l’adaptation et la commande de lentilles de contact.',
+                'The powerful calculator made available to eye care professionals to simplify contact lens fitting and ordering.'
               )}
             </p>
             <span className="lens-pro-cta">
-              {t('Voir la démonstration →', 'Watch the demonstration →')}
+              {t('Ouvrir DATABOX ↗', 'Open DATABOX ↗')}
             </span>
-          </button>
+          </a>
         </div>
       </section>
     </div>

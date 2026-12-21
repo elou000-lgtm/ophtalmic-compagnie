@@ -214,7 +214,13 @@ export function LentillesPage({ onOpenLens }: LentillesPageProps) {
             className="lens-pro-card"
           >
             <span className="eyebrow eyebrow--light">{t('01 · Opticiens', '01 · Opticians')}</span>
-            <h3 className="lens-pro-title">E-SPACE</h3>
+            <h3 className="lens-pro-title lens-pro-title--logo">
+              <img
+                src="/images/brand/espace-logo.png"
+                alt="e·SPACE by Ophtalmic"
+                className="lens-pro-logo"
+              />
+            </h3>
             <p className="lens-pro-desc">
               {t(
                 'Commande rapide de l’ensemble des gammes de lentilles, suivi logistique et réassort.',
@@ -247,12 +253,18 @@ export function LentillesPage({ onOpenLens }: LentillesPageProps) {
             href="https://databox.ophtalmic-compagnie.fr/"
             target="_blank"
             rel="noopener noreferrer"
-            className="lens-pro-card lens-pro-card--dark"
+            className="lens-pro-card"
           >
-            <span className="eyebrow eyebrow--dark">
+            <span className="eyebrow eyebrow--light">
               {t('03 · Calculateur', '03 · Fitting calculator')}
             </span>
-            <h3 className="lens-pro-title">DATABOX</h3>
+            <h3 className="lens-pro-title lens-pro-title--logo">
+              <img
+                src="/images/brand/databox-logo.png?v=2"
+                alt="dataBOX"
+                className="lens-pro-logo"
+              />
+            </h3>
             <p className="lens-pro-desc">
               {t(
                 'Le puissant calculateur mis à disposition des professionnels de la vue pour simplifier l’adaptation et la commande de lentilles de contact.',

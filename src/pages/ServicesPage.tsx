@@ -11,7 +11,7 @@ interface ServicesPageProps {
   onNavigateTo: (selector: string) => void;
 }
 
-export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProps) {
+export function ServicesPage({ onOpenOphtalbox: _onOpenOphtalbox, onNavigateTo }: ServicesPageProps) {
   const { locale, isEn, t } = useLocale();
   const { metrics, orderToDeliverySteps, distributionExpertiseCards } = getServicesData(locale);
   const heroRef = useRef<HTMLElement>(null);
@@ -351,7 +351,13 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
             <span className="eyebrow eyebrow--light">
               {t('01 · Commandes 24/7', '01 · 24/7 Ordering')}
             </span>
-            <h3 className="lens-pro-title">E-SPACE</h3>
+            <h3 className="lens-pro-title lens-pro-title--logo">
+              <img
+                src="/images/brand/espace-logo.png"
+                alt="e·SPACE by Ophtalmic"
+                className="lens-pro-logo"
+              />
+            </h3>
             <p className="lens-pro-desc">
               {t(
                 'Passez vos commandes multimarques en temps réel, suivez vos expéditions et gérez vos retours et avoirs en ligne.',
@@ -380,23 +386,32 @@ export function ServicesPage({ onOpenOphtalbox, onNavigateTo }: ServicesPageProp
             <span className="lens-pro-cta">{t('Ouvrir OPHTALWEB ↗', 'Open OPHTALWEB ↗')}</span>
           </a>
 
-          <button
-            type="button"
-            className="lens-pro-card lens-pro-card--dark"
-            onClick={onOpenOphtalbox}
+          <a
+            href="https://databox.ophtalmic-compagnie.fr/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lens-pro-card"
           >
-            <span className="eyebrow">{t('03 · Réassort connecté', '03 · Connected restocking')}</span>
-            <h3 className="lens-pro-title">OPHTALBOX</h3>
+            <span className="eyebrow eyebrow--light">
+              {t('03 · Calculateur', '03 · Fitting calculator')}
+            </span>
+            <h3 className="lens-pro-title lens-pro-title--logo">
+              <img
+                src="/images/brand/databox-logo.png?v=2"
+                alt="dataBOX"
+                className="lens-pro-logo"
+              />
+            </h3>
             <p className="lens-pro-desc">
               {t(
-                'Découvrez notre solution connectée de gestion des lentilles d’essai avec réassort automatisé.',
-                'Discover our connected trial contact lens management solution with automated restocking.'
+                'Le puissant calculateur mis à disposition des professionnels de la vue pour simplifier l’adaptation et la commande de lentilles de contact.',
+                'The powerful calculator made available to eye care professionals to simplify contact lens fitting and ordering.'
               )}
             </p>
             <span className="lens-pro-cta">
-              {t('Voir la démonstration →', 'Watch the demonstration →')}
+              {t('Ouvrir DATABOX ↗', 'Open DATABOX ↗')}
             </span>
-          </button>
+          </a>
         </div>
 
         <div className="shell srv-bottom-nav">

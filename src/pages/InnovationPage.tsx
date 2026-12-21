@@ -70,7 +70,7 @@ const CONTROL_STEPS = [
   { num: '04', title: 'Optimiser', titleEn: 'Optimise', text: 'Performance', textEn: 'Optical performance' },
 ];
 
-export function InnovationPage({ onNavigateTo, onOpenOphtalbox }: InnovationPageProps) {
+export function InnovationPage({ onNavigateTo, onOpenOphtalbox: _onOpenOphtalbox }: InnovationPageProps) {
   const { t, isEn } = useLocale();
   const [videoOpen, setVideoOpen] = useState(false);
 
@@ -286,22 +286,23 @@ export function InnovationPage({ onNavigateTo, onOpenOphtalbox }: InnovationPage
               </span>
             </button>
 
-            <button
-              type="button"
+            <a
+              href="https://databox.ophtalmic-compagnie.fr/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inno-flagship-tile"
-              onClick={onOpenOphtalbox}
             >
               <span className="inno-ft-kicker">
-                {t('Écosystème connecté', 'Connected Ecosystem')}
+                {t('Calculateur contactologie', 'Contactology Calculator')}
               </span>
-              <strong>Ophtalbox</strong>
+              <strong>DATABOX</strong>
               <span className="inno-ft-meta">
                 {t(
-                  'Meuble intelligent de lentilles d’essai en cabinet →',
-                  'Intelligent in-practice trial contact lens cabinet →'
+                  'Le puissant calculateur d’adaptation et de commande de lentilles ↗',
+                  'The powerful contact lens fitting and ordering calculator ↗'
                 )}
               </span>
-            </button>
+            </a>
           </div>
         </div>
       </section>

@@ -395,10 +395,11 @@ export const PROFESSIONAL_ECOSYSTEM_EN: ProfessionalGroup[] = [
         external: true,
       },
       {
-        name: 'OPHTALBOX',
-        description: 'Connected trial-lens cabinet with automated lookup and restocking.',
-        href: 'https://www.youtube.com/watch?v=-9ep-YdoIJk',
-        action: 'ophtalbox',
+        name: 'DATABOX',
+        description:
+          'The powerful calculator made available to eye care professionals to simplify contact lens fitting and ordering.',
+        href: 'https://databox.ophtalmic-compagnie.fr/',
+        external: true,
       },
     ],
   },

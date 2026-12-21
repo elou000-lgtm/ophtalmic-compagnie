@@ -485,10 +485,11 @@ export const PROFESSIONAL_ECOSYSTEM: ProfessionalGroup[] = [
         external: true,
       },
       {
-        name: 'OPHTALBOX',
-        description: 'Meuble connecté de lentilles d’essai avec recherche et réassort automatisés.',
-        href: 'https://www.youtube.com/watch?v=-9ep-YdoIJk',
-        action: 'ophtalbox',
+        name: 'DATABOX',
+        description:
+          'Le puissant calculateur mis à disposition des professionnels de la vue pour simplifier l’adaptation et la commande de lentilles de contact.',
+        href: 'https://databox.ophtalmic-compagnie.fr/',
+        external: true,
       },
     ],
   },
