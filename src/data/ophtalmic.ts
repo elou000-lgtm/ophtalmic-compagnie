@@ -86,6 +86,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         description: 'Gouttes Hydrofeel, lingettes, compléments alimentaires Kelior DHA',
         previewImage: '/images/mega/mega-sante.webp',
         previewCaption: 'Ophtalmic Santé — Confort, hydratation & pureté oculaire',
+        hoverLogo: '/images/brand/icon-sante.png',
       },
       {
         label: 'Ophtalmic Intelligence System — OIS',

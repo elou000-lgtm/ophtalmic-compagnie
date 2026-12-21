@@ -47,6 +47,7 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
         description: 'Hydrofeel drops, eyelid wipes, and Kelior DHA nutritional supplements',
         previewImage: '/images/mega/mega-sante.webp',
         previewCaption: 'Ophtalmic Santé — Comfort, hydration & ocular purity',
+        hoverLogo: '/images/brand/icon-sante.png',
       },
       {
         label: 'Ophtalmic Intelligence System — OIS',
