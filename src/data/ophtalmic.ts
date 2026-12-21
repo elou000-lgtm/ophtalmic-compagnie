@@ -435,6 +435,7 @@ export const FRENCH_EXPERTISE_FACTS: VerifiedMilestone[] = [
 
 export interface PortalLink {
   name: string;
+  logo?: string;
   description: string;
   href: string;
   action?: 'ophtalbox';
@@ -464,6 +465,7 @@ export const PROFESSIONAL_ECOSYSTEM: ProfessionalGroup[] = [
     portals: [
       {
         name: 'E-SPACE',
+        logo: '/images/brand/espace-logo.png',
         description: 'Portail sécurisé de commande verres, lentilles, montures et suivi logistique.',
         href: 'https://www.ophtalmic-espace.fr',
         external: true,
@@ -481,12 +483,14 @@ export const PROFESSIONAL_ECOSYSTEM: ProfessionalGroup[] = [
     portals: [
       {
         name: 'OPHTALWEB',
+        logo: '/images/brand/ophtalweb-logo.png',
         description: 'Portail contactologie dédié : commande de lentilles d’essai et calculateurs.',
         href: 'https://www.ophtalweb.fr',
         external: true,
       },
       {
         name: 'DATABOX',
+        logo: '/images/brand/databox-logo.png?v=2',
         description:
           'Le puissant calculateur mis à disposition des professionnels de la vue pour simplifier l’adaptation et la commande de lentilles de contact.',
         href: 'https://databox.ophtalmic-compagnie.fr/',
@@ -505,12 +509,14 @@ export const PROFESSIONAL_ECOSYSTEM: ProfessionalGroup[] = [
     portals: [
       {
         name: 'E-PHARMA',
+        logo: '/images/brand/epharma-logo.png',
         description: 'Plateforme dédiée aux officines pour les solutions, gouttes et compléments santé.',
         href: 'https://epharma.ophtalmic.fr',
         external: true,
       },
       {
         name: 'Gammes Santé & Hydratation',
+        logo: '/images/brand/ophtalmic-sante-logo.svg',
         description: 'Gouttes Hydrofeel sans conservateur, solutions Jazz et micronutrition Kelior DHA.',
         href: '/sante',
         external: false,

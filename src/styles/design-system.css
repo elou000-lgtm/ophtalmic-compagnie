@@ -7,6 +7,11 @@
 
 :root {
   --obsidian: #080808;
+  --midnight-bg: #141f2f;
+  --midnight-gradient:
+    radial-gradient(115% 85% at 88% 8%, rgba(72, 118, 168, 0.26) 0%, transparent 56%),
+    radial-gradient(90% 80% at 10% 96%, rgba(42, 74, 112, 0.24) 0%, transparent 55%),
+    linear-gradient(148deg, #1b283b 0%, #152132 52%, #111b2a 100%);
   --white: #ffffff;
   --ivory: #f7f7f5;
   --paper: #f3f3f0;
@@ -3078,8 +3083,9 @@ img {
 /* Tile 02: High-Contrast Obsidian Dark Tile (5 cols, top-right) */
 .bento-card--dark {
   grid-column: span 5;
-  background: var(--obsidian);
-  border-color: rgba(255, 255, 255, 0.12);
+  background-color: var(--midnight-bg);
+  background-image: var(--midnight-gradient);
+  border-color: rgba(164, 198, 232, 0.18);
   color: var(--white);
 }
 
@@ -3115,6 +3121,40 @@ img {
 .bento-card--dark .ecosystem-role-title,
 .bento-card--dark .portal-name {
   color: var(--white);
+}
+
+.ecosystem-cursor-logo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  pointer-events: none;
+  background: #ffffff;
+  border: 1px solid rgba(8, 8, 8, 0.1);
+  border-radius: 18px 0 18px 0;
+  padding: 0.7rem 1.15rem;
+  box-shadow: 0 22px 48px rgba(8, 8, 8, 0.18);
+  opacity: 0;
+  transition: opacity 0.22s var(--ease-expo);
+  will-change: transform, opacity;
+}
+
+.ecosystem-cursor-logo.is-visible {
+  opacity: 1;
+}
+
+.ecosystem-cursor-logo-img {
+  height: 44px;
+  width: auto;
+  max-width: 215px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ecosystem-cursor-logo {
+    display: none;
+  }
 }
 
 .bento-card--dark .portal-row {

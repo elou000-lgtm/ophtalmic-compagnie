@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { getProfessionalEcosystem } from '../data/ophtalmic';
 import { useLocale } from '../i18n/LocaleContext';
 
@@ -9,6 +10,55 @@ interface ProfessionalEcosystemProps {
 export function ProfessionalEcosystem({ onOpenOphtalbox, onNavigateTo }: ProfessionalEcosystemProps) {
   const { locale, t } = useLocale();
   const professionalEcosystem = getProfessionalEcosystem(locale);
+  const [hoveredLogo, setHoveredLogo] = useState<{ src: string; alt: string } | null>(null);
+  const floatRef = useRef<HTMLDivElement>(null);
+  const posRef = useRef({ x: 0, y: 0, tx: 0, ty: 0, active: false });
+
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      const p = posRef.current;
+      if (p.active && floatRef.current) {
+        p.x += (p.tx - p.x) * 0.24;
+        p.y += (p.ty - p.y) * 0.24;
+        floatRef.current.style.transform = `translate3d(${p.x + 18}px, ${p.y - 36}px, 0)`;
+      }
+      raf = window.requestAnimationFrame(tick);
+    };
+    raf = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(raf);
+  }, []);
+
+  const handlePortalEnter = (
+    e: React.MouseEvent,
+    logo?: string,
+    name?: string
+  ) => {
+    if (!logo) {
+      posRef.current.active = false;
+      setHoveredLogo(null);
+      return;
+    }
+    posRef.current.x = e.clientX;
+    posRef.current.y = e.clientY;
+    posRef.current.tx = e.clientX;
+    posRef.current.ty = e.clientY;
+    posRef.current.active = true;
+    if (floatRef.current) {
+      floatRef.current.style.transform = `translate3d(${e.clientX + 18}px, ${e.clientY - 36}px, 0)`;
+    }
+    setHoveredLogo({ src: logo, alt: name ?? '' });
+  };
+
+  const handlePortalMove = (e: React.MouseEvent) => {
+    posRef.current.tx = e.clientX;
+    posRef.current.ty = e.clientY;
+  };
+
+  const handlePortalLeave = () => {
+    posRef.current.active = false;
+    setHoveredLogo(null);
+  };
 
   return (
     <section
@@ -99,6 +149,9 @@ export function ProfessionalEcosystem({ onOpenOphtalbox, onNavigateTo }: Profess
                         key={portal.name}
                         href={portal.href}
                         className="portal-row"
+                        onMouseEnter={(e) => handlePortalEnter(e, portal.logo, portal.name)}
+                        onMouseMove={handlePortalMove}
+                        onMouseLeave={handlePortalLeave}
                         onClick={(e) => {
                           if (onNavigateTo) {
                             e.preventDefault();
@@ -119,6 +172,9 @@ export function ProfessionalEcosystem({ onOpenOphtalbox, onNavigateTo }: Profess
                         target="_blank"
                         rel="noopener noreferrer"
                         className="portal-row"
+                        onMouseEnter={(e) => handlePortalEnter(e, portal.logo, portal.name)}
+                        onMouseMove={handlePortalMove}
+                        onMouseLeave={handlePortalLeave}
                       >
                         <span className="portal-row-top">
                           <span className="portal-name">{portal.name}</span>
@@ -133,6 +189,21 @@ export function ProfessionalEcosystem({ onOpenOphtalbox, onNavigateTo }: Profess
             );
           })}
         </div>
+      </div>
+
+      {/* Cursor-following floating logo badge on portal hover */}
+      <div
+        ref={floatRef}
+        className={`ecosystem-cursor-logo ${hoveredLogo ? 'is-visible' : ''}`}
+        aria-hidden="true"
+      >
+        {hoveredLogo && (
+          <img
+            src={hoveredLogo.src}
+            alt=""
+            className="ecosystem-cursor-logo-img"
+          />
+        )}
       </div>
     </section>
   );

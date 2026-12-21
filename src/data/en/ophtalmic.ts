@@ -374,6 +374,7 @@ export const PROFESSIONAL_ECOSYSTEM_EN: ProfessionalGroup[] = [
     portals: [
       {
         name: 'E-SPACE',
+        logo: '/images/brand/espace-logo.png',
         description: 'Secure ordering portal for ophthalmic lenses, contact lenses, frames, and logistics tracking.',
         href: 'https://www.ophtalmic-espace.fr',
         external: true,
@@ -391,12 +392,14 @@ export const PROFESSIONAL_ECOSYSTEM_EN: ProfessionalGroup[] = [
     portals: [
       {
         name: 'OPHTALWEB',
+        logo: '/images/brand/ophtalweb-logo.png',
         description: 'Dedicated contactology portal: trial lens ordering and fitting calculators.',
         href: 'https://www.ophtalweb.fr',
         external: true,
       },
       {
         name: 'DATABOX',
+        logo: '/images/brand/databox-logo.png?v=2',
         description:
           'The powerful calculator made available to eye care professionals to simplify contact lens fitting and ordering.',
         href: 'https://databox.ophtalmic-compagnie.fr/',
@@ -415,12 +418,14 @@ export const PROFESSIONAL_ECOSYSTEM_EN: ProfessionalGroup[] = [
     portals: [
       {
         name: 'E-PHARMA',
+        logo: '/images/brand/epharma-logo.png',
         description: 'Dedicated pharmacy platform for lens care solutions, eye drops, and health supplements.',
         href: 'https://epharma.ophtalmic.fr',
         external: true,
       },
       {
         name: 'Eye Health & Hydration Ranges',
+        logo: '/images/brand/ophtalmic-sante-logo.svg',
         description: 'Preservative-free Hydrofeel drops, Jazz solutions, and Kelior DHA micronutrition.',
         href: '/sante',
         external: false,
