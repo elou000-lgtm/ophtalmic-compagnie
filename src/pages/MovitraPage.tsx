@@ -415,9 +415,9 @@ export function MovitraPage({ onNavigateTo }: MovitraPageProps) {
       >
         <div className="mvt-cta-bg" aria-hidden="true">
           <img
-            src="/images/movitra/campaign-cta.jpg"
+            src="/images/movitra/boutique-corner-cta.webp?v=2"
             alt=""
-            style={{ objectPosition: '50% 14%' }}
+            style={{ objectPosition: '55% 48%' }}
             loading="lazy"
           />
           <div className="mvt-cta-scrim" />
