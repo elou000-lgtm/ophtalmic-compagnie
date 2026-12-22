@@ -3128,7 +3128,7 @@ img {
   pointer-events: none;
   background: #ffffff;
   border: 1px solid rgba(8, 8, 8, 0.1);
-  border-radius: 18px 0 18px 0;
+  border-radius: 0;
   padding: 0.7rem 1.15rem;
   box-shadow: 0 22px 48px rgba(8, 8, 8, 0.18);
   opacity: 0;
@@ -17276,11 +17276,11 @@ img {
 
 .sig-card-title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(1.5rem, 2.05vw, 1.9rem);
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.18rem, 1.55vw, 1.48rem);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
   color: var(--ink-primary);
 }
 
@@ -18523,9 +18523,10 @@ img {
 }
 
 .advisor-step-num {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 1rem;
+  font-weight: 500;
 }
 
 .advisor-step-label {
@@ -18611,10 +18612,11 @@ img {
 }
 
 .advisor-question {
-  font-family: var(--font-serif);
-  font-size: clamp(1.95rem, 3.1vw, 2.75rem);
-  font-weight: 300;
-  line-height: 1.12;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.75vw, 2.45rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
   color: var(--white);
   margin: 0;
 }
@@ -18707,11 +18709,11 @@ img {
 }
 
 .advisor-option strong {
-  font-family: var(--font-serif);
-  font-size: clamp(1.55rem, 1.95vw, 1.92rem);
-  font-weight: 300;
-  line-height: 1.22;
-  letter-spacing: 0.005em;
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.45vw, 1.38rem);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
   color: rgba(255, 255, 255, 0.94);
   text-wrap: balance;
   transition: color 0.25s ease;
@@ -18799,18 +18801,20 @@ img {
 
 .advisor-result-name {
   margin-top: 0.6rem;
-  font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 3.3vw, 2.9rem);
-  font-weight: 300;
-  line-height: 1.08;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 2.85vw, 2.55rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
   color: var(--white);
 }
 
 .advisor-result-tagline {
   margin-top: 0.65rem;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.28rem;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 1.05rem;
+  font-weight: 300;
   color: rgba(255, 255, 255, 0.86);
 }
 
@@ -18938,9 +18942,10 @@ img {
 }
 
 .advisor-comp-card strong {
-  font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--white);
 }
 

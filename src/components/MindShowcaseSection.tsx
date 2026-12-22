@@ -151,8 +151,8 @@ interface ConfigOption {
 const MATERIALS_AND_COATINGS: ConfigOption[] = [
   {
     id: 'cozylens',
-    tagFr: 'Conseil Maison',
-    tagEn: 'Maison Pairing',
+    tagFr: 'Conseil Ophtalmic',
+    tagEn: 'Ophtalmic Pairing',
     name: 'Cozylens®',
     descFr: 'Protection UV & lumière bleue intégrée dans la matière',
     descEn: 'In-mass UV & blue-light absorption without tint',
@@ -641,7 +641,7 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
             <div>
               <p className="eyebrow" style={{ marginBottom: '0.9rem' }}>
                 <span className="eyebrow-rule" />
-                {t('Nos astuces en plus · 22 matériaux', 'Maison pairings · 22 materials')}
+                {t('Nos astuces en plus · 22 matériaux', 'Expert pairings · 22 materials')}
               </p>
               <h2 id="mind-config-heading" className="cartier-serif-editorial mind-config-title">
                 {t(

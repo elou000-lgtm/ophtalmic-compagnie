@@ -331,7 +331,7 @@ export function MonturesPage({ onOpenOphtalbox: _onOpenOphtalbox, onNavigateTo }
 
             <p className="mnt-movitra-lead">
               {t(
-                'Ophtalmic Compagnie est le distributeur exclusif France des montures Movitra. Fondée à Milan, la maison italienne révolutionne la lunetterie avec son mécanisme rotatif breveté MOTUS® qui permet à la monture de pivoter sur elle-même pour protéger intégralement les verres.',
+                'Ophtalmic Compagnie est le distributeur exclusif France des montures Movitra. Fondée à Milan, la marque italienne révolutionne la lunetterie avec son mécanisme rotatif breveté MOTUS® qui permet à la monture de pivoter sur elle-même pour protéger intégralement les verres.',
                 'Ophtalmic Compagnie is the exclusive French distributor of Movitra eyewear. Founded in Milan, the Italian house revolutionizes eyewear with its patented MOTUS® rotating mechanism, allowing the frame to twist smoothly and protect both sides of the lenses.'
               )}
             </p>

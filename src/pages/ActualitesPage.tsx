@@ -366,7 +366,7 @@ export function ActualitesPage({ onOpenArticle }: ActualitesPageProps) {
                   {String(articles.length).padStart(2, '0')}
                 </span>
                 <span className="news-hero-count-label">
-                  {t('Articles · Journal de la Maison', 'Articles · Maison Journal')}
+                  {t('Articles · Journal Ophtalmic', 'Articles · Ophtalmic Journal')}
                 </span>
               </div>
             </div>

@@ -197,8 +197,8 @@ const SCIENCE_PILLARS = [
   },
   {
     num: '04',
-    title: 'Maison Française',
-    titleEn: 'French Maison',
+    title: 'Laboratoire Français',
+    titleEn: 'French Laboratory',
     desc: '40 ans d’expertise optique et oculaire depuis 1986.',
     descEn: '40 years of optical and ocular health expertise since 1986.',
   },

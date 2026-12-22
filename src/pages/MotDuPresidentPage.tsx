@@ -28,8 +28,8 @@ const MILESTONES = [
   {
     value: '1986',
     valueEn: '1986',
-    label: 'Fondation de la Maison indépendante française',
-    labelEn: 'Founding of the independent French Maison',
+    label: 'Fondation de la compagnie indépendante française',
+    labelEn: 'Founding of the independent French company',
   },
   {
     value: '40 ans',
@@ -836,7 +836,7 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
           <div className="pres-axes-head">
             <div className="eyebrow">
               <span className="eyebrow-rule" />
-              {t('Cap 2027 · Les engagements de la Maison', '2027 Vision · Commitments of the Maison')}
+              {t('Cap 2027 · Les engagements d’Ophtalmic', '2027 Vision · Ophtalmic Commitments')}
             </div>
             <h2 className="cartier-serif-editorial sante-pillars-title">
               {t('Quatre piliers pour ', 'Four Pillars for ')}
@@ -889,7 +889,7 @@ export function MotDuPresidentPage({ onNavigateTo }: MotDuPresidentPageProps) {
           <div>
             <div className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
-              {t('La Compagnie · Depuis 1986', 'The Maison · Since 1986')}
+              {t('La Compagnie · Depuis 1986', 'The Company · Since 1986')}
             </div>
             <h2 className="cartier-serif-editorial dynami-p-heading">
               {t('Poursuivre la découverte ', 'Continue Exploring ')}
