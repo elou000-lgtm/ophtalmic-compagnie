@@ -467,15 +467,27 @@ export function VerreDetailPage({
               )}
 
               <div className="lens-detail-actions">
-                <a
-                  href="https://www.ophtalmic-espace.fr/EspaceClient/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cta-luxury"
-                >
-                  <span>{t('Commander sur E-SPACE', 'Order on E-SPACE')}</span>
-                  <span className="cta-arrow" aria-hidden="true">↗</span>
-                </a>
+                {currentProduct.id === 'la-ptite-collection' ? (
+                  <a
+                    href="https://www.laptitecollection.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cta-luxury"
+                  >
+                    <span>{t('Découvrir laptitecollection.com', 'Explore laptitecollection.com')}</span>
+                    <span className="cta-arrow" aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <a
+                    href="https://www.ophtalmic-espace.fr/EspaceClient/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cta-luxury"
+                  >
+                    <span>{t('Commander sur E-SPACE', 'Order on E-SPACE')}</span>
+                    <span className="cta-arrow" aria-hidden="true">↗</span>
+                  </a>
+                )}
               </div>
             </div>
 
