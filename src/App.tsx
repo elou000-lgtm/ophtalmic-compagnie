@@ -167,6 +167,7 @@ export function App() {
   const lenisRef = useRef<Lenis | null>(null);
   const lenisTickRef = useRef<((time: number) => void) | null>(null);
   const isPopNavRef = useRef(false);
+  const pendingHashRef = useRef<string | null>(null);
   const transitionTimersRef = useRef<number[]>([]);
 
   const destroyLenis = useCallback(() => {
@@ -355,6 +356,11 @@ export function App() {
       }
     };
     forceTop();
+    // If navigating directly to a hash anchor (e.g. /sante#sante-diagnostic),
+    // do NOT schedule delayed forceTop timers that would snap the page back to 0!
+    if (pendingHashRef.current) {
+      return;
+    }
     const raf1 = window.requestAnimationFrame(forceTop);
     const t50 = window.setTimeout(forceTop, 50);
     const t200 = window.setTimeout(forceTop, 200);
@@ -369,6 +375,7 @@ export function App() {
     // Clear any in-flight route transition timers
     transitionTimersRef.current.forEach((id) => window.clearTimeout(id));
     transitionTimersRef.current = [];
+    pendingHashRef.current = hashAfter ?? null;
 
     // Immediately kill any active Lenis inertia / scroll tween and blur focused link
     destroyLenis();
@@ -443,8 +450,13 @@ export function App() {
         const tHash = window.setTimeout(() => {
           ScrollTrigger.refresh();
           jumpToHashInstant();
-        }, 160);
-        transitionTimersRef.current.push(tHash);
+        }, 170);
+        const tHashSettle = window.setTimeout(() => {
+          ScrollTrigger.refresh();
+          jumpToHashInstant();
+          pendingHashRef.current = null;
+        }, 320);
+        transitionTimersRef.current.push(tHash, tHashSettle);
       }
     };
 
