@@ -6202,6 +6202,7 @@ img {
   max-width: 100vw;
   overflow: hidden;
   pointer-events: none;
+  background: #ffffff;
 }
 
 .lens-act4-marquee-stage {

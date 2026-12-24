@@ -100,7 +100,7 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
       },
       {
         label: 'Eye Health',
-        href: '/sante',
+        href: '/sante#sante-diagnostic',
         description: 'Hydrofeel Larmes, Eye Drops, Eyelid Wipes, and Kelior DHA ranges',
         previewImage: '/images/mega/mega-sante.webp',
         previewCaption: 'Visual Health — Hydrofeel & Kelior DHA',

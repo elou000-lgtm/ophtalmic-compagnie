@@ -139,7 +139,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
       },
       {
         label: 'Santé',
-        href: '/sante',
+        href: '/sante#sante-diagnostic',
         description: 'Gammes Hydrofeel Larmes, Gouttes, Lingettes et Kelior DHA',
         previewImage: '/images/mega/mega-sante.webp',
         previewCaption: 'Santé visuelle — Hydrofeel & Kelior DHA',

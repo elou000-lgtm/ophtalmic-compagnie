@@ -62,9 +62,9 @@ const SANTE_PRODUCTS: SanteProduct[] = [
     backdrop: '#ffffff',
     image: '/images/sante/hydrofeel-gouttes-studio.webp?v=3',
     story:
-      'Synergie unique de trois agents hydratants — acide hyaluronique (0,12 %), HPMC et glycérol végétal — enrichie en acide rosmarinique et vitamine B12 antioxydants pour un soulagement immédiat.',
+      'Synergie unique de trois agents hydratants (acide hyaluronique 0,12 %, HPMC et glycérol végétal) et de trois agents antioxydants (acide rosmarinique, allantoïne et vitamine B12) pour un soulagement immédiat.',
     storyEn:
-      'A unique synergy of three hydrating agents — hyaluronic acid (0.12%), HPMC and plant-derived glycerol — enriched with antioxidant rosmarinic acid and vitamin B12 for immediate relief.',
+      'A unique synergy of three hydrating agents (hyaluronic acid 0.12%, HPMC and plant-derived glycerol) and three antioxidant agents (rosmarinic acid, allantoin and vitamin B12) for immediate relief.',
     tags: ['Acide hyaluronique 0,12 %', 'Yeux secs & allergiques', 'Compatible lentilles'],
     tagsEn: ['Hyaluronic Acid 0.12%', 'Dry & Allergic Eyes', 'Contact Lens Compatible'],
     shopUrl: 'https://ophtalmic-sante.fr/products/gouttes-oculaires-ophtalmic-hydrofeel',

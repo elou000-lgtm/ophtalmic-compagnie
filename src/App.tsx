@@ -409,28 +409,41 @@ export function App() {
       setRouteNonce((n) => n + 1);
       setRoute(nextRoute);
 
+      const jumpToHashInstant = () => {
+        if (!hashAfter) return false;
+        const el = document.querySelector<HTMLElement>(hashAfter);
+        if (!el) return false;
+        const offset = hashAfter === '#sante-diagnostic' ? 0 : -72;
+        const targetTop = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY + offset));
+        window.scrollTo({ top: targetTop, left: 0, behavior: 'instant' as ScrollBehavior });
+        document.documentElement.scrollTop = targetTop;
+        document.body.scrollTop = targetTop;
+        if (lenisRef.current) {
+          lenisRef.current.resize();
+          lenisRef.current.scrollTo(targetTop, { immediate: true, force: true });
+        }
+        window.dispatchEvent(new Event('scroll'));
+        return true;
+      };
+
       const tRefresh = window.setTimeout(() => {
         if (!hashAfter) {
           window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
           document.documentElement.scrollTop = 0;
           document.body.scrollTop = 0;
+        } else {
+          jumpToHashInstant();
         }
         lenisRef.current?.resize();
         ScrollTrigger.refresh();
-      }, 160);
+      }, 90);
       transitionTimersRef.current.push(tRefresh);
 
       if (hashAfter) {
         const tHash = window.setTimeout(() => {
           ScrollTrigger.refresh();
-          const el = document.querySelector<HTMLElement>(hashAfter);
-          if (!el) return;
-          if (lenisRef.current) {
-            lenisRef.current.scrollTo(el, { offset: -80, duration: 1.0 });
-          } else {
-            el.scrollIntoView({ behavior: 'smooth' });
-          }
-        }, 280);
+          jumpToHashInstant();
+        }, 160);
         transitionTimersRef.current.push(tHash);
       }
     };
@@ -446,7 +459,7 @@ export function App() {
       performSwap();
       const tReveal = window.setTimeout(() => {
         setRouteVeilActive(false);
-      }, 45);
+      }, hashAfter ? 185 : 45);
       transitionTimersRef.current.push(tReveal);
     }, 130);
     transitionTimersRef.current.push(tSwap);
