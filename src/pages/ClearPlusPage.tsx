@@ -241,14 +241,6 @@ export function ClearPlusPage({ onNavigateTo }: ClearPlusPageProps) {
                 <span>{t('Découvrir toute la gamme sur E-SPACE', 'Explore the full range on E-SPACE')}</span>
                 <span className="cta-arrow" aria-hidden="true">↗</span>
               </a>
-              <button
-                type="button"
-                className="cp-dual-cta"
-                onClick={() => onNavigateTo('/contact')}
-              >
-                <span>{t('Demander un devis personnalisé', 'Request a custom quote')}</span>
-                <span aria-hidden="true">→</span>
-              </button>
             </div>
           </div>
         </div>
