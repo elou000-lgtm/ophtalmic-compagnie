@@ -738,6 +738,16 @@
       "source": "/sites_produits/ophtalmic-osvenergie-verres-anti-fatigue/:path*",
       "destination": "/verres-et-montures/osv-energie-20",
       "permanent": true
+    },
+    {
+      "source": "/ophtalmic_colorsee",
+      "destination": "/verres-et-montures/colorsee",
+      "permanent": true
+    },
+    {
+      "source": "/ophtalmic_colorsee/:path*",
+      "destination": "/verres-et-montures/colorsee",
+      "permanent": true
     }
   ],
   "rewrites": [

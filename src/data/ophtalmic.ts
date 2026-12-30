@@ -53,14 +53,14 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
     eyebrow: 'Cinq pôles d’expertise',
     summary:
       'De la fabrication de verres de prescription à la contactologie et aux instruments de diagnostic, une maîtrise globale de la chaîne visuelle.',
-    previewImage: '/images/lentilles/ophtalmic-hr-monochrome.webp',
+    previewImage: '/images/lentilles/ophtalmic-hr-monochrome.webp?v=2',
     previewCaption: 'Ophtalmic Contactologie — Géométries de haute précision',
     links: [
       {
         label: 'Ophtalmic Contactologie',
         href: '/lentilles-de-contact',
         description: 'Conception et développement de lentilles innovantes',
-        previewImage: '/images/lentilles/ophtalmic-hr-monochrome.webp',
+        previewImage: '/images/lentilles/ophtalmic-hr-monochrome.webp?v=2',
         previewCaption: 'Ophtalmic Contactologie — Géométries de haute précision',
         hoverLogo: '/images/brand/icon-contactologie.png',
       },

@@ -160,7 +160,7 @@ export const LENS_FAMILIES: LensFamily[] = [
     "materialBadge": "Silicone Hydrogel · Journalières 1 Day",
     "description": "La liberté du renouvellement journalier associée à la haute respirabilité du silicone-hydrogel pour les myopes, hypermétropes, astigmates et presbytes.",
     "accentTheme": "light",
-    "image": "/images/lentilles/ophtalmic-hr-monochrome.webp",
+    "image": "/images/lentilles/ophtalmic-hr-monochrome.webp?v=2",
     "imagePosition": "50% 50%",
     "products": [
       {
@@ -522,7 +522,7 @@ export const LENS_FAMILIES: LensFamily[] = [
     "materialBadge": "Silicone Hydrogel · Journalière 1 Day",
     "description": "La liberté d’une lentille journalière en silicone-hydrogel avec filtre UV dédiée aux myopes et hypermétropes à prix accessible.",
     "accentTheme": "dark",
-    "image": "/images/lentilles/ophtalmic-hr-monochrome.webp",
+    "image": "/images/lentilles/ophtalmic-hr-monochrome.webp?v=2",
     "imagePosition": "50% 50%",
     "products": [
       {

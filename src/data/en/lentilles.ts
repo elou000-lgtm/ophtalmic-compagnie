@@ -85,7 +85,7 @@ export const LENS_FAMILIES_EN: LensFamily[] = [
     description:
       'The freedom of daily replacement paired with high-breathability Silicone Hydrogel for myopia, hyperopia, astigmatism and presbyopia.',
     accentTheme: 'light',
-    image: '/images/lentilles/ophtalmic-hr-monochrome.webp',
+    image: '/images/lentilles/ophtalmic-hr-monochrome.webp?v=2',
     imagePosition: '50% 50%',
     products: [
       {
@@ -405,7 +405,7 @@ export const LENS_FAMILIES_EN: LensFamily[] = [
     description:
       'The freedom of an accessible daily disposable silicone hydrogel lens with UV filter designed for myopic and hyperopic wearers.',
     accentTheme: 'dark',
-    image: '/images/lentilles/ophtalmic-hr-monochrome.webp',
+    image: '/images/lentilles/ophtalmic-hr-monochrome.webp?v=2',
     imagePosition: '50% 50%',
     products: [
       {

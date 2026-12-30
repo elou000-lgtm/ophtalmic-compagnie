@@ -178,23 +178,23 @@ export const VERRES_DETAILS: Record<string, VerreProductDetail> = {
   "colorsee": {
     "id": "colorsee",
     "name": "Colorsee",
-    "subtitle": "Améliore la vision des daltoniens",
+    "subtitle": "Améliore la vision des couleurs pour les daltoniens",
     "category": "Designs",
     "paragraphs": [
-      "Les verres pour daltoniens Ophtalmic Colorsee améliorent la vision des couleurs. Ils sont conçus pour les daltoniens de type protanomal ou deutéranomal.",
-      "Les verres pour daltoniens Ophtalmic Colorsee sont disponibles en verres de stock plan, en clips, ainsi qu’en verres de fabrication en unifocal et progressif.",
-      "Pour obtenir un diagnostic complet du daltonisme, nous recommandons l'utilisation du test d'Ishihara. En fonction des résultats, votre spécialiste de la vue pourra vous conseiller les verres pour daltoniens les plus adaptés à vos besoins.",
-      "Verre pour daltoniens disponible en 2 versions :",
-      "Une pour l’intérieur et une extérieur, en 2 teintes",
-      "Offre une qualité d’image supérieure",
-      "Traitement améliorant la résistance aux rayures",
-      "Traitement anti-reflets oléophobe et hydrophobes",
-      "Protection complète contre les UV - bloque 100% des UVA et UVB"
+      "Les verres pour daltoniens Ophtalmic Colorsee® améliorent la vision des couleurs chez les porteurs protanomaux et deutéranomaux (les deux formes les plus fréquentes de daltonisme).",
+      "En filtrant sélectivement les longueurs d’onde situées dans la zone de chevauchement entre cônes verts et rouges, Colorsee® accentue le contraste entre les teintes et permet de discerner des nuances jusque-là imperceptibles.",
+      "Disponibles en verres de stock plan, en clips, ainsi qu’en verres de fabrication unifocal et progressif, en 2 versions (intérieur et extérieur) et 2 teintes."
     ],
-    "advantages": [],
+    "advantages": [
+      "Conçus pour les deux formes les plus fréquentes de daltonisme : protanomal et deutéranomal",
+      "Disponibles en verres de stock plan, en clips, ainsi qu’en unifocal et progressif (2 versions intérieur/extérieur, 2 teintes)",
+      "Traitement durci anti-rayures et antireflets oléophobe & hydrophobe intégrés automatiquement",
+      "Protection complète contre les UV — bloque 100 % des UVA et UVB",
+      "Accompagnement par test d’Ishihara (38 planches) et adaptation progressive jusqu’à 15 jours"
+    ],
     "guarantees": [
-      "Carte Porteur digitale certifiant leur origine, indiquant les paramètres de l’équipement et coordonnées de l'opticien.",
-      "Les verres pour daltoniens Ophtalmic Colorsee-P bénéficient d'une garantie d’adaptation de 3 mois"
+      "Carte Porteur digitale certifiant leur origine, indiquant les paramètres de l’équipement et coordonnées de l’opticien.",
+      "Les verres pour daltoniens Ophtalmic Colorsee-P bénéficient d’une garantie d’adaptation de 3 mois"
     ],
     "image": "/images/verres/colorsee.webp"
   },
@@ -307,29 +307,24 @@ export const VERRES_DETAILS: Record<string, VerreProductDetail> = {
   "b-fit": {
     "id": "b-fit",
     "name": "B-FIT",
-    "subtitle": "Voyez large",
+    "subtitle": "Voyez large — Verre progressif personnalisé",
     "category": "Designs",
     "paragraphs": [
-      "Ophtalmic B-FIT est un nouveau verre progressif personnalisé au design innovant, conçu pour vous apporter une vision optimale dans toutes zones de vision.",
-      "Sa technologie innovante inédite vous offre une vision parfaite quelle que soit la distance à laquelle vous regardez, vous vous adaptez immédiatement à vos verres. Le design des verres B-FIT est ajusté selon des paramètres de personnalisation qui vous sont propres pour vous offrir une vision plus large et plus confortable. Les verres Ophtalmic B-FIT améliorent l’ergonomie visuelle  pour s’adapter particulièrement à l'utilisation d'appareils numériques portables, vous assurant ainsi un meilleur confort en vision rapprochée.",
-      "Disponible en 18 matériaux, B-FIT s'adapte à toutes vos envies de style et de montures: super amincis pour des verres très fins, ultra-résistants pour les montures percées, polarisés pour du solaire correcteur de qualité.",
-      "Champs de vision XXL",
-      "Confort immédiat en vision rapprochée",
-      "Adaptation instantanée",
-      "Passage fluide entre les zones de vision",
-      "Vision stable en mouvement",
-      "Meilleure ergonomie visuelle",
-      "Verre Haute Résolution, Technologie Freefrom point par point au microns près",
-      "Adaptation sans contrainte à tous les types de montures",
-      "Verres gravés à vos initiales",
-      "Disponible en matériau super aminci 174",
-      "Haute protection solaire avec tous les matériaux polarisés Nupolar et Drivewear"
+      "« Fit » signifie « s’adapter » : Ophtalmic B-FIT® est un verre progressif personnalisé conçu pour s’adapter parfaitement à un mode de vie dynamique et connecté, avec une vision optimale dans toutes les zones de regard.",
+      "Basée sur une technologie de calcul inédite 5× plus précise qu’un progressif standard, sa conception offre une vision Xtra large, jusqu’à 25 % de champs plus larges en vision rapprochée, et une mise au point spécialement optimisée entre 40 et 70 cm pour les smartphones et tablettes.",
+      "Disponible en 18 matériaux (dont Cozylens®, super aminci 1.74 et solaires polarisés Nupolar / Drivewear), B-FIT® s’adapte à tous les styles de montures et est disponible en fabrication française Origine France Garantie (AFNOR Cert. 83956)."
     ],
-    "advantages": [],
+    "advantages": [
+      "Technologie de calcul inédite 5× plus précise qu’un verre progressif standard",
+      "Vision XXL : champs jusqu’à 25 % plus larges en vision rapprochée et mise au point optimisée 40–70 cm",
+      "Personnalisé selon votre prescription, la position de vos yeux en vision de près et les spécificités de votre monture",
+      "Adaptation instantanée, passage fluide entre les zones de vision et vision stable en mouvement",
+      "Disponible en 18 matériaux (Cozylens®, super aminci 1.74, polarisés) et gravé à vos initiales"
+    ],
     "guarantees": [
-      "Disponible en Origine France Garantie",
-      "Carte Porteur digitale (ou physique sur les verres Origine France Garantie) certifiant leur origine, indiquant les paramètres de l’équipement et coordonnées de l'opticien",
-      "Garantie d’adaptation de 6 mois, remplacement gratuit en cas d’insatisfaction."
+      "Disponible en Origine France Garantie (AFNOR Cert. 83956)",
+      "Carte Porteur digitale (ou physique sur les verres Origine France Garantie) certifiant leur origine, indiquant les paramètres de l’équipement et coordonnées de l’opticien",
+      "Garantie d’adaptation de 6 mois et garantie traitement (remplacement gratuit en cas d’insatisfaction)."
     ],
     "image": "/images/verres/b-fit.webp"
   },

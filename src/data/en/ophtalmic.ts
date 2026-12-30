@@ -14,14 +14,14 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
     eyebrow: 'Five Pillars of Expertise',
     summary:
       'From prescription lens manufacturing to contactology and diagnostic instrumentation, complete mastery of the visual care chain.',
-    previewImage: '/images/lentilles/ophtalmic-hr-monochrome.webp',
+    previewImage: '/images/lentilles/ophtalmic-hr-monochrome.webp?v=2',
     previewCaption: 'Ophtalmic Contactologie — High-precision lens geometries',
     links: [
       {
         label: 'Ophtalmic Contactologie',
         href: '/lentilles-de-contact',
         description: 'Design and development of innovative contact lenses',
-        previewImage: '/images/lentilles/ophtalmic-hr-monochrome.webp',
+        previewImage: '/images/lentilles/ophtalmic-hr-monochrome.webp?v=2',
         previewCaption: 'Ophtalmic Contactologie — High-precision lens geometries',
         hoverLogo: '/images/brand/icon-contactologie.png',
       },
