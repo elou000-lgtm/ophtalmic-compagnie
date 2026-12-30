@@ -516,7 +516,7 @@ export const VERRES_DETAILS_EN: Record<string, VerreProductDetail> = {
       'Delivered with a microfibre cloth and a wearer card listing equipment parameters and optician details',
       '3-year Ophtalmic Vision warranty (see in-store terms and conditions)',
     ],
-    image: '/images/verres/blufence-uv.webp',
+    image: '/images/verres/blufence-uv.webp?v=2',
   },
   phasium: {
     id: 'phasium',

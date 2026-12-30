@@ -533,7 +533,7 @@ export const VERRES_DETAILS: Record<string, VerreProductDetail> = {
       "Livrés avec une microfibre ainsi qu’une carte porteur indiquant les paramètres de l’équipement et coordonnées de l'opticien",
       "Garantie Ophtalmic Vision de 3 ans (voir conditions en magasin)"
     ],
-    "image": "/images/verres/blufence-uv.webp"
+    "image": "/images/verres/blufence-uv.webp?v=2"
   },
   "phasium": {
     "id": "phasium",

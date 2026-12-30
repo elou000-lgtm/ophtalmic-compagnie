@@ -192,7 +192,7 @@ export const VERRE_FAMILIES: VerreFamily[] = [
         "name": "Blufence UV",
         "subtitle": "Filtre intelligent contre la lumière bleue",
         "category": "Traitements",
-        "image": "/images/verres/blufence-uv.webp"
+        "image": "/images/verres/blufence-uv.webp?v=2"
       },
       {
         "id": "phasium",
