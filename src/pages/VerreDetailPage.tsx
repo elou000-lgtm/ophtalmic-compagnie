@@ -78,6 +78,17 @@ const VERRE_FILMS: Record<
     placement?: 'top' | 'bottom';
   }
 > = {
+  seaclear: {
+    src: '/videos/seaclear.mp4',
+    ariaFr: 'Film de présentation Ophtalmic Seaclear',
+    ariaEn: 'Ophtalmic Seaclear showcase film',
+    eyebrowFr: 'Traitement Seaclear · En mouvement',
+    eyebrowEn: 'Seaclear Coating · In motion',
+    titleFr: 'Une transparence absolue, ',
+    titleEmFr: 'sans compromis.',
+    titleEn: 'Absolute transparency, ',
+    titleEmEn: 'without compromise.',
+  },
   'blufence-uv': {
     src: '/videos/blufence-uv.mp4',
     ariaFr: 'Film de présentation Blufence UV',

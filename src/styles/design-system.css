@@ -27381,3 +27381,66 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── BLUFENCE UV PCC2 COMPARISON DUO ───────────────────────────────────────── */
+.blufence-duo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.blufence-duo-card {
+  background: var(--ivory);
+  border: 1px solid rgba(8, 8, 8, 0.08);
+  border-radius: 32px 0 32px 0;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.1rem;
+}
+
+.blufence-duo-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 20px 0 20px 0;
+  background: var(--white);
+  border: 1px solid rgba(8, 8, 8, 0.06);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.blufence-duo-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.blufence-duo-title {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--obsidian);
+}
+
+.blufence-duo-desc {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 0.94rem;
+  line-height: 1.72;
+  font-weight: 300;
+  color: rgba(8, 8, 8, 0.74);
+}
+
+@media (max-width: 900px) {
+  .blufence-duo-grid {
+    grid-template-columns: 1fr;
+  }
+}

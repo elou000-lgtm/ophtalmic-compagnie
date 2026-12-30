@@ -193,6 +193,60 @@ export function BlufenceShowcaseSection({ onOpenVerre }: BlufenceShowcaseSection
         </div>
       </section>
 
+      {/* ── SECTION 2B: PERFORMANCES RENFORCÉES & CONFORT OPTIMAL (PCC2) ─── */}
+      <section
+        className="section-white osve-section"
+        data-header-theme="light"
+        aria-labelledby="blufence-pcc2-heading"
+      >
+        <div className="shell">
+          <div className="blufence-duo-grid">
+            <article className="blufence-duo-card">
+              <div className="blufence-duo-media">
+                <img
+                  src="/images/blufence/blufence-logo-card.webp"
+                  alt="Blufence UV — Filtre intelligent UV Absorption Backside"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3 id="blufence-pcc2-heading" className="blufence-duo-title">
+                {t('Performances renforcées', 'Enhanced performance')}
+              </h3>
+              <p className="blufence-duo-desc">
+                {t(
+                  'Blufence UV s’appuie sur la même technologie que le traitement antireflet haut de gamme PCC2 et possède ainsi les mêmes caractéristiques antistatiques, anti-salissures, anti-abrasions et hydrophobes.',
+                  'Blufence UV is built on the same technology as our premium PCC2 anti-reflective coating, delivering the same antistatic, smudge-resistant, scratch-resistant and hydrophobic properties.'
+                )}
+              </p>
+            </article>
+
+            <article className="blufence-duo-card">
+              <div className="blufence-duo-media">
+                <img
+                  src="/images/blufence/blufence-pcc2-compare.webp"
+                  alt={t(
+                    'Comparatif du reflet résiduel entre verres traités PCC2 et verres traités Blufence UV',
+                    'Residual reflection comparison between PCC2-coated lenses and Blufence UV-coated lenses'
+                  )}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3 className="blufence-duo-title">
+                {t('Confort optimal', 'Optimal comfort')}
+              </h3>
+              <p className="blufence-duo-desc">
+                {t(
+                  'La différence entre le traitement Blufence UV et l’anti-reflet PCC2 est visible dans le reflet résiduel du verre correspondant à la longueur d’onde réfléchie, c’est-à-dire un bleu-violet.',
+                  'The difference between Blufence UV and the PCC2 anti-reflective coating is visible in the residual lens reflection corresponding to the reflected wavelength — a subtle blue-violet sheen.'
+                )}
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* ── SECTION 3: LES AVANTAGES + COMPARATIF ÉCRAN + GARANTIE ────────── */}
       <section
         className="section-dark osve-section"
