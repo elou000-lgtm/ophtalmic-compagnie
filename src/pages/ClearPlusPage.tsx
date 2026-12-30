@@ -290,7 +290,7 @@ export function ClearPlusPage({ onNavigateTo }: ClearPlusPageProps) {
               </p>
               <div className="cp-dual-media">
                 <img
-                  src="/images/clearplus/clearplus-personnalisation.webp?v=2"
+                  src="/images/clearplus/clearplus-personnalisation.webp?v=3"
                   alt={t(
                     'Exemple de personnalisation Ophtalmic ClearPlus : sac, étui velours, microfibre et spray marqués au logo de votre magasin avec nuancier de teintes',
                     'Ophtalmic ClearPlus customization example: bag, velvet case, microfiber cloth and spray custom-printed with your store logo alongside color swatches'

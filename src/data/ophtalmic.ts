@@ -92,7 +92,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         label: 'Ophtalmic Intelligence System — OIS',
         href: '/instruments',
         description: 'Instruments d’examen, imagerie et unités connectées',
-        previewImage: '/images/mega/mega-ois.jpg?v=2',
+        previewImage: '/images/mega/mega-ois.jpg?v=3',
         previewCaption: 'OIS — Instrumentation de diagnostic & unités connectées',
         hoverLogo: '/images/brand/icon-ois.png',
       },
@@ -148,7 +148,7 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         label: 'Instruments et matériel',
         href: '/instruments',
         description: 'Équipements de réfraction, topographie et mobilier Ophtalbox',
-        previewImage: '/images/mega/mega-ois.jpg?v=2',
+        previewImage: '/images/mega/mega-ois.jpg?v=3',
         previewCaption: 'Instrumentation OIS — Réfraction, imagerie & mobilier Ophtalbox',
       },
       {

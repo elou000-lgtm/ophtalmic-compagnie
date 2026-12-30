@@ -102,7 +102,7 @@ export function OisPage({ onNavigateTo }: OisPageProps) {
         <div className="shell ois-activity-grid">
           <div className="ois-activity-visual">
             <img
-              src="/images/mega/mega-ois.webp?v=2"
+              src="/images/mega/mega-ois.webp?v=3"
               alt={t(
                 'Instrumentation ophtalmologique professionnelle Ophtalmic Intelligence System',
                 'Ophtalmic Intelligence System professional ophthalmic instrumentation'
