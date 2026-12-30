@@ -206,6 +206,20 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
 export const EXPERTISE_AREAS_EN: ExpertiseArea[] = [
   {
     index: '01',
+    id: 'contactologie',
+    title: 'Ophtalmic Contactologie',
+    subtitle: 'Independent contact lens laboratory',
+    description:
+      'Engineering of high-precision corrective geometries — daily disposable, monthly, toric, multifocal, and myopia management lenses — designed in harmony with ocular physiology.',
+    href: '/lentilles-de-contact',
+    image: '/images/solutions/water-hydration-editorial.webp',
+    specimenImage: '/images/solutions/water-hydration-editorial.webp',
+    specimenPosition: '50% 48%',
+    imageAlt: 'Crystalline contact lens surrounded by pure water droplets',
+    layout: 'wide-left',
+  },
+  {
+    index: '02',
     id: 'vision',
     title: 'Ophtalmic Vision',
     subtitle: 'Prescription & sun lenses',
@@ -219,7 +233,7 @@ export const EXPERTISE_AREAS_EN: ExpertiseArea[] = [
     layout: 'portrait-right',
   },
   {
-    index: '02',
+    index: '03',
     id: 'montures',
     title: 'Ophtalmic Eyewear',
     subtitle: 'Optical & sun frames',
@@ -231,20 +245,6 @@ export const EXPERTISE_AREAS_EN: ExpertiseArea[] = [
     specimenPosition: '50% 48%',
     imageAlt: 'Sculptural acetate and titanium Ophtalmic Eyewear optical frames',
     layout: 'portrait-right',
-  },
-  {
-    index: '03',
-    id: 'contactologie',
-    title: 'Ophtalmic Contactologie',
-    subtitle: 'Independent contact lens laboratory',
-    description:
-      'Engineering of high-precision corrective geometries — daily disposable, monthly, toric, multifocal, and myopia management lenses — designed in harmony with ocular physiology.',
-    href: '/lentilles-de-contact',
-    image: '/images/solutions/water-hydration-editorial.webp',
-    specimenImage: '/images/solutions/water-hydration-editorial.webp',
-    specimenPosition: '50% 48%',
-    imageAlt: 'Crystalline contact lens surrounded by pure water droplets',
-    layout: 'wide-left',
   },
   {
     index: '04',
@@ -273,6 +273,20 @@ export const EXPERTISE_AREAS_EN: ExpertiseArea[] = [
     specimenPosition: '50% 50%',
     imageAlt: 'OIS high-precision ophthalmic measurement and diagnostic instrument',
     layout: 'cinematic-full',
+  },
+  {
+    index: '06',
+    id: 'clearplus',
+    title: 'Ophtalmic ClearPlus',
+    subtitle: 'Cleaners & optical accessories',
+    description:
+      'Optical shopping bags, eyewear cases, lens cleaning sprays, microfiber cloths, eyewear chains, storage, and display stands — available in classic neutral or custom-branded editions.',
+    href: '/clearplus',
+    image: '/images/mega/mega-clearplus.webp',
+    specimenImage: '/images/mega/mega-clearplus.webp',
+    specimenPosition: '50% 52%',
+    imageAlt: 'Ophtalmic ClearPlus optical accessories: bag, velvet case, sprays and microfiber cloth',
+    layout: 'split-balanced',
   },
 ];
 

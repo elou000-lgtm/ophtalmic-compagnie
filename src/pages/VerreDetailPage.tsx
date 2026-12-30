@@ -8,6 +8,9 @@ import {
 import { getVerreDetail } from '../data/verresDetails';
 import { OpticalLensSimulator } from '../components/OpticalLensSimulator';
 import { MindShowcaseSection } from '../components/MindShowcaseSection';
+import { OsvEnergieShowcaseSection } from '../components/OsvEnergieShowcaseSection';
+import { CozylensShowcaseSection } from '../components/CozylensShowcaseSection';
+import { BlufenceShowcaseSection } from '../components/BlufenceShowcaseSection';
 import { MindScrollHero } from '../components/MindScrollHero';
 import { MyoRelaxShowcaseSection } from '../components/MyoRelaxShowcaseSection';
 import { ColorationsShowcaseSection } from '../components/ColorationsShowcaseSection';
@@ -580,6 +583,21 @@ export function VerreDetailPage({
       {/* ── BESPOKE MULTI-DESIGN® ARCHITECTURE SHOWCASE (OPHTALMIC MIND) ──── */}
       {currentProduct.id === 'mind' && (
         <MindShowcaseSection onOpenVerre={onOpenVerre} />
+      )}
+
+      {/* ── BESPOKE PROACTIVE ANTI-FATIGUE SHOWCASE (OSV ENERGIE 2.0) ─────── */}
+      {currentProduct.id === 'osv-energie-20' && (
+        <OsvEnergieShowcaseSection onOpenVerre={onOpenVerre} />
+      )}
+
+      {/* ── BESPOKE UV & HEV IN-MASS PROTECTION SHOWCASE (COZYLENS) ───────── */}
+      {currentProduct.id === 'cozylens' && (
+        <CozylensShowcaseSection onOpenVerre={onOpenVerre} />
+      )}
+
+      {/* ── BESPOKE BLUE-LIGHT AR SHOWCASE (BLUFENCE UV) ──────────────────── */}
+      {currentProduct.id === 'blufence-uv' && (
+        <BlufenceShowcaseSection onOpenVerre={onOpenVerre} />
       )}
 
       {/* ── BESPOKE + PAHD DESIGN CLINICAL SHOWCASE (OPHTALMIC MYORELAX) ──── */}

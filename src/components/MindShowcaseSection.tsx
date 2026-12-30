@@ -475,7 +475,7 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
               </div>
             </div>
 
-            {/* Right: 2 Official Patented Technologies + Maison Commitments */}
+            {/* Right: 2 Official Patented Technologies + Commitments */}
             <div className="mind-tech-col">
               <div className="mind-tech-cards">
                 <div className="mind-tech-card">
@@ -484,6 +484,58 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
                     <span className="mind-tech-tag">
                       {t('Géométrie optique', 'Optical geometry')}
                     </span>
+                  </div>
+                  <div className="mind-tech-diagram" aria-hidden="true">
+                    <svg viewBox="0 0 280 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <clipPath id="mind-csd-clip">
+                          <ellipse cx="140" cy="62" rx="108" ry="50" />
+                        </clipPath>
+                        <linearGradient id="mind-csd-left" x1="32" y1="62" x2="88" y2="62" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
+                          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.03" />
+                        </linearGradient>
+                        <linearGradient id="mind-csd-right" x1="168" y1="112" x2="236" y2="74" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.04" />
+                          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.48" />
+                        </linearGradient>
+                      </defs>
+                      {/* Lens interior with pushed-out lateral aberration zones */}
+                      <g clipPath="url(#mind-csd-clip)">
+                        <ellipse cx="140" cy="62" rx="108" ry="50" fill="rgba(255,255,255,0.025)" />
+                        {/* Left pushed aberration zone */}
+                        <path
+                          d="M28 24 C66 42, 68 82, 46 116 L24 116 Z"
+                          fill="url(#mind-csd-left)"
+                        />
+                        <path
+                          d="M44 22 C66 42, 68 82, 46 114"
+                          stroke="#ffffff"
+                          strokeOpacity="0.85"
+                          strokeWidth="1.4"
+                          strokeDasharray="5 5"
+                        />
+                        {/* Bottom-right pushed aberration zone */}
+                        <path
+                          d="M144 116 C164 78, 206 68, 250 78 L250 118 Z"
+                          fill="url(#mind-csd-right)"
+                        />
+                        <path
+                          d="M146 114 C166 78, 208 68, 248 78"
+                          stroke="#ffffff"
+                          strokeOpacity="0.85"
+                          strokeWidth="1.4"
+                          strokeDasharray="5 5"
+                        />
+                      </g>
+                      {/* Outer lens rim */}
+                      <ellipse cx="140" cy="62" rx="108" ry="50" stroke="rgba(255,255,255,0.72)" strokeWidth="2.2" />
+                      {/* Outward arrows showing aberrations pushed to periphery */}
+                      <line x1="104" y1="59" x2="66" y2="54" stroke="#d6c193" strokeWidth="1.7" />
+                      <polygon points="62,53.5 72,49 70.5,58.5" fill="#d6c193" />
+                      <line x1="138" y1="68" x2="174" y2="79" stroke="#d6c193" strokeWidth="1.7" />
+                      <polygon points="178,80.5 167.5,82 170.5,73" fill="#d6c193" />
+                    </svg>
                   </div>
                   <div className="mind-tech-card-body">
                     <h3 className="mind-tech-name">Clear Shape Design®</h3>
@@ -506,6 +558,42 @@ export function MindShowcaseSection({ onOpenVerre }: MindShowcaseSectionProps) {
                     <span className="mind-tech-tag">
                       {t('Intégration monture', 'Frame tailoring')}
                     </span>
+                  </div>
+                  <div className="mind-tech-diagram" aria-hidden="true">
+                    <svg viewBox="0 0 280 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <clipPath id="mind-tlp-clip">
+                          <ellipse cx="140" cy="62" rx="108" ry="50" />
+                        </clipPath>
+                        <linearGradient id="mind-tlp-ribbon" x1="36" y1="24" x2="244" y2="96" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.9" />
+                          <stop offset="48%" stopColor="#d6c193" stopOpacity="0.72" />
+                          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.88" />
+                        </linearGradient>
+                      </defs>
+                      <g clipPath="url(#mind-tlp-clip)">
+                        <ellipse cx="140" cy="62" rx="108" ry="50" fill="rgba(255,255,255,0.025)" />
+                        {/* Thin Line Process sculpted optical ribbon hugging the frame contour */}
+                        <path
+                          d="M32 42 C66 28, 108 32, 140 50 C176 70, 212 88, 246 78 L246 96 C206 106, 174 80, 140 54 C106 36, 68 42, 32 54 Z"
+                          fill="url(#mind-tlp-ribbon)"
+                        />
+                        {/* Reference dashed original contour */}
+                        <path
+                          d="M66 22 C110 26, 160 44, 236 62"
+                          stroke="rgba(255,255,255,0.55)"
+                          strokeWidth="1.3"
+                          strokeDasharray="5 5"
+                        />
+                      </g>
+                      {/* Outer lens rim */}
+                      <ellipse cx="140" cy="62" rx="108" ry="50" stroke="rgba(255,255,255,0.72)" strokeWidth="2.2" />
+                      {/* Downward modeling arrows */}
+                      <line x1="108" y1="10" x2="108" y2="33" stroke="#d6c193" strokeWidth="1.7" />
+                      <polygon points="108,38 103.5,29 112.5,29" fill="#d6c193" />
+                      <line x1="186" y1="28" x2="186" y2="54" stroke="#d6c193" strokeWidth="1.7" />
+                      <polygon points="186,59 181.5,50 190.5,50" fill="#d6c193" />
+                    </svg>
                   </div>
                   <div className="mind-tech-card-body">
                     <h3 className="mind-tech-name">Thin Line Process®</h3>

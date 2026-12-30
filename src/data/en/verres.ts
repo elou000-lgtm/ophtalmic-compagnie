@@ -215,7 +215,7 @@ export const VERRE_FAMILIES_EN: VerreFamily[] = [
         name: 'Cozylens',
         subtitle: 'Protection built into the heart of the material',
         category: 'Matériaux',
-        image: '/images/verres/cozylens.webp',
+        image: '/images/verres/cozylens.webp?v=2',
       },
       {
         id: '174',

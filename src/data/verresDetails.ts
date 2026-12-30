@@ -477,23 +477,24 @@ export const VERRES_DETAILS: Record<string, VerreProductDetail> = {
   "osv-energie-20": {
     "id": "osv-energie-20",
     "name": "OSV Energie 2.0",
-    "subtitle": "Une vue connectée moins fatiguée",
+    "subtitle": "Verre unifocal proactif contre la fatigue — Une vue connectée moins fatiguée",
     "category": "Designs",
     "paragraphs": [
-      "Le verre proactif Ophtalmic OSV Energie 2.0 permet une vue connectée moins fatiguée.",
-      "OSV Energie 2.0 est un verre unifocal à destination des 18-50 ans conçu à partir des dernières technologies numériques. Sa surface Haute Résolution améliore la qualité des images observées, votre acuité visuelle est affinée et votre perception des contrastes optimisée. De plus les verres OSV Energie 2.0 vous apportent un soutien visuel qui soulage l'accommodation, cet effort réalisé par vos yeux en vision rapprochée et notamment lors du travail sur écran. Vos yeux se fatiguent moins, vous pouvez travailler plus longtemps et plus confortablement.",
-      "Adaptés à la vie de tous les jours, les verres OSV Energie 2.0 améliorent votre confort visuel en préservant vos yeux de la fatigue.",
-      "Meilleur confort visuel tout au long de la journée",
-      "Verre proactif contre la fatigue visuelle",
-      "Amélioration de l'acuité visuelle et du contraste",
-      "Idéal pour le travail sur écran",
-      "Esthétisme et minceur des verres",
-      "Verre Haute Résolution, Technologie Freefrom point par point au micron près"
+      "Le verre unifocal proactif Ophtalmic OSV Énergie 2.0® apporte une réponse optique et physiologique à la fatigue visuelle des 18-50 ans, pour travailler plus longtemps et plus confortablement.",
+      "Conçu à partir des dernières technologies numériques, son surfaçage atorique Haute Résolution améliore la qualité des images dans toutes les directions du regard : l’acuité visuelle est affinée, les aberrations latérales sont réduites et la perception des contrastes est accentuée.",
+      "Disponible en 4 supports d’accommodation (+0,50 D, +0,75 D, +1,00 D et +1,25 D) avec personnalisation des données montures (DVO, angle pantoscopique, galbe), OSV Énergie 2.0® soulage l’effort d’accommodation en vision rapprochée sans générer d’aberrations perceptibles."
     ],
-    "advantages": [],
+    "advantages": [
+      "4 supports d’accommodation au choix : +0,50 D (18-35 ans), +0,75 D (35-40 ans), +1,00 D (40-45 ans) et +1,25 D (45-50 ans)",
+      "Surfaçage atorique Haute Résolution : réduction des aberrations latérales et vision nette dans toutes les directions du regard",
+      "Personnalisation avancée intégrant les données montures (DVO, angle pantoscopique AP et galbe)",
+      "Compatible avec le matériau Cozylens® pour une protection renforcée contre la lumière bleue (HEV) et les UV au cœur du matériau",
+      "Esthétisme, finesse des verres et confort visuel prolongé sur écrans"
+    ],
     "guarantees": [
+      "Systématiquement traité antireflet (PCC2, Phasium, Blufence UV ou Seaclear) et garanti 2 à 3 ans",
       "Disponible en Origine France Garantie",
-      "Carte Porteur digitale (ou physique sur les verres Origine France Garantie) certifiant leur origine, indiquant les paramètres de l’équipement et coordonnées de l'opticien"
+      "Carte Porteur digitale (ou physique sur les verres Origine France Garantie) certifiant leur origine, indiquant les paramètres de l’équipement et les coordonnées de l’opticien"
     ],
     "image": "/images/verres/osv-energie-20.webp"
   },
@@ -507,10 +508,11 @@ export const VERRES_DETAILS: Record<string, VerreProductDetail> = {
       "Son traitement UV appliqué en face interne permet d'absorber les UV, évitant ainsi leur réflexion dans l'œil et garantissant une protection totale. Avec Blufence UV, la vision est adoucie, instantanément plus claire et ainsi plus confortable."
     ],
     "advantages": [
-      "Filtre intelligent atténuant sélectivement les rayons bleus indésirables des écrans et éclairages LED",
-      "Traitement antireflet haute performance pour une vision instantanément plus claire",
-      "Traitement UV face interne absorbant les UV pour éviter leur réflexion dans l’œil",
-      "Vision adoucie et confort visuel prolongé tout au long de la journée"
+      "Traitement antireflet ultra performant hydrophobe, oléophobe et anti-salissures",
+      "Filtre intelligent réfléchissant la bande la plus énergétique de la lumière bleue tout en laissant passer la lumière essentielle",
+      "Traitement UV face interne (UV Absorption Backside) évitant la réflexion des UV dans l’œil",
+      "Confort renforcé en lumière artificielle, éblouissement réduit et vision plus contrastée et adoucie",
+      "Associé au matériau Cozylens®, bloque jusqu’à 43 % des Hautes Énergies Visibles (HEV)"
     ],
     "compatibilities": {
       "title": "Disponible sur les verres suivants",
@@ -606,35 +608,39 @@ export const VERRES_DETAILS: Record<string, VerreProductDetail> = {
   "cozylens": {
     "id": "cozylens",
     "name": "Cozylens",
-    "subtitle": "La protection au coeur du matériau",
+    "subtitle": "La protection au cœur du matériau — UV, HEV & transparence",
     "category": "Matériaux",
     "paragraphs": [
-      "Grâce à leurs molécules intelligentes intégrées dans la matière, les verres Cozylens absorbent les UV ainsi que les rayons bleus nocifs, tout en laissant passer la lumière bénéfique ! De plus, ils restent transparents, sans reflet bleu ni teinte résiduelle jaune. Les verres Cozylens allient ainsi protection et esthétisme. Pour en savoir plus, connectez-vous également au site www.ophtalmic-cozylens.fr.",
-      "Liste des produits:",
-      "Verres progressifs",
-      "Ophtalmic MIND Cozylens",
-      "Ophtalmic B-FIT Cozylens",
-      "Ophtalmic Eyes 3 Cozylens",
-      "Kinetic HR+ Cozylens",
-      "Epsy Cozylens",
-      "Prog E HR Cozylens",
-      "Ophtalmic Spacio Cozylens",
-      "Verres de vision de loin",
-      "OSV Définition Cozylens",
-      "OSV Energie Cozylens",
-      "Ophtalmic simple vision Cozylens",
-      "Molécules intelligentes au coeur du verre",
-      "Compatible avec tous les antireflets",
-      "Vision des couleurs préservée",
-      "Verre clair et esthétique",
-      "Protection UV en face arrière",
-      "Disponible en verre de stock OSV 1.60"
+      "Grâce à des molécules intelligentes intégrées au cœur même du verre, Cozylens® absorbe 100 % des UV (< 380 nm) et jusqu’à 28 % des Hautes Énergies Visibles (HEV), tout en laissant passer la lumière bénéfique.",
+      "Contrairement aux filtres uniquement réfléchissants, son principe d’absorption préserve un verre parfaitement transparent, sans reflet bleu ni teinte résiduelle jaune. Cozylens® protège vos yeux à l’intérieur (écrans, LED) comme à l’extérieur (UV été comme hiver).",
+      "Associé au traitement antireflet Blufence UV®, Cozylens® bloque jusqu’à 43 % des Hautes Énergies Visibles (HEV) pour une protection renforcée en toute circonstance."
     ],
-    "advantages": [],
+    "advantages": [
+      "Bloque 100 % des UV (< 380 nm) et jusqu’à 28 % des HEV au cœur du matériau (jusqu’à 43 % combiné à Blufence UV®)",
+      "Verre parfaitement clair et esthétique : sans reflet bleu ni teinte résiduelle jaune, vision des couleurs préservée",
+      "Protection complète en intérieur (écrans & lumières artificielles) comme en extérieur",
+      "Compatible avec tous les traitements antireflets Ophtalmic et disponible en verre de stock OSV 1.60",
+      "Disponible en fabrication française labellisée Origine France Garantie (AFNOR Cert. 83956)"
+    ],
+    "compatibilities": {
+      "title": "Disponible sur les gammes suivantes",
+      "items": [
+        "Ophtalmic MIND Cozylens",
+        "Ophtalmic B-FIT Cozylens",
+        "Ophtalmic Eyes 3 Cozylens",
+        "Kinetic HR+ Cozylens",
+        "Epsy Cozylens",
+        "Ophtalmic Spacio Cozylens",
+        "OSV Définition Cozylens",
+        "OSV Énergie 2.0 Cozylens",
+        "Ophtalmic Simple Vision Cozylens"
+      ]
+    },
     "guarantees": [
-      "Livrés avec une Carte Porteur digitale (ou physique sur les verres Origine France Garantie), indiquant les paramètres de l’équipement et coordonnées de l'opticien."
+      "Disponible en Origine France Garantie (AFNOR Cert. 83956)",
+      "Livrés avec une Carte Porteur digitale (ou physique sur les verres Origine France Garantie) indiquant les paramètres de l’équipement et les coordonnées de l’opticien."
     ],
-    "image": "/images/verres/cozylens.webp"
+    "image": "/images/verres/cozylens.webp?v=2"
   },
   "verso": {
     "id": "verso",

@@ -127,23 +127,23 @@ void main() {
 `;
 
 const ORB_PALETTES: Array<[[number, number, number], [number, number, number], [number, number, number]]> = [
-  // 01 Vision — Champagne doré · Ambre doux · Améthyste
+  // 01 Contactologie — Saphir lumineux · Aqua cristallin · Perle azur
+  [
+    [0.20, 0.58, 0.94],
+    [0.26, 0.80, 0.84],
+    [0.54, 0.70, 0.96],
+  ],
+  // 02 Vision — Champagne doré · Ambre doux · Améthyste
   [
     [0.94, 0.73, 0.40],
     [0.88, 0.55, 0.52],
     [0.68, 0.42, 0.82],
   ],
-  // 02 Montures — Écaille bronze · Champagne doré · Quartz doux
+  // 03 Montures — Écaille bronze · Champagne doré · Quartz doux
   [
     [0.82, 0.58, 0.34],
     [0.92, 0.78, 0.54],
     [0.64, 0.52, 0.68],
-  ],
-  // 03 Contactologie — Saphir lumineux · Aqua cristallin · Perle azur
-  [
-    [0.20, 0.58, 0.94],
-    [0.26, 0.80, 0.84],
-    [0.54, 0.70, 0.96],
   ],
   // 04 Santé — Émeraude botanique · Sauge lumineuse · Champagne clair
   [
@@ -156,6 +156,12 @@ const ORB_PALETTES: Array<[[number, number, number], [number, number, number], [
     [0.38, 0.42, 0.92],
     [0.68, 0.36, 0.86],
     [0.22, 0.58, 0.94],
+  ],
+  // 06 ClearPlus — Bleu azur · Cristal glacé · Marine profond
+  [
+    [0.18, 0.54, 0.84],
+    [0.44, 0.78, 0.92],
+    [0.12, 0.32, 0.62],
   ],
 ];
 
@@ -419,7 +425,7 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
         <div className="sunlit-header">
           <p className="eyebrow eyebrow--light">
             <span className="eyebrow-rule" />
-            {t('Nos métiers · Cinq pôles d’expertise', 'Our disciplines · Five centres of expertise')}
+            {t('Nos métiers · Six pôles d’expertise', 'Our disciplines · Six centres of expertise')}
             <span className="eyebrow-rule" />
           </p>
         </div>
@@ -488,7 +494,9 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
                     ? t('Instruments & unités d’examen', 'Instruments & examination units')
                     : area.id === 'montures'
                       ? t('Montures', 'Frames')
-                      : area.title.replace('Ophtalmic ', '')}
+                      : area.id === 'clearplus'
+                        ? t('Nettoyants & accessoires', 'Cleaners & accessories')
+                        : area.title.replace('Ophtalmic ', '')}
                 </span>
               </a>
             );
@@ -501,7 +509,8 @@ export function ExpertiseSection({ onNavigateTo }: ExpertiseSectionProps) {
             <span className="sunlit-italic">Ophtalmic</span>
             {activeArea.id === 'vision' ||
             activeArea.id === 'montures' ||
-            activeArea.id === 'sante' ? (
+            activeArea.id === 'sante' ||
+            activeArea.id === 'clearplus' ? (
               <br />
             ) : (
               ' '

@@ -259,6 +259,20 @@ export interface ExpertiseArea {
 export const EXPERTISE_AREAS: ExpertiseArea[] = [
   {
     index: '01',
+    id: 'contactologie',
+    title: 'Ophtalmic Contactologie',
+    subtitle: 'Laboratoire indépendant de lentilles',
+    description:
+      'Conception de géométries correctrices haute précision — journalières, mensuelles, toriques, multifocales et freination de la myopie — respectueuses de la physiologie oculaire.',
+    href: '/lentilles-de-contact',
+    image: '/images/solutions/water-hydration-editorial.webp',
+    specimenImage: '/images/solutions/water-hydration-editorial.webp',
+    specimenPosition: '50% 48%',
+    imageAlt: 'Lentille de contact cristalline entourée de gouttes d’eau pure',
+    layout: 'wide-left',
+  },
+  {
+    index: '02',
     id: 'vision',
     title: 'Ophtalmic Vision',
     subtitle: 'Verres de prescription & solaires',
@@ -272,7 +286,7 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     layout: 'portrait-right',
   },
   {
-    index: '02',
+    index: '03',
     id: 'montures',
     title: 'Ophtalmic Eyewear',
     subtitle: 'Montures optiques & solaires',
@@ -284,20 +298,6 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     specimenPosition: '50% 48%',
     imageAlt: 'Montures optiques sculpturales en acétate et titane Ophtalmic Eyewear',
     layout: 'portrait-right',
-  },
-  {
-    index: '03',
-    id: 'contactologie',
-    title: 'Ophtalmic Contactologie',
-    subtitle: 'Laboratoire indépendant de lentilles',
-    description:
-      'Conception de géométries correctrices haute précision — journalières, mensuelles, toriques, multifocales et freination de la myopie — respectueuses de la physiologie oculaire.',
-    href: '/lentilles-de-contact',
-    image: '/images/solutions/water-hydration-editorial.webp',
-    specimenImage: '/images/solutions/water-hydration-editorial.webp',
-    specimenPosition: '50% 48%',
-    imageAlt: 'Lentille de contact cristalline entourée de gouttes d’eau pure',
-    layout: 'wide-left',
   },
   {
     index: '04',
@@ -326,6 +326,20 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     specimenPosition: '50% 50%',
     imageAlt: 'Instrument de mesure et diagnostic ophtalmologique haute précision OIS',
     layout: 'cinematic-full',
+  },
+  {
+    index: '06',
+    id: 'clearplus',
+    title: 'Ophtalmic ClearPlus',
+    subtitle: 'Nettoyants & accessoires optiques',
+    description:
+      'Sacs opticiens, étuis à lunettes, sprays nettoyants, chiffonnettes microfibres, chaînes à lunettes, rangement et standers — disponibles en version classique ou personnalisée à l’image de votre magasin.',
+    href: '/clearplus',
+    image: '/images/mega/mega-clearplus.webp',
+    specimenImage: '/images/mega/mega-clearplus.webp',
+    specimenPosition: '50% 52%',
+    imageAlt: 'Accessoires optiques Ophtalmic ClearPlus : sac, étui velours, sprays et chiffonnette',
+    layout: 'split-balanced',
   },
 ];
 

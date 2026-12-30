@@ -728,6 +728,16 @@
       "source": "/trouver-ma-solution-visuelle",
       "destination": "/trouver-ma-solution",
       "permanent": true
+    },
+    {
+      "source": "/sites_produits/ophtalmic-osvenergie-verres-anti-fatigue",
+      "destination": "/verres-et-montures/osv-energie-20",
+      "permanent": true
+    },
+    {
+      "source": "/sites_produits/ophtalmic-osvenergie-verres-anti-fatigue/:path*",
+      "destination": "/verres-et-montures/osv-energie-20",
+      "permanent": true
     }
   ],
   "rewrites": [

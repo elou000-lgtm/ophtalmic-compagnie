@@ -247,8 +247,8 @@ export function ClearPlusPage({ onNavigateTo }: ClearPlusPageProps) {
       </section>
 
       {/* ── SECTION 2: PERSONNALISABLE VS CLASSIQUE ── */}
-      <section className="section-ivory cp-section" data-header-theme="light">
-        <div className="shell">
+      <section className="section-ivory cp-section cp-dual-section" data-header-theme="light">
+        <div className="shell cp-dual-shell">
           <div className="cp-section-head">
             <div className="eyebrow eyebrow--light">
               <span className="eyebrow-rule" />
@@ -302,6 +302,12 @@ export function ClearPlusPage({ onNavigateTo }: ClearPlusPageProps) {
             </article>
 
             <article className="cp-dual-card cp-dual-card--light">
+              <img
+                src="/images/clearplus/clearplus-cplus-mark.png"
+                alt=""
+                aria-hidden="true"
+                className="cp-dual-card-watermark"
+              />
               <span className="eyebrow eyebrow--light">
                 {t('Disponibilité immédiate', 'Ready to Ship')}
               </span>
