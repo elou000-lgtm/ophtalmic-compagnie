@@ -52,6 +52,7 @@ import { getArticleBySlug } from './data/actualites';
 import { getLensById } from './data/lentilles';
 import { getVerreById } from './data/verres';
 import { useLocale } from './i18n/LocaleContext';
+import { applyRouteSeo } from './seo/routeSeo';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -205,11 +206,8 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    document.title =
-      locale === 'en'
-        ? 'Ophtalmic Compagnie — French Optical Craftsmanship & Contactology'
-        : 'Ophtalmic Compagnie — Haute Optique & Contactologie Française';
-  }, [locale]);
+    applyRouteSeo(route, locale);
+  }, [route, locale]);
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {

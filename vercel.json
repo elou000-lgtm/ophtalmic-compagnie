@@ -2,17 +2,737 @@
   "headers": [
     {
       "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
       "headers": [
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow, noarchive"
         }
       ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "ophtalmic-compagnie.fr"
+        }
+      ],
+      "destination": "https://www.ophtalmic-compagnie.fr/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-metiers/Ophtalmic-Contactologie",
+      "destination": "/lentilles-de-contact",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-metiers/Ophtalmic-Contactologie/",
+      "destination": "/lentilles-de-contact",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-metiers/Ophtalmic-Vision",
+      "destination": "/verres-et-montures",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-metiers/Ophtalmic-Vision/",
+      "destination": "/verres-et-montures",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-metiers/Ophtalmic-Sante",
+      "destination": "/sante",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-metiers/Ophtalmic-Sante/",
+      "destination": "/sante",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-metiers/Ophtalmic-Services",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-metiers/Ophtalmic-Services/",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-metiers/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-produits/Lentilles-de-contact",
+      "destination": "/lentilles-de-contact",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-produits/Lentilles-de-contact/",
+      "destination": "/lentilles-de-contact",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-produits/Verres-et-montures",
+      "destination": "/verres-et-montures",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-produits/Verres-et-montures/",
+      "destination": "/verres-et-montures",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-produits/Solutions-dentretien",
+      "destination": "/solutions-dentretien",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-produits/Solutions-dentretien/",
+      "destination": "/solutions-dentretien",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-produits/Gouttes-et-complements-alimentaires",
+      "destination": "/sante",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-produits/Gouttes-et-complements-alimentaires/",
+      "destination": "/sante",
+      "permanent": true
+    },
+    {
+      "source": "/Nos-produits/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Historique",
+      "destination": "/historique",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Historique/",
+      "destination": "/historique",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Le-mot-du-President",
+      "destination": "/le-mot-du-president",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Le-mot-du-President/",
+      "destination": "/le-mot-du-president",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Actualite",
+      "destination": "/actualites",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Actualite/",
+      "destination": "/actualites",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Actualite/761/:slug*",
+      "destination": "/actualites/ophtalmic-eyewear-toutes-les-montures-un-seul-espace",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Actualite/760/:slug*",
+      "destination": "/actualites/le-verre-ophtalmic-dynami-nomine-aux-silmo-dor-2026",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Actualite/759/:slug*",
+      "destination": "/actualites/performance-et-liberte-les-athletes-plebiscitent-ophtalmic-sweet-1-day",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Actualite/758/:slug*",
+      "destination": "/actualites/ophtalmic-compagnie-vous-donne-rendez-vous-au-silmo-paris-2026",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Actualite/757/:slug*",
+      "destination": "/actualites/ophtalmic-compagnie-adhere-a-la-charte-cancer-at-work",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Actualite/754/:slug*",
+      "destination": "/actualites/congres-sfo-2026-zoom-sur-les-innovations-ophtalmic-compagnie",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Actualite/753/:slug*",
+      "destination": "/actualites/nouveau-catalogue-ophtalmic-intelligence-system-2026",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Actualite/751/:slug*",
+      "destination": "/actualites/nouvelle-gamme-ophtalmic-sante-prenez-soin-de-vos-yeux",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Actualite/750/:slug*",
+      "destination": "/actualites/ophtalmic-compagnie-a-la-rencontre-des-professionnels-de-la-vue",
+      "permanent": true
+    },
+    {
+      "source": "/L-entreprise/Actualite/:path*",
+      "destination": "/actualites",
+      "permanent": true
+    },
+    {
+      "source": "/Médias/Actualites-presse",
+      "destination": "/actualites",
+      "permanent": true
+    },
+    {
+      "source": "/Médias/Actualites-presse/",
+      "destination": "/actualites",
+      "permanent": true
+    },
+    {
+      "source": "/M%C3%A9dias/Actualites-presse",
+      "destination": "/actualites",
+      "permanent": true
+    },
+    {
+      "source": "/M%C3%A9dias/Actualites-presse/",
+      "destination": "/actualites",
+      "permanent": true
+    },
+    {
+      "source": "/Médias/Videos",
+      "destination": "/medias-et-videos",
+      "permanent": true
+    },
+    {
+      "source": "/Médias/Videos/",
+      "destination": "/medias-et-videos",
+      "permanent": true
+    },
+    {
+      "source": "/M%C3%A9dias/Videos",
+      "destination": "/medias-et-videos",
+      "permanent": true
+    },
+    {
+      "source": "/M%C3%A9dias/Videos/",
+      "destination": "/medias-et-videos",
+      "permanent": true
+    },
+    {
+      "source": "/compagnie/Contactez-nous",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/compagnie/Contactez-nous/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/compagnie/Egalite-professionnelle",
+      "destination": "/egalite-professionnelle",
+      "permanent": true
+    },
+    {
+      "source": "/compagnie/Egalite-professionnelle/",
+      "destination": "/egalite-professionnelle",
+      "permanent": true
+    },
+    {
+      "source": "/compagnie/Mentions-legales",
+      "destination": "/mentions-legales",
+      "permanent": true
+    },
+    {
+      "source": "/compagnie/Mentions-legales/",
+      "destination": "/mentions-legales",
+      "permanent": true
+    },
+    {
+      "source": "/compagnie/Opticiens-Partenaires",
+      "destination": "/opticiens-partenaires",
+      "permanent": true
+    },
+    {
+      "source": "/compagnie/Opticiens-Partenaires/",
+      "destination": "/opticiens-partenaires",
+      "permanent": true
+    },
+    {
+      "source": "/compagnie/Questions-frequentes",
+      "destination": "/questions-frequentes",
+      "permanent": true
+    },
+    {
+      "source": "/compagnie/Questions-frequentes/",
+      "destination": "/questions-frequentes",
+      "permanent": true
+    },
+    {
+      "source": "/compagnie/Recrutement",
+      "destination": "/recrutement",
+      "permanent": true
+    },
+    {
+      "source": "/compagnie/Recrutement/",
+      "destination": "/recrutement",
+      "permanent": true
+    },
+    {
+      "source": "/compagnie/Sunshine-Act",
+      "destination": "/sunshine-act",
+      "permanent": true
+    },
+    {
+      "source": "/compagnie/Sunshine-Act/",
+      "destination": "/sunshine-act",
+      "permanent": true
+    },
+    {
+      "source": "/sites_produits/ophtalmic_dynami",
+      "destination": "/verres-et-montures/dynami-osm",
+      "permanent": true
+    },
+    {
+      "source": "/sites_produits/ophtalmic_dynami/:path*",
+      "destination": "/verres-et-montures/dynami-osm",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Hydrofeel-55-Toric",
+      "destination": "/lentilles-de-contact/hydrofeel-55-toric",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-Access-1-Day",
+      "destination": "/lentilles-de-contact/access-1-day",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-HR-1-Day",
+      "destination": "/lentilles-de-contact/hr-1-day",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-HR-1-Day-Progressive",
+      "destination": "/lentilles-de-contact/hr-1-day-progressive",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-HR-1-Day-Toric",
+      "destination": "/lentilles-de-contact/hr-1-day-toric",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-HR-PerfeXion-Progressive",
+      "destination": "/lentilles-de-contact/hr-perfexion-progressive",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-HR-PerfeXion-RX-Toric",
+      "destination": "/lentilles-de-contact/hr-perfexion-rx-toric",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-HR-PerfeXion-RX-Toric-Progressive",
+      "destination": "/lentilles-de-contact/hr-perfexion-rx-toric-progressive",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-HR-PerfeXion-Spheric",
+      "destination": "/lentilles-de-contact/hr-perfexion-spheric",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-HR-PerfeXion-Toric",
+      "destination": "/lentilles-de-contact/hr-perfexion-toric",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-Hydrofeel-55-Aspheric",
+      "destination": "/lentilles-de-contact/hydrofeel-55-aspheric",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-Max2+",
+      "destination": "/lentilles-de-contact/max2-plus",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-RX-Universel-Myorelax",
+      "destination": "/lentilles-de-contact/rx-universel-myorelax",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-RX-Universel-Myorelax-Toric",
+      "destination": "/lentilles-de-contact/rx-universel-myorelax-toric",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-RX-Universel-Progressive-Hydrogel",
+      "destination": "/lentilles-de-contact/rx-universel-progressive-hydrogel",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-RX-Universel-Progressive-Silicone-Hydrogel",
+      "destination": "/lentilles-de-contact/rx-universel-progressive-sih",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-RX-Universel-Spheric-Hydrogel",
+      "destination": "/lentilles-de-contact/rx-universel-spheric-hydrogel",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-RX-Universel-Spheric-Silicone-Hydrogel",
+      "destination": "/lentilles-de-contact/rx-universel-spheric-sih",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-RX-Universel-Toric-Hydrogel",
+      "destination": "/lentilles-de-contact/rx-universel-toric-hydrogel",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-RX-Universel-Toric-Progressive-Hydrogel",
+      "destination": "/lentilles-de-contact/rx-universel-toric-progressive-hydrogel",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-RX-Universel-Toric-Progressive-Silicone-Hydrogel",
+      "destination": "/lentilles-de-contact/rx-universel-toric-progressive-sih",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-RX-Universel-Toric-Silicone-Hydrogel",
+      "destination": "/lentilles-de-contact/rx-universel-toric-sih",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-SRT-Spheric",
+      "destination": "/lentilles-de-contact/srt-spheric",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-Sweet-1-Day-Progressive",
+      "destination": "/lentilles-de-contact/sweet-1-day-progressive",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-Sweet-1-Day-Spheric",
+      "destination": "/lentilles-de-contact/sweet-1-day-spheric",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-Sweet-Progressive",
+      "destination": "/lentilles-de-contact/sweet-progressive",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-Sweet-Spheric",
+      "destination": "/lentilles-de-contact/sweet-spheric",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/Ophtalmic-Sweet-Toric",
+      "destination": "/lentilles-de-contact/sweet-toric",
+      "permanent": true
+    },
+    {
+      "source": "/Lentilles-de-contact/:path*",
+      "destination": "/lentilles-de-contact",
+      "permanent": true
+    },
+    {
+      "source": "/Solutions-d-entretien/Gouttes-Ophtalmic-Hydrofeel",
+      "destination": "/sante",
+      "permanent": true
+    },
+    {
+      "source": "/Solutions-d-entretien/Lingettes-Ophtalmic-Hydrofeel",
+      "destination": "/sante",
+      "permanent": true
+    },
+    {
+      "source": "/Solutions-d-entretien/Ophtalmic-Hydrofeel-Larmes",
+      "destination": "/sante",
+      "permanent": true
+    },
+    {
+      "source": "/Solutions-d-entretien/Ophtalmic-Kelior-DHA",
+      "destination": "/sante",
+      "permanent": true
+    },
+    {
+      "source": "/Solutions-d-entretien/:path*",
+      "destination": "/solutions-dentretien",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/150",
+      "destination": "/verres-et-montures/150",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/160",
+      "destination": "/verres-et-montures/160",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/167",
+      "destination": "/verres-et-montures/167",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/174",
+      "destination": "/verres-et-montures/174",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Achrome",
+      "destination": "/verres-et-montures/achrome",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/B-FIT",
+      "destination": "/verres-et-montures/b-fit",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Basse-Vision",
+      "destination": "/verres-et-montures/basse-vision",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Blufence-UV",
+      "destination": "/verres-et-montures/blufence-uv",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Collection-Binome",
+      "destination": "/verres-et-montures/collection-binome",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Colorations",
+      "destination": "/verres-et-montures/colorations",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Colorsee",
+      "destination": "/verres-et-montures/colorsee",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Cozylens",
+      "destination": "/verres-et-montures/cozylens",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Drivewear",
+      "destination": "/verres-et-montures/drivewear",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Durci",
+      "destination": "/verres-et-montures/durci",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Dynami-OSM",
+      "destination": "/verres-et-montures/dynami-osm",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Epsy",
+      "destination": "/verres-et-montures/epsy",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Eyes-3",
+      "destination": "/verres-et-montures/eyes-3",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Filtre-UV",
+      "destination": "/verres-et-montures",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Insight",
+      "destination": "/verres-et-montures/insight",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Kinetic-HR+",
+      "destination": "/verres-et-montures/kinetic-hr-plus",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/La-Ptite-Collection",
+      "destination": "/verres-et-montures/la-ptite-collection",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Maxview",
+      "destination": "/verres-et-montures/maxview",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Mind",
+      "destination": "/verres-et-montures/mind",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/OSV-Definition",
+      "destination": "/verres-et-montures/osv-definition",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/OSV-Energie-20",
+      "destination": "/verres-et-montures/osv-energie-20",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Ophtalmic-MyoRelax",
+      "destination": "/verres-et-montures/ophtalmic-myorelax",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Ophtalmic-Spacio",
+      "destination": "/verres-et-montures/ophtalmic-spacio",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/POLY",
+      "destination": "/verres-et-montures/poly",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Phasium",
+      "destination": "/verres-et-montures/phasium",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Phasium-CC2",
+      "destination": "/verres-et-montures/phasium-cc2",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/PolarPlus",
+      "destination": "/verres-et-montures/polarplus",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/PreMid",
+      "destination": "/verres-et-montures/premid",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Seaclear",
+      "destination": "/verres-et-montures/seaclear",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/TRILOGY",
+      "destination": "/verres-et-montures/trilogy",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Transitions-GEN-S",
+      "destination": "/verres-et-montures/transitions-gen-s",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Verso",
+      "destination": "/verres-et-montures/verso",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/Verso-UV",
+      "destination": "/verres-et-montures/verso-uv",
+      "permanent": true
+    },
+    {
+      "source": "/Verres-et-montures/:path*",
+      "destination": "/verres-et-montures",
+      "permanent": true
+    },
+    {
+      "source": "/movitra",
+      "destination": "/montures/movitra",
+      "permanent": true
+    },
+    {
+      "source": "/rexon-eye",
+      "destination": "/instruments/rexon-eye",
+      "permanent": true
+    },
+    {
+      "source": "/accessoires",
+      "destination": "/clearplus",
+      "permanent": true
+    },
+    {
+      "source": "/trouver-ma-solution-visuelle",
+      "destination": "/trouver-ma-solution",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
+      "source": "/((?!api/|sitemap\\.xml|robots\\.txt).*)",
       "destination": "/index.html"
     }
   ]
