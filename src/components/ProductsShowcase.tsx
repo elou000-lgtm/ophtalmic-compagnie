@@ -87,6 +87,17 @@ const SIGNATURE_PIECES_FR: SignaturePiece[] = [
     imagePosition: '50% 50%',
     imageAlt: 'Hydratation oculaire cristalline Ophtalmic Hydrofeel',
   },
+  {
+    id: 'clearplus',
+    index: '07',
+    category: 'Accessoires optiques',
+    name: 'Ophtalmic ClearPlus®',
+    caption: 'Sacs, étuis, sprays & microfibres — classiques ou personnalisables.',
+    href: '/clearplus',
+    image: '/images/clearplus/clearplus-signature-card.webp?v=4',
+    imagePosition: '50% 50%',
+    imageAlt: 'Collection d’accessoires optiques complémentaires Ophtalmic ClearPlus',
+  },
 ];
 
 const SIGNATURE_PIECES_EN: SignaturePiece[] = [
@@ -157,6 +168,17 @@ const SIGNATURE_PIECES_EN: SignaturePiece[] = [
     video: '/videos/hydrofeel-vertical.mp4?v=2',
     imagePosition: '50% 50%',
     imageAlt: 'Ophtalmic Hydrofeel crystalline ocular hydration',
+  },
+  {
+    id: 'clearplus',
+    index: '07',
+    category: 'Optical accessories',
+    name: 'Ophtalmic ClearPlus®',
+    caption: 'Bags, cases, cleaning sprays & microfiber cloths — classic or customizable.',
+    href: '/clearplus',
+    image: '/images/clearplus/clearplus-signature-card.webp?v=4',
+    imagePosition: '50% 50%',
+    imageAlt: 'Ophtalmic ClearPlus complementary optical accessories collection',
   },
 ];
 

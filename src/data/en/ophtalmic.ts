@@ -112,6 +112,13 @@ export const MEGA_MENUS_EN: Record<string, MegaMenuSection> = {
         previewImage: '/images/mega/mega-ois.jpg?v=2',
         previewCaption: 'OIS Instrumentation — Refraction, imaging & Ophtalbox cabinets',
       },
+      {
+        label: 'Cleaners & Accessories',
+        href: '/clearplus',
+        description: 'Ophtalmic ClearPlus® range: bags, cases, cleaning sprays & microfiber cloths',
+        previewImage: '/images/mega/mega-clearplus.webp',
+        previewCaption: 'Ophtalmic ClearPlus® — Classic & custom-branded optical accessories',
+      },
     ],
   },
   innovation: {

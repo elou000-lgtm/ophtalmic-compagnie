@@ -142,6 +142,19 @@ export function GlobalSearchModal({ open, onClose, onNavigateTo }: GlobalSearchM
         image: '/images/movitra/boutique-corner-cta.webp?v=4',
       },
       {
+        id: 'page-clearplus',
+        title: t('Ophtalmic ClearPlus® — Accessoires optiques', 'Ophtalmic ClearPlus® — Optical Accessories'),
+        subtitle: t(
+          'Sacs opticiens, étuis, sprays nettoyants & microfibres · Classiques ou personnalisables',
+          'Optical bags, cases, cleaning sprays & microfiber cloths · Classic or customizable'
+        ),
+        category: t('Accessoires', 'Accessories'),
+        href: '/clearplus',
+        keywords:
+          'clearplus clear+ clear plus accessoires sacs etuis sprays nettoyants microfibres lingettes personnalisables classiques magasin opticien',
+        image: '/images/mega/mega-clearplus.webp',
+      },
+      {
         id: 'page-ois',
         title: t('Ophtalmic Intelligence System (OIS)', 'Ophtalmic Intelligence System (OIS)'),
         subtitle: t('Instruments de précision et unités d’examen ophtalmologique', 'Precision instruments and ophthalmic examination units'),

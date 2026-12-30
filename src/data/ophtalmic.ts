@@ -151,6 +151,13 @@ export const MEGA_MENUS: Record<string, MegaMenuSection> = {
         previewImage: '/images/mega/mega-ois.jpg?v=2',
         previewCaption: 'Instrumentation OIS — Réfraction, imagerie & mobilier Ophtalbox',
       },
+      {
+        label: 'Nettoyants et accessoires',
+        href: '/clearplus',
+        description: 'Gamme Ophtalmic ClearPlus® : sacs, étuis, sprays & microfibres',
+        previewImage: '/images/mega/mega-clearplus.webp',
+        previewCaption: 'Ophtalmic ClearPlus® — Accessoires optiques classiques & personnalisables',
+      },
     ],
   },
   innovation: {
