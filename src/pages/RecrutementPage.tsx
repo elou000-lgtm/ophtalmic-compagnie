@@ -91,7 +91,6 @@ export function RecrutementPage({ onNavigateTo }: RecrutementPageProps) {
                 key={pillar.index}
                 className={`hist-figure-card ${i === 0 ? 'hist-figure-card--featured' : ''}`}
               >
-                <span className="hist-figure-idx">{pillar.index}</span>
                 <span className="hist-figure-val">{pillar.value}</span>
                 <div>
                   <h3 className="rec-pillar-title">{pillar.title}</h3>
