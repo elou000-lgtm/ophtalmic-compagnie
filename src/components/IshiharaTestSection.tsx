@@ -213,7 +213,7 @@ export function IshiharaTestSection({ onNavigateTo }: IshiharaTestSectionProps) 
               </div>
 
               <div className="ishi-intro-preview" aria-hidden="true">
-                <img src="/images/ishihara/plate-01.webp" alt="" loading="lazy" decoding="async" />
+                <img src="/images/ishihara/ishihara-preview.gif" alt="" loading="lazy" decoding="async" />
               </div>
             </div>
           )}
