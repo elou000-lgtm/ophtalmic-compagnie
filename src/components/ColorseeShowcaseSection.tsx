@@ -364,10 +364,14 @@ export function ColorseeShowcaseSection({ onNavigateTo }: ColorseeShowcaseSectio
             <h2 id="csee-how-heading" className="cartier-serif-editorial osve-title osve-title--light">
               {t(
                 <>
-                  Comment fonctionnent <em>les verres Colorsee® ?</em>
+                  Comment fonctionnent
+                  <br />
+                  <em>les verres Colorsee® ?</em>
                 </>,
                 <>
-                  How do <em>Colorsee® lenses work?</em>
+                  How do
+                  <br />
+                  <em>Colorsee® lenses work?</em>
                 </>
               )}
             </h2>
