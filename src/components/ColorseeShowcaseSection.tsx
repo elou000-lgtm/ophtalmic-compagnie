@@ -5,6 +5,111 @@ interface ColorseeShowcaseSectionProps {
   onNavigateTo?: (selector: string) => void;
 }
 
+const COLOR_WHEELS: Array<{
+  id: string;
+  titleFr: string;
+  titleEn: string;
+  coneColor?: string;
+  coneLabelFr?: string;
+  coneLabelEn?: string;
+  descFr: string;
+  descEn: string;
+  colorseeBadge?: string;
+  segments: string[];
+}> = [
+  {
+    id: 'normal',
+    titleFr: 'Vision normale',
+    titleEn: 'Normal vision',
+    descFr: 'Les trois types de cônes (L, M, S) fonctionnent harmonieusement pour distinguer l’ensemble du spectre.',
+    descEn: 'All three cone types (L, M, S) work in harmony to distinguish the full visible spectrum.',
+    segments: [
+      '#d9432f', '#e0672b', '#e78f2d', '#f1b936', '#f4de46', '#b7c83c',
+      '#69a544', '#72b7c7', '#1c4d8c', '#57458e', '#93528c', '#cc3f35',
+    ],
+  },
+  {
+    id: 'protan',
+    titleFr: 'Protanomalie',
+    titleEn: 'Protanomaly',
+    coneColor: '#d9432f',
+    coneLabelFr: 'Le cône rouge est altéré',
+    coneLabelEn: 'Red cone (L) is altered',
+    descFr: 'Confusion entre le rouge, le bleu et le vert.',
+    descEn: 'Confusion between red, blue and green hues.',
+    colorseeBadge: 'Colorsee® Mauve',
+    segments: [
+      '#a6632c', '#b47c2e', '#c59734', '#d8b23b', '#e8cf47', '#ded365',
+      '#e4d98d', '#8bbbe0', '#1d467c', '#364d8f', '#5278b0', '#9a5a2a',
+    ],
+  },
+  {
+    id: 'deutan',
+    titleFr: 'Deutéranomalie',
+    titleEn: 'Deuteranomaly',
+    coneColor: '#4fa845',
+    coneLabelFr: 'Le cône vert est altéré',
+    coneLabelEn: 'Green cone (M) is altered',
+    descFr: 'Confusion entre le rouge, le vert et certaines nuances de gris, de violet ou de bleu.',
+    descEn: 'Confusion between red, green and certain shades of grey, violet or blue.',
+    colorseeBadge: 'Colorsee® Rose',
+    segments: [
+      '#b3582c', '#c37b30', '#d69736', '#ebb242', '#f1d469', '#e5e28d',
+      '#ced981', '#88bce2', '#1d457b', '#384e91', '#6e6596', '#a8512b',
+    ],
+  },
+  {
+    id: 'tritan',
+    titleFr: 'Tritanomalie',
+    titleEn: 'Tritanomaly',
+    coneColor: '#2589d8',
+    coneLabelFr: 'Le cône bleu est altéré',
+    coneLabelEn: 'Blue cone (S) is altered',
+    descFr: 'Confusion entre le bleu, le gris, l’orange et le rouge.',
+    descEn: 'Confusion between blue, grey, orange and red.',
+    segments: [
+      '#d9432f', '#dc6a47', '#e08e65', '#ebbf86', '#ece79e', '#c8d6a0',
+      '#84bcc4', '#72b4c9', '#214c78', '#684483', '#964b86', '#cd3e34',
+    ],
+  },
+];
+
+function ColorWheelSvg({ segments }: { segments: string[] }) {
+  const cx = 80;
+  const cy = 80;
+  const r = 74;
+  const step = (2 * Math.PI) / segments.length;
+  return (
+    <svg viewBox="0 0 160 160" className="csee-wheel-svg" aria-hidden="true">
+      {segments.map((color, idx) => {
+        const a0 = -Math.PI / 2 - step / 2 + idx * step;
+        const a1 = a0 + step;
+        const x0 = cx + r * Math.cos(a0);
+        const y0 = cy + r * Math.sin(a0);
+        const x1 = cx + r * Math.cos(a1);
+        const y1 = cy + r * Math.sin(a1);
+        const d = `M ${cx} ${cy} L ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
+        return <path key={idx} d={d} fill={color} />;
+      })}
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function ConeIcon({ color, crossed = false }: { color: string; crossed?: boolean }) {
+  return (
+    <svg viewBox="0 0 28 28" className="csee-cone-svg" aria-hidden="true">
+      <polygon points="14,3 25,24 3,24" fill={color} />
+      {crossed && (
+        <>
+          <line x1="4" y1="4" x2="24" y2="24" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" />
+          <line x1="24" y1="4" x2="4" y2="24" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 export function ColorseeShowcaseSection({ onNavigateTo }: ColorseeShowcaseSectionProps) {
   const { t } = useLocale();
 
@@ -86,22 +191,107 @@ export function ColorseeShowcaseSection({ onNavigateTo }: ColorseeShowcaseSectio
           </div>
 
           <div className="csee-visual-stack">
-            <div className="csee-light-frame">
-              <img
-                src="/images/colorsee/tableau_daltonisme.webp"
-                alt={t('Tableau des différents types de daltonisme', 'Chart of color vision deficiency types')}
-                loading="lazy"
-                decoding="async"
-                style={{ maxWidth: '760px', marginInline: 'auto' }}
-              />
+            {/* Native Vector & Typographic Classification Table */}
+            <div className="csee-matrix-card">
+              <div className="csee-matrix-head">
+                <span className="osve-panel-eyebrow">
+                  {t('Classification clinique', 'Clinical classification')}
+                </span>
+                <h3 className="csee-matrix-title">
+                  {t('Les différents types de daltonisme', 'The different types of color blindness')}
+                </h3>
+              </div>
+
+              <div className="csee-table-wrap">
+                <table className="csee-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" aria-label={t('Type', 'Type')} />
+                      <th scope="col">
+                        <span className="csee-th-cone">
+                          <ConeIcon color="#d9432f" />
+                          <strong style={{ color: '#f07464' }}>{t('ROUGE', 'RED')}</strong>
+                        </span>
+                        <span className="csee-th-sub">{t('Cônes L', 'L cones')}</span>
+                      </th>
+                      <th scope="col">
+                        <span className="csee-th-cone">
+                          <ConeIcon color="#4fa845" />
+                          <strong style={{ color: '#78cf6e' }}>{t('VERT', 'GREEN')}</strong>
+                        </span>
+                        <span className="csee-th-sub">{t('Cônes M · le plus fréquent', 'M cones · most common')}</span>
+                      </th>
+                      <th scope="col">
+                        <span className="csee-th-cone">
+                          <ConeIcon color="#2589d8" />
+                          <strong style={{ color: '#6cb7f5' }}>{t('BLEU', 'BLUE')}</strong>
+                        </span>
+                        <span className="csee-th-sub">{t('Cônes S · extrêmement rare', 'S cones · extremely rare')}</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">
+                        <strong>{t('DICHROMATE', 'DICHROMAT')}</strong>
+                        <span>{t('1 cône manquant', '1 cone missing')}</span>
+                      </th>
+                      <td>{t('Protanope', 'Protanope')}</td>
+                      <td>{t('Deutéranope', 'Deuteranope')}</td>
+                      <td>{t('Tritanope', 'Tritanope')}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        <strong>{t('TRICHROMATE ANORMAL', 'ANOMALOUS TRICHROMAT')}</strong>
+                        <span>{t('1 cône défectueux', '1 cone defective')}</span>
+                      </th>
+                      <td className="is-colorsee-target">
+                        <span>{t('Protanomal', 'Protanomalous')}</span>
+                        <em className="csee-cell-pill">Colorsee®</em>
+                      </td>
+                      <td className="is-colorsee-target">
+                        <span>{t('Deutéranomal', 'Deuteranomalous')}</span>
+                        <em className="csee-cell-pill">Colorsee®</em>
+                      </td>
+                      <td>{t('Tritanomal', 'Tritanomalous')}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
-            <div className="csee-light-frame">
-              <img
-                src="/images/colorsee/vision_daltonisme.webp"
-                alt={t('Comparaison de la vision normale, protanomale et deutéranomale', 'Comparison of normal, protanomalous and deuteranomalous vision')}
-                loading="lazy"
-                decoding="async"
-              />
+
+            {/* Native Vector Chromatic Perception Wheels */}
+            <div className="csee-wheels-grid">
+              {COLOR_WHEELS.map((w) => (
+                <article
+                  key={w.id}
+                  className={`csee-wheel-card ${w.colorseeBadge ? 'is-targeted' : ''}`}
+                >
+                  <div className="csee-wheel-top">
+                    <h3 className="csee-wheel-title">{t(w.titleFr, w.titleEn)}</h3>
+                    {w.coneColor && <ConeIcon color={w.coneColor} crossed />}
+                  </div>
+
+                  <div className="csee-wheel-visual">
+                    <ColorWheelSvg segments={w.segments} />
+                  </div>
+
+                  {w.coneLabelFr && (
+                    <p
+                      className="csee-wheel-cone-lbl"
+                      style={{ color: w.coneColor === '#d9432f' ? '#f07464' : w.coneColor === '#4fa845' ? '#78cf6e' : '#6cb7f5' }}
+                    >
+                      {t(w.coneLabelFr, w.coneLabelEn ?? '')}
+                    </p>
+                  )}
+
+                  <p className="csee-wheel-desc">{t(w.descFr, w.descEn)}</p>
+
+                  {w.colorseeBadge && (
+                    <span className="csee-wheel-badge">{w.colorseeBadge}</span>
+                  )}
+                </article>
+              ))}
             </div>
           </div>
         </div>
