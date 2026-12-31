@@ -13,6 +13,8 @@ import { CozylensShowcaseSection } from '../components/CozylensShowcaseSection';
 import { BlufenceShowcaseSection } from '../components/BlufenceShowcaseSection';
 import { ColorseeShowcaseSection } from '../components/ColorseeShowcaseSection';
 import { BfitShowcaseSection } from '../components/BfitShowcaseSection';
+import { AchromeShowcaseSection } from '../components/AchromeShowcaseSection';
+import { Eyes3ShowcaseSection } from '../components/Eyes3ShowcaseSection';
 import { MindScrollHero } from '../components/MindScrollHero';
 import { MyoRelaxShowcaseSection } from '../components/MyoRelaxShowcaseSection';
 import { ColorationsShowcaseSection } from '../components/ColorationsShowcaseSection';
@@ -623,6 +625,16 @@ export function VerreDetailPage({
         <BfitShowcaseSection onOpenVerre={onOpenVerre} />
       )}
 
+      {/* ── BESPOKE ACHROMATIC AR SHOWCASE (ACHROME) ──────────────────────── */}
+      {currentProduct.id === 'achrome' && (
+        <AchromeShowcaseSection />
+      )}
+
+      {/* ── BESPOKE BINOCULAR 3D PROGRESSIVE SHOWCASE (EYES 3) ────────────── */}
+      {currentProduct.id === 'eyes-3' && (
+        <Eyes3ShowcaseSection onOpenVerre={onOpenVerre} />
+      )}
+
       {/* ── BESPOKE + PAHD DESIGN CLINICAL SHOWCASE (OPHTALMIC MYORELAX) ──── */}
       {currentProduct.id === 'ophtalmic-myorelax' && (
         <MyoRelaxShowcaseSection />
@@ -634,7 +646,10 @@ export function VerreDetailPage({
       )}
 
       {/* ── EDITORIAL PRESENTATION & NUMBERED PLUS PRODUIT CARDS ─────────── */}
-      {currentProduct.id !== 'colorations' && currentProduct.id !== 'b-fit' && (
+      {currentProduct.id !== 'colorations' &&
+        currentProduct.id !== 'b-fit' &&
+        currentProduct.id !== 'achrome' &&
+        currentProduct.id !== 'eyes-3' && (
       <section className="section-white verre-body-section" data-header-theme="light">
         <div className="shell verre-body-grid">
           {/* Left Sticky Editorial Narrative */}

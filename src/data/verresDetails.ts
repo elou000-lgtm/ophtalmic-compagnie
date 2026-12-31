@@ -88,17 +88,20 @@ export const VERRES_DETAILS: Record<string, VerreProductDetail> = {
   "achrome": {
     "id": "achrome",
     "name": "Achrome",
-    "subtitle": "Sublime la couleur, révèle le regard",
+    "subtitle": "Sublime la couleur, révèle le regard — Réflexion proche de 0 %",
     "category": "Traitements",
     "paragraphs": [
-      "Achrome est un traitement antireflet achromatique de conception inédite permettant une réflexion proche de zéro.",
-      "Grâce à ses 8 couches haut de gamme, Achrome élimine toute couleur résiduelle et garantit une transparence exceptionnelle. L’antireflet Achrome sublime les verres optiques comme les teintes solaires, même sur les indices les plus élevés !",
-      "Sur verres optiques: Sa technologie avancée atténue les reflets, supprimant voile et teinte résiduelle. Le rendu est naturel, élégant et discret, pour un confort visuel optimal et une esthétique raffinée.",
-      "Sur verres solaires: Le traitement Achrome neutralise les reflets gênants tout en préservant couleur et intensité. Chaque nuance est mise en valeur pour un rendu harmonieux et éclatant.",
-      "Le traitement Achrome est proposé sur toutes nos gammes de verres de fabrication* et sur tous les indices (1.50, Trilogy, Poly, 1.60, 1.67, 1.74).",
-      "*Excepté Origine France Garantie."
+      "Achrome® est un traitement anti-reflet achromatique de nouvelle génération conçu pour préserver la neutralité du verre en éliminant toute couleur résiduelle (réflexion de 0,7 %).",
+      "Grâce à ses 8 couches anti-reflet (oxyde de zirconium et de silicium) associées à un vernis haute performance flexible spécifique par indice et une couche anti-rotation, Achrome® garantit une transparence exceptionnelle sur verres blancs et sublime les teintes solaires.",
+      "Disponible sur toutes nos gammes de verres de fabrication et sur tous les indices : 1.50, Trilogy, Poly, 1.60, 1.67 et 1.74 (hors Origine France Garantie)."
     ],
-    "advantages": [],
+    "advantages": [
+      "Absence de couleur résiduelle (achromatique) et réflexion ultra-faible de 0,7 %",
+      "8 couches anti-reflet : super-hydrophobe (angle de contact 110°), oléophobe et antistatique",
+      "Vernis durci haute performance flexible anti-craquelures, spécifique par indice",
+      "Couche anti-rotation empêchant le verre de tourner au montage",
+      "Sublime aussi bien les verres blancs que les verres teintés et solaires sur tous les indices"
+    ],
     "guarantees": [],
     "image": "/images/verres/achrome.webp"
   },
