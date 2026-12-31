@@ -85,7 +85,7 @@ export const VERRE_FAMILIES_EN: VerreFamily[] = [
         name: 'Kinetic HR+',
         subtitle: 'High-Resolution Freeform progressive lens',
         category: 'Designs',
-        image: '/images/verres/kinetic-hr-plus.webp',
+        image: '/images/verres/kinetic-hr-plus.webp?v=2',
       },
       {
         id: 'epsy',

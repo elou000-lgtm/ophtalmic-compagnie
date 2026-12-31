@@ -472,7 +472,10 @@ export function VerreDetailPage({
               </div>
 
               <h1 id="verre-detail-title" className="verre-hero-title">
-                {currentProduct.name}
+                {currentProduct.category !== 'Montures' &&
+                !/^ophtalmic\b/i.test(currentProduct.name)
+                  ? `Ophtalmic ${currentProduct.name}`
+                  : currentProduct.name}
               </h1>
 
               {(detail?.subtitle || currentProduct.subtitle) && (

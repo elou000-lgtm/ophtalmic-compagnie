@@ -374,7 +374,7 @@ export const VERRES_DETAILS: Record<string, VerreProductDetail> = {
       "Disponible en Origine France Garantie.",
       "Garantie d’adaptation, remplacement en cas d’insatisfaction."
     ],
-    "image": "/images/verres/kinetic-hr-plus.webp"
+    "image": "/images/verres/kinetic-hr-plus.webp?v=2"
   },
   "epsy": {
     "id": "epsy",

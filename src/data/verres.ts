@@ -114,7 +114,7 @@ export const VERRE_FAMILIES: VerreFamily[] = [
         "name": "Kinetic HR+",
         "subtitle": "Verre progressif Haute Résolution Freeform",
         "category": "Designs",
-        "image": "/images/verres/kinetic-hr-plus.webp"
+        "image": "/images/verres/kinetic-hr-plus.webp?v=2"
       },
       {
         "id": "epsy",

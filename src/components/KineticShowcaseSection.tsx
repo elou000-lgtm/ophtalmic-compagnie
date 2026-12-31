@@ -113,7 +113,7 @@ export function KineticShowcaseSection() {
             </div>
             <div className="osve-fatigue-media" style={{ aspectRatio: 'auto', alignSelf: 'center' }}>
               <img
-                src="/images/kinetic/kinetic-portrait.webp"
+                src="/images/kinetic/kinetic-portrait.webp?v=2"
                 alt={t(
                   'Ophtalmic Kinetic HR+ — Verre progressif dynamique disponible en fabrication française Origine France Garantie',
                   'Ophtalmic Kinetic HR+ — Dynamic progressive lens available in Origine France Garantie French manufacturing'
