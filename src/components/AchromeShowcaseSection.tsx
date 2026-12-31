@@ -161,7 +161,7 @@ export function AchromeShowcaseSection() {
             </div>
             <div className="cozy-brochure-media">
               <img
-                src="/images/achrome/achrome-cover.webp"
+                src="/images/achrome/achrome-cover.webp?v=2"
                 alt={t(
                   'Achrome Anti-reflet Ophtalmic Vision — Sublime la couleur, révèle le regard, absence de couleur résiduelle, réflexion proche de 0 %',
                   'Achrome Anti-Reflective Ophtalmic Vision — Near-zero reflection, zero residual color'

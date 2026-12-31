@@ -15,6 +15,7 @@ import { ColorseeShowcaseSection } from '../components/ColorseeShowcaseSection';
 import { BfitShowcaseSection } from '../components/BfitShowcaseSection';
 import { AchromeShowcaseSection } from '../components/AchromeShowcaseSection';
 import { Eyes3ShowcaseSection } from '../components/Eyes3ShowcaseSection';
+import { KineticShowcaseSection } from '../components/KineticShowcaseSection';
 import { MindScrollHero } from '../components/MindScrollHero';
 import { MyoRelaxShowcaseSection } from '../components/MyoRelaxShowcaseSection';
 import { ColorationsShowcaseSection } from '../components/ColorationsShowcaseSection';
@@ -635,6 +636,11 @@ export function VerreDetailPage({
         <Eyes3ShowcaseSection onOpenVerre={onOpenVerre} />
       )}
 
+      {/* ── BESPOKE DYNAMIC FREEFORM PROGRESSIVE SHOWCASE (KINETIC HR+) ───── */}
+      {currentProduct.id === 'kinetic-hr-plus' && (
+        <KineticShowcaseSection />
+      )}
+
       {/* ── BESPOKE + PAHD DESIGN CLINICAL SHOWCASE (OPHTALMIC MYORELAX) ──── */}
       {currentProduct.id === 'ophtalmic-myorelax' && (
         <MyoRelaxShowcaseSection />
@@ -649,7 +655,8 @@ export function VerreDetailPage({
       {currentProduct.id !== 'colorations' &&
         currentProduct.id !== 'b-fit' &&
         currentProduct.id !== 'achrome' &&
-        currentProduct.id !== 'eyes-3' && (
+        currentProduct.id !== 'eyes-3' &&
+        currentProduct.id !== 'kinetic-hr-plus' && (
       <section className="section-white verre-body-section" data-header-theme="light">
         <div className="shell verre-body-grid">
           {/* Left Sticky Editorial Narrative */}
