@@ -49,14 +49,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "ophtalmic-compagnie.fr"
         }
       ],
-      "destination": "https://www.ophtalmic-compagnie.fr/:path*",
+      "destination": "https://www.ophtalmic-compagnie.fr/$1",
       "permanent": true
     },
     {
@@ -230,16 +230,6 @@
       "permanent": true
     },
     {
-      "source": "/Médias/Actualites-presse",
-      "destination": "/actualites",
-      "permanent": true
-    },
-    {
-      "source": "/Médias/Actualites-presse/",
-      "destination": "/actualites",
-      "permanent": true
-    },
-    {
       "source": "/M%C3%A9dias/Actualites-presse",
       "destination": "/actualites",
       "permanent": true
@@ -247,16 +237,6 @@
     {
       "source": "/M%C3%A9dias/Actualites-presse/",
       "destination": "/actualites",
-      "permanent": true
-    },
-    {
-      "source": "/Médias/Videos",
-      "destination": "/medias-et-videos",
-      "permanent": true
-    },
-    {
-      "source": "/Médias/Videos/",
-      "destination": "/medias-et-videos",
       "permanent": true
     },
     {
@@ -405,7 +385,7 @@
       "permanent": true
     },
     {
-      "source": "/Lentilles-de-contact/Ophtalmic-Max2+",
+      "source": "/Lentilles-de-contact/Ophtalmic-Max2(.*)",
       "destination": "/lentilles-de-contact/max2-plus",
       "permanent": true
     },
@@ -615,7 +595,7 @@
       "permanent": true
     },
     {
-      "source": "/Verres-et-montures/Kinetic-HR+",
+      "source": "/Verres-et-montures/Kinetic-HR(.*)",
       "destination": "/verres-et-montures/kinetic-hr-plus",
       "permanent": true
     },
